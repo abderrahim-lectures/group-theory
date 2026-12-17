@@ -1,0 +1,3290 @@
+\chapter{Abelian Groups}
+\label{chap:10}
+
+Commutativity is a strong condition. All finite abelian groups are completely
+classified. In this chapter we study finitely generated abelian groups and,
+more generally, countable abelian groups. We follow
+\cite[Chapter 10]{group-theory}.
+
+\section{Basics}
+\label{sec:10.1}
+
+All groups in this chapter are abelian. We use additive notation. For
+example, we write $0$ for the identity, $a+b$ for the product, and $-a$ for
+the inverse of $a$. For a positive integer $n$, we write $na$ for the sum
+$a+\cdots+a$ with $n$ terms.
+
+A useful way to study an abelian group $G$ is to view it as an extension of
+simpler groups. For example, the sequence
+\[
+  0\longrightarrow\Z\xrightarrow{\;\times 2\;}\Z
+  \longrightarrow\Z_2\longrightarrow 0
+\]
+controls the group $\Z$ and its quotient $\Z_2$. We now make this idea
+precise.
+
+\begin{definition}[Exact sequence]
+\label{def:10.1}
+A sequence of groups and homomorphisms
+\[
+  \cdots\longrightarrow A\xrightarrow{\;f\;}B\xrightarrow{\;g\;}C
+  \xrightarrow{\;h\;}D\longrightarrow\cdots
+\]
+is \emph{exact} if the image of each map is the kernel of the next map. A
+\emph{short exact sequence} is an exact sequence of the form
+\[
+  0\longrightarrow A\xrightarrow{\;f\;}B\xrightarrow{\;g\;}C
+  \longrightarrow 0.
+\]
+\end{definition}
+
+There is only one homomorphism $0\to A$, namely $0\mapsto0$. There is also
+only one homomorphism $C\to 0$, namely the constant map. In the short exact
+sequence above, the equality $0=\operatorname{im}(0\to A)=\ker f$ says that
+$f$ is an injection. The equality $\operatorname{im}g=\ker(C\to0)=C$ says
+that $g$ is a surjection. Finally, the first isomorphism theorem gives
+$B/\operatorname{im}f=B/\ker g\cong\operatorname{im}g=C$. If $A\le B$ and
+$f$ is the inclusion, then $\operatorname{im}f=A$ and $B/A\cong C$. Thus $B$
+is an extension of $A$ by $C$ exactly when there is a short exact sequence
+\[
+  0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow 0.
+\]
+
+\begin{definition}[Torsion subgroup]
+\label{def:10.2}
+If $G$ is an abelian group, its \emph{torsion subgroup} is
+\[
+  tG=\{x\in G:nx=0\text{ for some nonzero integer }n\}.
+\]
+\end{definition}
+
+The torsion subgroup $tG$ is a fully invariant subgroup of $G$. That is,
+every endomorphism of $G$ maps $tG$ into $tG$. When $G$ is not abelian, $tG$
+need not be a subgroup. Exercise 2.17 shows that $tG$ is not a subgroup when
+$G=\GL(2,\Q)$.
+
+\begin{definition}[Torsion and torsion-free]
+\label{def:10.3}
+An abelian group $G$ is \emph{torsion} if $tG=G$. It is \emph{torsion-free}
+if $tG=0$.
+\end{definition}
+
+The word torsion comes from algebraic topology. The homology groups of a
+twisted manifold have elements of finite order.
+
+\begin{theorem}
+\label{thm:10.1}
+For every abelian group $G$, the quotient group $G/tG$ is torsion-free. Thus
+every abelian group $G$ is an extension of a torsion group by a torsion-free
+group.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.quotient_torsion_torsionFree}
+\leancaption{Lean proof of Theorem~\ref{thm:10.1}: the quotient by the torsion subgroup is torsion-free}
+\begin{leancode}
+-- Lean proof of Theorem 10.1: the quotient by the torsion subgroup is torsion-free.
+import Mathlib.GroupTheory.Torsion
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Theorem 10.1: the quotient by the torsion subgroup is torsion-free. -/
+theorem quotient_torsion_torsionFree (G : Type u) [AddCommGroup G] :
+    IsAddTorsionFree (G ⧸ AddCommGroup.torsion G) := by
+  infer_instance
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Suppose that $n(g+tG)=0$ in $G/tG$ for some nonzero integer $n$. Then
+$ng\in tG$. So there is a nonzero integer $m$ with $m(ng)=0$. Since $mn$ is
+not zero, $g\in tG$. Thus $g+tG=0$ in $G/tG$, and $G/tG$ is torsion-free.
+\end{proof}
+
+If an abelian group is a semidirect product, then it is a direct product. In
+additive notation, we say that it is a direct sum. We now ask whether the
+extension $0\to tG\to G\to G/tG\to0$ always splits. In other words, is there
+always a subgroup $A\le G$ with $G=tG\oplus A$? We first recall some
+constructions.
+
+\begin{definition}[Direct product and direct sum]
+\label{def:10.4}
+Let $K$ be a possibly infinite set, and let $\{A_k:k\in K\}$ be a family of
+abelian groups indexed by $K$. The \emph{direct product} (also called the
+complete direct sum or strong direct sum), written $\prod_{k\in K}A_k$, is
+the group of all vectors $(a_k)$ in the Cartesian product of the $A_k$, with
+operation
+\[
+  (a_k)+(b_k)=(a_k+b_k).
+\]
+The \emph{direct sum} (also called the weak direct sum), written
+$\bigoplus_{k\in K}A_k$, is the subgroup of $\prod_{k\in K}A_k$ that
+consists of all $(a_k)$ for which only finitely many $k$ have $a_k\ne0$.
+\end{definition}
+
+If the index set $K$ is finite, then
+$\prod_{k\in K}A_k=\bigoplus_{k\in K}A_k$. If $K$ is infinite and
+infinitely many $A_k$ are nonzero, then the direct sum is a proper subgroup
+of the direct product.
+
+\begin{definition}
+\label{def:10.5}
+If $x\in G$ and $n$ is a nonzero integer, then $x$ is \emph{divisible by}
+$n$ in $G$ if there is $g\in G$ with $ng=x$.
+\end{definition}
+
+If the operation in $G$ were written multiplicatively, we would say that
+$x$ has an $n$th root in $G$. Exercise 1.31 shows that an element of order
+$m$ is divisible by every $n$ with $(n,m)=1$.
+
+\begin{theorem}
+\label{thm:10.2}
+There is an abelian group $G$ whose torsion subgroup is not a direct
+summand of $G$.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be the set of all primes, and let $G=\prod_{p\in P}\Z_p$. Let $q$
+be a prime. Suppose that $x=(x_p)\in G$ is divisible by $q$. Then there is
+$y=(y_p)\in G$ with $qy_p=x_p$ for all $p$. For $p=q$, the group $\Z_q$
+has exponent $q$, so $x_q=qy_q=0$. Thus, if $x$ is divisible by every
+prime $q$, then every coordinate $x_q$ is zero, and so $x=0$.
+
+We claim that $G/tG$ has a nonzero element that is divisible by every
+prime. If this claim is true, then $G\ne tG\oplus H$ for every subgroup
+$H\le G$. Indeed, such a group $H$ would be isomorphic to $G/tG$. Hence $H$
+would contain a nonzero element that is divisible by every prime. This
+element would also be divisible by every prime in $G$, and this is
+impossible.
+
+Let $a_p$ be a generator of $\Z_p$, and let $a=(a_p)$. The element $a$ has
+infinite order. If $na=0$, then $na_p=0$ for all $p$. Thus $p$ divides $n$
+for all $p$, and hence $n=0$. Therefore $a\notin tG$, and its coset $a+tG$
+is a nonzero element of $G/tG$.
+
+Let $q$ be a prime. For $p\ne q$, the element $a_p$ is divisible by $q$ in
+$\Z_p$, because $(q,p)=1$. Choose $y_p\in\Z_p$ with $qy_p=a_p$ for all
+$p\ne q$. Set $y_q=0$, and let $y=(y_p)$. Then $a-qy\in tG$, because all
+its coordinates are zero except possibly the $q$th coordinate. Hence
+\[
+  q(y+tG)=qy+tG=a-(a-qy)+tG=a+tG.
+\]
+Thus $a+tG$ is divisible by every prime $q$. This proves the claim and
+finishes the proof.
+\end{proof}
+
+We state again Lemma~\ref{lem:7.20} for abelian groups.
+
+\begin{lemma}
+\label{lem:10.3}
+If $G$ is an abelian group and $A\le G$, then the following statements are
+equivalent.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $A$ is a direct summand of $G$; that is, there is a subgroup $B\le G$
+        with $A\cap B=0$ and $A+B=G$.
+  \item There is a subgroup $B\le G$ such that each $g\in G$ has a unique
+        expression $g=a+b$ with $a\in A$ and $b\in B$.
+  \item There is a homomorphism $s\colon G/A\to G$ with $vs=1_{G/A}$, where
+        $v\colon G\to G/A$ is the natural map.
+  \item There is a retraction $\pi\colon G\to A$; that is, $\pi$ is a
+        homomorphism with $\pi(a)=a$ for all $a\in A$.
+\end{enumerate}
+\end{lemma}
+
+This is the additive form of Lemma~\ref{lem:7.20}. We use the terminology
+from that lemma without comment.
+
+\begin{lemma}
+\label{lem:10.4}
+Let $\{A_k:k\in K\}$ be a family of subgroups of an abelian group $G$. Then
+the following statements are equivalent.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $G\cong\bigoplus_{k\in K}A_k$.
+  \item Every $g\in G$ has a unique expression of the form
+        \[
+          g=\sum_{k\in K}a_k,
+        \]
+        where $a_k\in A_k$ and $a_k\ne0$ for only finitely many $k$.
+  \item $G=\langle\bigcup_{k\in K}A_k\rangle$, and for each $j\in K$,
+        \[
+          A_j\cap\Bigl\langle\bigcup_{k\ne j}A_k\Bigr\rangle=0.
+        \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) implies (ii) by the definition of the direct sum. (ii) implies (iii)
+because the expression is unique, so no nonzero element of one summand
+lies in the sum of the others. For (iii) implies (i), the inclusion maps
+induce a map $\bigoplus A_k\to G$. The first condition makes it onto, and
+the second condition makes it injective.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.5}
+If $V$ is a vector space over a field $K$, then, as an additive group, $V$
+is a direct sum of copies of $K$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a basis of $V$. For each $x\in X$, the one-dimensional subspace
+$Kx$ spanned by $x$ is isomorphic, as a group, to $K$. By Lemma~\ref{lem:10.4},
+$V=\bigoplus_{x\in X}Kx$.
+\end{proof}
+
+There is a notion of independence for abelian groups.
+
+\begin{definition}[Independent set]
+\label{def:10.6}
+A finite set $X=\{x_1,\dots,x_n\}$ of nonzero elements of an abelian group
+$G$ is \emph{independent} if, for all integers $m_i$, the equation
+$\sum_{i=1}^n m_ix_i=0$ implies $m_ix_i=0$ for every $i$. An infinite set
+$X$ of nonzero elements of $G$ is independent if every finite subset of $X$
+is independent.
+\end{definition}
+
+Suppose that $X$ is an independent subset of $G$ and
+$\sum_{x\in X}m_xx=0$. Then $m_xx=0$ for each $x\in X$. If $G$ is
+torsion-free, then $m_x=0$ for each $x$. However, if $G$ has torsion, then
+we can conclude only that $m_x$ is a multiple of the order of $x$.
+Note that a basis of a free abelian group is independent, by
+Lemma~\ref{lem:10.6}.
+
+\begin{lemma}
+\label{lem:10.6}
+A set $X$ of nonzero elements of an abelian group $G$ is independent if and
+only if
+\[
+  \langle X\rangle=\bigoplus_{x\in X}\langle x\rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume that $X$ is independent. Let $x_0\in X$ and let
+$y\in\langle x_0\rangle\cap\langle X-\{x_0\}\rangle$. Then $y=mx_0$ and
+$y=\sum m_jx_j$, where the $x_j$ are distinct elements of $X$ that are not
+equal to $x_0$. Hence
+\[
+  -mx_0+\sum m_jx_j=0.
+\]
+Independence forces every term to be zero. In particular, $y=mx_0=0$.
+Thus the sum of the cyclic groups is direct. The converse is also direct:
+if the sum is direct and $\sum m_jx_j=0$, then each term $m_jx_j$ lies in
+both $\langle x_j\rangle$ and the sum of the other factors, so it is zero.
+\end{proof}
+
+Recall that, in the context of abelian groups, $p$-groups are called
+$p$-primary groups.
+
+\begin{theorem}[Primary Decomposition]
+\label{thm:10.7}
+Every torsion group $G$ is a direct sum of $p$-primary groups.
+\end{theorem}
+
+\begin{proof}
+For each prime $p$, define
+\[
+  G_p=\{x\in G:p^nx=0\text{ for some }n\ge0\}.
+\]
+The group $G_p$ is the $p$-primary component of $G$. For each $x\in G$,
+let $m$ be the order of $x$, and write $m=p_1^{e_1}\cdots p_t^{e_t}$. A
+calculation as in the proof of Theorem~\ref{thm:6.1} shows that $x$ is a
+sum of elements of the groups $G_{p_i}$. The same calculation shows that
+the sum is direct. Hence $G\cong\bigoplus_pG_p$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.8}
+Let $G$ and $H$ be torsion groups. Then $G\cong H$ if and only if
+$G_p\cong H_p$ for every prime $p$.
+\end{theorem}
+
+\begin{proof}
+If $\varphi\colon G\to H$ is a homomorphism, then
+$\varphi(G_p)\le H_p$ for every prime $p$. In particular, if $\varphi$ is
+an isomorphism, then $\varphi(G_p)\cong H_p$ and
+$\varphi^{-1}(H_p)\cong G_p$ for every $p$. It follows that $\varphi$
+restricts to an isomorphism $G_p\to H_p$.
+
+Conversely, assume that there are isomorphisms
+\[
+  \varphi_p\colon G_p\to H_p\qquad(p\text{ prime}).
+\]
+By Lemma~\ref{lem:10.4}(ii), each $g\in G$ has a unique expression
+$g=\sum_p a_p$, where $a_p\in G_p$ and only finitely many $a_p$ are
+nonzero. Define $\varphi\colon G\to H$ by
+$\varphi(\sum a_p)=\sum\varphi_p(a_p)$. The uniqueness of the expressions
+shows that $\varphi$ is a well-defined isomorphism.
+\end{proof}
+
+Because of these two results, most questions about torsion groups reduce
+to questions about $p$-primary groups. We now record two technical results
+about direct sums and products.
+
+\begin{theorem}
+\label{thm:10.9}
+Let $G$ be an abelian group, let $\{A_k:k\in K\}$ be a family of abelian
+groups, and let $\{i_k\colon A_k\to G:k\in K\}$ be a family of
+homomorphisms. Then $G\cong\bigoplus_{k\in K}A_k$ if and only if, for
+every abelian group $H$ and every family of homomorphisms
+$\{f_k\colon A_k\to H:k\in K\}$, there is a unique homomorphism
+$\varphi\colon G\to H$ such that $\varphi i_k=f_k$ for every $k$. In other
+words, the following diagram commutes for every $k$:
+\[
+  \begin{tikzcd}
+    A_k \arrow[r, "i_k"] \arrow[dr, "f_k"'] & G \arrow[d, "\varphi"] \\
+    & H
+  \end{tikzcd}
+\]
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.directSum_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:10.9}: the universal property of the direct sum}
+\begin{leancode}
+-- Lean proof of Theorem 10.9: the universal property of the direct sum.
+import Mathlib.Algebra.DirectSum.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.9: the universal property of the direct sum. -/
+theorem directSum_universal {ι : Type u} {A : ι → Type v} [DecidableEq ι]
+    [∀ i, AddCommGroup (A i)] (H : Type*) [AddCommGroup H] (φ : ∀ i, A i →+ H) :
+    ∃! f : (DirectSum ι A) →+ H, ∀ i, f.comp (DirectSum.of A i) = φ i := by
+  refine ⟨DirectSum.toAddMonoid φ, ?_, ?_⟩
+  · intro i
+    ext x
+    exact DirectSum.toAddMonoid_of φ i x
+  · intro f hf
+    refine DirectSum.addHom_ext fun i y => ?_
+    rw [DirectSum.toAddMonoid_of]
+    exact congrFun (congrArg DFunLike.coe (hf i)) y
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+We first show that $G=\bigoplus A_k$ has the stated property. Define
+$j_k\colon A_k\to G$ to be the inclusion. By Lemma~\ref{lem:10.4}, every
+$g\in G$ has a unique expression $g=\sum_{k\in K}a_k$, where only finitely
+many $a_k$ are nonzero. Thus
+$\psi(g)=\sum_{k\in K}f_k(a_k)$ is a well-defined function. It is easy to
+check that $\psi$ is a homomorphism. Also
+$\psi j_k(g)=f_k(g)$ for every $g\in\bigoplus A_k$, so $\psi j_k=f_k$.
+
+Now assume that $G$ is any group with the stated property. Apply the
+property to $H=\bigoplus A_k$ and $f_k=j_k$. This gives a map
+$\varphi\colon G\to\bigoplus A_k$ with $\varphi i_k=j_k$. We show that
+$\psi\varphi$ and $\varphi\psi$ are identities. Both homomorphisms complete
+the same diagram with $H=G$ and $f_k=i_k$. By uniqueness,
+$\psi\varphi=1_G$. A similar diagram shows that $\varphi\psi$ is the
+identity on $\bigoplus A_k$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.10}
+Let $G$ be an abelian group, let $\{A_k:k\in K\}$ be a family of abelian
+groups, and let $\{p_k\colon G\to A_k:k\in K\}$ be a family of
+homomorphisms. Then $G\cong\prod_{k\in K}A_k$ if and only if, for every
+abelian group $H$ and every family of homomorphisms
+$\{f_k\colon H\to A_k:k\in K\}$, there is a unique homomorphism
+$\varphi\colon H\to G$ such that $p_k\varphi=f_k$ for every $k$. In other
+words, the following diagram commutes for every $k$:
+\[
+  \begin{tikzcd}
+    H \arrow[r, "\varphi"] \arrow[dr, "f_k"'] & G \arrow[d, "p_k"] \\
+    & A_k
+  \end{tikzcd}
+\]
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.directProduct_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:10.10}: the universal property of the direct product}
+\begin{leancode}
+-- Lean proof of Theorem 10.10: the universal property of the direct product.
+import Mathlib.Algebra.Group.Pi.Hom
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.10: the universal property of the direct product. -/
+theorem directProduct_universal {ι : Type u} {A : ι → Type v} [∀ i, AddCommGroup (A i)]
+    (H : Type*) [AddCommGroup H] (φ : ∀ i, H →+ A i) :
+    ∃! f : H →+ (∀ i, A i), ∀ i, (Pi.evalAddMonoidHom A i).comp f = φ i := by
+  refine ⟨AddMonoidHom.pi φ, ?_, ?_⟩
+  · intro i
+    ext x
+    rfl
+  · intro f hf
+    ext x i
+    exact congrFun (congrArg DFunLike.coe (hf i)) x
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+The argument is similar to the proof of Theorem~\ref{thm:10.9}. If
+$G=\prod A_k$, define $p_k$ to be the projection of a vector onto its $k$th
+coordinate. For a family $\{f_k\colon H\to A_k\}$, define $\varphi(h)$ to
+be the vector whose $k$th coordinate is $f_k(h)$. This map is the unique
+homomorphism with $p_k\varphi=f_k$. The converse follows by the same
+diagram argument as in Theorem~\ref{thm:10.9}.
+\end{proof}
+
+\begin{exercise}
+\label{exr:10.1}
+Let $\{A_k:k\in K\}$ be a family of torsion groups.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item The direct sum $\bigoplus_{k\in K}A_k$ is torsion.
+  \item If $n$ is a positive integer and each $A_k$ has exponent $n$ (that
+        is, $nA_k=0$ for all $k$), then $\prod_{k\in K}A_k$ is torsion.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.2}
+If $x\in G$, then any two solutions to the equation $ny=x$ differ by an
+element $z$ with $nz=0$. Conclude that $y$ is unique if $G$ is
+torsion-free.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.3}
+If $G$ is a torsion-free group and $X$ is a maximal independent subset,
+then $G/\langle X\rangle$ is torsion.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.4}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $G=\bigoplus A_k$, prove that the maps $i_k\colon A_k\to G$ in
+        Theorem~\ref{thm:10.9} are injections.
+  \item If $G=\prod A_k$, prove that the maps $p_k\colon G\to A_k$ in
+        Theorem~\ref{thm:10.10} are surjections.
+\end{enumerate}
+\end{exercise}
+
+\section{Free Abelian Groups}
+\label{sec:10.2}
+
+The group $\Z$ is the simplest infinite abelian group. A free abelian group
+is a direct sum of copies of $\Z$. For example, $\Z^2=\Z\oplus\Z$ is free
+abelian with basis $\{(1,0),(0,1)\}$.
+
+\begin{definition}[Free abelian group]
+\label{def:10.7}
+An abelian group $F$ is \emph{free abelian} if it is a direct sum of
+infinite cyclic groups. More precisely, there is a subset $X\subseteq F$ of
+elements of infinite order, called a \emph{basis} of $F$, such that
+$F=\bigoplus_{x\in X}\langle x\rangle$; that is, $F\cong\bigoplus_{x\in X}\Z$.
+\end{definition}
+
+We allow $X=\varnothing$, in which case $F=0$. By Lemma~\ref{lem:10.4}, if
+$X$ is a basis of a free abelian group $F$, then each $u\in F$ has a unique
+expression $u=\sum_{x\in X}m_xx$, where $m_x\in\Z$ and $m_x=0$ for almost
+all $x\in X$. A basis $X$ of a free abelian group is independent, by
+Lemma~\ref{lem:10.6}.
+
+\begin{theorem}
+\label{thm:10.11}
+Let $F$ be a free abelian group with basis $X$, let $G$ be any abelian
+group, and let $f\colon X\to G$ be any function. Then there is a unique
+homomorphism $\varphi\colon F\to G$ that extends $f$; that is,
+\[
+  \varphi(x)=f(x)\qquad\text{for all }x\in X.
+\]
+In other words, the following diagram commutes, where $j\colon X\to F$ is
+the inclusion:
+\[
+  \begin{tikzcd}
+    X \arrow[r, "j"] \arrow[dr, "f"'] & F \arrow[d, "\varphi"] \\
+    & G
+  \end{tikzcd}
+\]
+Recall that a homomorphism $\varphi\colon F\to G$ has the form
+$\varphi(u)=\sum m_xf(x)$ for $u=\sum m_xx\in F$.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.freeAbelian_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:10.11}: the universal property of a free abelian group}
+\begin{leancode}
+-- Lean proof of Theorem 10.11: the universal property of a free abelian group.
+import Mathlib.GroupTheory.FreeAbelianGroup
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.11: the universal property of a free abelian group. -/
+theorem freeAbelian_universal {X : Type u} {G : Type v} [AddCommGroup G] (f : X → G) :
+    ∃! φ : FreeAbelianGroup X →+ G, ∀ x, φ (FreeAbelianGroup.of x) = f x := by
+  refine ⟨FreeAbelianGroup.lift f, fun x => FreeAbelianGroup.lift_apply_of f x, ?_⟩
+  intro φ hφ
+  exact FreeAbelianGroup.lift_ext φ (FreeAbelianGroup.lift f)
+    (fun x => (hφ x).trans (FreeAbelianGroup.lift_apply_of f x).symm)
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+If $u\in F$, then the uniqueness of the expression $u=\sum m_xx$ shows
+that $\varphi(u)=\sum m_xf(x)$ is a well-defined function. It is easy to
+check that $\varphi$ is a homomorphism extending $f$. The map $\varphi$ is
+unique because two homomorphisms that agree on a set of generators are
+equal.
+
+Here is a second proof. For each $x\in X$, there is a unique homomorphism
+$\varphi_x\colon\langle x\rangle\to G$ defined by $mx\mapsto mf(x)$. The
+result now follows from Lemma~\ref{lem:10.6} and Theorem~\ref{thm:10.10}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:10.12}
+Every abelian group $G$ is a quotient of a free abelian group.
+\end{corollary}
+\lean{GroupTheoryBook.Chapter10.exists_surjective_freeAbelian}
+\leancaption{Lean proof of Corollary~\ref{cor:10.12}: every abelian group is a quotient of a free abelian group}
+\begin{leancode}
+-- Lean proof of Corollary 10.12: every abelian group is a free quotient.
+import Mathlib.GroupTheory.FreeAbelianGroup
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Corollary 10.12: every abelian group is a quotient of a free abelian group. -/
+theorem exists_surjective_freeAbelian (G : Type u) [AddCommGroup G] :
+    ∃ φ : FreeAbelianGroup G →+ G, Function.Surjective φ := by
+  refine ⟨FreeAbelianGroup.lift id, fun g => ⟨FreeAbelianGroup.of g, ?_⟩⟩
+  exact FreeAbelianGroup.lift_apply_of id g
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Let $F=\bigoplus_{g\in G}\Z$, and let $x_g$ be a generator of the copy of
+$\Z$ indexed by $g\in G$. Then $F$ is a free abelian group with basis
+$X=\{x_g:g\in G\}$. Define $f\colon X\to G$ by $f(x_g)=g$. By
+Theorem~\ref{thm:10.11}, there is a homomorphism $\varphi\colon F\to G$
+with $\varphi(x_g)=g$ for all $g$. The map $\varphi$ is surjective because
+$f$ is surjective. Hence $G\cong F/\ker\varphi$.
+\end{proof}
+
+We can modify the construction in the proof of Corollary~\ref{cor:10.12}.
+We may identify $x_g$ with $g$. Thus, for any set $X$, we can construct a
+free abelian group $F$ with basis $X$ itself. This is useful in algebraic
+topology. For example, one forms the free abelian group whose basis is the
+set of all continuous maps between two topological spaces, and then studies
+formal $\Z$-linear combinations of these maps.
+
+The corollary gives a way to describe abelian groups.
+
+\begin{definition}[Generators and relations]
+\label{def:10.8}
+An abelian group $G$ has \emph{generators} $X$ and \emph{relations} $A$ if
+$G\cong F/R$, where $F$ is the free abelian group with basis $X$, the set
+$A$ consists of $\Z$-linear combinations of elements of $X$, and $R$ is
+the subgroup of $F$ generated by $A$. If $X$ can be chosen finite, then $G$
+is called \emph{finitely generated}.
+\end{definition}
+
+\begin{example}
+\label{ex:10.1}
+The group $G=\Z_6$ has generator $x$ and relation $6x$.
+\end{example}
+
+\begin{example}
+\label{ex:10.2}
+The group $G=\Z_6$ has generators $\{x,y\}$ and relations $\{2x,3y\}$.
+\end{example}
+
+\begin{example}
+\label{ex:10.3}
+The group $G=\Q$ has generators $\{x_1,x_2,\dots,x_n,\dots\}$ and relations
+\[
+  \{x_1-2x_2,\; x_2-3x_3,\;\dots,\; x_{n-1}-nx_n,\;\dots\}.
+\]
+\end{example}
+
+\begin{example}
+\label{ex:10.4}
+If $G$ is free abelian with basis $X$, then $G$ has generators $X$ and no
+relations. Recall that $0$ is the subgroup generated by the empty set. The
+word free reflects this absence of relations.
+\end{example}
+
+We have seen that one can describe a known group by generators and
+relations. One can also use generators and relations to construct a group
+with given properties.
+
+\begin{theorem}
+\label{thm:10.13}
+For every prime $p$, there is an infinite $p$-primary group
+$G=\Z(p^\infty)$ such that every proper subgroup of $G$ is finite and
+cyclic.
+\end{theorem}
+
+\begin{proof}
+Define a group $G$ by generators
+\[
+  X=\{x_0,x_1,\dots,x_n,\dots\}
+\]
+and relations
+\[
+  px_0=0,\qquad x_{n-1}-px_n=0\quad(n\ge1).
+\]
+Let $F$ be the free abelian group on $X$. Let $R\le F$ be the subgroup
+generated by the relations, and set $a_n=x_n+R\in F/R=G$. Then
+$pa_0=0$ and $a_{n-1}=pa_n$ for all $n\ge1$. Hence
+$p^{n+1}a_n=pa_0=0$. It follows that $G$ is $p$-primary. Indeed,
+$p^{N+1}\sum_{n=0}^Nm_na_n=0$ for all integers $m_n$.
+
+A typical relation in $R$ has the form
+\[
+  m_0px_0+\sum_{n\ge1}m_n(x_{n-1}-px_n)
+  =(m_0p+m_1)x_0+\sum_{n\ge1}(m_{n+1}-m_np)x_n.
+\]
+Suppose that $a_0=0$. Then $x_0\in R$. Since $X$ is independent, we get
+$1=m_0p+m_1$ and $m_{n+1}=pm_n$ for all $n\ge1$. Since $R\le F$ and $F$
+is a direct sum, $m_n=0$ for large $n$. But $m_{n+1}=p^nm_1$ for all $n$.
+Hence $m_1=0$. Thus $1=m_0p$, and this is impossible because $p\ge2$. A
+similar argument shows that $a_n\ne0$ for all $n$.
+
+We now show that the $a_n$ are all different. Suppose that $a_n=a_k$ for
+some $k>n$. Since $a_{n}=p^{k-n}a_k$, this gives
+$(1-p^{k-n})a_k=0$. Since $G$ is $p$-primary, this forces $a_k=0$, which
+is a contradiction. Hence $G$ is infinite.
+
+Let $H\le G$. Any element of $G$ is a finite sum of the $a_n$. Every
+relation $a_i=p^{k-i}a_k$ for $i<k$ shows that any element that involves
+only $a_0,\dots,a_k$ is equal to $ca_k$ for some integer $c$. If $c\ne0$,
+write $c=p^rc'$ with $p\nmid c'$. Then $ca_k=c'a_{k-r}$ for $r\le k$. So
+if $H$ contains a nonzero element, it contains some $a_n$ with $n\le k$.
+
+If $H$ contains infinitely many $a_n$, then it contains all of them. To
+see this, let $n$ be arbitrary and choose $k>n$ with $a_k\in H$. Then
+$a_n=p^{k-n}a_k\in H$. Thus $H=G$. Otherwise, $H$ contains only finitely
+many $a_n$. Let $m$ be the largest index with $a_m\in H$. Then every
+element of $H$ is a multiple of $a_m$. Hence $H\le\langle a_m\rangle$.
+Thus $H$ is a subgroup of a finite cyclic group, and so $H$ is finite and
+cyclic.
+\end{proof}
+
+The group $\Z(p^\infty)$ has other interesting properties; see
+Exercise 10.5 below. We return to it later.
+
+\begin{theorem}
+\label{thm:10.14}
+Two free abelian groups $F=\bigoplus_{x\in X}\langle x\rangle$ and
+$G=\bigoplus_{y\in Y}\langle y\rangle$ are isomorphic if and only if
+$|X|=|Y|$.
+\end{theorem}
+
+\begin{proof}
+If $|X|=|Y|$, there is a bijection $f\colon X\to Y\subseteq G$. By
+Theorem~\ref{thm:10.11}, $f$ determines a homomorphism
+$\varphi\colon F\to G$ with $\varphi(x)=f(x)$ for all $x\in X$. Similarly,
+there is a homomorphism $\psi\colon G\to F$ with $\psi(y)=f^{-1}(y)$ for
+all $y\in Y$. Both $\varphi\psi$ and $\psi\varphi$ are identities because
+each fixes every element of a basis. Thus $\varphi$ is an isomorphism.
+
+Conversely, let $p$ be a prime. Then $V=F/pF$ is a vector space over
+$\Z_p$. We claim that $\bar X=\{x+pF:x\in X\}$ is a basis of $V$. It is
+clear that $\bar X$ spans $V$. Suppose that
+$\sum[m_x](x+pF)=0$, where $[m_x]\in\Z_p$ and not all $[m_x]$ are zero. If
+$m_x$ represents $[m_x]$, then $\sum m_x(x+pF)=0$. In $F$, this equation
+becomes $\sum m_xx\in pF$. Thus there are integers $n_x$ with
+$\sum m_xx=\sum pn_xx$. Independence of the basis gives $m_x=pn_x$ for
+all $x$, and so $[m_x]=[0]$ for all $x$. This is a contradiction. Hence
+$\bar X$ is independent, and so it is a basis of $V$. We have shown that
+$\dim F/pF=|X|$. In the same way, $\dim G/pG=|Y|$. Thus $|X|=|Y|$.
+\end{proof}
+
+\begin{definition}[Rank]
+\label{def:10.9}
+The \emph{rank} of a free abelian group is the cardinality of a basis.
+\end{definition}
+
+Theorem~\ref{thm:10.14} says that two free abelian groups are isomorphic
+if and only if they have the same rank. The reader should not be confused
+by the analogy between vector spaces and free abelian groups: dimension
+corresponds to rank. It is clear that if $F$ and $G$ are free abelian,
+then
+\[
+  \operatorname{rank}(F\oplus G)=\operatorname{rank}(F)+
+  \operatorname{rank}(G),
+\]
+because a basis of $F\oplus G$ is the union of a basis of $F$ and a basis
+of $G$.
+
+\begin{theorem}[Projective property]
+\label{thm:10.15}
+Let $\beta\colon B\to C$ be a surjective homomorphism of abelian groups.
+If $F$ is free abelian and $\alpha\colon F\to C$ is a homomorphism, then
+there is a homomorphism $\gamma\colon F\to B$ with $\beta\gamma=\alpha$;
+that is, the following diagram commutes:
+\[
+  \begin{tikzcd}
+    & F \arrow[d, "\alpha"] \arrow[dl, "\gamma"'] \\
+    B \arrow[r, "\beta"'] & C \arrow[r] & 0
+  \end{tikzcd}
+\]
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.freeAbelian_projective}
+\leancaption{Lean proof of Theorem~\ref{thm:10.15}: free abelian groups have the projective property}
+\begin{leancode}
+-- Lean proof of Theorem 10.15: free abelian groups have the projective property.
+import Mathlib.GroupTheory.FreeAbelianGroup
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.15: free abelian groups have the projective property. -/
+theorem freeAbelian_projective {X : Type u} {B C : Type v} [AddCommGroup B]
+    [AddCommGroup C] (β : B →+ C) (hβ : Function.Surjective β)
+    (α : FreeAbelianGroup X →+ C) :
+    ∃ γ : FreeAbelianGroup X →+ B, β.comp γ = α := by
+  classical
+  have h : ∀ x : X, ∃ b : B, β b = α (FreeAbelianGroup.of x) :=
+    fun x => hβ (α (FreeAbelianGroup.of x))
+  refine ⟨FreeAbelianGroup.lift fun x => (h x).choose, ?_⟩
+  refine FreeAbelianGroup.lift_ext _ _ fun x => ?_
+  rw [AddMonoidHom.comp_apply, FreeAbelianGroup.lift_apply_of]
+  exact (h x).choose_spec
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{remark}
+The converse of Theorem~\ref{thm:10.15} is also true. An abelian group
+with the projective property is free abelian. See Exercise 10.10.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:10.15}]
+Let $X$ be a basis of $F$. For each $x\in X$, the map $\alpha$ has a
+preimage under $\beta$. Choose $b_x\in B$ with $\beta(b_x)=\alpha(x)$.
+Define a function $f\colon X\to B$ by $f(x)=b_x$. By
+Theorem~\ref{thm:10.11}, there is a homomorphism $\gamma\colon F\to B$
+with $\gamma(x)=b_x$ for all $x$. Then $\beta\gamma=\alpha$, because the
+two maps agree on a generating set of $F$. Indeed, for $x\in X$,
+\[
+  \beta\gamma(x)=\beta(b_x)=\alpha(x).
+\]
+\end{proof}
+
+\begin{corollary}
+\label{cor:10.16}
+If $H\le G$ and $G/H$ is free abelian, then $H$ is a direct summand of
+$G$. That is, $G=H\oplus K$, where $K\le G$ and $K\cong G/H$.
+\end{corollary}
+\lean{GroupTheoryBook.Chapter10.kernel_isDirectSummand_of_free_quotient}
+\leancaption{Lean proof of Corollary~\ref{cor:10.16}: a kernel with free abelian quotient is a direct summand}
+\begin{leancode}
+-- Lean proof of Corollary 10.16: if G/H is free abelian, then H is a direct summand.
+import Mathlib.GroupTheory.FreeAbelianGroup
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.15: free abelian groups have the projective property. -/
+theorem freeAbelian_projective {X : Type u} {B C : Type v} [AddCommGroup B]
+    [AddCommGroup C] (β : B →+ C) (hβ : Function.Surjective β)
+    (α : FreeAbelianGroup X →+ C) :
+    ∃ γ : FreeAbelianGroup X →+ B, β.comp γ = α := by
+  classical
+  have h : ∀ x : X, ∃ b : B, β b = α (FreeAbelianGroup.of x) :=
+    fun x => hβ (α (FreeAbelianGroup.of x))
+  refine ⟨FreeAbelianGroup.lift fun x => (h x).choose, ?_⟩
+  refine FreeAbelianGroup.lift_ext _ _ fun x => ?_
+  rw [AddMonoidHom.comp_apply, FreeAbelianGroup.lift_apply_of]
+  exact (h x).choose_spec
+
+/-- Corollary 10.16: if `G/H` is free abelian, then `H` is a direct summand. -/
+theorem kernel_isDirectSummand_of_free_quotient {G : Type u} {X : Type u}
+    [AddCommGroup G] (β : G →+ FreeAbelianGroup X) (hβ : Function.Surjective β) :
+    ∃ K : AddSubgroup G, β.ker ⊓ K = ⊥ ∧ β.ker ⊔ K = ⊤ := by
+  classical
+  obtain ⟨γ, hγ⟩ :=
+    freeAbelian_projective β hβ (AddMonoidHom.id (FreeAbelianGroup X))
+  have hγβ : ∀ y : FreeAbelianGroup X, β (γ y) = y := fun y => by
+    have := congrFun (congrArg DFunLike.coe hγ) y
+    simpa using this
+  refine ⟨AddMonoidHom.range γ, ?_, ?_⟩
+  · rw [eq_bot_iff]
+    intro x hx
+    rw [AddSubgroup.mem_inf] at hx
+    obtain ⟨hxker, hxk⟩ := hx
+    rw [AddMonoidHom.mem_range] at hxk
+    obtain ⟨y, hy⟩ := hxk
+    have hx0 : β (γ y) = 0 := by
+      rw [hy]
+      exact (AddMonoidHom.mem_ker).mp hxker
+    have hy0 : y = 0 := by
+      rw [hγβ y] at hx0
+      exact hx0
+    simp [← hy, hy0]
+  · rw [eq_top_iff]
+    intro x _
+    have hmem : γ (β x) ∈ AddMonoidHom.range γ := ⟨β x, rfl⟩
+    have hker : x - γ (β x) ∈ β.ker := by
+      rw [AddMonoidHom.mem_ker, map_sub, hγβ, sub_self]
+    have hx : x = (x - γ (β x)) + γ (β x) := by rw [sub_add_cancel]
+    rw [hx]
+    exact AddSubgroup.add_mem _
+      (AddSubgroup.mem_sup_left hker) (AddSubgroup.mem_sup_right hmem)
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Let $F=G/H$, and let $\beta\colon G\to F$ be the natural map. Let
+$1_F\colon F\to F$ be the identity map. Since $F$ is free abelian, the
+projective property in Theorem~\ref{thm:10.15} gives a homomorphism
+$\gamma\colon F\to G$ with $\beta\gamma=1_F$. Define $K=\operatorname{im}\gamma$.
+Since $\beta\gamma=1_F$, the map $\beta$ is surjective and $G=\ker\beta+K$.
+Also $\ker\beta\cap K=0$. Indeed, if $x=\gamma(y)$ lies in $\ker\beta$,
+then $y=\beta\gamma(y)=\beta(x)=0$, so $x=0$. Hence $G=H\oplus K$ by
+Lemma~\ref{lem:10.3}, and $K\cong G/H$.
+\end{proof}
+
+We give two proofs of the next result. The first is a special case of the
+second, but it contains the main idea. The second uses infinite methods
+that may hide the simple idea.
+
+\begin{theorem}
+\label{thm:10.17}
+Every subgroup $H$ of a free abelian group $F$ of finite rank $n$ is free
+abelian. Moreover, $\operatorname{rank}(H)\le\operatorname{rank}(F)$.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.subgroup_free_of_finite_rank}
+\leancaption{Lean proof of Theorem~\ref{thm:10.17}: a subgroup of a finite-rank free abelian group is free}
+\begin{leancode}
+-- Lean proof of Theorem 10.17: subgroups of finite-rank free abelian groups are free.
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+/-- Theorem 10.17: every subgroup of a free abelian group of finite rank is
+free abelian. -/
+theorem subgroup_free_of_finite_rank (n : ℕ) (H : AddSubgroup (Fin n → ℤ)) :
+    ∃ m : ℕ, Nonempty (H ≃+ (Fin m → ℤ)) := by
+  classical
+  obtain ⟨m, ⟨b⟩⟩ := Submodule.nonempty_basis_of_pid (Pi.basisFun ℤ (Fin n))
+    (AddSubgroup.toIntSubmodule H)
+  exact ⟨m, ⟨b.equivFun.toAddEquiv⟩⟩
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+The proof is by induction on $n$. If $n=1$, then $F\cong\Z$. Every
+subgroup of a cyclic group is cyclic. Thus either $H=0$ or $H\cong\Z$, and
+so $H$ is free abelian of rank at most $1$.
+
+For the inductive step, let $\{x_1,\dots,x_{n+1}\}$ be a basis of $F$.
+Define $F'=\langle x_1,\dots,x_n\rangle$ and $H'=H\cap F'$. By induction,
+$H'$ is free abelian of rank at most $n$. Now
+\[
+  H/H'=H/(H\cap F')\cong(H+F')/F'\le F/F'\cong\Z.
+\]
+By the base step, either $H/H'=0$ or $H/H'\cong\Z$. In the first case,
+$H=H'$ and we are done. In the second case, Corollary~\ref{cor:10.16}
+gives $H=H'\oplus\langle h\rangle$ for some $h\in H$ with
+$\langle h\rangle\cong\Z$. Hence $H$ is free abelian and
+\[
+  \operatorname{rank}(H)=\operatorname{rank}(H'\oplus\Z)
+  =\operatorname{rank}(H')+1\le n+1.
+\]
+\end{proof}
+
+We now remove the finiteness hypothesis.
+
+\begin{theorem}
+\label{thm:10.18}
+Every subgroup $H$ of a free abelian group $F$ is free abelian, and
+$\operatorname{rank}(H)\le\operatorname{rank}(F)$.
+\end{theorem}
+
+\begin{proof}
+Every nonempty set can be well-ordered. This fact is equivalent to the
+axiom of choice; see Appendix IV. Let $\{x_k:k\in K\}$ be a basis of $F$,
+and assume that $K$ is well-ordered. For each $k\in K$, define
+$F'_k=\langle x_j:j<k\rangle$ and
+$F_k=\langle x_j:j\le k\rangle=F'_k\oplus\langle x_k\rangle$. Set
+$H'_k=H\cap F'_k$ and $H_k=H\cap F_k$. Note that $F=\bigcup F_k$ and
+$H=\bigcup H_k$. Also $H'_k=H\cap F'_k=H_k\cap F'_k$, and so
+\[
+  H_k/H'_k=H_k/(H_k\cap F'_k)\cong(H_k+F'_k)/F'_k\le F_k/F'_k\cong\Z.
+\]
+By Corollary~\ref{cor:10.16}, either $H_k=H'_k$ or
+$H_k=H'_k\oplus\langle h_k\rangle$ with $\langle h_k\rangle\cong\Z$. We
+claim that $H$ is free abelian with basis the set of all nonzero $h_k$. It
+then follows that $\operatorname{rank}(H)\le\operatorname{rank}(F)$, since
+the set of $h_k$ has cardinal at most $|K|=\operatorname{rank}(F)$.
+
+Since $F=\bigcup F_k$, each $h\in H$ lies in some $F_k$. Define $\lambda(h)$
+to be the smallest index $k$ for which $h\in F_k$; this uses the fact that
+$K$ is well-ordered. Let $H^*$ be the subgroup of $H$ generated by all the
+$h_k$. Suppose that $H^*$ is a proper subgroup of $H$. Let $j$ be the
+smallest index in
+\[
+  \{\lambda(h):h\in H\text{ and }h\notin H^*\},
+\]
+and choose $h'\in H$ with $h'\notin H^*$ and $\lambda(h')=j$. Now
+$\lambda(h')=j$ gives $h'\in H\cap F_j=H_j$, so
+\[
+  h'=a+mh_j,\qquad a\in H'_j,\quad m\in\Z.
+\]
+Thus $a=h'-mh_j\in H$, and $a\notin H^*$ since $h'\notin H^*$. Also
+$\lambda(a)<j$, a contradiction. Therefore $H=H^*$.
+
+By Lemma~\ref{lem:10.4}(ii), it remains to show that linear combinations of
+the $h_k$ are unique. It is enough to show that if
+\[
+  m_1h_{k_1}+\cdots+m_nh_{k_n}=0,
+\]
+where $k_1<\cdots<k_n$, then each $m_i=0$. Suppose that $m_n\ne0$. Then
+$m_nh_{k_n}\in\langle h_{k_n}\rangle\cap H'_{k_n}=0$, a contradiction. It
+follows that $H$ is free abelian.
+\end{proof}
+
+\begin{exercise}
+\label{exr:10.5}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that for each $n\ge1$, $\Z(p^\infty)$ has a unique subgroup
+        of order $p^n$.
+  \item Prove that the set of all subgroups of $\Z(p^\infty)$ is
+        well-ordered by inclusion.
+  \item Prove that $\Z(p^\infty)$ has the DCC but not the ACC.
+  \item Let $R_p=\{e^{2\pi ik/p^n}:k\in\Z,\ n\ge0\}\le\C$ be the
+        multiplicative group of all $p$th power roots of unity. Prove that
+        $\Z(p^\infty)\cong R_p$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.6}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that the group $G$ with generators $\{x_0,x_1,x_2,\dots\}$
+        and relations
+        \[
+          \{px_0,\ x_0-p^nx_n:n\ge1\}
+        \]
+        is an infinite $p$-primary group with
+        $\bigcap_{n=1}^\infty p^nG\ne0$.
+  \item Prove that the group $G$ in (i) is not isomorphic to
+        $\Z(p^\infty)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.7}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that an abelian group $G$ is finitely generated if and only
+        if it is a quotient of a free abelian group of finite rank.
+  \item Every subgroup $H$ of a finitely generated abelian group $G$ is
+        itself finitely generated. Moreover, if $G$ can be generated by
+        $r$ elements, then $H$ can be generated by $r$ or fewer elements.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.8}
+Prove that the multiplicative group of positive rational numbers is free abelian
+of countably infinite rank. (Hint: use Exercise 1.52(ii).)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.9}
+If $F$ is a free abelian group of rank $n$, then $\Aut(F)$ is isomorphic
+to the multiplicative group of all $n\times n$ matrices over $\Z$ with
+determinant $\pm1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.10}
+An abelian group is free abelian if and only if it has the projective
+property.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.11}
+If $F$ is a free abelian group of rank $n$ and $H$ is a subgroup of rank
+$k<n$, then $F/H$ has an element of infinite order.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.12}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}D$ is an exact
+        sequence of free abelian groups, prove that
+        $B\cong\operatorname{im}f\oplus\ker h$.
+  \item If $n\ge1$ and
+        $0\to F_n\to\cdots\to F_1\to F_0\to0$ is an exact sequence of
+        free abelian groups of finite rank, then
+        $\sum_{i=0}^n(-1)^i\operatorname{rank}(F_i)=0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.13}
+Prove the converse of Corollary~\ref{cor:10.16}: if a group $G$ is
+isomorphic to a direct summand whenever it is a homomorphic image, then $G$
+is free abelian.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.14}
+A torsion-free abelian group $G$ that has a free abelian subgroup of
+finite index is itself free abelian.
+\end{exercise}
+
+\section{Finitely Generated Abelian Groups}
+\label{sec:10.3}
+
+We now classify all finitely generated abelian groups. For example, the
+groups $\Z$, $\Z_6$, $\Z\oplus\Z_6$, and $\Z_{12}\oplus\Z_2$ are finitely
+generated abelian groups. The classification says that every such group is
+a direct sum of cyclic groups.
+
+\begin{theorem}
+\label{thm:10.19}
+Every finitely generated torsion-free abelian group $G$ is free abelian.
+\end{theorem}
+
+\begin{proof}
+We prove the theorem by induction on $n$, where
+$G=\langle x_1,\dots,x_n\rangle$. If $n=1$ and $G\ne0$, then $G$ is cyclic.
+Since $G$ is torsion-free, $G\cong\Z$.
+
+Define
+\[
+  H=\{g\in G:mg\in\langle x_n\rangle\text{ for some positive integer }m\}.
+\]
+Now $H$ is a subgroup of $G$, and $G/H$ is torsion-free. To see this,
+suppose that $x\in G$ and $k(x+H)=0$ in $G/H$. Then $kx\in H$, so
+$m(kx)\in\langle x_n\rangle$ for some $m>0$. Hence $x\in H$. Since $G/H$
+is a torsion-free group that can be generated by fewer than $n$ elements,
+it is free abelian by induction. By Corollary~\ref{cor:10.16},
+$G=F\oplus H$ with $F\cong G/H$. Thus it suffices to prove that $H$ is
+cyclic. Note that $H$ is finitely generated, because it is a summand and
+hence a quotient of the finitely generated group $G$.
+
+Let $g\in H$ with $g\ne0$. Then $mg=kx_n$ for some nonzero integers $m$
+and $k$. It is routine to check that the map
+$\varphi\colon H\to\Q$ given by $\varphi(g)=k/m$ is a well-defined
+injective homomorphism. Thus $H$ is isomorphic to a finitely generated
+subgroup of $\Q$, say $H=\langle a_1/b_1,\dots,a_t/b_t\rangle$. If
+$b=\prod_{i=1}^tb_i$, then the map $\psi\colon H\to\Z$ given by
+$\psi(h)=bh$ is an injection, because $H$ is torsion-free. Therefore $H$
+is isomorphic to a nonzero subgroup of $\Z$, and hence it is infinite
+cyclic.
+\end{proof}
+
+\begin{theorem}[Fundamental Theorem]
+\label{thm:10.20}
+Every finitely generated abelian group $G$ is a direct sum of primary and
+infinite cyclic groups. The number of factors of each kind depends only on
+$G$.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.fg_abelian_structure}
+\leancaption{Lean proof of Theorem~\ref{thm:10.20}: the structure theorem for finitely generated abelian groups}
+\begin{leancode}
+-- Lean proof of Theorem 10.20: structure of finitely generated abelian groups.
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Theorem 10.20: the structure theorem for finitely generated abelian
+groups. -/
+theorem fg_abelian_structure (G : Type u) [AddCommGroup G] [AddGroup.FG G] :
+    ∃ (n : ℕ) (ι : Type) (_ : Fintype ι) (p : ι → ℕ)
+      (_ : ∀ i, Nat.Prime (p i)) (e : ι → ℕ),
+      Nonempty (G ≃+ ((Fin n →₀ ℤ) × (DirectSum ι fun i => ZMod (p i ^ e i)))) :=
+  AddCommGroup.equiv_free_prod_directSum_zmod G
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Theorem~\ref{thm:10.19} shows that $G/tG$ is free abelian. Hence
+Corollary~\ref{cor:10.16} gives $G=tG\oplus F$ with $F\cong G/tG$. Now
+$tG$ is finitely generated, because it is a summand and hence a quotient
+of $G$. Exercise 6.18(ii) shows that $tG$ is finite. The basis theorem for
+finite abelian groups says that $tG$ is a direct sum of primary cyclic
+groups. The uniqueness of the number of primary cyclic factors is
+Theorem~\ref{thm:6.11}. The number of infinite cyclic factors is just
+$\operatorname{rank}(G/tG)$, and so it also depends only on $G$.
+\end{proof}
+
+The next result gives a second proof of the basis theorem.
+
+\begin{theorem}[Simultaneous Bases]
+\label{thm:10.21}
+Let $H$ be a subgroup of finite index in a free abelian group $F$ of
+finite rank $n$. Then there are bases $\{y_1,\dots,y_n\}$ of $F$ and
+$\{h_1,\dots,h_n\}$ of $H$ such that $h_i\in\langle y_i\rangle$ for all
+$i$.
+\end{theorem}
+
+\begin{proof}
+Let $\{x_1,\dots,x_n\}$ be an ordered basis of $F$. Each element of $H$
+has coordinates with respect to this basis. Among all ordered bases of $F$
+and all nonzero elements of $H$, choose an ordered basis and an element
+$h$ such that the first coordinate of $h$ is positive and minimal. Write
+$h=k_1x_1+\cdots+k_nx_n$. We claim that $k_1$ divides $k_i$ for all
+$i\ge2$. The division algorithm gives $k_i=q_ik_1+r_i$ with
+$0\le r_i<k_1$. Therefore
+\[
+  h=k_1(x_1+q_2x_2+\cdots+q_nx_n)+r_2x_2+\cdots+r_nx_n.
+\]
+Define $y_1=x_1+q_2x_2+\cdots+q_nx_n$. Then $\{y_1,x_2,\dots,x_n\}$ is an
+ordered basis of $F$, and
+$h=k_1y_1+r_2x_2+\cdots+r_nx_n$. If some $r_i\ne0$, then the first
+coordinate of $h$ in an ordered basis that starts with $x_i$ is $r_i<k_1$.
+This contradicts the choice of $k_1$ as the smallest positive first coordinate. Hence $r_i=0$ for all $i\ge2$,
+and $k_1$ divides every $k_i$.
+
+Let $h'=m_1y_1+m_2x_2+\cdots+m_nx_n$ be any element of $H$. We claim
+that $k_1$ divides $m_1$. Write $m_1=qk_1+r$ with $0\le r<k_1$. Then
+$h'-qh\in H$ has first coordinate $r$, so $r=0$. Thus the map
+$\pi\colon H\to H$ given by $h'\mapsto m_1y_1$ is a retraction with image
+$\langle h\rangle$. By Lemma~\ref{lem:10.3},
+\[
+  H=\langle h\rangle\oplus\ker\pi
+  =\langle h\rangle\oplus(H\cap\langle x_2,\dots,x_n\rangle).
+\]
+Since $\langle x_2,\dots,x_n\rangle$ is free abelian of rank $n-1$ and
+$H\cap\langle x_2,\dots,x_n\rangle$ is a subgroup of finite index, the
+proof is complete by induction on $n$.
+\end{proof}
+
+\begin{corollary}[Basis Theorem]
+\label{cor:10.22}
+Every finite abelian group $G$ is a direct sum of cyclic groups.
+\end{corollary}
+\lean{GroupTheoryBook.Chapter10.finite_abelian_basis}
+\leancaption{Lean proof of Corollary~\ref{cor:10.22}: every finite abelian group is a direct sum of cyclic groups}
+\begin{leancode}
+-- Lean proof of Corollary 10.22: every finite abelian group is a sum of cyclics.
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Corollary 10.22: every finite abelian group is a direct sum of cyclic
+groups. -/
+theorem finite_abelian_basis (G : Type u) [AddCommGroup G] [Finite G] :
+    ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ), (∀ i, 1 < n i) ∧
+      Nonempty (G ≃+ (DirectSum ι fun i => ZMod (n i))) :=
+  AddCommGroup.equiv_directSum_zmod_of_finite' G
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Write $G=F/R$, where $F$ is free abelian of finite rank $n$. By
+Theorem~\ref{thm:10.21}, there are bases $\{y_1,\dots,y_n\}$ and
+$\{h_1,\dots,h_n\}$ of $F$ and $R$ with $h_i=k_iy_i$ for all $i$. By
+Theorem~\ref{thm:2.30},
+\[
+  G\cong\bigoplus_{i=1}^n\Z_{k_i}.
+\]
+This proves the result.
+\end{proof}
+
+\begin{exercise}
+\label{exr:10.15}
+If $F$ is a free abelian group of finite rank $n$, then a subgroup $H$ of
+$F$ has finite index if and only if $H$ is free abelian of rank $n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.16}
+Let $\{x_1,\dots,x_n\}$ be a basis of a free abelian group $F$. If
+$k_1,\dots,k_n$ are integers with $\gcd(k_1,\dots,k_n)=1$, then there are
+elements $y_2,\dots,y_n$ such that
+\[
+  \{k_1x_1+\cdots+k_nx_n,y_2,\dots,y_n\}
+\]
+is a basis of $F$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.17}
+Let $F$ be free abelian of rank $n$ and let $H$ be a subgroup of the same
+rank. Let $\{x_1,\dots,x_n\}$ be a basis of $F$, let $\{y_1,\dots,y_n\}$ be
+a basis of $H$, and let $y_j=\sum_im_{ij}x_i$. Prove that
+\[
+  [F:H]=|\det[m_{ij}]|.
+\]
+(Hint: show that $|\det[m_{ij}]|$ does not depend on the choice of bases
+of $F$ and of $H$.)
+\end{exercise}
+
+\section{Divisible and Reduced Groups}
+\label{sec:10.4}
+
+If a reader of Chapter 1 were asked for examples of infinite abelian
+groups, the answer would likely be $\Z$, $\Q$, $\R$, and $\C$. We now
+study a common generalization of the last three groups.
+
+\begin{definition}[Divisible group]
+\label{def:10.10}
+An abelian group $G$ is \emph{divisible} if every $x\in G$ is divisible by
+every integer $n\ge2$. That is, for each $x\in G$ and each $n\ge2$, there
+is $g_n\in G$ with $ng_n=x$.
+\end{definition}
+
+\begin{example}
+\label{ex:10.5}
+The following groups are divisible: $\Q$; $\R$; $\C$; the circle group
+$\mathbb{T}$; $\Z(p^\infty)$; and the multiplicative group $F^\times$ of
+all nonzero elements of an algebraically closed field $F$. In particular,
+$\C^\times$ is divisible.
+\end{example}
+
+\begin{example}
+\label{ex:10.6}
+Every quotient of a divisible group is divisible.
+\end{example}
+\lean{GroupTheoryBook.Chapter10.quotient_divisible_surjective}
+\leancaption{Lean proof of Example~\ref{ex:10.6}: every quotient of a divisible group is divisible}
+\begin{leancode}
+-- Lean proof of Example 10.6: every quotient of a divisible group is divisible.
+import Mathlib.GroupTheory.Divisible
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Example 10.6: every quotient of a divisible group is divisible. -/
+theorem quotient_divisible_surjective (G : Type u) [AddCommGroup G] [DivisibleBy G ℕ]
+    (S : AddSubgroup G) {n : ℕ} (hn : n ≠ 0) :
+    Function.Surjective (fun y : G ⧸ S => n • y) := by
+  have : DivisibleBy (G ⧸ S) ℕ := QuotientAddGroup.divisibleBy S
+  exact DivisibleBy.surjective_smul (G ⧸ S) ℕ hn
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Let $G$ be divisible, let $S\le G$, and let $n\ge2$. Given $g+S\in G/S$,
+choose $x\in G$ with $nx=g$. Then $n(x+S)=nx+S=g+S$. Thus every element
+of $G/S$ is divisible by $n$.
+\end{proof}
+
+\begin{example}
+\label{ex:10.7}
+If $\{A_k:k\in K\}$ is a family of abelian groups, then each of
+$\bigoplus_{k\in K}A_k$ and $\prod_{k\in K}A_k$ is divisible if and only
+if every $A_k$ is divisible.
+\end{example}
+
+\begin{example}
+\label{ex:10.8}
+A torsion-free divisible group $G$ is a vector space over $\Q$.
+\end{example}
+
+If $x\in G$ and $n>0$, then there is a unique $y\in G$ with $ny=x$, by
+Exercise 10.2. Thus there is a function $\Q\times G\to G$ given by
+$(m/n,x)\mapsto my$, where $ny=x$. This translation is a scalar
+multiplication that satisfies the axioms in the definition of a vector
+space.
+
+\begin{theorem}[Injective property, Baer, 1940]
+\label{thm:10.23}
+Let $D$ be a divisible group and let $A$ be a subgroup of a group $B$. If
+$f\colon A\to D$ is a homomorphism, then $f$ extends to a homomorphism
+$\varphi\colon B\to D$; that is, the following diagram commutes, where
+$i\colon A\to B$ is the inclusion:
+\[
+  \begin{tikzcd}
+    A \arrow[r, "f"] \arrow[d, "i"'] & D \\
+    B \arrow[ur, "\varphi"'] &
+  \end{tikzcd}
+\]
+\end{theorem}
+
+\begin{proof}
+We use Zorn's lemma. Consider the set $\mathcal{S}$ of all pairs $(S,h)$
+such that $A\le S\le B$ and $h\colon S\to D$ is a homomorphism with
+$h|_A=f$. This set is not empty because $(A,f)\in\mathcal{S}$. Partially
+order $\mathcal{S}$ by declaring $(S,h)\le(S',h')$ if $S\le S'$ and $h'$
+extends $h$; that is, $h'|_S=h$.
+
+Let $\mathcal{C}=\{(S_\alpha,h_\alpha)\}$ be a simply ordered subset of
+$\mathcal{S}$. Define $S=\bigcup_\alpha S_\alpha$ and
+$h=\bigcup_\alpha h_\alpha$. This makes sense if we view a function as a
+graph. In concrete terms, if $s\in S$, then $s\in S_\alpha$ for some
+$\alpha$, and we set $h(s)=h_\alpha(s)$. The reader may check that
+$(S,h)\in\mathcal{S}$ and that $(S,h)$ is an upper bound of
+$\mathcal{C}$. By Zorn's lemma, there is a maximal pair
+$(M,g)\in\mathcal{S}$.
+
+We show that $M=B$. Suppose that there is $b\in B$ with $b\notin M$. Let
+$M'=\langle M,b\rangle$. Then $M<M'$, so it suffices to extend $g$ to a
+homomorphism $h'\colon M'\to D$.
+
+Case 1. $M\cap\langle b\rangle=0$. Then $M'=M\oplus\langle b\rangle$. We
+define $h'$ by $h'(m+kb)=g(m)$.
+
+Case 2. $M\cap\langle b\rangle\ne0$. Let $k$ be the smallest positive
+integer with $kb\in M$. Then each $y\in M'$ has a unique expression
+$y=m+tb$ with $0\le t<k$. Since $D$ is divisible, there is $d\in D$ with
+$kd=g(kb)$. Define $h'\colon M'\to D$ by $h'(m+tb)=g(m)+td$. A routine
+calculation shows that $h'$ is a homomorphism extending $g$.
+
+In both cases we have contradicted the choice of $(M,g)$ as maximal. Hence
+$M=B$, and the proof is complete.
+\end{proof}
+
+\begin{corollary}
+\label{cor:10.24}
+If a divisible group $D$ is a subgroup of a group $G$, then $D$ is a
+direct summand of $G$.
+\end{corollary}
+
+\begin{proof}
+Consider the diagram
+\[
+  \begin{tikzcd}
+    D \arrow[r, "1_D"] \arrow[d, "i"'] & D \\
+    G \arrow[ur, "\varphi"'] &
+  \end{tikzcd}
+\]
+where $1_D$ is the identity map and $i$ is the inclusion. By the injective
+property, there is a homomorphism $\varphi\colon G\to D$ with
+$\varphi i=1_D$; that is, $\varphi(d)=d$ for all $d\in D$. By
+Lemma~\ref{lem:10.3}, $D$ is a direct summand of $G$.
+\end{proof}
+
+\begin{definition}
+\label{def:10.11}
+If $G$ is an abelian group, then $dG$ is the subgroup generated by all the
+divisible subgroups of $G$.
+\end{definition}
+
+Note that $dG$ is a fully invariant subgroup of $G$, because every image
+of a divisible group is divisible.
+
+\begin{lemma}
+\label{lem:10.25}
+For every abelian group $G$, the subgroup $dG$ is the unique maximal
+divisible subgroup of $G$.
+\end{lemma}
+
+\begin{proof}
+It suffices to prove that $dG$ is divisible. Let $x\in dG$ and let $n>0$.
+Then $x=d_1+\cdots+d_t$, where each $d_i$ belongs to a divisible subgroup
+$D_i$ of $G$. Since $D_i$ is divisible, there is $y_i\in D_i$ with
+$ny_i=d_i$ for every $i$. Hence $y_1+\cdots+y_t\in dG$, and
+$n(y_1+\cdots+y_t)=x$. Thus $dG$ is divisible. Every divisible subgroup
+of $G$ is contained in $dG$ by definition, so $dG$ is the unique maximal
+divisible subgroup.
+\end{proof}
+
+\begin{definition}
+\label{def:10.12}
+An abelian group $G$ is \emph{reduced} if $dG=0$.
+\end{definition}
+
+Of course, $G$ is divisible if and only if $dG=G$.
+
+\begin{theorem}
+\label{thm:10.26}
+For every abelian group $G$, there is a decomposition $G=dG\oplus R$,
+where $R$ is reduced.
+\end{theorem}
+
+\begin{proof}
+Since $dG$ is divisible, Corollary~\ref{cor:10.24} gives the existence of
+$R$. If $D\le R$ is divisible, then $D\le R\cap dG=0$, by
+Lemma~\ref{lem:10.25}. Hence $R$ is reduced.
+\end{proof}
+
+The reader should compare the roles of the subgroups $tG$ and $dG$. Every
+abelian group $G$ is an extension of the torsion group $tG$ by a
+torsion-free group, but $tG$ need not be a direct summand. Also, $G$ is an
+extension of the divisible group $dG$ by a reduced group, and $dG$ is
+always a direct summand.
+
+Recall that if $G$ is a group, then $G[n]=\{x\in G:nx=0\}$.
+
+\begin{lemma}
+\label{lem:10.27}
+If $G$ and $H$ are divisible $p$-primary groups, then $G\cong H$ if and
+only if $G[p]\cong H[p]$.
+\end{lemma}
+
+\begin{proof}
+Necessity follows from the fact that $\varphi(G[p])\le H[p]$ for every
+homomorphism $\varphi\colon G\to H$.
+
+For sufficiency, assume that $\varphi\colon G[p]\to H[p]$ is an
+isomorphism. By composing with the inclusion $H[p]\le H$, we may assume
+that $\varphi\colon G[p]\to H$. By the injective property, there is a
+homomorphism $\Phi\colon G\to H$ extending $\varphi$. We claim that $\Phi$
+is an isomorphism.
+
+To show that $\Phi$ is injective, we prove by induction on $n\ge1$ that
+$\Phi(x)=0$ implies $x=0$ when $x\in G$ has order $p^n$. If $n=1$, then
+$x\in G[p]$, so $\Phi(x)=\varphi(x)=0$ implies $x=0$ because $\varphi$ is
+injective. Assume that $x$ has order $p^{n+1}$ and $\Phi(x)=0$. Then
+$\Phi(px)=0$, and $px$ has order $p^n$. By induction, $px=0$. This
+contradicts the fact that $x$ has order $p^{n+1}$.
+
+To show that $\Phi$ is surjective, we prove by induction on $n\ge1$ that
+every $y\in H$ of order $p^n$ lies in $\operatorname{im}\Phi$. If $n=1$,
+then $y\in H[p]=\operatorname{im}\varphi\le\operatorname{im}\Phi$.
+Suppose now that $y$ has order $p^{n+1}$. Since $p^ny\in H[p]$, there is
+$x\in G$ with $\Phi(x)=p^ny$. Since $G$ is divisible, there is $g\in G$
+with $p^ng=x$. Thus $p^n(y-\Phi(g))=0$, so by induction there is $z\in G$
+with $\Phi(z)=y-\Phi(g)$. Therefore $y=\Phi(z+g)$, as desired.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.28}
+Every divisible group $D$ is a direct sum of copies of $\Q$ and of copies
+of $\Z(p^\infty)$ for various primes $p$.
+\end{theorem}
+
+\begin{proof}
+It is easy to see that $tD$ is divisible. Hence $D=tD\oplus V$, where
+$V\cong D/tD$. Now $V$ is torsion-free and divisible, so it is a vector
+space over $\Q$ by Example~\ref{ex:10.8}. By Theorem~\ref{thm:10.5}, $V$
+is a direct sum of copies of $\Q$.
+
+For every prime $p$, the $p$-primary component $G$ of $tD$ is divisible,
+because it is a summand of a divisible group. Let
+$r=\dim_{\Z_p}G[p]$, and let $H$ be the direct sum of $r$ copies of
+$\Z(p^\infty)$. Then $H$ is a $p$-primary divisible group with
+$H[p]\cong G[p]$. Hence $G\cong H$ by Lemma~\ref{lem:10.27}.
+\end{proof}
+
+\begin{notation}
+If $D$ is a divisible group, let
+\[
+  \delta_\infty(D)=\dim_\Q D/tD,
+  \qquad
+  \delta_p(D)=\dim_{\Z_p}D[p].
+\]
+\end{notation}
+
+The proof of the next theorem is left as an exercise.
+
+\begin{theorem}
+\label{thm:10.29}
+If $D$ and $D'$ are divisible groups, then $D\cong D'$ if and only if
+$\delta_\infty(D)=\delta_\infty(D')$ and $\delta_p(D)=\delta_p(D')$ for
+every prime $p$.
+\end{theorem}
+
+There is an analogy between theorems about free abelian groups and
+theorems about divisible groups. Given a commutative diagram that contains
+exact sequences, its \emph{dual} diagram is obtained by reversing all
+arrows. For example, the dual diagram of $0\to A\to B$ is
+$B\to A\to0$. This suggests that ``subgroup'' and ``quotient group'' are
+dual notions. The notion of a short exact sequence is self-dual. Theorems
+\ref{thm:10.9} and \ref{thm:10.10} show that ``direct sum'' and ``direct
+product'' are dual. The projective property is dual to the injective
+property, which suggests that free abelian groups are dual to divisible
+groups. The next result should be compared with Corollary~\ref{cor:10.12}.
+
+\begin{theorem}
+\label{thm:10.30}
+Every abelian group $G$ can be embedded in a divisible group.
+\end{theorem}
+
+\begin{proof}
+Write $G=F/R$, where $F$ is free abelian. Now $F=\bigoplus\Z$, so
+$F\le\bigoplus\Q$ (we can embed each copy of $\Z$ in $\Q$). Hence
+\[
+  G=F/R=(\bigoplus\Z)/R\le(\bigoplus\Q)/R.
+\]
+The last group is divisible, because it is a quotient of a divisible
+group.
+\end{proof}
+
+The next result should be compared with Exercise 10.12.
+
+\begin{corollary}
+\label{cor:10.31}
+An abelian group $G$ is divisible if and only if it is a direct summand
+of every group that contains it.
+\end{corollary}
+
+\begin{proof}
+Necessity is Corollary~\ref{cor:10.24}. For sufficiency,
+Theorem~\ref{thm:10.30} says that there is a divisible group $D$
+containing $G$ as a subgroup. By hypothesis, $G$ is a direct summand of
+$D$. A direct summand of a divisible group is a quotient of that group,
+and so it is divisible.
+\end{proof}
+
+\begin{exercise}
+\label{exr:10.18}
+Show that the group $G/tG$ in Theorem~\ref{thm:10.2} is divisible.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.19}
+If $0\to A\to B\to C\to0$ is an exact sequence and if $A$ and $C$ are
+reduced, then $B$ is reduced.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.20}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $G$ is the group in Exercise 10.6, then $G/\langle a_0\rangle$
+        is a direct sum of cyclic groups.
+  \item Show that $G$ is reduced.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.21}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that $\Q/\Z\cong\bigoplus_p\Z(p^\infty)$. (Hint: use
+        Exercise 10.5.)
+  \item Prove that $(\Q/\Z)[n]\cong\Z_n$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.22}
+Prove that a group $D$ is divisible if and only if it has the injective
+property. (Hint: $\langle n\rangle\cong\Z$ for all $n\ge1$; extend
+homomorphisms $\langle n\rangle\to D$ to homomorphisms $\Z\to D$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.23}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item A group $G$ is divisible if and only if $G=pG$ for all primes $p$.
+  \item A $p$-primary group is divisible if and only if $G=pG$. (Hint: use
+        Exercise 1.31.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.24}
+If $G$ and $H$ are abelian groups, prove that $G\cong H$ if and only if
+$dG\cong dH$ and $G/dG\cong H/dH$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.25}
+The following conditions on an abelian group $G$ are equivalent:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $G$ is divisible;
+  \item every nonzero quotient of $G$ is infinite;
+  \item $G$ has no maximal subgroups.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.26}
+If $G$ and $H$ are divisible groups and each is isomorphic to a subgroup
+of the other, then $G\cong H$. Is this true if we drop ``divisible''?
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.27}
+If $G$ and $H$ are divisible groups for which $G\oplus G\cong H\oplus H$,
+then $G\cong H$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.28}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that the following groups are all isomorphic: $\R/\Z$; the
+        circle group $\mathbb{T}$; $\prod_p\Z(p^\infty)$;
+        $\R\oplus(\Q/\Z)$; $\C^\times$.
+  \item Prove that $t(\C^\times)\cong\Q/\Z$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.29}
+Prove that every countable abelian group $G$ can be embedded in
+$\bigoplus_{i=1}^\infty D_i$, where $D_i\cong\Q\oplus(\Q/\Z)$ for all
+$i$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.30}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Every torsion-free group $G$ can be embedded in a vector space
+        over $\Q$. (Hint: embed $G$ in a divisible group $D$, consider the
+        natural map $D\to D/tD$, and use Example~\ref{ex:10.8}.)
+  \item If a maximal independent subset of a torsion-free group $G$ has
+        $n$ elements, then $G$ can be embedded in a vector space over $\Q$
+        of dimension $n$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.31}
+If $A$ is a group and $m\in\Z$, define $mA\colon A\to A$ by $a\mapsto ma$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that $A$ is torsion-free if and only if $mA$ is an injection
+        for all $m\ne0$.
+  \item Show that $A$ is divisible if and only if $mA$ is a surjection for
+        every $m\ne0$.
+  \item Show that $A$ is a vector space over $\Q$ if and only if $mA$ is
+        an automorphism for every $m\ne0$.
+\end{enumerate}
+\end{exercise}
+
+\section{Torsion Groups}
+\label{sec:10.5}
+
+Torsion groups can be quite complicated. However, two special classes of
+torsion groups are manageable: divisible groups and direct sums of cyclic
+groups. We will prove that every torsion group is an extension of a
+direct sum of cyclic groups by a divisible group. The proof uses a special
+kind of subgroup, which we now study.
+
+\begin{definition}[Pure subgroup]
+\label{def:10.13}
+A subgroup $S\le G$ is a \emph{pure subgroup} if, for every integer $n$,
+\[
+  S\cap nG=nS.
+\]
+\end{definition}
+\lean{GroupTheoryBook.Chapter10.IsPure}
+\leancaption{Lean definition: a pure subgroup (Definition~\ref{def:10.13})}
+\begin{leancode}
+-- Lean definition: a pure subgroup (Definition 10.13).
+import Mathlib.Algebra.Group.Subgroup.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Definition 10.13: a subgroup `S` is pure if `S ∩ nG = nS` for every
+natural number `n`. -/
+def IsPure {G : Type u} [AddCommGroup G] (S : AddSubgroup G) : Prop :=
+  ∀ (n : ℕ) (s : G), s ∈ S → (∃ g : G, n • g = s) → ∃ s' ∈ S, n • s' = s
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+It is always true that $S\cap nG\ge nS$. So only the reverse inclusion is
+significant: if $s\in S\cap nG$, then $s\in nS$. In other words, if
+$s\in S$ and $s=ng$ for some $g\in G$, then there exists $s'\in S$ with
+$s=ns'$.
+
+\begin{example}
+\label{ex:10.9}
+Every direct summand is pure.
+\end{example}
+
+Let $G=A\oplus B$. If $a\in A$ and $a=ng$, write $g=a'+b'$ with $a'\in A$
+and $b'\in B$. Then $nb'=a-na'\in A\cap B=0$. Hence $a=na'$, and $A$ is
+pure.
+
+\begin{example}
+\label{ex:10.10}
+If $S\le G$ and $G/S$ is torsion-free, then $S$ is pure.
+\end{example}
+\lean{GroupTheoryBook.Chapter10.isPure_of_quotient_torsionFree}
+\leancaption{Lean proof of Example~\ref{ex:10.10}: if $G/S$ is torsion-free, then $S$ is pure}
+\begin{leancode}
+-- Lean proof of Example 10.10: if G/S is torsion-free, then S is pure.
+import Mathlib.GroupTheory.Torsion
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Definition 10.13: a subgroup `S` is pure if `S ∩ nG = nS` for every
+natural number `n`. -/
+def IsPure {G : Type u} [AddCommGroup G] (S : AddSubgroup G) : Prop :=
+  ∀ (n : ℕ) (s : G), s ∈ S → (∃ g : G, n • g = s) → ∃ s' ∈ S, n • s' = s
+
+/-- Example 10.10: if `G/S` is torsion-free, then `S` is pure. -/
+theorem isPure_of_quotient_torsionFree {G : Type u} [AddCommGroup G]
+    (S : AddSubgroup G) [IsAddTorsionFree (G ⧸ S)] : IsPure S := by
+  intro n s hs hdiv
+  obtain ⟨g, rfl⟩ := hdiv
+  by_cases hn : n = 0
+  · subst hn
+    exact ⟨0, S.zero_mem, by simp⟩
+  · have hq : n • (QuotientAddGroup.mk g : G ⧸ S) = 0 := by
+      rw [← QuotientAddGroup.mk_nsmul S]
+      exact (QuotientAddGroup.eq_zero_iff (N := S) (n • g)).mpr hs
+    have hzero : (QuotientAddGroup.mk g : G ⧸ S) = 0 := by
+      refine IsAddTorsionFree.eq_of_nsmul_eq_nsmul_of_addCommute (n := n) hn
+        (add_comm _ _) ?_
+      rw [hq, nsmul_zero]
+    have hgS : g ∈ S := (QuotientAddGroup.eq_zero_iff (N := S) g).mp hzero
+    exact ⟨g, hgS, rfl⟩
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+Indeed, if $s=ng$, then $g+S\in G/S$ has finite order. Since $G/S$ is
+torsion-free, $g+S=S$, and so $g\in S$.
+
+\begin{example}
+\label{ex:10.11}
+The torsion subgroup $tG$ is a pure subgroup of $G$ that may not be a
+direct summand of $G$.
+\end{example}
+
+By Theorem~\ref{thm:10.1}, $G/tG$ is torsion-free, so Example~\ref{ex:10.10}
+shows that $tG$ is pure. Theorem~\ref{thm:10.2} shows that $tG$ need not be
+a direct summand.
+
+\begin{lemma}
+\label{lem:10.32}
+Let $S$ be a pure subgroup of $G$, and let $v\colon G\to G/S$ be the
+natural map. If $y\in G/S$, then there is $x\in G$ with $v(x)=y$ such that
+$x$ and $y$ have the same order.
+\end{lemma}
+\lean{GroupTheoryBook.Chapter10.pure_lift_order}
+\leancaption{Lean proof of Lemma~\ref{lem:10.32}: a pure subgroup lifts elements of a given order}
+\begin{leancode}
+-- Lean proof of Lemma 10.32: a pure subgroup lifts elements of a given order.
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Definition 10.13: a subgroup `S` is pure if `S ∩ nG = nS` for every
+natural number `n`. -/
+def IsPure {G : Type u} [AddCommGroup G] (S : AddSubgroup G) : Prop :=
+  ∀ (n : ℕ) (s : G), s ∈ S → (∃ g : G, n • g = s) → ∃ s' ∈ S, n • s' = s
+
+/-- Lemma 10.32: for a pure subgroup `S` and an element of `G/S` killed by
+`n`, there is a lift that is also killed by `n`. -/
+theorem pure_lift_order {G : Type u} [AddCommGroup G] (S : AddSubgroup G)
+    (hS : IsPure S) {n : ℕ} (_hn : n ≠ 0) (y : G ⧸ S) (hy : n • y = 0) :
+    ∃ x : G, QuotientAddGroup.mk x = y ∧ n • x = 0 := by
+  obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective y
+  have hxeq : (QuotientAddGroup.mk (n • x) : G ⧸ S) = 0 := by
+    rw [QuotientAddGroup.mk_nsmul S]
+    exact hy
+  have hxS : n • x ∈ S := (QuotientAddGroup.eq_zero_iff (N := S) (n • x)).mp hxeq
+  obtain ⟨s', hs', hns'⟩ := hS n (n • x) hxS ⟨x, rfl⟩
+  refine ⟨x - s', ?_, ?_⟩
+  · have hs0 : (QuotientAddGroup.mk s' : G ⧸ S) = 0 :=
+      (QuotientAddGroup.eq_zero_iff (N := S) s').mpr hs'
+    rw [QuotientAddGroup.mk_sub S, hs0, sub_zero]
+  · rw [nsmul_sub, hns', sub_self]
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+Surjectivity of the natural map provides $x\in G$ with $v(x)=y$. If $y$ has
+infinite order, then so does $x$. Suppose that $y$ has finite order $n$.
+Then $v(nx)=nv(x)=ny=0$, so $nx\in\ker v=S$. Since $S$ is pure, there is
+$s'\in S$ with $nx=ns'$. Let $z=x-s'$. Then $nz=0$, and
+$v(z)=v(x-s')=y$. Since $n$ divides the order of $z$ (by Exercise 2.14),
+$z$ has order $n$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:10.33}
+Let $T\le G$ be pure. If $T\le S\le G$, then $S/T$ is pure in $G/T$ if
+and only if $S$ is pure in $G$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $S/T$ is pure in $G/T$. Assume that $s\in S$ and $s=ng$ for
+some $g\in G$. In $G/T$, we have $\bar s=n\bar g$, where the bar denotes
+the coset modulo $T$. So there is $s'\in S$ with $\bar s=n\bar s'$; that
+is, there is $t\in T$ with $s=ns'+t$. Thus $t=n(g-s')$. The purity of $T$
+gives $t'\in T$ with $ng-ns'=nt'$. Hence
+\[
+  s=ng=n(s'+t').
+\]
+But $s'+t'\in S$, because $T\le S$. Thus $S$ is pure in $G$.
+
+Conversely, suppose that $S$ is pure in $G$. If $\bar s\in S/T$ and
+$\bar s=n\bar g$ in $G/T$, then $ng=s+t$ for some $t\in T$. Since
+$T\le S$, we have $s+t\in S$, and purity gives $s'\in S$ with
+$s+t=ns'$. Therefore $\bar s=n\bar s'$, and $S/T$ is pure.
+\end{proof}
+
+\begin{lemma}
+\label{lem:10.34}
+A $p$-primary group $G$ that is not divisible contains a pure nonzero
+cyclic subgroup.
+\end{lemma}
+
+\begin{proof}
+Assume first that there is $x\in G[p]$ that is divisible by $p^k$ but not
+by $p^{k+1}$, and let $x=p^ky$. We let the reader prove that $\langle y\rangle$
+is pure in $G$ (Exercise 1.31 shows that one needs to check only powers of
+$p$).
+
+We may therefore assume that every $x\in G[p]$ is divisible by every power
+of $p$. In this case, we prove by induction on $k\ge1$ that if $x\in G$
+and $p^kx=0$, then $x$ is divisible by $p$. If $k=1$, then $x\in G[p]$,
+and the result holds. If $p^{k+1}x=0$, then $p^kx\in G[p]$, and so there
+is $z\in G$ with $p^{k+1}z=p^kx$. Hence $p^k(pz-x)=0$. By induction,
+there is $w\in G$ with $pw=pz-x$, and $x=p(z-w)$, as desired.
+
+We have shown that $G=pG$, and so Exercise 10.23(ii) gives that $G$ is
+divisible. This is a contradiction.
+\end{proof}
+
+\begin{definition}
+\label{def:10.14}
+A subset $X$ of a group $G$ is \emph{pure-independent} if it is
+independent and $\langle X\rangle$ is a pure subgroup of $G$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:10.35}
+Let $G$ be a $p$-primary group. If $X$ is a maximal pure-independent
+subset of $G$ (that is, $X$ is contained in no larger such subset), then
+$G/\langle X\rangle$ is divisible.
+\end{lemma}
+
+\begin{proof}
+If $G/\langle X\rangle$ is not divisible, then Lemma~\ref{lem:10.34}
+shows that it contains a pure nonzero cyclic subgroup $\langle\bar y\rangle$.
+By Lemma~\ref{lem:10.32}, we may assume that $y\in G$ and that $y$ and
+$\bar y$ have the same order, where $y\mapsto\bar y$ under the natural
+map. We claim that $X\cup\{y\}$ is pure-independent.
+
+Now $\langle X\rangle\le\langle X,y\rangle\le G$, and
+$\langle X,y\rangle/\langle X\rangle=\langle\bar y\rangle$ is pure in
+$G/\langle X\rangle$. By Lemma~\ref{lem:10.32}, $\langle X,y\rangle$ is
+pure in $G$. Suppose that $my+\sum m_ix_i=0$, where $x_i\in X$ and
+$m,m_i\in\Z$. In $G/\langle X\rangle$, this equation becomes
+$m\bar y=0$. But $y$ and $\bar y$ have the same order, so $my=0$. Hence
+$\sum m_ix_i=0$, and independence of $X$ gives $m_ix_i=0$ for all $i$.
+Thus $X\cup\{y\}$ is independent, and by the previous paragraph it is
+pure-independent. This contradicts the choice of $X$ as maximal.
+\end{proof}
+
+\begin{definition}[Basic subgroup]
+\label{def:10.15}
+A subgroup $B$ of a torsion group $G$ is a \emph{basic subgroup} if:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $B$ is a direct sum of cyclic groups;
+  \item $B$ is a pure subgroup of $G$;
+  \item $G/B$ is divisible.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Kulikov, 1945]
+\label{thm:10.36}
+Every torsion group $G$ has a basic subgroup. Thus $G$ is an extension of
+a direct sum of cyclic groups by a divisible group.
+\end{theorem}
+
+\begin{proof}
+Let $G=\bigoplus_pG_p$ be the primary decomposition of $G$. If $G_p$ has a
+basic subgroup $B_p$, then it is easy to see that $\bigoplus_pB_p$ is a
+basic subgroup of $G$. Thus we may assume that $G$ is $p$-primary.
+
+If $G$ is divisible, then $B=0$ is a basic subgroup. If $G$ is not
+divisible, then it contains a pure nonzero cyclic subgroup by
+Lemma~\ref{lem:10.34}; that is, $G$ does have pure-independent subsets.
+Both purity and independence are preserved by ascending unions (see
+Exercise 10.28(i)). Thus Zorn's lemma gives a maximal pure-independent
+subset $X$ of $G$. By Lemmas~\ref{lem:10.6} and~\ref{lem:10.33},
+$B=\langle X\rangle$ is a basic subgroup.
+\end{proof}
+
+The following theorem was proved by H. Pr\"ufer in 1923 for countable $G$.
+R. Baer proved the general case in 1934.
+
+\begin{corollary}[Pr\"ufer--Baer]
+\label{cor:10.37}
+If $G$ is a group of bounded order (that is, $nG=0$ for some $n>0$), then
+$G$ is a direct sum of cyclic groups.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:10.28}, a bounded divisible group must be $0$.
+Therefore, if $B$ is a basic subgroup of $G$, then $G/B=0$ and $B=G$.
+\end{proof}
+
+We note that if $G$ is not abelian, we say that ``$G$ has finite
+exponent'' instead of ``$G$ is of bounded order.''
+
+Assume that $G$ is a direct sum of $p$-primary cyclic groups. Let $B_n$
+be the direct sum of all factors of order $p^n$, if any, so that
+$G=B_1\oplus B_2\oplus\cdots$. When $G$ is finite, we proved in Chapter 6
+that $d_n=\dim_{\Z_p}p^nG/p^{n+1}G$ is the number of cyclic factors of
+order at least $p^{n+1}$, so the number of cyclic factors of order
+exactly $p^{n+1}$ is $d_n-d_{n+1}$. This formula does not generalize to
+infinite groups because we cannot subtract infinite cardinals.
+
+If $G$ is an infinite direct sum of $p$-primary cyclic groups, it is
+still true that $d_n$ is the number of cyclic factors of order at least
+$p^{n+1}$. How can we separate the elements of $p^nG$ that come from
+cyclic factors of order $p^{n+1}$ from those that come from factors of
+larger order? The observation that a cyclic summand $\langle a\rangle$
+has order $p^{n+1}$ exactly when $p^na$ has order $p$ suggests that we
+should look at elements of order $p$. That is, we should replace $p^nG$ by
+$p^nG\cap G[p]$.
+
+\begin{definition}
+\label{def:10.16}
+If $G$ is a $p$-primary group and $n\ge0$, then
+\[
+  U\{n,G\}=\dim_{\Z_p}(p^nG\cap G[p])/(p^{n+1}G\cap G[p]).
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:10.38}
+If $G$ is a direct sum of $p$-primary cyclic groups, then $U\{n,G\}$ is
+the number of cyclic factors of order $p^{n+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $B_n$ be the direct sum of all cyclic factors of order $p^n$, if
+any, in the given decomposition of $G$. Thus
+$G=B_1\oplus B_2\oplus\cdots\oplus B_k\oplus\cdots$. Let $b_k$ be the
+number of factors in $B_k$; of course, $b_k$ may be $0$. It is easy to
+see that
+\[
+  G[p]=B_1\oplus B_2[p]\oplus\cdots\oplus B_k[p]\oplus\cdots
+\]
+and
+\[
+  p^nG=p^nB_{n+1}\oplus\cdots\oplus p^nB_k\oplus\cdots.
+\]
+Hence, for all $n\ge0$,
+\[
+  p^nG\cap G[p]=p^nB_{n+1}\oplus p^{n+1}B_{n+2}\oplus\cdots,
+\]
+and so
+\[
+  (p^nG\cap G[p])/(p^{n+1}G\cap G[p])\cong p^nB_{n+1}.
+\]
+Therefore, $U\{n,G\}=\dim_{\Z_p}(p^nB_{n+1})=b_{n+1}$, as desired.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.39}
+If $G$ and $H$ are direct sums of $p$-primary cyclic groups, then
+$G\cong H$ if and only if $U\{n,G\}=U\{n,H\}$ for all $n\ge0$.
+\end{theorem}
+
+\begin{proof}
+The numbers $U\{n,G\}$ depend only on $G$, not on the chosen
+decomposition, by Lemma~\ref{lem:10.38}. Hence the condition is necessary.
+Conversely, if $U\{n,G\}=U\{n,H\}$ for all $n\ge0$, then
+Lemma~\ref{lem:10.38} gives the same number of cyclic factors of each order
+$p^{n+1}$ in $G$ and in $H$. Therefore $G\cong H$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.40}
+Any two basic subgroups of a $p$-primary group $G$ are isomorphic.
+\end{theorem}
+
+\begin{proof}
+Let $B$ be a basic subgroup of $G$. The number $b_n$ of cyclic factors of
+$B$ of order $p^n$ is equal to the number of such factors of
+$B/p^{n+1}B$, so it suffices to show that this quotient depends only on
+$G$.
+
+We claim that $G=B+p^nG$ for every $n\ge1$. If $g\in G$, then
+$G/B$ is divisible, so $g+B=p^nx+B$ for some $x\in G$. So there is
+$b\in B$ with $g=b+p^nx\in B+p^nG$. It follows that
+\[
+  G/p^{n+1}G=(B+p^{n+1}G)/p^{n+1}G
+  \cong B/(B\cap p^{n+1}G)
+  =B/p^{n+1}B,
+\]
+by purity. Therefore $B/p^{n+1}B$ is independent of the choice of $B$.
+\end{proof}
+
+The example in Exercise 10.41 shows that the divisible quotient $G/B$,
+where $B$ is a basic subgroup of $G$, is not determined by $G$. Here is a
+condition that forces a pure subgroup to be a summand.
+
+\begin{corollary}[Pr\"ufer, 1923]
+\label{cor:10.41}
+A pure subgroup $S$ of bounded order is a direct summand.
+\end{corollary}
+
+\begin{proof}
+Assume that $S\le G$ is pure and that $nS=0$ for some $n>0$. Let
+$v\colon G\to G/(S+nG)$ be the natural map. The group $G/(S+nG)$ has
+bounded order (its exponent is $n$), so it is a direct sum of cyclic
+groups by Corollary~\ref{cor:10.37}. Write
+$G/(S+nG)=\bigoplus_i\langle x_i+nG\rangle$, where $x_i\in G$ has order
+$r_i$ modulo $S+nG$. For each $i$, choose $x_i\in G$ with $v(x_i)=x_i+nG$.
+Now
+\[
+  r_ix_i=s_i+ng_i
+\]
+for some $s_i\in S$ and $g_i\in G$. But $r_i$ divides the exponent $n$, so
+\[
+  s_i=r_i\left(x_i-\frac{n}{r_i}g_i\right).
+\]
+Since $S$ is pure, there is $t_i\in S$ with $s_i=r_it_i$. Define
+$y_i=x_i-t_i$. Now $v(y_i)=x_i+nG$ and $r_iy_i=ng_i$. Let $K$ be the
+subgroup generated by $nG$ and all the $y_i$. We will show that
+$G=S\oplus K$.
+
+(i) $S\cap K=0$. Let $s\in S\cap K$. Since $s\in K$, we have
+$s=\sum m_iy_i+nh$. Since $s\in S$, we have $v(s)=0$. Thus
+$\sum m_i(x_i+nG)=0$, and independence gives $m_ix_i\in S+nG$, in
+particular $r_i$ divides $m_i$ for all $i$. We chose $y_i$ so that
+$r_iy_i\in nG$, hence $m_iy_i\in nG$. Therefore
+$s=\sum m_iy_i+nh\in nG$. Since $S$ is pure, there is $s'\in S$ with
+$s=ns'\in nS=0$.
+
+(ii) $S+K=G$. If $g\in G$, then $v(g)=\sum l_i(x_i+nG)$. Since
+$v(\sum l_iy_i)=\sum l_i(x_i+nG)$, we have
+$g-\sum l_iy_i\in\ker v=S+nG$. Write $g-\sum l_iy_i=s+nh$. Then
+$g=s+(nh+\sum l_iy_i)\in S+K$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:10.42}
+If $tG$ is of bounded order, then $tG$ is a direct summand of $G$. In
+particular, $tG$ is a direct summand when it is finite.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:10.43}
+A torsion group $G$ that is not divisible has a $p$-primary cyclic direct
+summand for some prime $p$.
+\end{corollary}
+
+\begin{proof}
+Since $G$ is not divisible, at least one of its primary components, say
+$G_p$, is not divisible. By Lemma~\ref{lem:10.34}, $G_p$ has a pure
+nonzero cyclic subgroup $C$. Since $C\le G_p$ is pure in $G_p$ and $G_p$
+is a direct summand of $G$, $C$ is pure in $G$. Also $C$ has bounded
+order. Hence Corollary~\ref{cor:10.41} shows that $C$ is a summand of $G$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:10.44}
+An indecomposable group $G$ is either torsion or torsion-free.
+\end{corollary}
+
+\begin{proof}
+Assume that $0<tG<G$. Now $tG$ is not divisible; otherwise it would be a
+summand of $G$ by Corollary~\ref{cor:10.24}. Thus
+Corollary~\ref{cor:10.43} shows that $G$ has a cyclic summand, which
+contradicts the fact that $G$ is not a direct sum of two nonzero groups.
+\end{proof}
+
+Here are three important results; see Fuchs, Griffith, or Kaplansky for
+proofs. All countable torsion groups are classified by Ulm's Theorem
+(1933). If $G$ is a $p$-primary group, there is a transfinite version of
+the numbers $U\{n,G\}$ (the Ulm invariant numbers), with $n$ varying over ordinal
+numbers. Two countable torsion groups are isomorphic if and only if their
+primary components have the same Ulm invariant numbers. There are $p$-primary
+groups that are not countable with the same Ulm invariant numbers, and they
+need not be isomorphic; see Exercise 10.37(ii). A theorem of Pr\"ufer (1923) says that a countable
+$p$-primary group $G$ is a direct sum of cyclic groups if and only if
+$\bigcap_{n=1}^\infty p^nG=0$. This is false for groups that are not countable; see
+Exercise 10.37(iii). Kulikov (1941) characterized direct sums of cyclic
+groups. One consequence of his criterion is that every subgroup of a
+direct sum of cyclic groups is again a direct sum of cyclic groups.
+
+\begin{exercise}
+\label{exr:10.32}
+If $G$ is torsion-free, then a subgroup $S$ is pure if and only if $G/S$
+is torsion-free.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.33}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Give an example of two pure subgroups of a group $G$ whose
+        intersection is not pure. (Hint: take $G=\Z_2\oplus\Z_8$.)
+  \item Give an example in which the subgroup generated by two pure
+        subgroups is not pure. (Hint: look within a free abelian group
+        of rank $2$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.34}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $G$ is torsion-free, then any intersection of pure subgroups is
+        pure. Thus one can define the pure subgroup generated by a subset
+        $X$ as the intersection of all pure subgroups containing $X$.
+  \item Let $G$ be torsion-free and let $x\in G$. Show that the pure
+        subgroup generated by $x$ is
+        \[
+          \{g\in G:mg\in\langle x\rangle\text{ for some }m\}.
+        \]
+        (We have rediscovered the subgroup $H$ in the proof of
+        Theorem~\ref{thm:10.19}.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.35}
+A pure subgroup of a divisible group is a direct summand.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.36}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that an ascending union of pure subgroups is always pure.
+  \item Show that an ascending union of direct factors need not be a
+        direct summand. (Hint: consider $\prod_{p\in P}\Z_p$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.37}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $G=t(\prod_{n=1}^\infty\Z_{p^n})$, then $G$ is an uncountable
+        group with $U\{n,G\}=1$ for all $n\ge0$.
+  \item Show that Ulm's theorem does not classify uncountable torsion
+        groups. (Hint: $t(\prod_{n=1}^\infty\Z_{p^n})\not\cong
+        \bigoplus_{n=1}^\infty\Z_{p^n}$.)
+  \item Prove that $G=t(\prod_{n=1}^\infty\Z_{p^n})$ is not a direct sum
+        of cyclic groups.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.38}
+Prove that a torsion group cannot be written as a direct sum of two nonzero
+groups if and only if it is isomorphic to a subgroup of $\Z(p^\infty)$ for
+some prime $p$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.39}
+Show that $\prod_p\Z_p$ is not a direct sum of possibly infinitely many
+groups that cannot be split further.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.40}
+(Kaplansky). In this exercise, $G$ is an infinite group.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If every proper subgroup of $G$ is finite, then
+        $G\cong\Z(p^\infty)$ for some prime $p$.
+  \item If $G$ is isomorphic to every proper subgroup, then $G\cong\Z$.
+  \item If $G$ is isomorphic to every nonzero quotient, then
+        $G\cong\Z(p^\infty)$.
+  \item If every proper quotient is finite, then $G\cong\Z$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.41}
+Let $G=\sum_{n=0}^\infty\langle a_n\rangle$, where $a_n$ has order
+$p^{n+1}$, and let
+\[
+  B=\langle pa_1,\ a_n-pa_{n+1}\ (n\ge1)\rangle\le G.
+\]
+Show that $B$ is a basic subgroup of $G$. Since $G$ is a basic subgroup of
+itself, conclude that the quotient $G/B$, where $B$ is basic in $G$, is
+not an invariant of $G$.
+\end{exercise}
+
+\section{Subgroups of $\Q$}
+\label{sec:10.6}
+
+The notion of rank can be generalized from free abelian groups to all
+torsion-free groups. For example, the group $\Q$ is torsion-free. It is
+not free abelian, but it has rank $1$ because all its nonzero elements are
+multiples of one element in a suitable sense.
+
+\begin{theorem}
+\label{thm:10.45}
+If $G$ is a torsion-free group, then any two maximal independent sets in
+$G$ have the same number of elements. If a maximal independent subset of
+$G$ has $r$ elements, then $G$ is an additive subgroup of an
+$r$-dimensional vector space over $\Q$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a maximal independent subset of $G$. By Exercise 10.30, $G$
+can be embedded in a vector space $W$ over $\Q$. Let $V$ be the subspace
+of $W$ spanned by $G$. If $X$ spans $V$, then $X$ is a basis of $V$. This
+will prove both statements in the theorem, because then all maximal
+independent subsets of $G$ have $\dim V$ elements.
+
+If $v\in V$, then there is a finite sum $v=\sum q_ig_i$, where $q_i\in\Q$
+and $g_i\in G$. Write each $q_i=a_i/b_i$ in lowest terms and put $b=\prod b_i$.
+Then $bv\in G$. By Exercise 10.3, the fact that $X$ is maximal gives that
+$G/\langle X\rangle$ is torsion. Thus there is a nonzero integer $m$ with
+$mbv\in\langle X\rangle$. That is, $mbv$ is a $\Z$-linear combination of
+elements of $X$. Hence $v$ is a $\Q$-linear combination of elements of
+$X$.
+\end{proof}
+
+\begin{definition}[Rank]
+\label{def:10.17}
+The \emph{rank} of a torsion-free group $G$ is the number $\rho(G)$ of
+elements in a maximal independent subset. Define the \emph{rank} of an
+arbitrary abelian group $G$ by $\rho(G)=\rho(G/tG)$.
+\end{definition}
+
+Theorem~\ref{thm:10.45} shows that the rank does not depend on the choice
+of a maximal independent subset. When $G$ is torsion-free, the rank is the
+smallest dimension of a vector space $V$ over $\Q$ that contains $G$.
+Thus a torsion-free group of finite rank is a subgroup of a
+finite-dimensional vector space over $\Q$. In particular, a torsion-free
+group of rank $1$ is a nonzero subgroup of the additive group $\Q$.
+
+Here are three subgroups of $\Q$:
+\begin{itemize}[leftmargin=2em]
+  \item $A$: all rational numbers $a/b$ with $b$ squarefree and $\gcd(a,b)=1$;
+  \item $B$: all rational numbers of the form $a/2^k$;
+  \item $C$: all rational numbers whose decimal expansion is finite.
+\end{itemize}
+No two of these groups are isomorphic. For example, $A\not\cong B$ because
+$B$ contains a nonzero solution $x$ to the system of equations
+$2^ky_k=x$ for all $k$, while $A$ does not. One can also describe $C$ as
+all rational numbers of the form $a/10^k$. The same reasoning
+shows that $A\not\cong C$ and $B\not\cong C$.
+
+\begin{definition}[Height]
+\label{def:10.18}
+Let $G$ be a torsion-free group and let $x\in G$. If $p$ is a prime, then
+the \emph{$p$-height} of $x$, written $h_p(x)$, is the largest power of
+$p$ dividing $x$ in $G$. More precisely, if $p^ng=x$ is solvable in $G$
+for all $n$, then $h_p(x)=\infty$. If $k$ is the largest integer $n$ for
+which $p^ng=x$ is solvable in $G$, then $h_p(x)=k$.
+\end{definition}
+
+Each nonzero $x$ in a torsion-free group $G$ determines its height sequence
+\[
+  h(x)=(h_2(x),h_3(x),\dots,h_p(x),\dots),
+\]
+which is a sequence of nonnegative integers and the symbol $\infty$. For
+example, each of the groups $\Z$, $\Q$, $A$, $B$, and $C$ contains $x=1$.
+Its height sequence in each group is:
+\[
+\begin{array}{rcl}
+  \Z &:& (0,0,0,\dots);\\
+  \Q &:& (\infty,\infty,\infty,\dots);\\
+  A &:& (1,1,1,\dots);\\
+  B &:& (\infty,0,0,0,\dots);\\
+  C &:& (\infty,0,\infty,0,0,0,\dots).
+\end{array}
+\]
+Different elements in the same group $G$ of rank $1$ may have different
+height sequences. For example, the height sequence of $x=168=2^3\cdot3\cdot7$
+in each of the groups above is:
+\[
+\begin{array}{rcl}
+  \Z &:& (3,1,0,1,0,0,\dots);\\
+  \Q &:& (\infty,\infty,\infty,\infty,\dots);\\
+  A &:& (4,2,1,2,1,1,1,\dots);\\
+  B &:& (\infty,1,0,1,0,0,0,\dots);\\
+  C &:& (\infty,1,\infty,1,0,0,0,\dots).
+\end{array}
+\]
+This leads to the following definitions.
+
+\begin{definition}[Characteristic and type]
+\label{def:10.19}
+A \emph{characteristic} is a sequence of nonnegative integers and the
+symbol $\infty$. Two characteristics are \emph{equivalent} if:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item they have $\infty$ in the same coordinates; and
+  \item they differ in at most a finite number of other coordinates.
+\end{enumerate}
+An equivalence class of characteristics is called a \emph{type}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:10.46}
+Let $G$ be a torsion-free group of rank $1$. If $x,y\in G$ are nonzero,
+then their height sequences are equivalent.
+\end{lemma}
+
+\begin{proof}
+If $y=nx$, where $n=p_1^{e_1}\cdots p_t^{e_t}$, then $h_p(x)=h_p(y)$ for
+all primes $p\notin\{p_1,\dots,p_t\}$, and
+$h_{p_i}(y)=e_i+h_{p_i}(x)$ for $i=1,\dots,t$. We agree that
+$\infty+k=\infty$. Thus the result is true in this case.
+
+For the general case, note that if $G$ is isomorphic to a subgroup of
+$\Q$, then there are nonzero integers $m$ and $n$ with $my=nx$. Thus the
+height sequences of $y$, $my=nx$, and $x$ are all equivalent.
+\end{proof}
+
+By this lemma, we can define the \emph{type} $T(G)$ of a torsion-free group
+$G$ of rank $1$ as the equivalence class of the height sequence of any
+nonzero element of $G$.
+
+\begin{theorem}
+\label{thm:10.47}
+If $G$ and $G'$ are torsion-free groups of rank $1$, then $G\cong G'$ if
+and only if $T(G)=T(G')$.
+\end{theorem}
+
+\begin{proof}
+Let $x\in G$ and let $\varphi\colon G\to G'$ be a homomorphism. Then
+$h_p(x)\le h_p(\varphi(x))$ for all primes $p$. If $\varphi^{-1}$ exists,
+then $h_p(\varphi(x))\le h_p(\varphi^{-1}(\varphi(x)))=h_p(x)$. Hence, if
+$\varphi$ is an isomorphism and $x\in G$, then $x$ and $\varphi(x)$ have
+the same height sequence, and so $T(G)=T(G')$.
+
+Conversely, suppose that $T(G)=T(G')$. Then nonzero elements $x\in G$ and
+$x'\in G'$ have equivalent height sequences. Let $P$ be the finite set of
+primes $p$ for which $h_p(x)<h_p(x')$, and let $Q$ be the finite set of
+primes $p$ for which $h_p(x)>h_p(x')$. Of course, $P$ or $Q$ may be
+empty. For $p\in P$, define $e_p=h_p(x')-h_p(x)$; the definition of
+equivalence says that both $h_p(x)$ and $h_p(x')$ are finite. For $q\in Q$,
+define $f_q=h_q(x)-h_q(x')$. Let $m=\prod_{p\in P}p^{e_p}$ and
+$n=\prod_{q\in Q}q^{f_q}$. Then it is easy to see that $mx$ and $nx'$
+have the same height sequence.
+
+We may now assume that both $G$ and $G'$ are subgroups of $\Q$ containing
+elements $y$ and $y'$ with the same height sequence. Let $y=a/b$ and
+$y'=a'/b'$. The subgroup $(b/a)G$ of $\Q$ is isomorphic to $G$, and the
+subgroup $(b'/a')G'$ of $\Q$ is isomorphic to $G'$. Replacing $G$ by
+$(b/a)G$ and $G'$ by $(b'/a')G'$, we may assume that $1$ lies in both $G$
+and $G'$ and that $1$ has the same height sequence in each group. Then it
+is an easy exercise that $G=G'$.
+\end{proof}
+
+There is an existence theorem that complements the uniqueness theorem
+just proved.
+
+\begin{theorem}
+\label{thm:10.48}
+For every type $T$, there is a torsion-free group $G$ of rank $1$ with
+$T(G)=T$.
+\end{theorem}
+
+\begin{proof}
+Let $(k_2,k_3,\dots,k_p,\dots)$ be a characteristic in $T$. Define $G$
+as the subgroup of $\Q$ generated by all rational numbers of the form $1/p^e$,
+where $e\le k_p$ if $k_p$ is finite, and $e$ is any positive integer if
+$k_p=\infty$. It is easy to see that the height sequence of $1\in G$ is
+the given characteristic.
+\end{proof}
+
+Torsion-free groups of rank at least $2$ are not classified, although
+there are several kinds of descriptions of them. L. Fuchs (1971) showed
+that there are groups that cannot be split as a direct sum of two nonzero
+groups in all ranks $r$ smaller than the first strongly inaccessible
+cardinal. This holds if such a cardinal exists. S. Shelah (1974) showed
+that such groups exist in every rank $r$.
+
+There are groups of infinite rank that are not direct sums of groups that
+cannot be split. Every group of finite rank is either not a direct sum of
+two nonzero groups, or it is a direct sum of groups that cannot be split.
+If all factors have rank $1$, then R. Baer (1937) showed that the factors
+are unique up to isomorphism. Otherwise, the factors need not be unique;
+even the ranks of the factors are not determined. B. J\'onsson (1957)
+introduced the notion of quasi-isomorphism. Two torsion-free groups of
+finite rank are quasi-isomorphic if each is isomorphic to a subgroup of
+the other of finite index. A group is strongly non-splitting if it is not
+quasi-isomorphic to a direct sum of two nonzero groups. He proved that
+every torsion-free group of finite rank is quasi-isomorphic to a direct
+sum of strongly non-splitting groups. These factors are unique in the
+sense of the Krull--Schmidt theorem.
+
+\begin{definition}[Endomorphism ring]
+\label{def:10.20}
+If $G$ is an abelian group, then its \emph{endomorphism ring} $\operatorname{End}(G)$ is
+the set of all endomorphisms of $G$, with composition as multiplication
+and pointwise addition. If $\varphi,\psi\in\operatorname{End}(G)$, then
+$(\varphi+\psi)(g)=\varphi(g)+\psi(g)$.
+\end{definition}
+
+There is a remarkable theorem of A. L. S. Corner (1963). Let $R$ be a
+countable ring whose additive group is torsion-free and reduced. Then
+there is a countable group $G$, also torsion-free and reduced, with
+$\operatorname{End}(G)\cong R$. In the proof of the Krull--Schmidt theorem, we saw a
+close relation between ways to write a group as a direct sum and its
+endomorphisms. One can use Corner's theorem to produce strange examples
+of torsion-free groups from pathological rings. For example, there are
+nonisomorphic countable torsion-free groups, each isomorphic to a direct
+summand of the other. There is also a countable torsion-free group with
+no direct summand that cannot be split further.
+
+\begin{exercise}
+\label{exr:10.42}
+If $G$ is torsion-free of rank $1$ and $x\in G$ is nonzero, then
+$G/\langle x\rangle$ is torsion. Describe $G/\langle x\rangle$ in terms
+of the height sequence of $x$. (Hint: $G/\langle x\rangle\le\Q/\Z$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.43}
+If $A$ and $B$ are subgroups of $\Q$, show that there is an exact sequence
+\[
+  0\longrightarrow A\cap B\longrightarrow A\oplus B
+  \longrightarrow A+B\longrightarrow0.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.44}
+If $G$ is a subgroup of $\Q$ that is also a subring, then $G$ is a
+torsion-free group of rank $1$. Show that the height sequence of $1$
+consists of $0$'s and $\infty$'s.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.45}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that if $\varphi\colon\Q\to\Q$ is a group homomorphism, then
+        there is $q\in\Q$ with $\varphi(x)=qx$ for all $x\in\Q$.
+  \item If $G$ and $G'$ are subgroups of $\Q$ and $\varphi\colon G\to G'$
+        is a homomorphism, then there is $q\in\Q$ with $\varphi(x)=qx$
+        for all $x\in G$. (Hint: use the injective property of $\Q$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.46}
+If $G$ is torsion-free of rank $1$ and type $T$, prove that $\operatorname{End}(G)$ is
+a subring of $\Q$ and find its type.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.47}
+If $R$ and $S$ are rings contained in $\Q$ and both contain $1$, then
+$R\cong S$ as rings if and only if $R\cong S$ as abelian groups. Conclude
+that the rings contained in $\Q$ fall into more isomorphism classes than can
+be counted.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.48}
+Give an example of nonisomorphic torsion-free groups of rank $1$ having
+isomorphic endomorphism rings.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.49}
+Let $A=\{a/2^k:a\in\Z,\ k\ge0\}$ and let
+$B=\{q\in\Q:q=a/3^k,\ a\in\Z,\ k\ge0\}$.
+Let $G$ be the subgroup of $\Q\oplus\Q$ generated by
+\[
+  \{(a,0):a\in A\}\cup\{(0,b):b\in B\}\cup\{(1,1)\}.
+\]
+Prove that $G$ has rank $2$ and is not a direct sum of two nonzero groups.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.50}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Use Theorem~\ref{thm:10.45} to show that $\rho(A)=\dim(V)$, where
+        $V$ is a vector space over $\Q$ of smallest dimension containing
+        $A/tA$.
+  \item If $0\to A\to B\to C\to0$ is an exact sequence of abelian groups,
+        prove that $\rho(B)=\rho(A)+\rho(C)$.
+\end{enumerate}
+\end{exercise}
+
+\section{Character Groups}
+\label{sec:10.7}
+
+In Chapter 1 we asked two questions: how to describe a group, and how to
+describe its homomorphisms. In this section we focus on the second
+question. For example, the group $\Z$ is determined by the images of $1$
+under its homomorphisms. This idea leads to the character group
+$\operatorname{Hom}(G,\Q/\Z)$, which is a dual object to $G$.
+
+\begin{definition}[Covariant functor]
+\label{def:10.21}
+Let $\mathcal{A}$ be the class of all abelian groups. A function
+$T\colon\mathcal{A}\to\mathcal{A}$ is a \emph{covariant additive functor}
+if, for every homomorphism $\varphi\colon A\to B$, there is a
+homomorphism $T(\varphi)\colon T(A)\to T(B)$ such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $T(1_A)=1_{T(A)}$;
+  \item if $\theta\colon B\to C$, then $T(\theta\varphi)=T(\theta)T(\varphi)$;
+  \item if $\psi\colon A\to B$, then $T(\varphi+\psi)=T(\varphi)+T(\psi)$.
+\end{enumerate}
+\end{definition}
+
+\begin{example}
+\label{ex:10.12}
+If $G$ and $A$ are abelian groups, then
+\[
+  \operatorname{Hom}(G,A)=\{\text{homomorphisms }\varphi\colon G\to A\}
+\]
+is an abelian group under pointwise addition: if $\varphi,\psi\in\operatorname{Hom}(G,A)$,
+then $(\varphi+\psi)(g)=\varphi(g)+\psi(g)$. If $A=G$, then $\operatorname{Hom}(G,G)$
+is the additive group of the endomorphism ring $\operatorname{End}(G)$.
+\end{example}
+
+If $G$ is a fixed group, define $T\colon\mathcal{A}\to\mathcal{A}$ by
+$T(A)=\operatorname{Hom}(G,A)$. If $\varphi\colon A\to B$, define
+$T(\varphi)\colon\operatorname{Hom}(G,A)\to\operatorname{Hom}(G,B)$ by $\alpha\mapsto\varphi\alpha$,
+where $\alpha\in\operatorname{Hom}(G,A)$. The reader should check that $T$ has the three properties in
+Definition~\ref{def:10.21}.
+
+\begin{example}
+\label{ex:10.13}
+The identity functor $J\colon\mathcal{A}\to\mathcal{A}$, defined by
+$J(A)=A$ and $J(\varphi)=\varphi$, has the three properties in
+Definition~\ref{def:10.21}.
+\end{example}
+
+\begin{example}
+\label{ex:10.14}
+The torsion subgroup defines a functor
+$t\colon\mathcal{A}\to\mathcal{A}$. Define $t(A)$ to be the torsion
+subgroup $tA$. If $\varphi\colon A\to B$, define $t(\varphi)$ to be the
+restriction of $\varphi$ to $tA$. In a similar way, the maximal divisible
+subgroup defines a functor $d\colon\mathcal{A}\to\mathcal{A}$.
+\end{example}
+
+\begin{definition}[Contravariant functor]
+\label{def:10.22}
+A function $S\colon\mathcal{A}\to\mathcal{A}$ is a \emph{contravariant
+additive functor} if, for every homomorphism $\varphi\colon A\to B$,
+there is a homomorphism $S(\varphi)\colon S(B)\to S(A)$ such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $S(1_A)=1_{S(A)}$;
+  \item if $\theta\colon B\to C$, then $S(\theta\varphi)=S(\varphi)S(\theta)$;
+  \item if $\psi\colon A\to B$, then $S(\varphi+\psi)=S(\varphi)+S(\psi)$.
+\end{enumerate}
+\end{definition}
+
+Note that a functor as in Definition~\ref{def:10.22} reverses the direction
+of arrows.
+
+\begin{example}
+\label{ex:10.15}
+If $G$ is a fixed group, define $S\colon\mathcal{A}\to\mathcal{A}$ by
+$S(A)=\operatorname{Hom}(A,G)$. If $\varphi\colon A\to B$, define
+$S(\varphi)\colon\operatorname{Hom}(B,G)\to\operatorname{Hom}(A,G)$ by $\beta\mapsto\beta\varphi$,
+where $\beta\in\operatorname{Hom}(B,G)$. The reader can verify the three properties in
+Definition~\ref{def:10.22} for $S$.
+\end{example}
+
+To see how a functor behaves, we state definitions in its language. For
+example, an isomorphism is a homomorphism $\varphi\colon A\to B$ for which
+there is a homomorphism $\theta\colon B\to A$ such that
+\[
+  \varphi\theta=1_B\qquad\text{and}\qquad\theta\varphi=1_A.
+\]
+If $\varphi$ is an isomorphism and $T$ is a functor as in
+Definition~\ref{def:10.21} or Definition~\ref{def:10.22}, then
+$T(\varphi)$ is also an isomorphism. Indeed, apply $T$ to the two
+equations above.
+
+\begin{definition}[Left exact functor]
+\label{def:10.23}
+A covariant functor $T$ is \emph{left exact} if the exactness of
+\[
+  0\longrightarrow A\xrightarrow{\alpha}B\xrightarrow{\beta}C
+\]
+implies the exactness of
+\[
+  0\longrightarrow T(A)\xrightarrow{T(\alpha)}T(B)
+  \xrightarrow{T(\beta)}T(C).
+\]
+A contravariant functor $S$ is \emph{left exact} if the exactness of
+\[
+  A\xrightarrow{\alpha}B\xrightarrow{\beta}C\longrightarrow0
+\]
+implies the exactness of
+\[
+  0\longrightarrow S(C)\xrightarrow{S(\beta)}S(B)
+  \xrightarrow{S(\alpha)}S(A).
+\]
+\end{definition}
+
+There are also right exact versions in homological algebra.
+
+\begin{theorem}
+\label{thm:10.49}
+If $G$ is an abelian group, then $S=\operatorname{Hom}(\ ,G)$ and $T=\operatorname{Hom}(G,\ )$ are
+left exact functors.
+\end{theorem}
+
+\begin{proof}
+We prove that $S$ is left exact. The proof that $T$ is left exact is
+similar. We must show that
+\[
+  0\longrightarrow\operatorname{Hom}(C,G)\xrightarrow{S(\beta)}\operatorname{Hom}(B,G)
+  \xrightarrow{S(\alpha)}\operatorname{Hom}(A,G)
+\]
+is exact.
+That is, we must show that $S(\beta)$ is injective,
+$\operatorname{im}S(\beta)\subseteq\ker S(\alpha)$, and
+$\ker S(\alpha)\subseteq\operatorname{im}S(\beta)$.
+
+(i) $\ker S(\beta)=0$. Let $f\colon C\to G$ and suppose that
+$S(\beta)f=f\beta=0$. Then $f$ vanishes on $\operatorname{im}\beta$. Since
+$\beta$ is surjective, $\operatorname{im}\beta=C$ and $f=0$.
+
+(ii) $\operatorname{im}S(\beta)\subseteq\ker S(\alpha)$. If
+$f\colon C\to G$, then $S(\alpha)S(\beta)f=f\beta\alpha=0$, because
+$\beta\alpha=0$.
+
+(iii) $\ker S(\alpha)\subseteq\operatorname{im}S(\beta)$. Suppose that
+$g\colon B\to G$ and $S(\alpha)g=g\alpha=0$. Then $g$ vanishes on
+$\operatorname{im}\alpha$. Define $g^\#\colon C\to G$ by
+$g^\#(c)=g(b)$, where $\beta(b)=c$. This is well defined because $\beta$
+is surjective. If $\beta(b')=c$, then $b-b'\in\ker\beta=\operatorname{im}\alpha$.
+So $b-b'=\alpha(a)$ for some $a$, and
+$g(b-b')=g\alpha(a)=0$. Finally, $S(\beta)g^\#=g^\#\beta=g$, because if
+$b\in B$ and $\beta(b)=c$, then $g^\#\beta(b)=g^\#(c)=g(b)$.
+\end{proof}
+
+The next theorem answers the question of when the sequence ends in
+``$\longrightarrow0$'' on the right.
+
+\begin{theorem}
+\label{thm:10.50}
+An abelian group $G$ is free abelian if and only if, for every exact
+sequence $0\to A\xrightarrow{\alpha}B\xrightarrow{\beta}C\to0$, there is
+an exact sequence
+\[
+  0\longrightarrow\operatorname{Hom}(G,A)\xrightarrow{T(\alpha)}\operatorname{Hom}(G,B)
+  \xrightarrow{T(\beta)}\operatorname{Hom}(G,C)\longrightarrow0.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume that $G$ is free abelian. To prove that $T(\beta)$ is surjective,
+we must show that for every $g\in\operatorname{Hom}(G,C)$ there is $f\in\operatorname{Hom}(G,B)$ with
+$T(\beta)f=g$; that is, $\beta f=g$. The projective property of $G$
+(Theorem~\ref{thm:10.15}) gives the existence of $f$. In fact, this is
+where the projective property comes from.
+
+Conversely, a similar argument shows that a group $G$ for which $T(\beta)$
+is always surjective must have the projective property. Exercise 10.10
+shows that such a group must be free abelian.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.51}
+A group $G$ is divisible if and only if, for every exact sequence
+$0\to A\xrightarrow{\alpha}B\xrightarrow{\beta}C\to0$, there is an exact
+sequence
+\[
+  0\longrightarrow\operatorname{Hom}(C,G)\xrightarrow{S(\beta)}\operatorname{Hom}(B,G)
+  \xrightarrow{S(\alpha)}\operatorname{Hom}(A,G)\longrightarrow0.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the injective property (Theorem~\ref{thm:10.23}) and Exercise 10.22.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.52}
+Given a group $G$ and a family of groups $\{A_j:j\in J\}$,
+\[
+  \operatorname{Hom}\Bigl(\bigoplus_{j\in J}A_j,G\Bigr)
+  \cong\prod_{j\in J}\operatorname{Hom}(A_j,G).
+\]
+\end{theorem}
+\lean{GroupTheoryBook.Chapter10.directSumHomEquiv}
+\leancaption{Lean proof of Theorem~\ref{thm:10.52}: maps from a direct sum are families of maps}
+\begin{leancode}
+-- Lean proof of Theorem 10.52: maps from a direct sum are families of maps.
+import Mathlib.Algebra.DirectSum.Basic
+
+namespace GroupTheoryBook.Chapter10
+
+universe u v
+
+/-- Theorem 10.52: a homomorphism from a direct sum is a family of
+homomorphisms from the factors. -/
+def directSumHomEquiv {ι : Type u} {A : ι → Type v} [DecidableEq ι]
+    [∀ i, AddCommGroup (A i)] (G : Type*) [AddCommGroup G] :
+    ((DirectSum ι A) →+ G) ≃+ (∀ i, A i →+ G) where
+  toFun f i := f.comp (DirectSum.of A i)
+  invFun φ := DirectSum.toAddMonoid φ
+  left_inv f := by
+    refine DirectSum.addHom_ext fun i y => ?_
+    show (DirectSum.toAddMonoid (fun i => f.comp (DirectSum.of A i)))
+      (DirectSum.of A i y) = f.comp (DirectSum.of A i) y
+    rw [DirectSum.toAddMonoid_of]
+  right_inv φ := by
+    funext i
+    ext y
+    show (DirectSum.toAddMonoid φ) (DirectSum.of A i y) = φ i y
+    rw [DirectSum.toAddMonoid_of]
+  map_add' f g := by
+    ext i x
+    rfl
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+\begin{proof}
+For each $j_0\in J$, let $i_{j_0}\colon A_{j_0}\to\bigoplus_{j\in J}A_j$
+be the inclusion. Define
+\[
+  \theta\colon\operatorname{Hom}\Bigl(\bigoplus_{j\in J}A_j,G\Bigr)
+  \to\prod_{j\in J}\operatorname{Hom}(A_j,G)
+\]
+by $\theta(f)=(fi_j)$. Define a map $\psi$ in the reverse direction by
+$(f_j)\mapsto f$, where $f$ is the unique map
+$\bigoplus_jA_j\to G$ with $fi_j=f_j$ for all $j$
+(Theorem~\ref{thm:10.9}). The reader may check that $\theta$ and $\psi$ are
+inverses.
+\end{proof}
+
+If the index set $J$ is finite, then the functor $\operatorname{Hom}(\ ,G)$ sends the
+finite direct sum $\bigoplus_{j=1}^nA_j$ to the direct sum
+$\bigoplus_{j=1}^n\operatorname{Hom}(A_j,G)$; that is,
+\[
+  \operatorname{Hom}\Bigl(\bigoplus_{j=1}^nA_j,G\Bigr)
+  \cong\bigoplus_{j=1}^n\operatorname{Hom}(A_j,G).
+\]
+
+\begin{theorem}
+\label{thm:10.53}
+Given a group $G$ and a family of groups $\{A_j:j\in J\}$,
+\[
+  \operatorname{Hom}\Bigl(G,\prod_{j\in J}A_j\Bigr)
+  \cong\prod_{j\in J}\operatorname{Hom}(G,A_j).
+\]
+\end{theorem}
+
+\begin{proof}
+For each $j_0\in J$, let $p_{j_0}\colon\prod_{j\in J}A_j\to A_{j_0}$
+be the projection onto the $j_0$th coordinate. An argument similar to
+that of Theorem~\ref{thm:10.52}, using Theorem~\ref{thm:10.10}, shows
+that the map
+\[
+  \theta\colon\operatorname{Hom}\Bigl(G,\prod_{j\in J}A_j\Bigr)
+  \to\prod_{j\in J}\operatorname{Hom}(G,A_j),
+  \qquad f\mapsto(p_jf),
+\]
+is an isomorphism.
+\end{proof}
+
+If the index set $J$ is finite, then the functor $\operatorname{Hom}(G,\ )$ sends the
+finite direct sum $\bigoplus_{j=1}^nA_j$ to the direct sum
+$\bigoplus_{j=1}^n\operatorname{Hom}(G,A_j)$; that is,
+\[
+  \operatorname{Hom}\Bigl(G,\bigoplus_{j=1}^nA_j\Bigr)
+  \cong\bigoplus_{j=1}^n\operatorname{Hom}(G,A_j).
+\]
+
+If $m$ is an integer and $A$ is a group, let $mA\colon A\to A$ be
+multiplication by $m$; that is, $mA(a)=ma$. Note that
+$mA=1_A+\cdots+1_A$ with $m$ copies of $1_A$ if $m>0$.
+
+\begin{theorem}
+\label{thm:10.54}
+If $m\in\Z$ and $mA\colon A\to A$ is multiplication by $m$, then
+$T(mA)\colon T(A)\to T(A)$ is also multiplication by $m$.
+\end{theorem}
+
+\begin{proof}
+By Exercise 10.51, the result is true when $m=0$. If $m>0$, then
+\[
+  T(mA)=T(1_A+\cdots+1_A)
+  =T(1_A)+\cdots+T(1_A)
+  =1_{T(A)}+\cdots+1_{T(A)}
+  =mT(A).
+\]
+The reader may easily check that $T(-1_A)=-1_{T(A)}$. Hence the result is
+true for all $m\in\Z$.
+\end{proof}
+
+\begin{example}
+\label{ex:10.16}
+For every group $G$, the group $\operatorname{Hom}(G,\Q)$ is torsion-free and
+divisible. Hence it is a vector space over $\Q$.
+\end{example}
+
+By Exercise 10.31, $H=\operatorname{Hom}(G,\Q)$ is torsion-free and divisible if and
+only if $mH$ is an automorphism for all $m\ne0$. Thus the result follows
+from Theorem~\ref{thm:10.54}. The same argument shows that $\operatorname{Hom}(\Q,G)$ is
+also a vector space over $\Q$.
+
+\begin{example}
+\label{ex:10.17}
+For every abelian group $G$, $\operatorname{Hom}(\Z,G)\cong G$.
+\end{example}
+\lean{GroupTheoryBook.Chapter10.homIntEquiv}
+\leancaption{Lean proof of Example~\ref{ex:10.17}: $\operatorname{Hom}(\Z,G)\cong G$}
+\begin{leancode}
+-- Lean proof of Example 10.17: Hom(ℤ, G) ≃ G.
+import Mathlib.Data.Int.Cast.Lemmas
+
+namespace GroupTheoryBook.Chapter10
+
+universe u
+
+/-- Example 10.17: `Hom(ℤ, G) ≃ G`. -/
+def homIntEquiv (G : Type u) [AddCommGroup G] : (ℤ →+ G) ≃+ G where
+  toFun f := f 1
+  invFun g := zmultiplesHom G g
+  left_inv f := by
+    refine AddMonoidHom.ext fun n => ?_
+    simpa using (AddMonoidHom.apply_int G f n).symm
+  right_inv g := by
+    simp [zmultiplesHom]
+  map_add' f g := rfl
+
+end GroupTheoryBook.Chapter10
+\end{leancode}
+
+Indeed, the map $f\mapsto f(1)$ is an isomorphism from $\operatorname{Hom}(\Z,G)$ to
+$G$.
+
+\begin{example}
+\label{ex:10.18}
+For every abelian group $G$,
+\[
+  \operatorname{Hom}(\Z_n,G)\cong G[n]=\{g\in G:ng=0\}.
+\]
+\end{example}
+
+Apply the functor $S=\operatorname{Hom}(\ ,G)$ of Example~\ref{ex:10.15} to the exact sequence
+\[
+  0\longrightarrow\Z\xrightarrow{\;n\;}\Z\longrightarrow\Z_n
+  \longrightarrow0,
+\]
+where the first map is multiplication by $n$. This gives the exact
+sequence
+\[
+  0\longrightarrow\operatorname{Hom}(\Z_n,G)\longrightarrow\operatorname{Hom}(\Z,G)
+  \xrightarrow{S(n)}\operatorname{Hom}(\Z,G).
+\]
+Thus $\operatorname{Hom}(\Z_n,G)\cong\ker S(n)$. But there is a commutative diagram
+\[
+  \begin{tikzcd}
+    \operatorname{Hom}(\Z,G) \arrow[r, "S(n)"] \arrow[d, "\cong"'] &
+    \operatorname{Hom}(\Z,G) \arrow[d, "\cong"] \\
+    G \arrow[r, "n"'] & G
+  \end{tikzcd}
+\]
+where the downward arrows are the isomorphisms of Example~\ref{ex:10.17}.
+It follows that $\ker S(n)\cong\ker n=G[n]$.
+
+\begin{definition}[Character group]
+\label{def:10.24}
+If $G$ is an abelian group, its \emph{character group} $G^*$ is
+\[
+  G^*=\operatorname{Hom}(G,\Q/\Z).
+\]
+\end{definition}
+
+The next lemma shows that, when $G$ is finite, this definition agrees
+with the earlier definition of a character group in Chapter 7.
+
+\begin{lemma}
+\label{lem:10.55}
+If $G$ is finite, then $G^*\cong\operatorname{Hom}(G,\C^\times)$.
+\end{lemma}
+
+\begin{proof}
+By Exercise 10.28(ii), the torsion subgroup $t(\C^\times)\cong\Q/\Z$.
+Therefore $\C^\times\cong(\Q/\Z)\oplus D$, where $D$ is torsion-free
+divisible. Hence
+\[
+  \operatorname{Hom}(G,\C^\times)\cong\operatorname{Hom}(G,\Q/\Z)\oplus\operatorname{Hom}(G,D)
+  \cong\operatorname{Hom}(G,\Q/\Z),
+\]
+because $\operatorname{Hom}(G,D)=0$ when $G$ is finite.
+\end{proof}
+
+\begin{remark}
+There is another common definition of character group:
+$\widehat G=\operatorname{Hom}(G,\mathbb{T})$. Since $\mathbb{T}\cong\C^\times$ by
+Exercise 10.28(i), we have $\widehat G\cong G^*$. Character groups
+$\widehat G$ arise in Pontryagin duality, where $G$ is assumed to be a
+locally compact abelian topological group and $\widehat G$ is the group of
+all continuous homomorphisms. When $G$ is discrete, every homomorphism is
+continuous.
+\end{remark}
+
+The following properties of character groups were used in our discussion
+of the Schur multiplier in Chapter 7.
+
+\begin{theorem}
+\label{thm:10.56}
+If $G$ is a finite abelian group, then $G\cong G^*$.
+\end{theorem}
+
+\begin{proof}
+If $G\cong\Z_n$, then Example~\ref{ex:10.18} gives
+$G^*\cong(\Q/\Z)[n]\cong\Z_n$ by Exercise 10.21(ii). By the basis theorem
+(Corollary~\ref{cor:10.22}), $G=\bigoplus C_i$, where each $C_i$ is finite
+cyclic. Hence Theorem~\ref{thm:10.52} gives
+$G^*\cong\bigoplus C_i^*\cong\bigoplus C_i=G$.
+\end{proof}
+
+We now prove Exercise 6.13.
+
+\begin{theorem}
+\label{thm:10.57}
+If $G$ is a finite abelian group and $S\le G$, then $G$ contains a
+subgroup isomorphic to $G/S$.
+\end{theorem}
+
+\begin{proof}
+There is an exact sequence $0\to S\to G\to G/S\to0$. Since $\Q/\Z$ is
+divisible, Theorem~\ref{thm:10.51} gives an exact sequence
+\[
+  0\longrightarrow(G/S)^*\longrightarrow G^*\longrightarrow S^*
+  \longrightarrow0.
+\]
+Hence $G/S\cong(G/S)^*$ is isomorphic to a subgroup of $G^*\cong G$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:10.58}
+Let $G$ be an abelian group, let $a\in G$, and let $S$ be a subgroup of
+$G$ with $a\notin S$. If $D$ is a divisible group with $\Q/\Z\le D$,
+then there is a homomorphism $\varphi\colon G\to D$ with $\varphi(S)=0$
+and $\varphi(a)\ne0$.
+\end{theorem}
+
+\begin{proof}
+Let $[a]=a+S\in G/S$. Then there is a homomorphism
+$\psi\colon\langle[a]\rangle\to D$ with $\psi([a])\ne0$. If $[a]$ has
+finite order $n$, define $\psi([a])=1/n+\Z\in\Q/\Z\le D$. If $[a]$ has
+infinite order, define $\psi([a])=1+\Z$. By the injective property of $D$
+(Theorem~\ref{thm:10.23}), $\psi$ extends to a homomorphism
+$\eta\colon G/S\to D$. If $\varphi\colon G\to D$ is defined by
+$\varphi=\eta v$, where $v\colon G\to G/S$ is the natural map, then
+$\varphi(S)=0$ and $\varphi(a)=\eta([a])\ne0$.
+\end{proof}
+
+\begin{remark}
+The important cases are $D=\Q/\Z$ and $D=\mathbb{T}\cong\C^\times$.
+\end{remark}
+
+If $G$ is finite, then we know that $G\cong G^*\cong(G^*)^*$. Let us
+denote the latter group, the ``double dual,'' by $G^{**}$. We now exhibit
+a specific isomorphism.
+
+\begin{definition}[Evaluation map]
+\label{def:10.25}
+Let $G$ be an abelian group. For each $x\in G$, define a homomorphism
+$E_x\colon G^*\to\Q/\Z$ by $E_x(\varphi)=\varphi(x)$. Thus
+$E_x\in G^{**}$. The \emph{evaluation map} $E\colon G\to G^{**}$ is
+defined by $E(x)=E_x$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:10.59}
+For every abelian group $G$, the evaluation map $E\colon G\to G^{**}$ is
+an injection. If $G$ is finite, then $E$ is an isomorphism.
+\end{theorem}
+
+\begin{proof}
+If $x\in\ker E$, then $E_x(\varphi)=\varphi(x)=0$ for all
+$\varphi\in G^*$. By Theorem~\ref{thm:10.58} with $S=0$ and $D=\Q/\Z$,
+this forces $x=0$. Hence $E$ is injective. If $G$ is finite, then
+$G^{**}\cong G$ by Theorem~\ref{thm:10.56}, so $|G^{**}|=|G|$. Thus $E$
+is an isomorphism.
+\end{proof}
+
+\begin{exercise}
+\label{exr:10.51}
+Show that if $T$ is an additive functor, then $T(0)=0$, where $0$ denotes
+either the trivial group $0$ or the constant map that sends every element
+to $0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.52}
+Prove that $\operatorname{Hom}(A,B)=0$ in the following cases:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $A$ is torsion and $B$ is torsion-free;
+  \item $A$ is divisible and $B$ is reduced;
+  \item $A$ is $p$-primary and $B$ is $q$-primary, where $p\ne q$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.53}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that $A$ is reduced if and only if $\operatorname{Hom}(\Q,A)=0$.
+  \item Use Theorem~\ref{thm:10.49} to show that if
+        $0\to A\to B\to C\to0$ is exact and $A$ and $C$ are reduced, then
+        $B$ is reduced.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.54}
+If $G$ is finite and $S\le G$, define
+\[
+  S^\perp=\{f\in G^*:f(s)=0\text{ for all }s\in S\}.
+\]
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that $S^\perp$ is a subgroup of $G^*$ and that
+        $S^\perp\cong(G/S)^*$.
+  \item If $G$ is a finite group of order $n$ and $k$ divides $n$, then
+        $G$ has the same number of subgroups of order $k$ as of index $k$.
+        (Hint: the function $S\mapsto S^\perp$ is a bijection.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.55}
+Here are examples related to Theorems~\ref{thm:10.52} and~\ref{thm:10.53}.
+Let $P$ denote the set of all primes.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that $\operatorname{Hom}(\prod_{p\in P}\Z_p,\Q)\ne0$. Conclude that
+        $\operatorname{Hom}(\bigoplus_{p\in P}\Z_p,\Q)$ is isomorphic to neither
+        $\bigoplus_{p\in P}\operatorname{Hom}(\Z_p,\Q)$ nor
+        $\prod_{p\in P}\operatorname{Hom}(\Z_p,\Q)$.
+  \item If $G=\bigoplus_{p\in P}\Z_p$, then
+        $\operatorname{Hom}(G,\bigoplus_{p\in P}\Z_p)$ and
+        $\bigoplus_{p\in P}\operatorname{Hom}(G,\Z_p)$ are not isomorphic.
+  \item $\operatorname{Hom}(\Z,\bigoplus_{p\in P}\Z_p)$ and
+        $\prod_{p\in P}\operatorname{Hom}(\Z,\Z_p)$ are not isomorphic.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.56}
+Let $f\colon A\to B$ be a homomorphism. Show that $f^*\colon B^*\to A^*$
+is a surjection (where $A^*=\operatorname{Hom}(A,\Q/\Z)$ and $f^*(\varphi)=\varphi f$
+for every $\varphi\in B^*$) if and only if $f$ is an injection. Show that
+$f^*\colon B^*\to A^*$ is an injection if and only if $f$ is a
+surjection. Conclude that $f^*$ is an isomorphism if and only if $f$ is
+an isomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:10.57}
+Consider the commutative diagram of not necessarily abelian groups in
+which the rows are exact sequences; thus the kernels are assumed to be
+normal subgroups:
+\[
+  \begin{tikzcd}
+    1 \arrow[r] & K \arrow[r, hook] \arrow[d, "\beta"'] & U
+      \arrow[r, "\nu"] \arrow[d, "\alpha"'] & Q \arrow[r] \arrow[d, "1_Q"']
+      & 1 \\
+    1 \arrow[r] & L \arrow[r, hook] & V \arrow[r, "\mu"'] & Q \arrow[r] & 1
+  \end{tikzcd}
+\]
+Show that if $\beta$ is an isomorphism, then $\alpha$ is an isomorphism.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise~\ref{exr:10.1}.} (i) Each element of the direct
+sum has only finitely many nonzero entries. Take the product of their
+orders. This integer kills the element. (ii) If $nA_k=0$ for all $k$, then
+$n(a_k)=0$ for every $(a_k)\in\prod A_k$. Hence the product is torsion.
+
+\noindent\textbf{Exercise~\ref{exr:10.2}.} If $ny=x=nz$, then
+$n(y-z)=0$. If $G$ is torsion-free and $n\ne0$, then $y=z$.
+
+\noindent\textbf{Exercise~\ref{exr:10.3}.} Let $g\in G$. Since $X$ is
+maximal independent, $X\cup\{g\}$ is dependent if $g\notin\langle X\rangle$.
+So there is a relation $mg+\sum m_ix_i=0$ with $m\ne0$. Hence
+$m(g+\langle X\rangle)=0$, and $G/\langle X\rangle$ is torsion.
+
+\noindent\textbf{Exercise~\ref{exr:10.5}.} Write
+$\Z(p^\infty)=\langle a_0,a_1,\dots\rangle$ with $pa_0=0$ and
+$a_{n-1}=pa_n$. The subgroup $\langle a_{n-1}\rangle$ has order $p^n$.
+Every element of order at most $p^n$ lies in this subgroup. So the
+subgroups are $0$ and the chain
+$\langle a_0\rangle\subset\langle a_1\rangle\subset\cdots\subset
+\Z(p^\infty)$. Thus the subgroups are well ordered by inclusion, and the
+DCC holds. The ACC fails because the displayed chain is infinite. The map
+$a_n\mapsto e^{2\pi i/p^{n+1}}$ is an isomorphism onto $R_p$.
+
+\noindent\textbf{Exercise~\ref{exr:10.7}.} (i) If $G$ is generated by
+$g_1,\dots,g_r$, the map $\Z^r\to G$ sending the standard basis to the
+$g_i$ is onto. Conversely, a quotient of a free abelian group of finite
+rank is generated by the images of a basis. (ii) Let $F=\Z^r\to G$ be
+onto and let $H'$ be the preimage of $H$. By Theorem~\ref{thm:10.17},
+$H'$ is free abelian of rank at most $r$. The images of a basis of $H'$
+generate $H$.
+
+\noindent\textbf{Exercise~\ref{exr:10.8}.} Every positive rational has a
+unique prime factorization $\prod p^{e_p}$ with integers $e_p$. Thus the
+group of positive rational numbers is isomorphic to $\bigoplus_p\Z$, with one
+summand for each prime $p$. There are countably many primes, so the rank is
+countably infinite.
+
+\noindent\textbf{Exercise~\ref{exr:10.9}.} Fix a basis
+$x_1,\dots,x_n$ of $F$. An endomorphism $\varphi$ is determined by the
+images $\varphi(x_i)=\sum_jm_{ji}x_j$. This gives a bijection between
+$\operatorname{End}(F)$ and the ring $M_n(\Z)$. The map $\varphi$ is invertible exactly
+when the matrix $(m_{ij})$ has determinant $\pm1$.
+
+\noindent\textbf{Exercise~\ref{exr:10.10}.} If $G$ is free abelian, it has
+the projective property by Theorem~\ref{thm:10.15}. Conversely, assume
+that $G$ has the projective property. By Corollary~\ref{cor:10.12}, there
+is a surjection $\varphi\colon F\to G$ from a free abelian group $F$. Lift
+$1_G$ along $\varphi$ to get $\sigma\colon G\to F$ with $\varphi\sigma=1_G$.
+Then $G$ is a direct summand of $F$. By Theorem~\ref{thm:10.18}, $G$ is
+free abelian.
+
+\noindent\textbf{Exercise~\ref{exr:10.11}.} Since $\operatorname{rank}(H)=k<n$,
+$H$ has rank smaller than $n$. If $F/H$ were finite, then $H$ would have
+finite index in $F$, hence rank $n$. This is impossible. Thus $F/H$ is
+infinite. A finitely generated torsion group is finite, so $F/H$ has an
+element of infinite order.
+
+\noindent\textbf{Exercise~\ref{exr:10.12}.} (i) The map $B\to
+\operatorname{im}g=\ker h$ is onto with kernel $\operatorname{im}f$. Since
+$\ker h\le C$ is a subgroup of a free abelian group, it is free abelian by
+Theorem~\ref{thm:10.18}. Hence the surjection $B\to\ker h$ splits by
+Theorem~\ref{thm:10.15}, and $B\cong\operatorname{im}f\oplus\ker h$.
+(ii) Apply (i) to each piece and use the sum rule for rank. The ranks of
+the middle terms telescope, so the alternating sum is zero.
+
+\noindent\textbf{Exercise~\ref{exr:10.13}.} By Corollary~\ref{cor:10.12},
+there is a surjection $F\to G$ from a free abelian group $F$. By
+hypothesis, $G$ is isomorphic to a direct summand of $F$. A direct summand
+of $F$ is a subgroup of $F$, so $G$ is free abelian by
+Theorem~\ref{thm:10.18}.
+
+\noindent\textbf{Exercise~\ref{exr:10.15}.} By Theorem~\ref{thm:10.17}, $H$
+is free abelian of rank $k\le n$. Tensoring the inclusion $H\to F$ with
+$\Q$ gives an injection of vector spaces of dimensions $k$ and $n$. If
+$H$ has finite index, then for each $x\in F$ there is $m\ne0$ with
+$mx\in H$. Thus the map on $\Q$-tensors is onto. Hence $k=n$. Conversely,
+if $H$ has rank $n$, the same map is an isomorphism. So $F/H$ is a
+finitely generated torsion group, hence finite.
+
+\noindent\textbf{Exercise~\ref{exr:10.16}.} Since $\gcd(k_1,\dots,k_n)=1$,
+there is a matrix $A\in\GL_n(\Z)$ whose first row is $(k_1,\dots,k_n)$.
+Let $y_i=\sum_j a_{ij}x_j$ for $i\ge2$. Then $\{k_1x_1+\cdots+k_nx_n,
+y_2,\dots,y_n\}$ is the image of the basis by $A$, so it is a basis.
+
+\noindent\textbf{Exercise~\ref{exr:10.19}.} Suppose that $A$ and $C$ are
+reduced. By Exercise 10.53(i), $\operatorname{Hom}(\Q,A)=0$ and $\operatorname{Hom}(\Q,C)=0$. Apply
+the left exact functor $\operatorname{Hom}(\Q,\ )$ (Theorem~\ref{thm:10.49}) to
+$0\to A\to B\to C\to0$. This gives
+$0\to0\to\operatorname{Hom}(\Q,B)\to0$, so $\operatorname{Hom}(\Q,B)=0$. Hence $B$ is reduced.
+
+\noindent\textbf{Exercise~\ref{exr:10.22}.} If $D$ is divisible, it has
+the injective property by Theorem~\ref{thm:10.23}. Conversely, assume that
+$D$ has the injective property. Let $x\in D$ and $n\ge2$. Define
+$f\colon n\Z\to D$ by $f(nk)=kx$. By the injective property, $f$ extends
+to $\varphi\colon\Z\to D$. Let $y=\varphi(1)$. Then
+$ny=\varphi(n)=f(n)=x$. So $D$ is divisible.
+
+\noindent\textbf{Exercise~\ref{exr:10.24}.} If $G\cong H$, then the
+decomposition $G=dG\oplus R$ with $R$ reduced gives $dG\cong dH$ and
+$G/dG\cong H/dH$. Conversely, assume that $dG\cong dH$ and
+$G/dG\cong H/dH$. By Theorem~\ref{thm:10.26}, $G=dG\oplus R$ and
+$H=dH\oplus R'$ with $R,R'$ reduced. Also $R\cong G/dG\cong H/dH\cong R'$.
+Hence $G\cong H$.
+
+\noindent\textbf{Exercise~\ref{exr:10.25}.} (i) implies (ii): a nonzero
+quotient of a divisible group is divisible. It cannot be finite and
+nonzero by Theorem~\ref{thm:10.28}. (ii) implies (iii): if $M$ is maximal,
+then $G/M$ is simple, hence cyclic of prime order, which is finite. (iii)
+implies (i): if $G$ is not divisible, then $G/pG\ne0$ for some prime $p$
+by Exercise 10.23(i). A nonzero vector space over $\Z_p$ has a
+subspace of dimension one less than its own. Its preimage is a maximal
+subgroup of $G$.
+
+\noindent\textbf{Exercise~\ref{exr:10.31}.} (i) $mA$ is injective for all
+$m\ne0$ exactly when $ma=0$ implies $a=0$. This is the definition of
+torsion-free. (ii) $D$ is divisible exactly when each $mA$ is onto.
+(iii) If $A$ is a $\Q$-vector space, each $mA$ is an automorphism. If
+every $mA$ is an automorphism, then $A$ is torsion-free and divisible. By
+Example~\ref{ex:10.8}, $A$ is a vector space over $\Q$.
+
+\noindent\textbf{Exercise~\ref{exr:10.32}.} Suppose that $S$ is pure and
+$G$ is torsion-free. If $x+S$ has finite order, then $kx\in S$ for some
+$k\ne0$. Purity gives $s\in S$ with $kx=ks$. Torsion-freeness gives
+$x=s\in S$. So $G/S$ is torsion-free. Conversely, if $G/S$ is
+torsion-free and $s\in S\cap nG$, write $s=ng$. Then $n(g+S)=0$, so
+$g+S=0$ and $g\in S$. Hence $s=ng\in nS$.
+
+\noindent\textbf{Exercise~\ref{exr:10.34}.} (i) Let $S=\bigcap S_i$ be an
+intersection of pure subgroups of the torsion-free group $G$. If
+$s=ng\in S$, then for each $i$ there is $s_i\in S_i$ with $s=ns_i$.
+Thus $n(s_i-g)=0$, so $s_i=g$ because $G$ is torsion-free. Hence $g\in S$
+and $S$ is pure. (ii) Let $P=\{g\in G:mg\in\langle x\rangle$ for some
+$m\ne0\}$. If $mg=kx$, then $P$ is pure, because $mg\in\langle x\rangle$
+implies $g\in P$. Every pure subgroup containing $x$ contains $P$ by the
+same calculation with $kx\in\langle x\rangle\subseteq S$.
+
+\noindent\textbf{Exercise~\ref{exr:10.35}.} Let $D$ be divisible and let
+$S\le D$ be pure. If $s\in S$ and $n\ge2$, choose $d\in D$ with $nd=s$.
+Then $s\in S\cap nD=nS$, so there is $s'\in S$ with $ns'=s$. Thus $S$ is
+divisible. By Corollary~\ref{cor:10.24}, $S$ is a direct summand of $D$.
+
+\noindent\textbf{Exercise~\ref{exr:10.36}.} (i) Let $S=\bigcup S_i$ be an
+ascending union of pure subgroups. If $s\in S\cap nG$, then $s\in S_i$
+for some $i$. Purity gives $s=ns'$ with $s'\in S_i\subseteq S$. (ii) In
+$G=\prod_p\Z_p$, let $S_n$ be the subgroup of vectors supported on the
+first $n$ primes. Each $S_n$ is a direct summand of $G$. Their union is
+the torsion subgroup $\bigoplus_p\Z_p$. By Theorem~\ref{thm:10.2}, this
+torsion subgroup is not a direct summand of $G$.
+
+\noindent\textbf{Exercise~\ref{exr:10.40}.} (i) Every finitely generated
+subgroup of $G$ is proper, hence finite. One shows that $G$ is a
+$p$-primary torsion group. If its exponent were bounded, then $G$ would
+contain a proper infinite subspace, so its exponent is unbounded. Then $G$
+is the union of cyclic groups of orders $p^n$, and $G\cong\Z(p^\infty)$.
+(ii) Let $0\ne x\in G$. Then $\langle x\rangle$ is proper, so
+$G\cong\langle x\rangle\cong\Z$. (iii) Every nonzero quotient of
+$\Z(p^\infty)$ is isomorphic to $\Z(p^\infty)$. Conversely, these
+conditions force $G$ to be a divisible $p$-group, so $G\cong
+\Z(p^\infty)$. (iv) First $G$ is torsion-free, because a nonzero torsion
+element would give a finite subgroup with finite quotient, making $G$
+finite. If $\operatorname{rank}(G)>1$, then some proper quotient is
+infinite. If $\operatorname{rank}(G)=1$ and $G\ne\Z$, then $G/\Z$ is
+infinite. Hence $G\cong\Z$.
+
+\noindent\textbf{Exercise~\ref{exr:10.43}.} Define
+$\psi\colon A\oplus B\to A+B$ by $(a,b)\mapsto a+b$. This map is onto. Its
+kernel is $\{(a,-a):a\in A\cap B\}$, which is isomorphic to $A\cap B$.
+Thus the sequence is exact.
+
+\noindent\textbf{Exercise~\ref{exr:10.45}.} (i) Let $q=\varphi(1)$. If
+$x=m/n\in\Q$, then $n\varphi(x)=\varphi(m)=mq$, so $\varphi(x)=qx$.
+(ii) Since $\Q$ is divisible, it has the injective property. Extend
+$\varphi\colon G\to G'\le\Q$ to $\psi\colon\Q\to\Q$. By (i),
+$\psi(x)=qx$ for some $q\in\Q$. Hence $\varphi(x)=qx$ for all $x\in G$.
+
+\noindent\textbf{Exercise~\ref{exr:10.51}.} For an additive functor $T$,
+\[
+  T(0)=T(0+0)=T(0)+T(0),
+\]
+so $T(0)=0$ as a homomorphism. Taking $0$ to be the trivial group, its
+identity is also the zero map. Hence $1_{T(0)}=T(1_0)=T(0)=0$, so $T(0)$
+is the trivial group.
+
+\noindent\textbf{Exercise~\ref{exr:10.52}.} (i) If $a\in A$ has order
+$n\ne0$ and $\varphi\colon A\to B$, then $n\varphi(a)=\varphi(na)=0$,
+so $\varphi(a)=0$ because $B$ is torsion-free. (ii) If $A$ is divisible,
+then $\varphi(A)$ is a quotient of $A$, hence divisible. Since $B$ is
+reduced, it has no nonzero divisible subgroup. So $\varphi=0$. (iii) For
+$a\in A$, we have $p^na=0$ and $q^m\varphi(a)=0$ for some $n,m$. Since
+$\gcd(p^n,q^m)=1$, this gives $\varphi(a)=0$.
+
+\noindent\textbf{Exercise~\ref{exr:10.53}.} (i) If $f\colon\Q\to A$ is
+nonzero, then $\operatorname{im}f$ is a nonzero quotient of the divisible
+group $\Q$, so it is divisible. Thus $A$ is not reduced. Conversely, if
+$D\le A$ is nonzero divisible, then $D$ is a $\Q$-vector space by
+Example~\ref{ex:10.8}, so it contains a copy of $\Q$. (ii) Apply the left
+exact functor $\operatorname{Hom}(\Q,\ )$ (Theorem~\ref{thm:10.49}) to
+$0\to A\to B\to C\to0$. If $A$ and $C$ are reduced, then (i) gives
+$\operatorname{Hom}(\Q,A)=\operatorname{Hom}(\Q,C)=0$, and so $\operatorname{Hom}(\Q,B)=0$. Thus $B$ is reduced.
+
+\noindent\textbf{Exercise~\ref{exr:10.56}.} Suppose $f$ is injective and
+$\psi\colon A\to\Q/\Z$. By injectivity of $\Q/\Z$ (Theorem~\ref{thm:10.23}),
+$\psi$ extends to $\varphi\colon B\to\Q/\Z$. Then $f^*\varphi=\psi$, so
+$f^*$ is onto. If $f$ is not injective, choose $0\ne a\in\ker f$ and
+$\psi$ with $\psi(a)\ne0$ (Theorem~\ref{thm:10.58}). No $\varphi$ has
+$f^*\varphi=\psi$. If $f$ is onto and $\varphi f=0$, then $\varphi=0$.
+Conversely, if $f$ is not onto, apply Theorem~\ref{thm:10.58} to
+$B/\operatorname{im}f$ to get $\varphi\ne0$ with $\varphi f=0$. Thus
+$f^*$ is injective exactly when $f$ is onto. Hence $f^*$ is an
+isomorphism exactly when $f$ is an isomorphism.

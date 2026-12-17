@@ -1,0 +1,4432 @@
+\chapter{Extensions and Cohomology}
+\label{chap:7}
+
+The Jordan--H\"older theorem from Chapter~5 says that every finite group has a
+composition series. The simple factor groups of a composition series are
+unique up to order. To recover a group from its simple factor groups, we must
+solve the extension problem. This chapter studies that problem, following
+\cite[Chapter 7]{group-theory}. We describe automorphism groups, semidirect
+products, and wreath products. We then introduce factor sets and the second
+cohomology group. These tools prove the Schur--Zassenhaus lemma and
+Gasch\"utz's theorem. Later we study the transfer and Burnside's normal
+$p$-complement theorem. The chapter ends with projective representations,
+the Schur multiplier, and derivations.
+
+\section{The Extension Problem}
+\label{sec:7.1}
+
+Suppose that a group $G$ has a normal series
+\[
+  G = K_0 \ge K_1 \ge \cdots \ge K_n = 1
+\]
+with factor groups $Q_i = K_{i-1}/K_i$. The last non-trivial factor is
+$K_{n-1} = Q_n$. The group $K_{n-2}$ is an extension of $K_{n-1}$ by
+$Q_{n-1}$. If we can solve the extension problem, then we can reconstruct
+$K_{n-2}$ from $Q_n$ and $Q_{n-1}$. Repeating this process would reconstruct
+$G$ from the simple groups $Q_1,\dots,Q_n$. Thus, a complete knowledge of
+finite groups needs two things: all finite simple groups and a solution of
+the extension problem.
+
+\begin{definition}[Extension]
+\label{def:7.extension}
+Let $K$ and $Q$ be groups. An \emph{extension of $K$ by $Q$} is a group $G$
+with a normal subgroup $K_1 \cong K$ such that $G/K_1 \cong Q$. One also
+says that $G$ is an extension $1 \to K \to G \to Q \to 1$.
+\end{definition}
+
+A solution of the extension problem should describe all groups $G$ that
+contain a normal subgroup $K$ with quotient $Q$. There are two ways to
+describe a group. We can give its multiplication table, or we can describe
+its isomorphism class. In 1926, O. Schreier solved the problem in the first
+sense. Theorem~\ref{thm:7.34} below gives his classification. The second
+sense remains open in general. For example, Schreier's theorem does not
+count the isomorphism classes of extensions of $K$ by $Q$. It only gives an
+upper bound.
+
+\begin{example}
+\label{ex:7.1}
+Both $\Z_6$ and $S_3$ are extensions of $\Z_3$ by $\Z_2$. Also, $\Z_6$ is
+an extension of $\Z_2$ by $\Z_3$. However, $S_3$ is not an extension of
+$\Z_2$ by $\Z_3$, because $S_3$ has no normal subgroup of order $2$.
+\end{example}
+
+\begin{example}
+\label{ex:7.2}
+For any groups $K$ and $Q$, the direct product $K \times Q$ is an extension
+of $K$ by $Q$. Indeed, $K \times 1$ is normal in $K \times Q$, and the
+quotient $(K \times Q)/(K \times 1)$ is isomorphic to $Q$. In the same way,
+$K \times Q$ is an extension of $Q$ by $K$.
+\end{example}
+
+\begin{exercise}
+\label{exr:7.1}
+If $K$ and $Q$ are finite, then every extension $G$ of $K$ by $Q$ has order
+$|K||Q|$. More generally, if $G$ has a normal series with factor groups
+$Q_1,\dots,Q_n$, then $|G| = |Q_1|\cdots|Q_n|$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.2}
+(i) Show that $A_4$ is an extension of $V$ by $\Z_3$. (ii) Find all the
+extensions of $\Z_3$ by $V$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.3}
+If $p$ is a prime, every nonabelian group of order $p^3$ is an extension of
+$\Z_p$ by $\Z_p \times \Z_p$. (Hint: use Exercise~4.7.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.4}
+Give an example of an extension of $K$ by $Q$ that contains no complement
+isomorphic to $Q$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.5}
+If $(a,b)=1$ and $K$ and $Q$ are abelian groups of orders $a$ and $b$, then
+there is only one abelian extension of $K$ by $Q$ up to isomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.6}
+Which of the following properties, when enjoyed by both $K$ and $Q$, are also
+enjoyed by every extension of $K$ by $Q$? (i) finite; (ii) $p$-group;
+(iii) abelian; (iv) cyclic; (v) solvable; (vi) nilpotent; (vii) ACC;
+(viii) DCC; (ix) periodic; (x) torsion-free.
+\end{exercise}
+
+\section{Automorphism Groups}
+\label{sec:7.2}
+
+The automorphism group of a group is important for the extension problem. It
+is also interesting by itself.
+
+\begin{definition}[Automorphism group]
+\label{def:7.aut}
+The \emph{automorphism group} of a group $G$, denoted by $\Aut(G)$, is the
+set of all automorphisms of $G$ under composition.
+\end{definition}
+
+It is easy to check that $\Aut(G)$ is a group. In fact, it is a subgroup of
+the symmetric group $S_G$ of all permutations of $G$.
+
+\begin{definition}[Inner and outer automorphisms]
+\label{def:7.inn}
+An automorphism $\varphi$ of a group $G$ is \emph{inner} if it is
+conjugation by some element of $G$. Otherwise, $\varphi$ is \emph{outer}.
+Denote the set of all inner automorphisms of $G$ by $\Inn(G)$.
+\end{definition}
+
+\begin{theorem}[NIC lemma]
+\label{thm:7.1}
+\begin{enumerate}[label=(\roman*)]
+  \item If $H \le G$, then $C_G(H) \triangleleft N_G(H)$ and $N_G(H)/C_G(H)$
+        can be embedded in $\Aut(H)$.
+  \item $\Inn(G) \triangleleft \Aut(G)$ and $G/Z(G) \cong \Inn(G)$.
+\end{enumerate}
+\end{theorem}
+\lean{GroupTheoryBook.Chapter7.nic_lemma}
+\leancaption{Lean proof of Theorem~\ref{thm:7.1}(i): $N_G(H)/C_G(H)$ embeds into $\Aut(H)$}
+\begin{leancode}
+-- Lean proof of Theorem 7.1(i): N_G(H)/C_G(H) embeds into Aut(H).
+import Mathlib.GroupTheory.Subgroup.Centralizer
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter7
+
+open Subgroup
+
+section NIC
+
+variable {G : Type*} [Group G]
+
+/-- The conjugation map `N_G(H) → Aut(H)` factors through `C_G(H)`. -/
+noncomputable def nicHom (H : Subgroup G) :
+    (normalizer (H : Set G) : Type _) ⧸
+      (centralizer (H : Set G)).subgroupOf (normalizer (H : Set G)) →* MulAut H :=
+  QuotientGroup.lift ((centralizer (H : Set G)).subgroupOf (normalizer (H : Set G)))
+    H.normalizerMonoidHom (by
+      intro x hx
+      rw [Subgroup.normalizerMonoidHom_ker]
+      exact hx)
+
+/-- Theorem 7.1(i): `N_G(H)/C_G(H)` embeds into `Aut(H)`. -/
+theorem nic_lemma (H : Subgroup G) : Function.Injective (nicHom H) := by
+  rw [injective_iff_map_eq_one]
+  intro q hq
+  induction q using QuotientGroup.induction_on with
+  | _ x =>
+    have hx : x ∈ H.normalizerMonoidHom.ker := by
+      rw [MonoidHom.mem_ker]
+      simpa [nicHom] using hq
+    rw [Subgroup.normalizerMonoidHom_ker] at hx
+    exact (QuotientGroup.eq_one_iff x).mpr hx
+
+end NIC
+
+end GroupTheoryBook.Chapter7
+\end{leancode}
+
+\begin{proof}
+(i) For $a \in G$, let $\gamma_a$ be conjugation by $a$. Define
+$\varphi \colon N_G(H) \to \Aut(H)$ by $a \mapsto \gamma_a|_H$. This is well
+defined because $a \in N_G(H)$ gives $\gamma_a(H)=H$. It is a homomorphism.
+The following statements are equivalent:
+\[
+  a \in \ker\varphi,\quad
+  \gamma_a|_H = 1_H,\quad
+  aha^{-1}=h \text{ for all } h\in H,\quad
+  a \in C_G(H).
+\]
+The first isomorphism theorem gives $C_G(H) \triangleleft N_G(H)$ and
+$N_G(H)/C_G(H) \cong \operatorname{im}\varphi \le \Aut(H)$.
+
+(ii) Take $H=G$. Then $N_G(G)=G$, $C_G(G)=Z(G)$, and
+$\operatorname{im}\varphi=\Inn(G)$. Thus $G/Z(G)\cong \Inn(G)$. To see that
+$\Inn(G)$ is normal in $\Aut(G)$, take $\gamma_a\in\Inn(G)$ and
+$\psi\in\Aut(G)$. Then $\psi\gamma_a\psi^{-1}=\gamma_{\psi(a)}\in\Inn(G)$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter7.innEquiv}
+\leancaption{Lean proof of Theorem~\ref{thm:7.1}(ii): $G/Z(G)\cong\Inn(G)$}
+\begin{leancode}
+-- Lean proof of Theorem 7.1(ii): G/Z(G) is isomorphic to Inn(G).
+import Mathlib.Algebra.Group.End
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter7
+
+section Inn
+
+variable {G : Type*} [Group G]
+
+/-- The kernel of conjugation `G → Aut(G)` is the center of `G`. -/
+theorem conj_ker_eq_center :
+    (MulAut.conj : G →* MulAut G).ker = Subgroup.center G := by
+  ext g
+  rw [MonoidHom.mem_ker, Subgroup.mem_center_iff]
+  constructor
+  · intro hg h
+    have h1 : g * h * g⁻¹ = h := by
+      have := congrArg (fun f : MulAut G => f h) hg
+      simpa [MulAut.conj_apply] using this
+    calc h * g = (g * h * g⁻¹) * g := by rw [h1]
+      _ = g * h := by simp [mul_assoc]
+  · intro hg
+    ext h
+    rw [MulAut.conj_apply]
+    calc g * h * g⁻¹ = h * g * g⁻¹ := by rw [← hg h]
+      _ = h := by simp
+
+noncomputable section
+
+/-- Theorem 7.1(ii): `G/Z(G)` is isomorphic to the group of inner
+automorphisms of `G`. -/
+def innEquiv :
+    (G ⧸ Subgroup.center G) ≃* (MulAut.conj : G →* MulAut G).range :=
+  (QuotientGroup.quotientMulEquivOfEq conj_ker_eq_center.symm).trans
+    (QuotientGroup.quotientKerEquivRange (MulAut.conj : G →* MulAut G))
+
+end
+
+end Inn
+
+end GroupTheoryBook.Chapter7
+\end{leancode}
+
+\begin{definition}[Outer automorphism group]
+\label{def:7.out}
+The group $\Aut(G)/\Inn(G)$ is called the \emph{outer automorphism group}
+of $G$.
+\end{definition}
+
+\begin{example}
+\label{ex:7.3}
+$\Aut(V)\cong S_3\cong \Aut(S_3)$, where $V$ is the four-group.
+\end{example}
+
+\begin{proof}[Solution]
+The four-group $V$ has three involutions and $1$. Every $\varphi\in\Aut(V)$
+permutes the three involutions. Let $X=V-\{1\}$. The map
+$\varphi\mapsto \varphi|_X$ is a homomorphism $\Aut(V)\to S_X\cong S_3$. It
+is an isomorphism.
+
+The group $S_3$ has three involutions, two elements of order $3$, and the
+identity. Every $\varphi\in\Aut(S_3)$ permutes the three involutions. Let
+$Y=\{(1\,2),(1\,3),(2\,3)\}$. The map
+$\varphi\mapsto \varphi|_Y$ is a homomorphism $\Aut(S_3)\to S_Y\cong S_3$.
+It is an isomorphism.
+\end{proof}
+
+Thus, nonisomorphic groups can have isomorphic automorphism groups.
+
+\begin{example}
+\label{ex:7.4}
+If $G$ is an elementary abelian group of order $p^n$, then
+$\Aut(G)\cong \GL(n,p)$.
+\end{example}
+
+By Exercise~2.78, $G$ is a vector space over $\Z_p$. Every automorphism is a
+nonsingular linear transformation.
+
+\begin{example}
+\label{ex:7.5}
+$\Aut(\Z)\cong \Z_2$.
+\end{example}
+
+Let $G=\langle x\rangle$ be infinite cyclic. If $\varphi\in\Aut(G)$, then
+$\varphi(x)$ must generate $G$. The only generators are $x$ and $x^{-1}$.
+Hence there are only two automorphisms. Thus an infinite group can have a
+finite automorphism group.
+
+\begin{example}
+\label{ex:7.6}
+$\Aut(G)=1$ if and only if $|G|\le 2$.
+\end{example}
+
+If $|G|\le 2$, then $\Aut(G)=1$. Conversely, assume that $\Aut(G)=1$. If
+$a\in G$, then $\gamma_a=1$ if and only if $a\in Z(G)$. It follows that
+$G$ is abelian. The function $a\mapsto a^{-1}$ is now an automorphism of
+$G$. Thus $G$ has exponent $2$. That is, $G$ is a vector space over $\Z_2$.
+If $|G|>2$, then $\dim G\ge 2$. There is then a nonsingular linear
+transformation $\varphi\colon G\to G$ other than $1$.
+
+Recall that if $R$ is a ring, then $U(R)$ denotes its group of units:
+\[
+  U(R)=\{r\in R:\text{ there is } s\in R \text{ with } sr=1=rs\}.
+\]
+
+\begin{lemma}
+\label{lem:7.2}
+If $G$ is a cyclic group of order $n$, then $\Aut(G)\cong U(\Z_n)$.
+\end{lemma}
+
+\begin{proof}
+Let $G=\langle a\rangle$. If $\varphi\in\Aut(G)$, then $\varphi(a)=a^k$
+for some $k$. Moreover, $a^k$ must generate $G$. By Exercise~2.20, this
+holds exactly when $(k,n)=1$. Thus $[k]\in U(\Z_n)$. It is routine to show
+that $\theta\colon\Aut(G)\to U(\Z_n)$, defined by $\theta(\varphi)=[k]$,
+is an isomorphism.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.3}
+\begin{enumerate}[label=(\roman*)]
+  \item $\Aut(\Z_2)=1$, $\Aut(\Z_4)\cong \Z_2$, and if $m\ge 3$, then
+        $\Aut(\Z_{2^m})\cong \Z_2\times \Z_{2^{m-2}}$.
+  \item If $p$ is an odd prime, then
+        $\Aut(\Z_{p^m})\cong \Z_\ell$, where $\ell=(p-1)p^{m-1}$.
+  \item If $n=p_1^{e_1}\cdots p_t^{e_t}$, where the $p_i$ are distinct
+        primes and $e_i>0$, then
+        $\Aut(\Z_n)\cong \prod_i \Aut(\Z_{q_i})$, where $q_i=p_i^{e_i}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) We have $U(\Z_2)=1$ and $U(\Z_4)=\{[1],[-1]\}\cong\Z_2$. If $m\ge 3$,
+then the result is Theorem~5.44.
+
+(ii) This is Theorem~6.7.
+
+(iii) If a ring $R=R_1\times\cdots\times R_t$ is a direct product of rings,
+with coordinatewise addition and multiplication, then $U(R)$ is the direct
+product $U(R_1)\times\cdots\times U(R_t)$. The primary decomposition
+$\Z_n=\Z_{q_1}\times\cdots\times\Z_{q_t}$ is also a decomposition of
+$\Z_n$ as a direct product of rings.
+\end{proof}
+
+Theorem~\ref{thm:7.1} suggests the following class of groups.
+
+\begin{definition}[Complete group]
+\label{def:7.complete}
+A group $G$ is \emph{complete} if it is centerless and every automorphism of
+$G$ is inner.
+\end{definition}
+
+It follows from Theorem~\ref{thm:7.1}(ii) that $\Aut(G)\cong G$ for every
+complete group. We now show that almost every symmetric group is complete.
+
+\begin{lemma}
+\label{lem:7.4}
+An automorphism $\varphi$ of $S_n$ preserves transpositions if and only if
+$\varphi$ is inner.
+\end{lemma}
+
+\begin{proof}
+If $\varphi$ is inner, then it preserves the cycle structure of every
+permutation, by Theorem~3.5.
+
+We prove by induction on $t\ge 2$ that there exist conjugations
+$\gamma_2,\dots,\gamma_t$ such that $\gamma_t^{-1}\cdots\gamma_2^{-1}\varphi$
+fixes $(1\,2),\dots,(1\,t)$. If $\pi\in S_n$, we write $\pi^\varphi$ for
+$\varphi(\pi)$ in this proof. By hypothesis, $(1\,2)^\varphi=(i\,j)$ for some
+$i,j$. Define $\gamma_2$ to be conjugation by $(1\,i)(2\,j)$. If $i=1$ or
+$j=2$, interpret $(1\,i)$ or $(2\,j)$ as the identity. By Lemma~3.4,
+$(1\,2)^\varphi=(1\,2)^{\gamma_2}$. Hence $\gamma_2^{-1}\varphi$ fixes
+$(1\,2)$.
+
+Let $\gamma_2,\dots,\gamma_t$ be given by the induction hypothesis, so that
+$\psi=\gamma_t^{-1}\cdots\gamma_2^{-1}\varphi$ fixes $(1\,2),\dots,(1\,t)$.
+Since $\psi$ preserves transpositions, $(1\,t+1)^\psi=(1\,k)$. The
+transpositions $(1\,2)$ and $(1\,k)$ cannot be disjoint. Otherwise
+$[(1\,2)(1\,t+1)]^\psi=(1\,2)(1\,k)$ would have order $2$, while
+$(1\,2)(1\,t+1)$ has order $3$. Thus $(1\,t+1)^\psi=(1\,k)$ or
+$(1\,t+1)^\psi=(2\,k)$. If $k\le t$, then $(1\,t+1)^\psi$ lies in
+$\langle(1\,2),\dots,(1\,t)\rangle$ and is fixed by $\psi$. This contradicts
+the injectivity of $\psi$. Hence $k\ge t+1$. Define $\gamma_{t+1}$ to be
+conjugation by $(k\,t+1)$. Then $\gamma_{t+1}$ fixes $(1\,2),\dots,(1\,t)$,
+and $(1\,t+1)^{\gamma_{t+1}}=(1\,t+1)^\psi$. Thus
+$\gamma_{t+1}^{-1}\cdots\gamma_2^{-1}\varphi$ fixes
+$(1\,2),\dots,(1\,t+1)$, and the induction is complete.
+
+It follows that $\gamma_n^{-1}\cdots\gamma_2^{-1}\varphi$ fixes
+$(1\,2),\dots,(1\,n)$. These transpositions generate $S_n$, by
+Exercise~2.9(i). Hence $\gamma_n^{-1}\cdots\gamma_2^{-1}\varphi$ is the
+identity. Therefore $\varphi=\gamma_2\cdots\gamma_n\in\Inn(S_n)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.5}
+If $n\ne 2$ and $n\ne 6$, then $S_n$ is complete.
+\end{theorem}
+
+\begin{remark}
+$S_2\cong\Z_2$ is not complete because it has a center. Theorem~7.9 below
+shows that $S_6$ is not complete.
+\end{remark}
+
+\begin{proof}
+Let $T_k$ denote the conjugacy class in $S_n$ consisting of all products of
+$k$ disjoint transpositions. By Exercise~1.16, a permutation in $S_n$ is an
+involution if and only if it lies in some $T_k$. Thus, if
+$\theta\in\Aut(S_n)$, then $\theta(T_1)=T_k$ for some $k$. We will show that
+if $n\ne 6$, then $|T_k|\ne |T_1|$ for $k\ne 1$. Assuming this, then
+$\theta(T_1)=T_1$, and Lemma~\ref{lem:7.4} completes the proof.
+
+Now $|T_1|=n(n-1)/2$. To count $T_k$, observe first that there are
+\[
+  \tfrac12 n(n-1)\times \tfrac12(n-2)(n-3)\times\cdots\times
+  \tfrac12(n-2k+2)(n-2k+1)
+\]
+$k$-tuples of disjoint transpositions. Since disjoint transpositions commute
+and there are $k!$ orderings obtained from any $k$-tuple, we have
+\[
+  |T_k|=n(n-1)(n-2)\cdots(n-2k+1)/k!2^k.
+\]
+The question whether $|T_1|=|T_k|$ leads to the question whether there is
+some $k>1$ such that
+\[
+  (n-2)(n-3)\cdots(n-2k+1)=k!2^{k-1}. \tag{$*$}
+\]
+Since the right side of $(*)$ is positive, we must have $n\ge 2k$.
+Therefore, for fixed $n$,
+\[
+  \text{left side}\ge (2k-2)(2k-3)\cdots(2k-2k+1)=(2k-2)!.
+\]
+An easy induction shows that if $k\ge 4$, then $(2k-2)!>k!2^{k-1}$. Hence
+$(*)$ can hold only if $k=2$ or $k=3$. When $k=2$, the right side is $4$,
+and equality never holds. We may assume that $k=3$. Since $n\ge 2k$, we must
+have $n\ge 6$. If $n>6$, then the left side of $(*)$ is at least
+$5\times4\times3\times2=120$, while the right side is $24$. We have shown
+that if $n\ne 6$, then $|T_1|\ne |T_k|$ for all $k>1$, as desired.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.6}
+If $\theta$ is an outer automorphism of $S_6$, and if $\tau\in S_6$ is a
+transposition, then $\theta(\tau)$ is a product of three disjoint
+transpositions.
+\end{corollary}
+
+\begin{proof}
+If $n=6$, then we saw in the proof of the theorem that $(*)$ fails if
+$k\ne 3$. When $k=3$, both sides of $(*)$ equal $24$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.7}
+If $n\ne 2$ and $n\ne 6$, then $\Aut(S_n)\cong S_n$.
+\end{corollary}
+
+\begin{proof}
+If $G$ is complete, then $\Aut(G)\cong G$.
+\end{proof}
+
+We now show that $S_6$ is a genuine exception. Recall that a subgroup
+$K\le S_X$ is transitive if, for every pair $x,y\in X$, there exists
+$u\in K$ with $u(x)=y$. By Theorem~3.14, if $H\le G$, then the family $X$ of
+all left cosets of $H$ is a $G$-set, where $\rho_a\colon gH\mapsto agH$
+for each $a\in G$. In fact, $X$ is a transitive $G$-set: given $gH$ and
+$g'H$, we have $\rho_a(gH)=g'H$, where $a=g'g^{-1}$.
+
+\begin{lemma}
+\label{lem:7.8}
+There exists a transitive subgroup $K\le S_6$ of order $120$ which contains
+no transpositions.
+\end{lemma}
+
+\begin{proof}
+If $u$ is a $5$-cycle, then $P=\langle u\rangle$ is a Sylow $5$-subgroup of
+$S_5$. Let $r$ be the number of conjugates of $P$. The Sylow theorem says
+that $r\equiv 1\pmod 5$ and that $r$ divides $120$. It follows easily that
+$r=6$. The representation of $S_5$ on $X$, the set of all left cosets of
+$N=N_{S_5}(P)$, is a homomorphism $\rho\colon S_5\to S_X\cong S_6$. Now $X$
+is a transitive $S_5$-set, by Exercise~4.11. Hence
+$|\ker\rho|\le |S_5|/r=|S_5|/6=20$, by Exercise~3.44(iii). The only normal
+subgroups of $S_5$ are $S_5$, $A_5$, and $1$. It follows that $\ker\rho=1$
+and $\rho$ is an injection. Therefore $\operatorname{im}\rho\cong S_5$ is a
+transitive subgroup of $S_X$ of order $120$.
+
+For notational convenience, write $K\le S_6$ instead of
+$\operatorname{im}\rho\le S_X$. Now $K$ contains an element $\alpha$ of
+order $5$, which must be a $5$-cycle; say $\alpha=(1\,2\,3\,4\,5)$. Suppose
+that $K$ contains a transposition $(i\,j)$. Transitivity of $K$ provides
+$\rho\in K$ with $\rho(j)=6$. Then
+$\rho(i\,j)\rho^{-1}=(\rho i\,\rho j)=(l\,6)$ for some $l\ne 6$; of course,
+$l=\rho i$. Conjugating $(l\,6)\in K$ by the powers of $\alpha$ shows that
+$K$ contains $(1\,6),(2\,6),(3\,6),(4\,6),(5\,6)$. These transpositions
+generate $S_6$, by Exercise~2.9(i). This contradicts $K\cong S_5$ being a
+proper subgroup of $S_6$.
+\end{proof}
+
+The obvious copy of $S_5$ in $S_6$ consists of all permutations fixing $6$.
+It is not transitive, and it does contain transpositions.
+
+\begin{theorem}[H\"older, 1895]
+\label{thm:7.9}
+There exists an outer automorphism of $S_6$.
+\end{theorem}
+
+\begin{proof}
+Let $K$ be a transitive subgroup of $S_6$ of order $120$, and let $Y$ be the
+family of its left cosets: $Y=\{\alpha_1K,\dots,\alpha_6K\}$. Let
+$\theta\colon S_6\to S_Y$ be the representation of $S_6$ on the left cosets
+of $K$. Then $\ker\theta\le K$ is a normal subgroup of $S_6$. But $A_6$ is
+the only proper normal subgroup of $S_6$. Thus $\ker\theta=1$, and $\theta$
+is an injection. Since $S_6$ is finite, $\theta$ must be a bijection. Hence
+$\theta\in\Aut(S_6)$, for $S_Y\cong S_6$.
+
+If $\theta$ were inner, then it would preserve the cycle structure of every
+permutation in $S_6$. In particular, $\theta(12)$, defined by
+$\theta(12)\colon \alpha_iK\mapsto (1\,2)\alpha_iK$ for all $i$, is a
+transposition. Hence $\theta$ fixes $\alpha_iK$ for four different $i$. But
+if $\theta(12)$ fixes even one left coset, say
+$\alpha_iK=(1\,2)\alpha_iK$, then $\alpha_i^{-1}(1\,2)\alpha_i$ is a
+transposition in $K$. This contradiction shows that $\theta$ is an outer
+automorphism.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.10}
+$\Aut(S_6)/\Inn(S_6)\cong \Z_2$, and so $|\Aut(S_6)|=1440$.
+\end{theorem}
+
+\begin{proof}
+Let $T_1$ be the class of all transpositions in $S_6$, and let $T_3$ be the
+class of all products of three disjoint transpositions. If $\theta$ and
+$\psi$ are outer automorphisms of $S_6$, then both interchange $T_1$ and
+$T_3$, by Corollary~\ref{cor:7.6}. Hence $\theta^{-1}\psi(T_1)=T_1$.
+Therefore $\theta^{-1}\psi\in\Inn(S_6)$, by Lemma~\ref{lem:7.4}. Thus
+$\Aut(S_6)/\Inn(S_6)$ has order $2$.
+\end{proof}
+
+This theorem shows that there is essentially only one outer automorphism
+$\theta$ of $S_6$. Given an outer automorphism $\theta$, every other such
+has the form $\gamma\theta$ for some inner automorphism $\gamma$. It
+follows that $S_6$ has exactly $720$ outer automorphisms. They form the
+other coset of $\Inn(S_6)$ in $\Aut(S_6)$.
+
+\begin{definition}[Syntheme and pentad]
+\label{def:7.syntheme}
+A \emph{syntheme} is a product of $3$ disjoint transpositions. A
+\emph{pentad} is a family of $5$ synthemes, no two of which have a common
+transposition.
+\end{definition}
+
+If two synthemes have a common transposition, say
+$(a\,b)(c\,d)(e\,f)$ and $(a\,b)(c\,e)(d\,f)$, then they commute. The
+converse also holds: two commuting synthemes share a transposition.
+
+\begin{lemma}
+\label{lem:7.11}
+$S_6$ contains exactly $6$ pentads. They are:
+\begin{align*}
+  &(12)(34)(56), (13)(25)(46), (14)(26)(35), (15)(24)(36), (16)(23)(45);\\
+  &(12)(34)(56), (13)(26)(45), (14)(25)(36), (15)(23)(46), (16)(24)(35);\\
+  &(12)(35)(46), (13)(24)(56), (14)(25)(36), (15)(26)(34), (16)(23)(45);\\
+  &(12)(35)(46), (13)(26)(45), (14)(23)(56), (15)(24)(36), (16)(25)(34);\\
+  &(12)(36)(45), (13)(24)(56), (14)(26)(35), (15)(23)(46), (16)(25)(34);\\
+  &(12)(36)(45), (13)(25)(46), (14)(23)(56), (15)(26)(34), (16)(24)(35).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+There are exactly $15$ synthemes, and each lies in at most two pentads.
+There are thus at most $6$ pentads, for $2\times 15=30=6\times 5$. There
+are exactly $6$ pentads, for they are displayed above.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.12}
+If $\{a_2,\dots,a_6\}$ is a pentad in some ordering, then there is a unique
+outer automorphism $\theta$ of $S_6$ with $\theta\colon(1\,i)\mapsto a_i$
+for $i=2,3,4,5,6$. Moreover, every outer automorphism of $S_6$ has this
+form.
+\end{theorem}
+
+\begin{proof}
+Let $X=\{(1\,2),(1\,3),(1\,4),(1\,5),(1\,6)\}$. If $\theta$ is an outer
+automorphism of $S_6$, then Corollary~\ref{cor:7.6} shows that each
+$\theta((1\,i))$ is a syntheme. Since $(1\,i)$ and $(1\,j)$ do not commute
+for $i\ne j$, it follows that $\theta((1\,i))$ and $\theta((1\,j))$ do not
+commute. Hence $\theta(X)$ is a pentad.
+
+Let us count the number of functions from $X$ to pentads arising from outer
+automorphisms. Given an outer automorphism $\theta$, there are $6$ choices
+of pentad for $\theta(X)$. Given such a pentad $P$, there are $5!=120$
+bijections $X\to P$. Hence there are at most $720$ bijections from $X$ to
+pentads which can arise as restrictions of outer automorphisms. But there
+are exactly $720$ outer automorphisms, by Theorem~\ref{thm:7.10}. No two of
+them can restrict to the same bijection because $X$ generates $S_6$. The
+statements follow.
+\end{proof}
+
+Since every element in $S_6$ is a product of transpositions, the information
+in the theorem allows one to evaluate $\theta(\beta)$ for every
+$\beta\in S_6$.
+
+\begin{corollary}
+\label{cor:7.13}
+There is an outer automorphism of $S_6$ which has order $2$.
+\end{corollary}
+
+\begin{proof}
+Define $\omega\in\Aut(S_6)$ by
+\begin{align*}
+  (1\,2)&\mapsto (1\,5)(2\,3)(4\,6),\\
+  (1\,3)&\mapsto (1\,4)(2\,6)(3\,5),\\
+  (1\,4)&\mapsto (1\,3)(2\,4)(5\,6),\\
+  (1\,5)&\mapsto (1\,2)(3\,6)(4\,5),\\
+  (1\,6)&\mapsto (1\,6)(2\,5)(3\,4).
+\end{align*}
+A routine but long calculation shows that $\omega^2=1$.
+\end{proof}
+
+Here is another source of possibly infinite complete groups.
+
+\begin{theorem}
+\label{thm:7.14}
+If $G$ is a nonabelian simple group, then $\Aut(G)$ is complete.
+\end{theorem}
+
+\begin{proof}
+Let $I=\Inn(G)\triangleleft \Aut(G)=A$. Now $Z(G)=1$, because $G$ is simple
+and nonabelian. Thus Theorem~\ref{thm:7.1} gives $I\cong G$. Now
+$Z(A)\le C_A(I)=\{\varphi\in A:\varphi\gamma_g=\gamma_g\varphi$ for all
+$g\in G\}$. We claim that $C_A(I)=1$. Then $A$ is centerless.
+
+If $\varphi\gamma_g=\gamma_g\varphi$ for all $g\in G$, then
+$\gamma_g=\varphi\gamma_g\varphi^{-1}=\gamma_{\varphi(g)}$. Therefore
+$\varphi(g)g^{-1}\in Z(G)=1$ for all $g\in G$, and so $\varphi=1$.
+
+It remains to show that every $q\in\Aut(A)$ is inner. Now
+$q(I)\triangleleft A$, because $I\triangleleft A$. Hence
+$I\cap q(I)\triangleleft q(I)$. But $q(I)\cong I\cong G$ is simple, so
+either $I\cap q(I)=1$ or $I\cap q(I)=q(I)$. Since both $I$ and $q(I)$ are
+normal, $[I,q(I)]\le I\cap q(I)$. In the first case, we have $[I,q(I)]=1$.
+That is, $q(I)\le C_A(I)=1$, contradicting $q(I)\cong I$. Hence
+$I\cap q(I)=q(I)$, and so $q(I)\le I$. This inclusion holds for every
+$q\in\Aut(A)$; in particular, $q^{-1}(I)\le I$, and so $q(I)=I$ for every
+$q\in\Aut(A)$. If $g\in G$, then $\gamma_g\in I$. There is thus
+$a(g)\in G$ with $q(\gamma_g)=\gamma_{a(g)}$.
+
+The reader may check easily that the function $a\colon G\to G$ is a
+bijection. We now show that $a$ is an automorphism of $G$. If $g,h\in G$,
+then $q(\gamma_g\gamma_h)=q(\gamma_{gh})=\gamma_{a(gh)}$. On the other
+hand, $q(\gamma_g\gamma_h)=q(\gamma_g)q(\gamma_h)=\gamma_{a(g)}\gamma_{a(h)}
+=\gamma_{a(g)a(h)}$. Hence $a(gh)=a(g)a(h)$.
+
+We claim that $q=\gamma_a$, conjugation by $a$. To this end, define
+$\tau=q\circ\gamma_a^{-1}$. Observe, for all $h\in G$, that
+\[
+  \tau(\gamma_h)=q\gamma_a^{-1}(\gamma_h)=q(\gamma_{a^{-1}\gamma_h a})
+  =q(\gamma_{a^{-1}(h)}).
+\]
+Thus $\tau$ fixes everything in $I$. If $\beta\in A$, then for every
+$g\in G$,
+\[
+  \beta\gamma_g\beta^{-1}
+  =\tau(\beta\gamma_g\beta^{-1})
+  =\tau(\beta)\gamma_g\tau(\beta)^{-1}.
+\]
+The equalities hold because $\beta\gamma_g\beta^{-1}\in I$ and $\tau$ fixes
+$I$. Hence $\tau(\beta)\beta^{-1}\in C_A(I)=1$, and $\tau(\beta)=\beta$.
+Therefore $\tau=1$, $q=\gamma_a$, and $A$ is complete.
+\end{proof}
+
+It follows that $\Aut(G)\cong \Aut(\Aut(G))$ for every nonabelian simple
+group $G$. We can iterate $\Aut$ to get the automorphism tower
+\[
+  G \le \Aut(G) \le \Aut(\Aut(G)) \le \cdots.
+\]
+Wielandt (1939) proved that this tower is constant from some point on for
+every finite centerless group $G$. S. Thomas (1985) proved the same for
+every centerless group with a transfinite tower indexed by ordinals.
+
+\begin{theorem}
+\label{thm:7.15}
+If $K\triangleleft G$ and $K$ is complete, then $K$ is a direct factor of
+$G$. That is, there is a normal subgroup $Q$ of $G$ with $G=K\times Q$.
+\end{theorem}
+
+\begin{proof}
+Define $Q=C_G(K)=\{g\in G:gk=kg$ for all $k\in K\}$. Now
+$K\cap Q\le Z(K)=1$, and so $K\cap Q=1$. To see that $G=KQ$, take $g\in G$.
+Now $\gamma_g(K)=K$, because $K\triangleleft G$. Hence
+$\gamma_g|_K\in\Aut(K)=\Inn(K)$. There is thus $k\in K$ with
+$gxg^{-1}=kxk^{-1}$ for all $x\in K$. Hence
+$k^{-1}g\in \bigcap_{x\in K} C_G(x)=C_G(K)=Q$. So $g=k(k^{-1}g)\in KQ$.
+
+Finally, $Q\triangleleft G$. Indeed,
+$gQg^{-1}=k(k^{-1}g)Q(k^{-1}g)^{-1}k^{-1}=kQk^{-1}$. Since
+$k^{-1}g\in Q$, this equals $Q$. Also $kQk^{-1}=Q$, because every element of
+$Q$ commutes with $k$. Therefore $G=K\times Q$.
+\end{proof}
+
+The converse of Theorem~\ref{thm:7.15} is true. We introduce a construction
+to prove it. Recall that if $a\in K$, then $L_a\colon K\to K$ denotes left
+translation by $a$; that is, $L_a(x)=ax$ for all $a\in K$. As in Cayley's
+theorem (Theorem~3.12), $K$ is isomorphic to
+$K'=\{L_a:a\in K\}$, which is a subgroup of $S_K$. Similarly, if
+$R_a\colon K\to K$ denotes right translation by $a$, that is,
+$R_a\colon x\mapsto xa^{-1}$, then $K^r=\{R_a:a\in K\}$ is also a subgroup
+of $S_K$ isomorphic to $K$.
+
+\begin{definition}[Holomorph]
+\label{def:7.hol}
+The \emph{holomorph} of a group $K$, denoted by $\operatorname{Hol}(K)$, is
+the subgroup of $S_K$ generated by $K'$ and $\Aut(K)$.
+\end{definition}
+
+Notice that $R_a=L_a\gamma_a$, so that $K^r\le \operatorname{Hol}(K)$.
+Indeed, it is easy to see that
+$\operatorname{Hol}(K)=\langle K',\Aut(K)\rangle$.
+
+\begin{lemma}
+\label{lem:7.16}
+Let $K$ be a group.
+\begin{enumerate}[label=(\roman*)]
+  \item $K'\triangleleft \operatorname{Hol}(K)$,
+        $K'\Aut(K)=\operatorname{Hol}(K)$, and
+        $K'\cap \Aut(K)=1$.
+  \item $\operatorname{Hol}(K)/K'\cong \Aut(K)$.
+  \item $C_{\operatorname{Hol}(K)}(K')=K^r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) It is easy to see that $\varphi L_a\varphi^{-1}=L_{\varphi(a)}$, and
+that this lies in $K'$ for every $a\in K$ and $\varphi\in\Aut(K)$. Since
+$\operatorname{Hol}(K)=\langle K',\Aut(K)\rangle$, it follows that
+$K'\triangleleft \operatorname{Hol}(K)$ and that
+$\operatorname{Hol}(K)=K'\Aut(K)$. If $a\in K$, then $L_a(1)=a$.
+Therefore $L_a\in\Aut(K)$ if and only if $a=1$. That is,
+$K'\cap \Aut(K)=1$.
+
+(ii) We have
+$\operatorname{Hol}(K)/K'=K'\Aut(K)/K'\cong \Aut(K)/(K'\cap \Aut(K))\cong
+\Aut(K)$.
+
+(iii) If $a,b,x\in K$, then $L_aR_b(x)=a(xb^{-1})$ and $R_bL_a(x)=(ax)b^{-1}$.
+Thus associativity gives $K^r\le C_{\operatorname{Hol}(K)}(K')$.
+
+For the reverse inclusion, assume that
+$\eta\in\operatorname{Hol}(K)$ satisfies $\eta L_a=L_a\eta$ for all $a\in K$.
+Now $\eta=L_b\varphi$ for some $b\in K$ and $\varphi\in\Aut(K)$. If
+$x\in K$, then $\eta L_a(x)=L_b\varphi L_a(x)=b\varphi(a)\varphi(x)$ and
+$L_a\eta(x)=L_aL_b\varphi(x)=ab\varphi(x)$. Hence $b\varphi(a)=ab$ for all
+$a\in K$; that is, $\varphi=\gamma_{b^{-1}}$. It follows that
+$\eta(x)=L_b\varphi(x)=b(b^{-1}xb)=xb$, and so
+$\eta=R_{b^{-1}}\in K^r$, as desired.
+\end{proof}
+
+Here is the converse of Theorem~\ref{thm:7.15}.
+
+\begin{theorem}
+\label{thm:7.17}
+If a group $K$ is a direct factor whenever it is isomorphic to a normal
+subgroup of a group, then $K$ is complete.
+\end{theorem}
+
+\begin{proof}
+We identify $K$ with the subgroup $K'\le \operatorname{Hol}(K)$. Since
+$K'$ is normal, the hypothesis gives a subgroup $B$ with
+$\operatorname{Hol}(K)=K'\times B$. Now $B\le C_{\operatorname{Hol}(K)}(K')
+=K^r$, because every element of $B$ commutes with each element of $K'$. It
+follows that if $\varphi\in\Aut(K)\le \operatorname{Hol}(K)$, then
+$\varphi=L_aR_b$ for some $a,b\in K$. Hence $\varphi(x)=axb^{-1}$ for all
+$x\in K$. But now
+$axyb^{-1}=\varphi(x)\varphi(y)=axb^{-1}ayb^{-1}$, so that $1=b^{-1}a$.
+Therefore $\varphi=\gamma_a\in\Inn(K)$.
+
+Since $\operatorname{Hol}(K)=K'\times B$ and $B\le K^r\le
+\operatorname{Hol}(K)$, Exercise~7.17 below shows that
+$K^r=B\times (K^r\cap K')$. If $\varphi\in K'\cap K^r$, then
+$\varphi=L_a=R_b$ for some $a,b\in K$. For all $c\in K$, $L_a(c)=R_b(c)$
+gives $ac=cb^{-1}$. Setting $c=1$ gives $a=b^{-1}$. From this it follows
+that $a\in Z(K)$. Therefore $K^r\cap K'=Z(K)$ and
+$K\cong B\times Z(K)$.
+
+If $1\ne\varphi\in\Aut(Z(K))$, then it is easy to see that
+$\widehat{\varphi}\colon B\times Z(K)\to B\times Z(K)$, defined by
+$(b,z)\mapsto (b,\varphi z)$, is an automorphism of $K$. It must be outer,
+for conjugation by $(\beta,\zeta)\in B\times Z(K)\cong K$ sends $(b,z)$
+into $(\beta b\beta^{-1},z)$. But $K$ has no outer automorphisms, so
+$\Aut(Z(K))=1$. By Example~\ref{ex:7.6}, $|Z(K)|\le 2$. If $Z(K)\cong\Z_2$,
+then it is isomorphic to a normal subgroup $N$ of $\Z_4$ which is not a
+direct factor. But $K$ is isomorphic to the normal subgroup $B\times N$ of
+$B\times\Z_4$ which is not a direct factor. This contradicts the hypothesis.
+Therefore $Z(K)=1$ and $K$ is complete.
+\end{proof}
+
+The holomorph allows one to extend commutator notation. Recall that the
+commutator $[a,x]=axa^{-1}x^{-1}$. Now let $G$ be a group and let
+$A=\Aut(G)$. We may regard $G$ and $A$ as subgroups of
+$\operatorname{Hol}(G)$ by identifying $G$ with $G'$. For $x\in G$ and
+$\gamma\in A$, define
+\[
+  [\gamma,x]=\gamma(x)x^{-1},
+\]
+and define
+\[
+  [A,G]=\langle[\gamma,x]:\gamma\in A,\ x\in G\rangle.
+\]
+The next lemma gives examples of nilpotent groups arising naturally.
+
+\begin{lemma}
+\label{lem:7.18}
+Let $G$ and $A$ be subgroups of a group $H$, and let
+$G=G_0\ge G_1\ge\cdots$ be a series of normal subgroups of $G$ such that
+$[A,G_i]\le G_{i+1}$ for all $i$. Define $A_1=A$ and
+\[
+  A_j=\{\alpha\in A:[\alpha,G_i]\le G_{i+j}\text{ for all }i\}.
+\]
+Then $[A_j,A_l]\le A_{j+l}$ for all $j$ and $l$, and
+$[\gamma_j(A),G_i]\le G_{i+j}$ for all $i$ and $j$.
+\end{lemma}
+
+\begin{proof}
+The definition of $A_j$ gives $[A_j,G_i]\le G_{i+j}$ for all $i$. It
+follows that
+\[
+  [A_j,A_l,G_i]=[A_j,[A_l,G_i]]\le [A_j,G_{l+i}]\le G_{j+l+i}.
+\]
+Similarly, $[A_l,A_j,G_i]\le G_{j+l+i}$. Now $G_{j+l+i}\triangleleft
+\langle G,A\rangle$, because both $G$ and $A$ normalize each $G_i$. Since
+$[A_j,A_l,G_i][A_l,A_j,G_i]\le G_{j+l+i}$, the three subgroups lemma
+(Exercise~5.48(ii)) gives $[G_i,[A_j,A_l]]=[[A_j,A_l],G_i]\le G_{j+l+i}$.
+Therefore $[A_j,A_l]\le A_{j+l}$, by the definition of $A_{j+l}$.
+
+It follows, for all $j$, that $A_j\triangleleft A$, because
+$[A_j,A]=[A_j,A_1]\le A_{j+1}\le A_j$. Thus $A=A_1\ge A_2\ge\cdots$ is a
+central series for $A$. By Exercise~5.38(ii), $\gamma_j(A)\le A_j$ for all
+$j$. So, for all $i$, $[\gamma_j(A),G_i]\le [A_j,G_i]\le G_{j+i}$.
+\end{proof}
+
+\begin{definition}[Stabilizer of a series]
+\label{def:7.stabilizer}
+Let $G=G_0\ge G_1\ge\cdots\ge G_r=1$ be a series of normal subgroups of a
+group $G$. An automorphism $\alpha\in\Aut(G)$ \emph{stabilizes} this series
+if $\alpha(G_i x)=G_i x$ for all $i$ and all $x\in G_{i-1}$. The
+\emph{stabilizer} $A$ of this series is the subgroup
+\[
+  A=\{\alpha\in\Aut(G):\alpha\text{ stabilizes the series}\}\le \Aut(G).
+\]
+\end{definition}
+
+Thus, $\alpha$ stabilizes a normal series $G=G_0\ge G_1\ge\cdots\ge G_r=1$
+if and only if $\alpha(G_i)\le G_i$, and the induced map
+$G_i/G_{i+1}\to G_i/G_{i+1}$, defined by $G_{i+1}x\mapsto
+G_{i+1}\alpha(x)$, is the identity map for each $i$.
+
+\begin{theorem}
+\label{thm:7.19}
+The stabilizer $A$ of a series of normal subgroups
+$G=G_0\ge G_1\ge\cdots\ge G_r=1$ is a nilpotent group of class at most
+$r-1$.
+\end{theorem}
+
+\begin{proof}
+Regard both $G$ and $A$ as subgroups of $\operatorname{Hol}(G)$. For all
+$i$, if $x\in G_i$ and $\alpha\in A$, then $\alpha(x)=g_{i+1}x$ for some
+$g_{i+1}\in G_{i+1}$. Hence $\alpha(x)x^{-1}\in G_{i+1}$. In commutator
+notation, $[A,G_i]\le G_{i+1}$. By Lemma~\ref{lem:7.18},
+$[\gamma_j(A),G_i]\le G_{i+j}$ for all $i$ and $j$. In particular, for
+$i=0$ and $j=r$, we have $[\gamma_r(A),G]\le G_r=1$. That is, for all
+$x\in G$ and $\alpha\in\gamma_r(A)$, we have $\alpha(x)x^{-1}=1$.
+Therefore $\gamma_r(A)=1$ and $A$ is nilpotent of class at most $r-1$.
+\end{proof}
+
+For example, let $\{v_1,\dots,v_n\}$ be a basis of a vector space $V$ over
+a field $k$. Define $V_{i-1}=\langle v_i,v_{i+1},\dots,v_n\rangle$. Then
+\[
+  V=V_0>V_1>\cdots>V_n=0
+\]
+is a series of normal subgroups of the additive abelian group $V$. If
+$A\le \GL(V)$ is the group of automorphisms stabilizing this series, then
+$A$ is nilpotent of class at most $n-1$. If each $\alpha\in A\cap\GL(V)$ is
+regarded as a matrix relative to the given basis, then $A\cap\GL(V)=
+\operatorname{UT}(n,k)$, the group of all unitriangular matrices. Therefore
+$\operatorname{UT}(n,k)$ is also nilpotent of class at most $n-1$. Compare
+this with Exercise~5.44.
+
+If $G=G_0\ge G_1\ge\cdots\ge G_r=1$ is any series of a group $G$ (where
+$G_i$ need not be normal in $G_{i-1}$), then P. Hall (1958) proved that the
+stabilizer of this series is always nilpotent of class at most
+$\tfrac12 r(r-1)$.
+
+\begin{exercise}
+\label{exr:7.7}
+If $G$ is a finite nonabelian $p$-group, then $p^2$ divides $|\Aut(G)|$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.8}
+If $G$ is a finite abelian group, then $\Aut(G)$ is abelian if and only if
+$G$ is cyclic.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.9}
+(i) If $G$ is a finite abelian group with $|G|>2$, then $\Aut(G)$ has even
+order. (ii) If $G$ is not abelian, then $\Aut(G)$ is not cyclic. (Hint:
+show that $\Inn(G)$ is not cyclic.) (iii) There is no finite group $G$ with
+$\Aut(G)$ cyclic of odd order $>1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.10}
+Show that $|\GL(2,p)|=(p^2-1)(p^2-p)$. (Hint: how many ordered bases are
+in a two-dimensional vector space over $\Z_p$?)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.11}
+If $G$ is a finite group and $\Aut(G)$ acts transitively on
+$G^\#=G-\{1\}$, then $G$ is an elementary abelian group.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.12}
+If $H$ and $K$ are finite groups whose orders are relatively prime, then
+$\Aut(H\times K)\cong \Aut(H)\times\Aut(K)$. Show that this may fail if
+$(|H|,|K|)>1$. (Hint: take $H=\Z_p=K$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.13}
+Prove that $\Aut(Q)\cong S_4$. (Hint: $\Inn(Q)\cong V$ and it equals its own
+centralizer in $\Aut(Q)$; use Theorem~7.1 with $G=\Aut(Q)$ and
+$H=\Inn(Q)$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.14}
+(i) Show that $\operatorname{Hol}(\Z_2)\cong\Z_2$,
+$\operatorname{Hol}(\Z_3)\cong S_3$,
+$\operatorname{Hol}(\Z_4)\cong D_8$, and
+$\operatorname{Hol}(\Z_6)\cong D_{12}$. (ii) If $P$ is a Sylow $5$-subgroup
+of $S_5$, then $\operatorname{Hol}(\Z_5)\cong N_{S_5}(P)$. (Hint: see
+Exercise~4.20.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.15}
+Prove that $\Aut(D_8)\cong D_8$, but that
+$\Aut(D_{16})\not\cong D_{16}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.16}
+Is $\Aut(A_4)\cong S_4$? Is $\Aut(A_6)\cong S_6$?
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.17}
+If $G=B\times K$ and $B\le L\le G$, then $L=B\times(L\cap K)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.18}
+If $H\triangleleft G$, prove that
+\[
+  \{\varphi\in\Aut(G):\varphi \text{ fixes } H \text{ pointwise and }
+  \varphi(g)H=gH \text{ for all }g\in G\}
+\]
+is an abelian subgroup of $\Aut(G)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.19}
+(i) Prove that the alternating groups $A_n$ are never complete. (ii) Show
+that if $G$ is a complete group with $G\ne G'$, then $G$ is not the
+commutator subgroup of any group containing it. Conclude that $S_n$, for
+$n\ne 2,6$, is never a commutator subgroup.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.20}
+If $G$ is a complete group, then
+$\operatorname{Hol}(G)=G'\times G^r$. Conclude, for $n\ne 2$ and $n\ne 6$,
+that $\operatorname{Hol}(S_n)\cong S_n\times S_n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.21}
+Prove that every automorphism of a group $G$ is the restriction of an inner
+automorphism of $\operatorname{Hol}(G)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.22}
+Let $G$ be a group and let $f\in S_G$. Prove that
+$f\in\operatorname{Hol}(G)$ if and only if
+$f(xy^{-1}z)=f(x)f(y)^{-1}f(z)$ for all $x,y,z\in G$.
+\end{exercise}
+
+\section{Semidirect Products}
+\label{sec:7.3}
+
+\begin{definition}[Complement]
+\label{def:7.complement}
+Let $K$ be a subgroup of a group $G$. Then a subgroup $Q\le G$ is a
+\emph{complement} of $K$ in $G$ if $K\cap Q=1$ and $KQ=G$.
+\end{definition}
+
+A normal subgroup $K$ of a group $G$ need not have a complement. Even if it
+does, a complement need not be unique. In $S_3$, for example, every subgroup
+of order $2$ is a complement to $A_3$. On the other hand, if complements
+exist, then they are unique up to isomorphism. Indeed,
+\[
+  G/K=KQ/K\cong Q/(K\cap Q)=Q/1\cong Q.
+\]
+A group $G$ is the direct product of two normal subgroups $K$ and $Q$ if
+$K\cap Q=1$ and $KQ=G$.
+
+\begin{definition}[Semidirect product]
+\label{def:7.semidirect}
+A group $G$ is a \emph{semidirect product} of $K$ by $Q$, written
+$G=K\rtimes Q$, if $K\triangleleft G$ and $K$ has a complement $Q_1\cong Q$.
+One also says that $G$ \emph{splits} over $K$.
+\end{definition}
+
+We do not assume that a complement $Q_1$ is normal. If $Q_1$ is normal, then
+$G$ is the direct product $K\times Q_1$. In what follows, we write elements
+of $K$ as $a,b,c$ and elements of $Q$ as $x,y,z$.
+
+Before we give examples, we give several descriptions of semidirect
+products.
+
+\begin{lemma}
+\label{lem:7.20}
+If $K$ is a normal subgroup of a group $G$, then the following statements
+are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $G$ is a semidirect product of $K$ by $G/K$; that is, $K$ has a
+        complement in $G$;
+  \item there is a subgroup $Q\le G$ so that every element $g\in G$ has a
+        unique expression $g=ax$, where $a\in K$ and $x\in Q$;
+  \item there exists a homomorphism $s\colon G/K\to G$ with
+        $\nu s=1_{G/K}$, where $\nu\colon G\to G/K$ is the natural map;
+  \item there exists a homomorphism $\pi\colon G\to G$ with $\ker\pi=K$ and
+        $\pi(x)=x$ for all $x\in\operatorname{im}\pi$. Such a map $\pi$ is
+        called a \emph{retraction} of $G$, and $\operatorname{im}\pi$ is
+        called a \emph{retract} of $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\Rightarrow$ (ii) Let $Q$ be a complement of $K$ in $G$. Let $g\in G$.
+Since $G=KQ$, there exist $a\in K$ and $x\in Q$ with $g=ax$. If $g=by$ is
+a second such factorization, then $xy^{-1}=a^{-1}b\in K\cap Q=1$. Hence
+$b=a$ and $y=x$.
+
+(ii) $\Rightarrow$ (iii) Each $g\in G$ has a unique expression $g=ax$, with
+$a\in K$ and $x\in Q$. If $Kg\in G/K$, then $Kg=Kax=Kx$. Define
+$s\colon G/K\to G$ by $s(Kg)=x$. The routine verification that $s$ is a
+well defined homomorphism with $\nu s=1_{G/K}$ is left as an exercise.
+
+(iii) $\Rightarrow$ (iv) Define $\pi\colon G\to G$ by $\pi=s\nu$. If
+$x=\pi(g)$, then $\pi(x)=\pi(\pi(g))=s\nu s\nu(g)=s\nu(g)=\pi(g)=x$,
+because $\nu s=1_{G/K}$. If $a\in K$, then $\pi(a)=s\nu(a)=1$, for
+$K=\ker\nu$. For the reverse inclusion, assume that
+$1=\pi(g)=s\nu(g)=s(Kg)$. Now $s$ is an injection, by set theory. Hence
+$Kg=K$ and so $g\in K$.
+
+(iv) $\Rightarrow$ (i) Define $Q=\operatorname{im}\pi$. If $g\in Q$, then
+$\pi(g)=g$; if $g\in K$, then $\pi(g)=1$. In particular, if $g\in K\cap Q$,
+then $g=1$. If $g\in G$, then $g\pi(g^{-1})\in K=\ker\pi$, for
+$\pi(g\pi(g^{-1}))=1$. Since $\pi(g)\in Q$, we have
+$g=[g\pi(g^{-1})]\pi(g)\in KQ$. Therefore $Q$ is a complement of $K$ in
+$G$, and $G$ is a semidirect product of $K$ by $Q$.
+\end{proof}
+
+\begin{example}
+\label{ex:7.7}
+$S_n$ is a semidirect product of $A_n$ by $\Z_2$.
+\end{example}
+
+Take $Q=\langle(1\,2)\rangle$ to be a complement of $A_n$.
+
+\begin{example}
+\label{ex:7.8}
+$D_{2n}$ is a semidirect product of $\Z_n$ by $\Z_2$.
+\end{example}
+
+If $D_{2n}=\langle a,x\rangle$, where $\langle a\rangle\cong\Z_n$ and
+$\langle x\rangle\cong\Z_2$, then $\langle a\rangle$ is normal and
+$\langle x\rangle$ is a complement of $\langle a\rangle$.
+
+\begin{example}
+\label{ex:7.9}
+For any group $K$, $\operatorname{Hol}(K)$ is a semidirect product of $K'$
+by $\Aut(K)$.
+\end{example}
+
+This follows from Lemma~\ref{lem:7.16}.
+
+\begin{example}
+\label{ex:7.10}
+Let $G$ be a solvable group of order $mn$, where $(m,n)=1$. If $G$ contains
+a normal subgroup $K$ of order $m$, then $G$ is a semidirect product of $K$
+by a subgroup $Q$ of order $n$.
+\end{example}
+
+This follows from P. Hall's theorem (Theorem~5.28).
+
+\begin{example}
+\label{ex:7.11}
+$\Aut(S_6)$ is a semidirect product of $S_6$ by $\Z_2$.
+\end{example}
+
+This follows from Theorem~\ref{thm:7.10} and Corollary~\ref{cor:7.13}.
+
+\begin{example}
+\label{ex:7.12}
+If $G=\langle a\rangle$ is cyclic of order $4$ and $K=\langle a^2\rangle$,
+then $G$ is not a semidirect product of $K$ by $G/K$.
+\end{example}
+
+Normality is automatic in an abelian group. Thus an abelian group $G$ is a
+semidirect product if and only if it is a direct product. But $G$ is not a
+direct product. Indeed, no primary cyclic group is a semidirect product.
+
+\begin{example}
+\label{ex:7.13}
+Both $S_3$ and $\Z_6$ are semidirect products of $\Z_3$ by $\Z_2$.
+\end{example}
+
+Example~\ref{ex:7.13} is a little surprising. It shows that a semidirect
+product of $K$ by $Q$ is not determined by the two subgroups, in contrast to
+the direct product. The reason is that a semidirect product depends on how
+$K$ is normal in $G$.
+
+\begin{lemma}
+\label{lem:7.21}
+If $G$ is a semidirect product of $K$ by $Q$, then there is a homomorphism
+$\theta\colon Q\to\Aut(K)$ defined by $\theta_x=\gamma_x|_K$. Thus, for all
+$x\in Q$ and $a\in K$,
+\[
+  \theta_x(a)=xax^{-1}.
+\]
+Moreover, for all $x,y\in Q$ and $a\in K$,
+\[
+  \theta_{xy}(a)=\theta_x\theta_y(a),\qquad
+  \theta_{xy}(a)=\theta_x(\theta_y(a)),\qquad
+  x(ab)=xax^{-1}\,xbx^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Normality of $K$ gives $\gamma_x(K)=K$ for all $x\in Q$. The rest is
+routine.
+\end{proof}
+
+\begin{remark}
+It follows that $K$ is a group with operators $Q$.
+\end{remark}
+
+Our aim is to reconstruct $G$ from $K$ and $Q$. It is now clear that $G$
+also involves a homomorphism $\theta\colon Q\to\Aut(K)$.
+
+\begin{definition}[Realizing $\theta$]
+\label{def:7.realize}
+Let $Q$ and $K$ be groups, and let $\theta\colon Q\to\Aut(K)$ be a
+homomorphism. A semidirect product $G$ of $K$ by $Q$ \emph{realizes}
+$\theta$ if, for all $x\in Q$ and $a\in K$,
+\[
+  \theta_x(a)=xax^{-1}.
+\]
+\end{definition}
+
+In this language, Lemma~\ref{lem:7.21} says that every semidirect product
+$G$ of $K$ by $Q$ determines a homomorphism $\theta$ which it realizes.
+Intuitively, realizing $\theta$ describes how $K$ is normal in $G$. For
+example, if $\theta$ is the trivial map, that is, $\theta_x=1_K$ for every
+$x\in Q$, then $a=\theta_x(a)=xax^{-1}$ for every $a\in K$. Hence
+$K\le C_G(Q)$.
+
+\begin{definition}[The semidirect product $K\rtimes_\theta Q$]
+\label{def:7.rtimes}
+Given groups $Q$ and $K$ and a homomorphism $\theta\colon Q\to\Aut(K)$,
+define $G=K\rtimes_\theta Q$ to be the set of all ordered pairs
+$(a,x)\in K\times Q$ with the operation
+\[
+  (a,x)(b,y)=(a\,\theta_x(b),\,xy).
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:7.22}
+Given groups $Q$ and $K$ and a homomorphism $\theta\colon Q\to\Aut(K)$,
+the group $G=K\rtimes_\theta Q$ is a semidirect product of $K$ by $Q$ that
+realizes $\theta$.
+\end{theorem}
+
+\begin{proof}
+We first prove that $G$ is a group. Multiplication is associative:
+\begin{align*}
+  [(a,x)(b,y)](c,z)
+    &=(a\,\theta_x(b),xy)(c,z)
+     =(a\,\theta_x(b)\theta_{xy}(c),xyz),\\
+  (a,x)[(b,y)(c,z)]
+    &=(a,x)(b\,\theta_y(c),yz)
+     =(a\,\theta_x(b\,\theta_y(c)),xyz).
+\end{align*}
+The two results agree because $\theta_{xy}=\theta_x\theta_y$ and each
+$\theta_x$ is a homomorphism. The identity element of $G$ is $(1,1)$, for
+$(1,1)(a,x)=(1\cdot\theta_1(a),1\cdot x)=(a,x)$. The inverse of $(a,x)$ is
+$(\theta_{x^{-1}}(a)^{-1},x^{-1})$, for
+\[
+  (\theta_{x^{-1}}(a)^{-1},x^{-1})(a,x)
+  =(\theta_{x^{-1}}(a)^{-1}\theta_{x^{-1}}(a),x^{-1}x)=(1,1).
+\]
+We have shown that $G$ is a group.
+
+Define a function $\pi\colon G\to Q$ by $(a,x)\mapsto x$. Since the only
+twist occurs in the first coordinate, it is routine to check that $\pi$ is
+a surjective homomorphism and that $\ker\pi=\{(a,1):a\in K\}$. Of course,
+$\ker\pi$ is a normal subgroup of $G$. We identify $K$ with $\ker\pi$ via
+the isomorphism $a\mapsto(a,1)$. It is also easy to check that
+$\{(1,x):x\in Q\}$ is a subgroup of $G$ isomorphic to $Q$ via
+$x\mapsto(1,x)$, and we identify $Q$ with this subgroup. Another easy
+calculation shows that $KQ=G$ and $K\cap Q=1$. Thus $G$ is a semidirect
+product of $K$ by $Q$.
+
+Finally, $G$ realizes $\theta$:
+\[
+  (1,x)(a,1)(1,x)^{-1}=(\theta_x(a),x)(1,x^{-1})
+  =(\theta_x(a),1).
+\]
+\end{proof}
+
+Since $K\rtimes_\theta Q$ realizes $\theta$, that is,
+$\theta_x(b)=xbx^{-1}$, there is no confusion if we write $b^x=xbx^{-1}$
+instead of $\theta_x(b)$. The operation in $K\rtimes_\theta Q$ will from now on
+be written
+\[
+  (a,x)(b,y)=(a\,b^x,xy).
+\]
+
+\begin{theorem}
+\label{thm:7.23}
+If $G$ is a semidirect product of $K$ by $Q$, then there exists
+$\theta\colon Q\to\Aut(K)$ with $G\cong K\rtimes_\theta Q$.
+\end{theorem}
+
+\begin{proof}
+Define $\theta_x(a)=xax^{-1}$, as in Lemma~\ref{lem:7.21}. By
+Lemma~\ref{lem:7.20}(ii), each $g\in G$ has a unique expression $g=ax$,
+where $a\in K$ and $x\in Q$. Since multiplication in $G$ satisfies
+\[
+  (ax)(by)=a(xbx^{-1})xy=ab^xxy,
+\]
+it is easy to see that the map $K\rtimes_\theta Q\to G$, defined by
+$(a,x)\mapsto ax$, is an isomorphism.
+\end{proof}
+
+We now illustrate how this construction can be used.
+
+\begin{example}
+\label{ex:7.14}
+The group $T$ of order $12$ (see Theorem~4.24) is a semidirect product of
+$\Z_3$ by $\Z_4$.
+\end{example}
+
+Let $\Z_3=\langle a\rangle$, let $\Z_4=\langle x\rangle$, and define
+$\theta\colon\Z_4\to\Aut(\Z_3)\cong\Z_2$ by sending $x$ to the generator.
+That is, $\theta_x$ is squaring. In more detail,
+\[
+  a^x=a^2,\qquad (a^2)^x=a,
+\]
+while $x^2$ acts on $\langle a\rangle$ as the identity automorphism:
+$a^{x^2}=a$. The group $G=\Z_3\rtimes_\theta\Z_4$ has order $12$. If
+$s=(a^2,x^2)$ and $t=(1,x)$, then the reader may check that
+\[
+  s^6=1,\qquad t^2=s^3,\qquad t^{-1}st=s^5.
+\]
+These are the relations in $T$.
+
+\begin{example}
+\label{ex:7.15}
+Let $p$ be a prime, let $K=\langle a,b\rangle$ be an elementary abelian
+group of order $p^2$, and let $Q=\langle x\rangle$ be a cyclic group of
+order $p$. Define $\theta\colon Q\to\Aut(K)\cong\GL(2,p)$ by
+\[
+  x\mapsto\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Thus $a^x=ab$ and $b^x=b$. The commutator $axa^{-1}$ is seen to be $b$.
+Therefore $G=K\rtimes_\theta Q$ is a group of order $p^3$ with
+$G=\langle a,b,x\rangle$, and these generators satisfy the relations
+\[
+  a^p=b^p=x^p=1,\qquad b=[x,a],\qquad [b,a]=1=[b,x].
+\]
+If $p$ is odd, then we have the nonabelian group of order $p^3$ and
+exponent $p$. If $p=2$, then $G\cong D_8$, as the reader may check. In
+Example~\ref{ex:7.8}, we saw that $D_8\cong\Z_4\rtimes\Z_2$; we have just
+seen that $D_8\cong V\rtimes\Z_2$. A group may thus have distinct
+factorizations into a semidirect product.
+\end{example}
+
+\begin{example}
+\label{ex:7.16}
+Let $p$ be an odd prime, let $K=\langle a\rangle$ be cyclic of order $p^2$,
+and let $Q=\langle x\rangle$ be cyclic of order $p$. By
+Theorem~\ref{thm:7.3}, $\Aut(K)\cong\Z_{p(p-1)}\cong\Z_{p-1}\times\Z_p$;
+indeed, by Theorem~6.9, the cyclic summand $\Z_p=\langle\alpha\rangle$,
+where $\alpha(a)=a^{1+p}$. If one defines $\theta\colon Q\to\Aut(K)$ by
+$\theta_x=\alpha$, then the group $G=K\rtimes_\theta Q$ has order $p^3$,
+generators $x,\alpha$, and relations $x^p=1$, $\alpha^{p^2}=1$, and
+$x\alpha x^{-1}=\alpha^x=\alpha^{1+p}$. We have constructed the second
+nonabelian group of order $p^3$ (see Exercise~4.32).
+\end{example}
+
+\begin{exercise}
+\label{exr:7.23}
+Show that the group $Q_n$ of generalized quaternions is not a semidirect
+product.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.24}
+If $|G|=mn$, where $(m,n)=1$, and if $K\le G$ has order $m$, then a
+subgroup $Q\le G$ is a complement of $K$ if and only if $|Q|=n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.25}
+If $k$ is a field, then $\GL(n,k)$ is a semidirect product of $\SL(n,k)$
+by $k^\times$, where $k^\times=k-\{0\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.26}
+If $M$ is the group of all motions of $\R^n$, then $M$ is a semidirect
+product of $T(n,\R)$ by $O(n,\R)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.27}
+If $K$ and $Q$ are solvable, then $K\rtimes_\theta Q$ is also solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.28}
+Show that $K\rtimes_\theta Q$ is the direct product $K\times Q$ if and only
+if $\theta\colon Q\to\Aut(K)$ is trivial; that is, $\theta_x=1$ for all
+$x\in Q$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.29}
+If $p$ and $q$ are distinct primes, construct all semidirect products of
+$\Z_p$ by $\Z_q$, and compare your results to Theorem~4.20. The condition
+$q\mid p-1$ in that theorem should now be more understandable.
+\end{exercise}
+
+\section{Wreath Products}
+\label{sec:7.4}
+
+Let $D$ and $Q$ be groups, let $\Omega$ be a finite $Q$-set, and let
+$\{D_\omega:\omega\in\Omega\}$ be a family of isomorphic copies of $D$
+indexed by $\Omega$.
+
+\begin{definition}[Wreath product]
+\label{def:7.wreath}
+Let $D$ and $Q$ be groups, let $\Omega$ be a finite $Q$-set, and let
+$K=\prod_{\omega\in\Omega}D_\omega$, where $D_\omega\cong D$ for all
+$\omega\in\Omega$. Then the \emph{wreath product} of $D$ by $Q$, denoted by
+$D\wr Q$, is the semidirect product of $K$ by $Q$, where $Q$ acts on $K$ by
+$q(d_\omega)=(d_{q\omega})$ for $q\in Q$ and $(d_\omega)\in\prod_{\omega\in\Omega}D_\omega$.
+The normal subgroup $K$ of $D\wr Q$ is called the \emph{base} of the wreath
+product.
+\end{definition}
+
+The notation $D\wr Q$ is deficient because it does not display the $Q$-set
+$\Omega$. Perhaps one should write $D\wr_\Omega Q$. If $D$ is finite, then
+$|K|=|D|^{|\Omega|}$. If $Q$ is also finite, then
+$|D\wr Q|=|K\rtimes Q|=|K||Q|=|D|^{|\Omega|}|Q|$.
+
+If $A$ is a $D$-set, then $A\times\Omega$ can be made into a
+$(D\wr Q)$-set. Given $d\in D$ and $\omega\in\Omega$, define a permutation
+$d^\omega$ of $A\times\Omega$ as follows: for each
+$(\lambda,\omega')\in A\times\Omega$, set
+\[
+  d^\omega(\lambda,\omega')=
+  \begin{cases}
+    (d\lambda,\omega') & \text{if } \omega'=\omega,\\
+    (\lambda,\omega') & \text{if } \omega'\ne\omega.
+  \end{cases}
+\]
+It is easy to see that $d^\omega d'^\omega=(dd')^\omega$. Hence
+$D^\omega=\{d^\omega:d\in D\}$ is a subgroup of $S_{A\times\Omega}$.
+Indeed, for each $\omega$, the map $D\to D^\omega$, given by
+$d\mapsto d^\omega$, is an isomorphism.
+
+For each $q\in Q$, define a permutation $q^*$ of $A\times\Omega$ by
+\[
+  q^*(\lambda,\omega')=(\lambda,q\omega'),
+\]
+and define $Q^*=\{q^*:q\in Q\}$. It is easy to see that $Q^*$ is a subgroup
+of $S_{A\times\Omega}$ and that the map $Q\to Q^*$, given by
+$q\mapsto q^*$, is an isomorphism.
+
+\begin{theorem}
+\label{thm:7.24}
+Given groups $D$ and $Q$, a finite $Q$-set $\Omega$, and a $D$-set $A$,
+the wreath product $D\wr Q$ is isomorphic to the subgroup
+\[
+  W=\langle Q^*,\ D^\omega:\omega\in\Omega\rangle\le S_{A\times\Omega}.
+\]
+Hence $A\times\Omega$ is a $(D\wr Q)$-set.
+\end{theorem}
+
+\begin{proof}
+We show first that $K^*=\langle\bigcup_{\omega\in\Omega}D^\omega\rangle$
+is the direct product $\prod_{\omega\in\Omega}D^\omega$. It is easy to see
+that $D^\omega$ centralizes $D^{\omega'}$ for all $\omega\ne\omega'$. Hence
+$D^\omega\triangleleft K^*$ for every $\omega$. Each $d^\omega\in D^\omega$
+fixes all $(\lambda,\omega')\in A\times\Omega$ with $\omega'\ne\omega$.
+Each element of $\bigcup_{\omega'\ne\omega}D^{\omega'}$ fixes all
+$(\lambda,\omega)$ for all $\lambda\in A$. It follows that if
+$d^\omega\in D^\omega\cap\langle\bigcup_{\omega'\ne\omega}D^{\omega'}\rangle$,
+then $d^\omega=1$.
+
+If $q\in Q$ and $\omega\in\Omega$, then a routine computation gives
+\[
+  q^*d^\omega(q^*)^{-1}=d^{q\omega}
+\]
+for each $\omega\in\Omega$. Hence $q^*K^*(q^*)^{-1}\le K^*$ for each
+$q\in Q$. Thus $K^*\triangleleft W$, because $W=\langle K^*,Q^*\rangle$;
+it follows that $W=K^*Q^*$. To see that $W$ is a semidirect product of
+$K^*$ by $Q^*$, it suffices to show that $K^*\cap Q^*=1$. Now
+$d^\omega(\lambda,\omega')=(d\lambda,\omega')$ or $(\lambda,\omega')$; in
+either case, $d^\omega$ fixes the second coordinate. If $q^*\in Q^*$, then
+$q^*(\lambda,\omega')=(\lambda,q\omega')$, so $q^*$ fixes the first
+coordinate. Therefore, any $g\in K^*\cap Q^*$ fixes every
+$(\lambda,\omega')$ and hence is the identity.
+
+It is now a simple matter to check that the map
+$D\wr Q\to W$, given by $(d_\omega)q\mapsto(d^\omega)^*q^*$, is an
+isomorphism.
+\end{proof}
+
+Call the subgroup $W\le S_{A\times\Omega}$ the permutation version of
+$D\wr Q$. When we wish to view $D\wr Q$ acting on $A\times\Omega$, we think
+of it as $W$.
+
+\begin{theorem}
+\label{thm:7.25}
+Let $D$ and $Q$ be groups, let $\Omega$ be a finite $Q$-set, let $A$ be a
+$D$-set, and let $W\le S_{A\times\Omega}$ be the permutation version of
+$D\wr Q$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\Omega$ is a transitive $Q$-set and $A$ is a transitive $D$-set,
+        then $A\times\Omega$ is a transitive $(D\wr Q)$-set.
+  \item If $\omega\in\Omega$, then its stabilizer $Q_\omega$ acts on
+        $\Omega-\{\omega\}$. If $(\lambda,\omega)\in A\times\Omega$ and
+        $D(\lambda)\le D$ is the stabilizer of $\lambda$, then the
+        stabilizer $W_{(\lambda,\omega)}$ of $(\lambda,\omega)$ is
+        isomorphic to $D(\lambda)\times(D\wr Q_\omega)$, and
+        $[W:W_{(\lambda,\omega)}]=[D:D(\lambda)][Q:Q_\omega]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $(\lambda,\omega),(\lambda',\omega')\in A\times\Omega$. Since $D$
+acts transitively, there is $d\in D$ with $d\lambda=\lambda'$. Since $Q$
+acts transitively, there is $q\in Q$ with $q\omega=\omega'$. The reader may
+now check that $q^*d^\omega(\lambda,\omega)=(\lambda',\omega')$.
+
+(ii) Each element of $W$ has the form $(d^\omega)q^*$, and
+\[
+  (d^\omega)q^*(\lambda,\omega)
+  =\left(\prod_{\omega''}d^{\omega''}\right)q^*(\lambda,\omega)
+  =d^\omega(\lambda,q\omega)=(d^{q\omega}\lambda,q\omega).
+\]
+It follows that $(d^\omega)q^*$ fixes $(\lambda,\omega)$ if and only if $q$
+fixes $\omega$ and $d^\omega$ fixes $\lambda$. Let
+$D^\omega(\lambda)=\{d^\omega:d\in D(\lambda)\}$. Now
+$D^\omega(\lambda)$ is disjoint from
+$\langle\bigcup_{\omega'\ne\omega}D^{\omega'},Q_\omega^*\rangle$ and
+centralizes it: if $q^*\in Q_\omega^*$, then
+$q^*d^\omega(q^*)^{-1}=d^{q\omega}=d^\omega$. Hence
+\[
+  W_{(\lambda,\omega)}
+  =\left\langle D^\omega(\lambda),\ \bigcup_{\omega'\ne\omega}D^{\omega'},
+  Q_\omega^*\right\rangle
+  =D^\omega(\lambda)\times\left(D\wr Q_\omega\right)
+  \cong D(\lambda)\times(D\wr Q_\omega).
+\]
+It follows that
+$|W_{(\lambda,\omega)}|=|D(\lambda)||D|^{|\Omega|-1}|Q_\omega|$, and
+\[
+  [W:W_{(\lambda,\omega)}]
+  =|D||Q||D|^{-1}|Q_\omega|^{-1}|D(\lambda)|^{-1}
+  =[D:D(\lambda)][Q:Q_\omega].
+\]
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.26}
+Wreath product is associative: if both $Q$ and $A$ are finite, if $T$ is a
+group, and if $A$ is a $T$-set, then
+$T\wr(D\wr Q)\cong(T\wr D)\wr Q$.
+\end{theorem}
+
+\begin{proof}
+The permutation versions of both $T\wr(D\wr Q)$ and $(T\wr D)\wr Q$ are
+subgroups of $S_{A\times\Omega\times Q}$. We claim that they coincide. The
+group $T\wr(D\wr Q)$ is generated by all $t^{(\lambda,\omega)}$ (for $t\in T$
+and $(\lambda,\omega)\in A\times\Omega$) and all $f^*$ (for $f\in D\wr Q$).
+Note that $t^{(\lambda,\omega)}\colon(\delta,\lambda',\omega')\mapsto
+(t\delta,\lambda',\omega')$ if $(\lambda',\omega')=(\lambda,\omega)$, and
+fixes it otherwise. Also $f^*\colon(\delta,\lambda',\omega')\mapsto
+(\delta,f(\lambda',\omega'))$. Specializing $f^*$ to $d^\omega$ and to
+$q^*$, we see that $T\wr(D\wr Q)$ is generated by all
+$t^{(\lambda,\omega)}$, $d^\omega$, and $q^{**}$, where
+$d^\omega\colon(\delta,\lambda',\omega')\mapsto(\delta,d\lambda',\omega')$
+if $\omega'=\omega$, and fixes it otherwise, and
+$q^{**}\colon(\delta,\lambda',\omega')\mapsto(\delta,\lambda',q\omega')$.
+
+A similar analysis of $(T\wr D)\wr Q$ shows that it is generated by all
+$q^{**}$, $d^\omega$, and $(t^\lambda)^\omega$, where
+$(t^\lambda)^\omega\colon(\delta,\lambda',\omega')\mapsto
+(t\delta,\lambda',\omega')$ if $\omega'=\omega$ and $\lambda'=\lambda$, and
+fixes it otherwise. Since $(t^\lambda)^\omega=t^{(\lambda,\omega)}$, the
+two wreath products coincide.
+\end{proof}
+
+The best way to understand wreath products is by considering graphs.
+
+\begin{definition}[Graph]
+\label{def:7.graph}
+A \emph{graph} $\Gamma$ is a nonempty set $V$, called vertices, together
+with an adjacency relation on $V$, denoted by $v\sim u$, that is symmetric
+($v\sim u$ implies $u\sim v$ for all $u,v\in V$) and irreflexive
+($v\not\sim v$ for all $v\in V$).
+\end{definition}
+
+One can draw pictures of finite graphs. Regard the vertices as points and
+join each adjacent pair of vertices with a line segment or edge. Our graphs
+are nondirected: one can traverse an edge in either direction. Also there
+are no loops; every edge has two distinct endpoints. An automorphism of a
+graph $\Gamma$ with vertices $V$ is a bijection $\varphi\colon V\to V$
+such that $u,v\in V$ are adjacent if and only if $\varphi(u)$ and
+$\varphi(v)$ are adjacent. The set of all automorphisms of a graph
+$\Gamma$, denoted by $\Aut(\Gamma)$, is a group under composition.
+
+Consider the following graph $\Gamma$. The vertex set is
+$\{0\}\cup\{1,2,3,4,5\}\cup\{a_i,b_i:i=1,\dots,5\}$. The vertex $0$ is
+adjacent to each $i$ in the inner ring $\{1,\dots,5\}$. The inner ring
+$\{1,\dots,5\}$ is a $5$-cycle. For each $i$, the vertex $i$ is adjacent to
+$a_i$ and $b_i$, and $a_i$ is adjacent to $b_i$. No other pairs are
+adjacent. If $\varphi\in\Aut(\Gamma)$, then $\varphi$ fixes vertex $0$,
+because $0$ is the only vertex adjacent to $5$ vertices. Also $\varphi$
+permutes the inner ring $\Omega=\{1,2,3,4,5\}$. For each $i$, either
+$\varphi(a_i)=a_{\varphi i}$ and $\varphi(b_i)=b_{\varphi i}$, or
+$\varphi(a_i)=b_{\varphi i}$ and $\varphi(b_i)=a_{\varphi i}$. It is now
+easy to see that $|\Aut(\Gamma)|=2^5\times5!$.
+
+Regard $S_5$ as acting on $\Omega$ and regard $S_2$ as acting on
+$A=\{a,b\}$. Identify the outer ring of all vertices
+$\{a_i,b_i:i\in\Omega\}$ with $A\times\Omega$ by writing $a_i$ as $(a,i)$
+and $b_i$ as $(b,i)$. If $q\in S_5$, then $q$ permutes the inner ring:
+$q^*(a_i)=a_{qi}$ and $q^*(b_i)=b_{qi}$; that is, $q^*(a,i)=(a,qi)$ and
+$q^*(b,i)=(b,qi)$. If $d\in S_2$ and $i\in\Omega$, then
+$d^i(a,i)=(da,i)$ and $d^i(b,i)=(db,i)$, while $d^i$ fixes $(a,j)$ and
+$(b,j)$ for $j\ne i$. For example, if $d$ interchanges $a$ and $b$, then
+$d^i(a_i)=b_i$ and $d^i(b_i)=a_i$, while $d^i$ fixes $a_j$ and $b_j$ for
+all $j\ne i$. Thus both $q^*$ and $d^i$ correspond to automorphisms of
+$\Gamma$. Exercise~7.30 below asks you to show that
+$\Aut(\Gamma)\cong S_2\wr S_5$.
+
+A special case of the wreath product construction has
+$\Omega=Q$ regarded as a $Q$-set acting on itself by left multiplication. In
+this case, we write $W=D\wr_r Q$ and call $W$ the \emph{regular wreath
+product}. Thus the base is the direct product of $|Q|$ copies of $D$,
+indexed by the elements of $Q$, and $q\in Q$ sends a $|Q|$-tuple
+$(d_x)\in\prod_{x\in Q}D_x$ into $(d_{qx})$. Note that
+$|D\wr_r Q|=|D|^{|Q|}|Q|$. It is easy to see that the formation of regular
+wreath products is not associative when all groups are finite, for
+$|T\wr_r(D\wr_r Q)|\ne|(T\wr_r D)\wr_r Q|$.
+
+If $\Omega$ is an infinite set and $\{D_\omega:\omega\in\Omega\}$ is a
+family of groups, then there are two direct product constructions. The
+first, sometimes called the \emph{complete direct product}, consists of all
+vectors $(d_\omega)$ in the Cartesian product $\prod_{\omega\in\Omega}D_\omega$
+with coordinatewise multiplication: $(d_\omega)(d'_\omega)=(d_\omega d'_\omega)$.
+The second, called the \emph{restricted direct product}, is the subgroup of
+the first consisting of all those $(d_\omega)$ with only finitely many
+coordinates $d_\omega\ne1$. Both versions coincide when the index set
+$\Omega$ is finite. The wreath product using the complete direct product is
+called the \emph{complete wreath product}; the wreath product using the
+restricted direct product is called the \emph{restricted wreath product}. A
+use for the complete wreath product appears at the end of the next section.
+The first example of a necessarily infinite centerless $p$-group was given
+by D. H. McLain (1954). It is a restricted wreath product of a group of
+prime order $p$ by $\Z(p^\infty)$, the multiplicative group of all $p$th
+power roots of unity. McLain's example is thus a $p$-group that is not
+nilpotent.
+
+What is the order of a Sylow $p$-subgroup of the symmetric group $S_m$? If
+$k\le m$ are positive integers, define $\ell=[m/k]$, the greatest integer
+in $m/k$. Thus $k,2k,\dots,\ell k\le m$, while $(\ell+1)k>m$. So $\ell$ is
+the number of integers $i\le m$ which are divisible by $k$; that is,
+$[m/k]$ is the number of displayed factors of $m!=2\times3\times\cdots\times m$
+which are divisible by $k$. If $p$ is prime, what is the largest power
+$p^\mu$ of $p$ dividing $m!$? By our initial remark, $[m/p]$ displayed
+factors of $m!$ are divisible by $p$, $[m/p^2]$ displayed factors are
+divisible by $p^2$, and so forth. Hence, if $m!=p^\mu m'$ with $(m',p)=1$,
+then
+\[
+  \mu=[m/p]+[m/p^2]+[m/p^3]+\cdots.
+\]
+For example, if $p=2$, then $[m/2]$ is the number of even integers $\le m$,
+and $[m/4]$ is the number of multiples of $4$ up to $m$. Notice that
+$8=2^3$ is counted three times by the formula for $\mu$. In particular, if
+$m=p^n$, then the largest power of $p$ dividing $p^n!$ is
+\[
+  \mu=\mu(n)=p^{n-1}+p^{n-2}+\cdots+p+1.
+\]
+So the order of a Sylow $p$-subgroup of $S_{p^n}$ is $p^{\mu(n)}$.
+
+\begin{theorem}[Kaloujnine, 1948]
+\label{thm:7.27}
+If $p$ is a prime, then a Sylow $p$-subgroup of $S_{p^n}$ is an iterated
+regular wreath product $W_n=\Z_p\wr_r\Z_p\wr_r\cdots\wr_r\Z_p$ of $n$ copies
+of $\Z_p$, where $W_{n+1}=W_n\wr_r\Z_p$.
+\end{theorem}
+
+\begin{proof}
+The proof is by induction on $n$. The case $n=1$ holds because a Sylow
+$p$-subgroup of $S_p$ has order $p$. Assume that $n>1$. Let $A$ be a set
+with $p^n$ elements and let $D$ be a Sylow $p$-subgroup of $S_A$. Thus $A$
+is a $D$-set. Let $\Omega=\{0,1,\dots,p-1\}$, and let $Q=\langle q\rangle$
+be a cyclic group of order $p$ acting on $\Omega$ by $qi=i+1\bmod p$. The
+permutation version of the wreath product $P=D\wr_r\Z_p$ is a subgroup of
+$S_{A\times\Omega}$. Of course, $|A\times\Omega|=p^{n+1}$. By induction,
+$D$ is a wreath product of $n$ copies of $\Z_p$, and so $P$ is a wreath
+product of $n+1$ copies of $\Z_p$. To see that $P$ is a Sylow $p$-subgroup,
+it suffices to see that its order is $p^{\mu(n+1)}$, where
+$\mu(n+1)=p^n+p^{n-1}+\cdots+p+1$. Now $|D|=p^{\mu(n)}$, so
+$|P|=|D\wr_r\Z_p|=|D|^p p=p^{p\mu(n)+1}=p^{\mu(n+1)}$.
+\end{proof}
+
+Theorem~\ref{thm:7.27} may be used to compute a Sylow $p$-subgroup of $S_m$
+for any $m$, not necessarily a power of $p$. First write $m$ in base $p$:
+\[
+  m=a_0+a_1p+a_2p^2+\cdots+a_tp^t,\qquad 0\le a_j\le p-1.
+\]
+Partition $X=\{1,2,\dots,m\}$ into $a_0$ singletons, $a_1$ $p$-subsets,
+$a_2$ $p^2$-subsets, and so on, up to $a_t$ $p^t$-subsets. On each of these
+$p^i$-subsets $Y$, construct a Sylow $p$-subgroup of $S_Y$. Since disjoint
+permutations commute, the direct product of all these Sylow subgroups is a
+subgroup of $S_X$ of order $p^N$, where
+$N=a_1+a_2\mu(2)+\cdots+a_t\mu(t)$ (recall that
+$\mu(i)=p^{i-1}+p^{i-2}+\cdots+p+1$). But $p^N$ is the highest power of
+$p$ dividing $m!$, for
+\begin{align*}
+  [m/p]+[m/p^2]+\cdots
+    &=(a_1+a_2p+\cdots+a_tp^{t-1})\\
+    &\quad +(a_2+a_3p+\cdots+a_tp^{t-2})\\
+    &\quad +(a_3+a_4p+\cdots+a_tp^{t-3})+\cdots\\
+    &=a_1+a_2(p+1)+a_3(p^2+p+1)+\cdots\\
+    &=a_1+a_2\mu(2)+\cdots+a_t\mu(t)=N.
+\end{align*}
+Thus the direct product has the right order, and so it must be a Sylow
+$p$-subgroup of $S_X\cong S_m$.
+
+For example, let us compute a Sylow $2$-subgroup of $S_6$. In base $2$, we
+have $6=0\cdot1+1\cdot2+1\cdot4$. A Sylow $2$-subgroup of $S_2$ is $\Z_2$;
+a Sylow $2$-subgroup of $S_4$ is $\Z_2\wr_r\Z_2$. We conclude that a Sylow
+$2$-subgroup $P$ of $S_6$ is $\Z_2\times(\Z_2\wr_r\Z_2)$. By Exercise~7.31
+below, $\Z_2\wr_r\Z_2\cong D_8$, so that $P\cong\Z_2\times D_8$.
+
+\begin{exercise}
+\label{exr:7.30}
+Prove that $\Aut(\Gamma)\cong S_2\wr S_5$, where $\Gamma$ is the graph
+described above. (Hint: every $\varphi\in\Aut(\Gamma)$ is completely
+determined by its behavior on the outer ring consisting of all vertices of
+the form $a_i$ or $b_i$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.31}
+Prove that $\Z_2\wr\Z_2\cong D_8$. (Hint: $\Z_2\wr\Z_2$ has several
+involutions.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.32}
+If both $D$ and $Q$ are solvable, then $D\wr Q$ is solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.33}
+Let $D$ be a multiplicative group. A \emph{monomial matrix} $\mu$ over $D$
+is a permutation matrix $P$ whose nonzero entries have been replaced by
+elements of $D$; we say that $P$ is the support of $\mu$. If $Q$ is a group
+of $n\times n$ permutation matrices, then
+\[
+  M(D,Q)=\{\text{all monomial matrices }\mu\text{ over }D\text{ with support in }Q\}.
+\]
+(i) Prove that $M(D,Q)$ is a group under matrix multiplication. (ii) Prove
+that $Q\cong M(1,Q)\le M(D,Q)$. (iii) Prove that the diagonal $M(D,1)$ is
+isomorphic to the direct product $D\times\cdots\times D$ ($n$ times).
+(iv) Prove that $M(D,1)\triangleleft M(D,Q)$ and that $M(D,Q)$ is a
+semidirect product of $M(D,1)$ by $M(1,Q)$. (v) Prove that
+$M(D,Q)\cong D\wr Q$. This is not the most general wreath product, but it
+describes regular wreath products, because $\Omega=\{1,2,\dots,n\}$ is a
+faithful $Q$-set here.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.34}
+(i) Fix a group $Q$ and a finite $Q$-set $\Omega$. For all groups $D$ and
+$A$ and all homomorphisms $f\colon D\to A$, there is a homomorphism
+$M(f)\colon M(D,\Omega)\to M(A,\Omega)$ such that
+$M(1_D)=1_{M(D,\Omega)}$ and, whenever $g\colon A\to B$, then
+$M(gf)=M(g)M(f)$. (Hint: replace every nonzero entry $x$ of a monomial
+matrix over $D$ by $f(x)$.) In categorical language, this exercise shows
+that wreath product is a functor. (ii) If $D$ is abelian, show that the
+determinant $d\colon M(D,Q)\to D$ is a well defined homomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.35}
+If $(a,x)\in D\wr Q$ with $a\in K=\prod_{\omega\in\Omega}D_\omega$, then
+\[
+  (a,x)^{-1}=(a^{-x^{-1}},x^{-1}),\qquad
+  (a,x)\cdots(a,x)=(a\,a^x\cdots a^{x^{n-1}},x^n).
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.36}
+Let $X=B_1\cup\cdots\cup B_m$ be a partition of a set $X$ in which each
+$B_i$ has $k$ elements. If
+\[
+  G=\{g\in S_X:\text{for each } i,\text{ there is } j\text{ with } g(B_i)=B_j\},
+\]
+then $G\cong S_k\wr S_m$.
+\end{exercise}
+
+\section{Factor Sets}
+\label{sec:7.5}
+
+There are nonsimple groups that are not semidirect products. Thus our survey
+of extensions is still incomplete. Notice what we already know: if we know
+$Q$, $K$, and $\theta$, then we know the semidirect product $K\rtimes_\theta Q$
+in the sense that we can write a multiplication table for it. Its elements
+are ordered pairs, and we know how to multiply any two of them.
+
+In discussing general extensions $G$ of $K$ by $Q$, it is convenient to use
+additive notation for $G$ and its subgroup $K$. This is one of the rare
+instances in which one uses additive notation for a nonabelian group. For
+example, if $k\in K$ and $g\in G$, we write the conjugate of $k$ by $g$ as
+$g+k-g$.
+
+\begin{definition}[Transversal]
+\label{def:7.transversal}
+If $K\le G$, then a right \emph{transversal} of $K$ in $G$ is a subset $T$
+of $G$ consisting of one element from each right coset of $K$ in $G$.
+\end{definition}
+
+If $T$ is a right transversal, then $G$ is the disjoint union
+$G=\bigcup_{t\in T}K+t$. Thus every element $g\in G$ has a unique
+factorization $g=k+t$ for $k\in K$ and $t\in T$. There is a similar
+definition of left transversal. The two notions coincide when $K$ is
+normal. If $G$ is a semidirect product and $Q$ is a complement of $K$, then
+$Q$ is a transversal of $K$ in $G$.
+
+\begin{definition}[Lifting]
+\label{def:7.lifting}
+If $\pi\colon G\to Q$ is surjective, then a \emph{lifting} of $x\in Q$ is
+an element $\ell(x)\in G$ with $\pi(\ell(x))=x$.
+\end{definition}
+
+If one chooses a lifting $\ell(x)$ for each $x\in Q$, then the set of all
+such elements is a transversal of $\ker\pi$. In this case, the function
+$\ell\colon Q\to G$ is also called a right transversal. Thus both $\ell$ and
+its image $\ell(Q)$ are called right transversals.
+
+\begin{theorem}
+\label{thm:7.28}
+Let $G$ be an extension of $K$ by $Q$, and let $\ell\colon Q\to G$ be a
+transversal. If $K$ is abelian, then there is a homomorphism
+$\theta\colon Q\to\Aut(K)$ with
+\[
+  \theta_x(a)=\ell(x)+a-\ell(x)
+\]
+for every $a\in K$. Moreover, if $\ell'\colon Q\to G$ is another
+transversal, then
+\[
+  \ell(x)+a-\ell(x)=\ell'(x)+a-\ell'(x)
+\]
+for all $a\in K$ and $x\in Q$.
+\end{theorem}
+
+\begin{proof}
+Since $K\triangleleft G$, the restriction $\gamma_g|_K$ is an automorphism
+of $K$ for all $g\in G$. The function $\mu\colon G\to\Aut(K)$, given by
+$g\mapsto\gamma_g|_K$, is easily seen to be a homomorphism. Moreover,
+$K\le\ker\mu$, for $K$ being abelian implies that each conjugation by
+$a\in K$ is the identity. Therefore, $\mu$ induces a homomorphism
+$\mu^\#\colon G/K\to\Aut(K)$, namely, $K+g\mapsto\mu(g)$.
+
+The first isomorphism theorem says more than $Q\cong G/K$. It gives an
+explicit isomorphism $\lambda\colon Q\to G/K$: if $\ell\colon Q\to G$ is a
+transversal, then $\lambda(x)=K+\ell(x)$. If $\ell_1\colon Q\to G$ is
+another transversal, then $\ell(x)-\ell_1(x)\in K$. So
+$K+\ell(x)=K+\ell_1(x)$ for every $x\in Q$. It follows that $\lambda$ does
+not depend on the choice of transversal. Let $\theta\colon Q\to\Aut(K)$ be
+the composite $\theta=\mu^\#\lambda$. If $x\in Q$, then
+$\theta_x=\mu^\#\lambda(x)=\mu^\#(K+\ell(x))=\mu(\ell(x))\in\Aut(K)$.
+Therefore, if $a\in K$,
+\[
+  \theta_x(a)=\mu(\ell(x))(a)=\ell(x)+a-\ell(x),
+\]
+which does not depend on the choice of lifting $\ell(x)$.
+\end{proof}
+
+There is a version of Theorem~\ref{thm:7.28} that provides a homomorphism
+$\theta$ when $K$ is not assumed to be abelian. In that case,
+$\theta\colon Q\to\Aut(K)/\Inn(K)$ is more complicated. Thus, we assume
+that $K$ is abelian for the rest of this chapter.
+
+A homomorphism $\theta\colon Q\to\Aut(K)$ makes $K$ into a $Q$-set, where
+the action is given by $xa=\theta_x(a)$. For semidirect products, we
+denoted $\theta_x(a)$ by $a^x$. Since we are now writing $K$ additively,
+the notation $xa$ is more appropriate. The following formulas hold for all
+$x,y\in Q$ and $a,b\in K$:
+\[
+  x(a+b)=xa+xb,\qquad (xy)a=x(ya),\qquad 1a=a.
+\]
+
+\begin{definition}[Data]
+\label{def:7.data}
+Call an ordered triple $(Q,K,\theta)$ \emph{data} if $K$ is an abelian
+group, $Q$ is a group, and $\theta\colon Q\to\Aut(K)$ is a homomorphism.
+We say that a group $G$ \emph{realizes} this data if $G$ is an extension of
+$K$ by $Q$ and, for every transversal $\ell\colon Q\to G$,
+\[
+  xa=\theta_x(a)=\ell(x)+a-\ell(x)
+\]
+for all $x\in Q$ and $a\in K$.
+\end{definition}
+
+Using these terms, Theorem~\ref{thm:7.28} says that when $K$ is abelian,
+every extension $G$ of $K$ by $Q$ determines a homomorphism
+$\theta\colon Q\to\Aut(K)$, and $G$ realizes the data. Intuitively, $\theta$
+describes how $K$ is normal in $G$. For example, if the abelian group $K$
+is a subgroup of the center $Z(G)$, then $\theta$ is the trivial
+homomorphism with $\theta_x=1$ for all $x\in Q$. Indeed, then
+$a=xa=\ell(x)+a-\ell(x)$, and $a$ commutes with all $\ell(x)$. Hence $a$
+commutes with all $g=b+\ell(x)$ for $b\in K$.
+
+The extension problem is now more precise: find all extensions $G$ which
+realize given data $(Q,K,\theta)$. Our aim is to write an addition table
+for all such $G$. Let $\pi\colon G\to Q$ be a surjective homomorphism with
+kernel $K$, and choose a transversal $\ell\colon Q\to G$ with $\ell(1)=0$.
+Once this transversal has been chosen, every element $g\in G$ has a unique
+expression
+\[
+  g=a+\ell(x),\qquad a\in K,\ x\in Q,
+\]
+because $\ell(x)$ is a representative of a coset of $K$ in $G$, and $G$ is
+the disjoint union of these cosets. For all $x,y\in Q$,
+\[
+  \ell(x)+\ell(y)=f(x,y)+\ell(xy) \tag{1}
+\]
+for some $f(x,y)\in K$, because both $\ell(x)+\ell(y)$ and $\ell(xy)$
+represent the same coset of $K$.
+
+\begin{definition}[Factor set]
+\label{def:7.factorset}
+If $\pi\colon G\to Q$ is a surjective homomorphism with kernel $K$, and if
+$\ell\colon Q\to G$ is a transversal with $\ell(1)=0$, then the function
+$f\colon Q\times Q\to K$, defined by (1), is called a \emph{factor set} (or
+\emph{cocycle}). The factor set $f$ depends on the transversal $\ell$.
+\end{definition}
+
+Consider the special case of a semidirect product $G$. Theorem~\ref{thm:7.23}
+shows that $G\cong K\rtimes_\theta Q$, so we may assume that $G$ consists of
+all ordered pairs $(a,x)\in K\times Q$, with multiplication
+$(a,x)(b,y)=(ab^x,xy)$. In additive notation, this becomes
+\[
+  (a,x)+(b,y)=(a+xb,xy).
+\]
+If $\ell\colon Q\to G$ is the transversal defined by $\ell(x)=(0,x)$, then
+$\ell$ is a homomorphism: $\ell(xy)=\ell(x)+\ell(y)$. Thus the factor set
+determined by this $\ell$ is identically zero. One may think of a factor
+set as a measure of how far $G$ is from being a semidirect product. It
+describes the obstruction to the transversal $\ell$ being a homomorphism.
+
+\begin{theorem}
+\label{thm:7.29}
+Let $\pi\colon G\to Q$ be a surjective homomorphism with kernel $K$, let
+$\ell\colon Q\to G$ be a transversal with $\ell(1)=0$, and let
+$f\colon Q\times Q\to K$ be the corresponding factor set. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item for all $x,y\in Q$, $f(1,y)=0=f(x,1)$;
+  \item the cocycle identity holds for every $x,y,z\in Q$:
+        \[
+          f(x,y)+f(xy,z)=xf(y,z)+f(x,yz).
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The definition of $f$ gives $\ell(x)+\ell(y)=f(x,y)+\ell(xy)$. In
+particular, $\ell(1)+\ell(y)=f(1,y)+\ell(y)$. Since $\ell(1)=0$, we have
+$f(1,y)=0$. A similar calculation shows that $f(x,1)=0$.
+
+The cocycle identity follows from associativity:
+\begin{align*}
+  [\ell(x)+\ell(y)]+\ell(z)
+    &=f(x,y)+\ell(xy)+\ell(z)\\
+    &=f(x,y)+f(xy,z)+\ell(xyz).
+\end{align*}
+On the other hand,
+\begin{align*}
+  \ell(x)+[\ell(y)+\ell(z)]
+    &=\ell(x)+f(y,z)+\ell(yz)\\
+    &=xf(y,z)+\ell(x)+\ell(yz)\\
+    &=xf(y,z)+f(x,yz)+\ell(xyz).
+\end{align*}
+The cocycle identity follows.
+\end{proof}
+
+A more interesting result is the converse of Theorem~\ref{thm:7.29}.
+
+\begin{theorem}
+\label{thm:7.30}
+Given data $(Q,K,\theta)$, a function $f\colon Q\times Q\to K$ is a factor
+set if and only if it satisfies the cocycle identity
+\[
+  xf(y,z)-f(xy,z)+f(x,yz)-f(x,y)=0
+\]
+and $f(1,y)=0=f(x,1)$ for all $x,y,z\in Q$. More precisely, there is an
+extension $G$ realizing the data and a transversal $\ell\colon Q\to G$ such
+that $f$ is the corresponding factor set.
+\end{theorem}
+
+\begin{proof}
+Necessity is Theorem~\ref{thm:7.29}. To prove sufficiency, let $G$ be the
+set of all ordered pairs $(a,x)\in K\times Q$ with the operation
+\[
+  (a,x)+(b,y)=(a+xb+f(x,y),xy).
+\]
+Note that if $f$ is identically zero, then this is the semidirect product
+$K\rtimes_\theta Q$. The proof that $G$ is a group is similar to the proof
+of Theorem~\ref{thm:7.22}. The cocycle identity is needed to prove
+associativity. The identity is $(0,1)$. Inverses are given by
+\[
+  -(a,x)=(-x^{-1}a-x^{-1}f(x,x^{-1}),\,x^{-1}).
+\]
+Define $\pi\colon G\to Q$ by $(a,x)\mapsto x$. It is easy to see that
+$\pi$ is a surjective homomorphism with kernel $\{(a,1):a\in K\}$. If we
+identify $K$ with $\ker\pi$ via $a\mapsto(a,1)$, then $K\triangleleft G$
+and $G$ is an extension of $K$ by $Q$.
+
+Does $G$ realize the data? We must show, for every transversal
+$\ell\colon Q\to G$, that $xa=\ell(x)+a-\ell(x)$ for all $x\in Q$ and
+$a\in K$. Now we must have $\ell(x)=(b,x)$ for some $b\in K$. Therefore,
+\[
+\begin{aligned}
+  \ell(x)+a-\ell(x)
+    &=(b,x)+(a,1)-(b,x)\\
+    &=(b+xa,x)+(-x^{-1}b-x^{-1}f(x,x^{-1}),x^{-1})\\
+    &=(b+xa+x[-x^{-1}b-x^{-1}f(x,x^{-1})]+f(x,x^{-1}),1).
+\end{aligned}
+\]
+Since $K$ is abelian, the last term simplifies to $(xa,1)$. As any element
+of $K$, we identify $xa$ with $(xa,1)$, and so $G$ does realize the data.
+
+Finally, define a transversal $\ell\colon Q\to G$ by $\ell(x)=(0,x)$ for
+all $x\in Q$. The factor set $F$ corresponding to this transversal
+satisfies $F(x,y)=\ell(x)+\ell(y)-\ell(xy)$. A straightforward calculation
+shows that $F(x,y)=(f(x,y),1)$, and so $f$ is a factor set, as desired.
+\end{proof}
+
+\begin{notation}
+Denote the extension $G$ constructed in the proof of
+Theorem~\ref{thm:7.30} by $G_f$. It realizes $(Q,K,\theta)$ and it has $f$
+as a factor set, arising from the transversal $\ell(x)=(0,x)$.
+\end{notation}
+
+\begin{definition}[$Z^2$]
+\label{def:7.Z2}
+$Z^2(Q,K,\theta)$ is the set of all factor sets $f\colon Q\times Q\to K$.
+\end{definition}
+
+Theorem~\ref{thm:7.30} shows that $Z^2(Q,K,\theta)$ is an abelian group
+under pointwise addition: $f+g\colon(x,y)\mapsto f(x,y)+g(x,y)$. If $f$ and
+$g$ are factor sets, then so is $f+g$, because $f+g$ also satisfies the
+cocycle identity and vanishes on $(1,y)$ and $(x,1)$. If $G_f$ and $G_g$
+are the extensions constructed from them, then $G_{f+g}$ is also an
+extension. It follows that there is an abelian group structure on the family
+of all extensions realizing the data $(Q,K,\theta)$ whose identity element
+is the semidirect product $G_0$. This group of all extensions is
+unnecessarily large, however, because the same extension occurs many times.
+Take a fixed extension $G$ realizing the data, and choose two different
+transversals $\ell$ and $\ell'$. Each transversal gives a factor set:
+\[
+  \ell(x)+\ell(y)=f(x,y)+\ell(xy),\qquad
+  \ell'(x)+\ell'(y)=f'(x,y)+\ell'(xy).
+\]
+Now the factor sets $f$ and $f'$ are distinct, but both come from the same
+extension.
+
+\begin{lemma}
+\label{lem:7.31}
+Let $G$ be an extension realizing $(Q,K,\theta)$, and let $\ell$ and $\ell'$
+be transversals with $\ell(1)=0=\ell'(1)$ giving rise to factor sets $f$
+and $f'$, respectively. Then there is a function $h\colon Q\to K$ with
+$h(1)=0$ such that
+\[
+  f'(x,y)-f(x,y)=xh(y)-h(xy)+h(x)
+\]
+for all $x,y\in Q$.
+\end{lemma}
+
+\begin{proof}
+For each $x\in Q$, both $\ell(x)$ and $\ell'(x)$ are representatives of
+the same coset of $K$ in $G$. Thus there is an element $h(x)\in K$ with
+\[
+  \ell'(x)=h(x)+\ell(x).
+\]
+Since $\ell'(1)=0=\ell(1)$, we have $h(1)=0$. The main formula is derived
+as follows:
+\begin{align*}
+  \ell'(x)+\ell'(y)
+    &=[h(x)+\ell(x)]+[h(y)+\ell(y)]\\
+    &=h(x)+xh(y)+\ell(x)+\ell(y)\\
+    &=h(x)+xh(y)+f(x,y)+\ell(xy)\\
+    &=h(x)+xh(y)+f(x,y)-h(xy)+\ell'(xy).
+\end{align*}
+The second equality uses that $G$ realizes the data. Therefore
+$f'(x,y)=h(x)+xh(y)+f(x,y)-h(xy)$. The desired formula follows because
+each term lies in the abelian group $K$.
+\end{proof}
+
+\begin{definition}[Coboundary]
+\label{def:7.coboundary}
+Given data $(Q,K,\theta)$, a \emph{coboundary} is a function
+$g\colon Q\times Q\to K$ for which there exists $h\colon Q\to K$ with
+$h(1)=0$ such that
+\[
+  g(x,y)=xh(y)-h(xy)+h(x).
+\]
+The set of all coboundaries is denoted by $B^2(Q,K,\theta)$.
+\end{definition}
+
+It is easy to check that $B^2(Q,K,\theta)$ is a subgroup of
+$Z^2(Q,K,\theta)$. That is, every coboundary $g$ satisfies the cocycle
+identity and $g(x,1)=0=g(1,x)$ for all $x\in Q$. Moreover,
+Lemma~\ref{lem:7.31} says that factor sets $f$ and $f'$ arising from
+different transversals of the same extension satisfy
+$f'-f\in B^2(Q,K,\theta)$. That is, they lie in the same coset of
+$B^2(Q,K,\theta)$ in $Z^2(Q,K,\theta)$. This leads to the following group
+and equivalence relation.
+
+\begin{definition}[Second cohomology group]
+\label{def:7.H2}
+Given data $(Q,K,\theta)$,
+\[
+  H^2(Q,K,\theta)=Z^2(Q,K,\theta)/B^2(Q,K,\theta).
+\]
+This group is called the \emph{second cohomology group} of the data.
+\end{definition}
+
+\begin{definition}[Equivalent extensions]
+\label{def:7.equivalent}
+Two extensions $G$ and $G'$ realizing data $(Q,K,\theta)$ are
+\emph{equivalent} if there are factor sets $f$ of $G$ and $f'$ of $G'$
+with $f'-f\in B^2(Q,K,\theta)$. That is, the factor sets determine the same
+element of $H^2(Q,K,\theta)$.
+\end{definition}
+
+Here is a description of equivalence in terms of the extensions. A diagram
+of groups and homomorphisms commutes if, for each ordered pair of groups
+$G$ and $H$ in the diagram, all composites of arrows from $G$ to $H$ are
+equal.
+
+\begin{theorem}
+\label{thm:7.32}
+Two extensions $G$ and $G'$ realizing data $(Q,K,\theta)$ are equivalent
+if and only if there exists an isomorphism $\gamma$ making the following
+diagram commute:
+\[
+\begin{tikzcd}
+  1 \arrow[r] & K \arrow[r,"i"] \arrow[d,"\cong"'] & G \arrow[r,"\pi"] \arrow[d,"\gamma"] & Q \arrow[r] \arrow[d,equal] & 1\\
+  1 \arrow[r] & K \arrow[r,"i'"'] & G' \arrow[r,"\pi'"'] & Q \arrow[r] & 1.
+\end{tikzcd}
+\]
+Here $i$ and $i'$ are injective, $\pi$ and $\pi'$ are surjective,
+$\operatorname{im}i=\ker\pi$, and $\operatorname{im}i'=\ker\pi'$.
+\end{theorem}
+
+\begin{remark}
+A homomorphism $\gamma$ making the diagram commute is necessarily an
+isomorphism.
+\end{remark}
+
+\begin{proof}
+Assume that $G$ and $G'$ are equivalent. There are thus factor sets
+$f,f'\colon Q\times Q\to K$, arising from liftings $\ell,\ell'$,
+respectively, and a function $h\colon Q\to K$ with $h(1)=0$ such that
+\[
+  f'(x,y)-f(x,y)=xh(y)-h(xy)+h(x) \tag{2}
+\]
+for all $x,y\in Q$. Each element of $G$ has a unique expression
+$a+\ell(x)$, where $a\in K$ and $x\in Q$, and addition is given by
+\[
+  [a+\ell(x)]+[b+\ell(y)]=a+xb+f(x,y)+\ell(xy).
+\]
+There is a similar description of addition in $G'$. Define
+$\gamma\colon G\to G'$ by
+\[
+  \gamma(a+\ell(x))=a+h(x)+\ell'(x).
+\]
+Since $\ell(1)=0$, we have
+$\gamma(a)=\gamma(a+\ell(1))=a+h(1)+\ell'(1)=a$ for all $a\in K$, because
+$h(1)=0$. That is, $\gamma$ fixes $K$ pointwise. Also
+$x=\pi(a+\ell(x))$, while
+$\pi'\gamma(a+\ell(x))=\pi'(a+h(x)+\ell'(x))=\pi'(\ell'(x))=x$. We have
+shown that the diagram commutes.
+
+It remains to show that $\gamma$ is a homomorphism. Now
+\begin{align*}
+  \gamma([a+\ell(x)]+[b+\ell(y)])
+    &=\gamma(a+xb+f(x,y)+\ell(xy))\\
+    &=a+xb+f(x,y)+h(xy)+\ell'(xy),
+\end{align*}
+while
+\begin{align*}
+  \gamma(a+\ell(x))+\gamma(b+\ell(y))
+    &=[a+h(x)+\ell'(x)]+[b+h(y)+\ell'(y)]\\
+    &=a+h(x)+xb+xh(y)+f'(x,y)+\ell'(xy).
+\end{align*}
+The element $\ell'(xy)$ is common to both expressions, and (2) shows that
+the remaining elements of the abelian group $K$ are equal. Thus $\gamma$ is
+a homomorphism.
+
+Conversely, assume that there exists a homomorphism $\gamma$ as in the
+statement. Commutativity of the diagram gives $\gamma(a)=a$ for all
+$a\in K$. Moreover, if $x\in Q$, then
+$x=\pi(\ell(x))=\pi'\gamma(\ell(x))$. That is, $\gamma\ell\colon Q\to G'$
+is a lifting. Applying $\gamma$ to the equation
+$\ell(x)+\ell(y)=f(x,y)+\ell(xy)$ shows that $\gamma f$ is the factor set
+determined by the lifting $\gamma\ell$. But $\gamma f(x,y)=f(x,y)$ for all
+$x,y\in Q$, because $f(x,y)\in K$. Therefore $\gamma f=f$. That is, $f$ is
+a factor set of $G'$. But $f'$ is also a factor set of $G'$, arising from
+another lifting. Thus Lemma~\ref{lem:7.31} gives
+$f'-f\in B^2$. Hence $G$ and $G'$ are equivalent.
+\end{proof}
+
+\begin{definition}[Stabilizer of an extension]
+\label{def:7.extstabilizer}
+If $G$ is an extension of $K$ by $Q$, then $\gamma\in\Aut(G)$
+\emph{stabilizes} the extension if the diagram in
+Theorem~\ref{thm:7.32} commutes with $G'$ replaced by $G$. The group $A$ of
+all such $\gamma$ is called the \emph{stabilizer} of the extension.
+\end{definition}
+
+\begin{theorem}
+\label{thm:7.33}
+If $K$ and $Q$ are groups and $G$ is an extension of $K$ by $Q$, then the
+stabilizer $A$ of the extension is abelian.
+\end{theorem}
+
+\begin{proof}
+We give two proofs.
+
+(i) If $\gamma\in A$, then the hypothesis that $\gamma$ makes the diagram
+commute is exactly the statement that $\gamma$ stabilizes the series
+$G\ge K\ge1$. It follows from Theorem~\ref{thm:7.19} that the group $A$ of
+all such $\gamma$ is nilpotent of class at most $1$; that is, $A$ is
+abelian.
+
+(ii) Here is a proof without Theorem~\ref{thm:7.19}. We first show that if
+$\varphi\in A$ and $g\in G$, then $g\varphi(g)^{-1}\in K$. Let $T$ be a
+transversal of $K$ in $G$, and write $g=at$ for $a\in K$ and $t\in T$. By
+hypothesis, $\varphi(g)=a't$ for some $a'\in K$, and
+$g\varphi(g)^{-1}=aa'^{-1}\in K$. Next, we show that
+$g\varphi(g)^{-1}\in Z(K)$. If $b\in K$, then
+\begin{align*}
+  [g\varphi(g)^{-1},b]
+    &=g\varphi(g)^{-1}b\varphi(g)g^{-1}b^{-1}\\
+    &=g\varphi(g^{-1}bg)g^{-1}b^{-1}\\
+    &=g(g^{-1}bg)g^{-1}b^{-1}=1.
+\end{align*}
+The second equality uses $\varphi(b)=b$ for $b\in K$. The last uses
+$gbg^{-1}\in K$. The map
+$\Theta\colon A\to\prod_{g\in G}Z_g$ (where $Z_g\cong Z(K)$ for all
+$g\in G$), defined by $\Theta(\varphi)=(g^{-1}\varphi(g))$, has kernel
+$\{\varphi\in A:g^{-1}\varphi(g)=1$ for all $g\in G\}$. Thus $\varphi\in
+\ker\Theta$ if and only if $\varphi(g)=g$ for all $g\in G$; that is,
+$\varphi=1_G$. Therefore $A$ embeds in the abelian group
+$\prod Z_g$, and hence $A$ is abelian.
+\end{proof}
+
+The next theorem summarizes the results of this section.
+
+\begin{theorem}[Schreier, 1926]
+\label{thm:7.34}
+There is a bijection from $H^2(Q,K,\theta)$ to the set $E$ of all
+equivalence classes of extensions realizing data $(Q,K,\theta)$. This
+bijection takes the identity $0$ to the class of the semidirect product.
+\end{theorem}
+
+\begin{proof}
+Denote the equivalence class of an extension $G$ realizing the data
+$(Q,K,\theta)$ by $[G]$. Define
+$\varphi\colon H^2(Q,K,\theta)\to E$ by
+$\varphi(f+B^2)=[G_f]$, where $G_f$ is the extension constructed in
+Theorem~\ref{thm:7.30} from a factor set $f$. First, $\varphi$ is well
+defined. If $f$ and $g$ are factor sets with $f+B^2=g+B^2$, then
+$f-g\in B^2$. Hence $G_f$ and $G_g$ are equivalent, and $[G_f]=[G_g]$.
+Conversely, $\varphi$ is injective: if $\varphi(f+B^2)=\varphi(g+B^2)$,
+then $[G_f]=[G_g]$, so $f-g\in B^2$ and $f+B^2=g+B^2$. Now $\varphi$ is
+surjective: if $[G]\in E$ and $f$ is a factor set arising from some choice
+of transversal, then $[G]=[G_f]=\varphi(f+B^2)$. The last part of the
+theorem follows from Exercise~7.39(ii) below: an extension is a semidirect
+product if and only if it has a factor set in $B^2$.
+\end{proof}
+
+By Exercise~1.44, there is a unique group structure on $E$ making $\varphi$
+an isomorphism, namely, $[G_f]+[G_g]=[G_{f+g}]$.
+
+\begin{corollary}
+\label{cor:7.35}
+$H^2(Q,K,\theta)=0$ if and only if every extension $G$ realizing data
+$(Q,K,\theta)$ is a semidirect product.
+\end{corollary}
+
+\begin{definition}[$\Ext(Q,K)$]
+\label{def:7.ext}
+If both $Q$ and $K$ are abelian and $\theta\colon Q\to\Aut(K)$ is trivial,
+then $\operatorname{Ext}(Q,K)$ is the set of all equivalence classes of
+abelian extensions $G$ of $K$ by $Q$.
+\end{definition}
+
+\begin{corollary}
+\label{cor:7.36}
+If both $Q$ and $K$ are abelian and $\theta\colon Q\to\Aut(K)$ is trivial,
+then $\operatorname{Ext}(Q,K)\le H^2(Q,K,\theta)$.
+\end{corollary}
+
+\begin{proof}
+If $f\colon Q\times Q\to K$ is a factor set, then the corresponding
+extension $G_f$ is abelian if and only if $f(x,y)=f(y,x)$ for all
+$x,y\in Q$. Since $\theta$ is trivial,
+\begin{align*}
+  (a,x)+(b,y)&=(a+b+f(x,y),xy)\\
+             &=(a+b+f(y,x),xy)\\
+             &=(b+a+f(y,x),yx)\\
+             &=(b,y)+(a,x).
+\end{align*}
+It is easy to see that the set $S^2(Q,K,\theta)$ of all such symmetric
+factor sets forms a subgroup of $Z^2(Q,K,\theta)$, and
+\[
+  \operatorname{Ext}(Q,K)=(Z^2\cap S^2)/(B^2\cap S^2)
+  \cong [(Z^2\cap S^2)+B^2]/B^2\le H^2(Q,K,\theta).
+\]
+\end{proof}
+
+The groups $H^2(Q,K,\theta)$ and $\operatorname{Ext}(Q,K)$ (when $Q$ is
+abelian and $\theta$ is trivial) are studied and computed in homological
+algebra and in cohomology of groups.
+
+Here is an interesting use of the cocycle identity. Given a $Q$-set
+$\Omega$, the wreath product $D\wr Q$ is the semidirect product
+$K\rtimes Q$, where $K=\prod_{\omega\in\Omega}D_\omega$ and $q\in Q$ acts
+on $(d_\omega)\in\prod_{\omega\in\Omega}D_\omega$ by
+$q(d_\omega)=(d_{q\omega})$. Now a formal description of the elements of
+the base $K=\prod_{\omega\in\Omega}D_\omega$ is as functions
+$\sigma\colon\Omega\to D$. That is, $\sigma$ is the $|\Omega|$-tuple whose
+$\omega$th coordinate is $\sigma(\omega)$. The multiplication in $K$ is
+$(\sigma\tau)(\omega)=\sigma(\omega)\tau(\omega)$. Now the action of $Q$
+on $K$ is given by $\tau^q(\omega)=\tau(q\omega)$ for $q\in Q$ and
+$\omega\in\Omega$. It follows that the $\omega$th coordinate of $\tau^q$
+is the $(q^{-1}\omega)$th coordinate of $\tau$. Thus
+\[
+  (\sigma\tau^q)(\omega)=\sigma(\omega)\tau(q^{-1}\omega),
+\]
+and multiplication in the wreath product is
+\[
+  (\sigma,q)(\tau,q')=(\sigma\tau^q,qq').
+\]
+
+\begin{theorem}[Kaloujnine and Krasner, 1951]
+\label{thm:7.37}
+If $D$ and $Q$ are groups with $Q$ finite, then the regular wreath product
+$D\wr_r Q$ contains an isomorphic copy of every extension of $D$ by $Q$.
+\end{theorem}
+
+\begin{remark}
+The group $D$ need not be abelian.
+\end{remark}
+
+\begin{proof}
+If $G$ is an extension of $D$ by $Q$, then there is a surjective
+homomorphism $G\to Q$ with kernel $D$, denoted by $a\mapsto\bar a$. Choose
+a transversal $\ell\colon Q\to G$.
+
+For $a\in G$, define $\sigma_a\colon Q\to D$ by
+\[
+  \sigma_a(x)=\ell(x)^{-1}a\ell(\bar a^{-1}x).
+\]
+If $a,b\in G$, then
+\begin{align*}
+  \sigma_a(x)\sigma_b(\bar a^{-1}x)
+    &=\ell(x)^{-1}a\ell(\bar a^{-1}x)\ell(\bar a^{-1}x)^{-1}b
+      \ell(\bar b^{-1}\bar a^{-1}x)\\
+    &=\ell(x)^{-1}ab\ell((\overline{ab})^{-1}x)=\sigma_{ab}(x).
+\end{align*}
+Define $\varphi\colon G\to D\wr_r Q$ by $\varphi(a)=(\sigma_a,\bar a)$ for
+every $a\in G$. We see that $\varphi$ is a homomorphism, for
+\[
+  \varphi(a)\varphi(b)
+  =(\sigma_a,\bar a)(\sigma_b,\bar b)
+  =(\sigma_a\sigma_b^{\bar a},\bar a\bar b)
+  =(\sigma_{ab},\overline{ab}).
+\]
+Finally, $\varphi$ is injective. If $a\in\ker\varphi$, then $\bar a=1$ and
+$\sigma_a(x)=1$ for all $x\in Q$. The first equation gives $a\in D$. The
+second equation gives
+$\sigma_a(x)=\ell(x)^{-1}a\ell(\bar a^{-1}x)=1$ for every $x\in Q$. Since
+$\bar a^{-1}=1$, we have $\ell(x)^{-1}a\ell(x)=1$, and so $a=1$.
+\end{proof}
+
+\begin{remark}
+Here is a way to view the proof just given. The lifting $\ell$ determines a
+factor set $f\colon Q\times Q\to D$, which determines the extension $G$ up
+to isomorphism. For each $a\in G$, fixing one variable gives a function
+$f_a=f(\ ,\bar a)\colon Q\to D$, namely
+$f_a(x)=\ell(x)\ell(\bar a)\ell(x\bar a)^{-1}$. Since $\ell(\bar a)$ is
+almost $a$, we see that $\sigma_a$ is a variation of $f_a$.
+\end{remark}
+
+\begin{corollary}
+\label{cor:7.38}
+If $\mathcal{C}$ is a class of finite groups closed under subgroups and
+semidirect products (that is, if $A\in\mathcal{C}$ and $S\le A$, then
+$S\in\mathcal{C}$; if $A,B\in\mathcal{C}$, then $A\rtimes_\theta B\in\mathcal{C}$
+for all $\theta$), then $\mathcal{C}$ is closed under extensions.
+\end{corollary}
+
+\begin{proof}
+Assume that $G$ is an extension of $D$ by $Q$, where both $D,Q\in\mathcal{C}$.
+Since $\mathcal{C}$ is closed under semidirect products, it is closed under
+finite direct products. Hence $\prod_{\omega\in\Omega}D_\omega\in\mathcal{C}$.
+Since $\mathcal{C}$ is closed under semidirect products,
+$D\wr_r Q=(\prod_{\omega\in\Omega}D_\omega)\rtimes Q\in\mathcal{C}$.
+Since $\mathcal{C}$ is closed under subgroups, Theorem~\ref{thm:7.37} gives
+$G\in\mathcal{C}$.
+\end{proof}
+
+One may remove the finiteness hypothesis from Theorem~\ref{thm:7.37} by
+using the complete wreath product.
+
+\begin{exercise}
+\label{exr:7.37}
+If $H$ is a subgroup of a group $G$ and if $U$ is a right transversal of
+$H$ in $G$, then $U^{-1}=\{u^{-1}:u\in U\}$ is a left transversal of $H$
+in $G$. Conclude, for $H\triangleleft G$, that both $U$ and $U^{-1}$ are
+transversals of $H$ in $G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.38}
+Prove that an extension $G$ of $K$ by $Q$ is a semidirect product if and
+only if there is a transversal $\ell\colon Q\to G$ that is a homomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.39}
+(i) Prove that any two semidirect products realizing data $(Q,K,\theta)$
+are equivalent. (ii) Prove that an extension $G$ realizing data
+$(Q,K,\theta)$ is a semidirect product if and only if it has a factor set
+$f\in B^2$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.40}
+Let $p$ be an odd prime. Give an example of two extensions $G$ and $G'$
+realizing $(K,Q,\theta)=(\Z_p,\Z_p,\theta)$ with $G\cong G'$ but with $G$
+and $G'$ not equivalent. (Hint: let $K=\langle a\rangle$ be cyclic of
+order $p$, and let $G=\langle g\rangle$ and $G'=\langle h\rangle$ be
+cyclic of order $p^2$. Define $i\colon K\to G$ by $i(a)=pg$, and define
+$i'\colon K\to G'$ by $i'(a)=2ph$. Show that there is no isomorphism
+$\gamma\colon G\to G'$ making the diagram commute.)
+\end{exercise}
+
+\begin{remark}
+It is plain that $|H^2(K,Q,\theta)|$ is an upper bound for the number of
+nonisomorphic extensions $G$ of $K$ by $Q$ realizing $\theta$. The last
+exercise shows that this bound need not be attained. Every extension of
+$\Z_p$ by $\Z_p$ has order $p^2$, hence is abelian, so either
+$G\cong\Z_{p^2}$ or $G\cong\Z_p\times\Z_p$. It can be shown that
+$|H^2(\Z_p,\Z_p,\theta)|=|\operatorname{Ext}(\Z_p,\Z_p)|=p$.
+\end{remark}
+
+\section{Theorems of Schur--Zassenhaus and Gasch\"utz}
+\label{sec:7.6}
+
+We now apply Corollary~\ref{cor:7.35} of Schreier's theorem. Recall that a
+\emph{Hall subgroup} of a finite group is a subgroup whose order and index
+are relatively prime. Also recall Exercise~7.24: if $|G|=mn$ with
+$(m,n)=1$, and if $K\le G$ has order $m$, then a subgroup $Q\le G$ is a
+complement of $K$ if and only if $|Q|=n$.
+
+\begin{theorem}
+\label{thm:7.39}
+If $K$ is an abelian normal Hall subgroup of a finite group $G$ (that is,
+$(|K|,[G:K])=1$), then $K$ has a complement.
+\end{theorem}
+
+\begin{proof}
+Let $|K|=m$, let $Q=G/K$, and let $|Q|=n$. Thus $(m,n)=1$. It suffices to
+prove, by Corollary~\ref{cor:7.35}, that every factor set
+$f\colon Q\times Q\to K$ is a coboundary. Define $\sigma\colon Q\to K$ by
+\[
+  \sigma(x)=\sum_{y\in Q} f(x,y).
+\]
+This is well defined because $Q$ is finite and $K$ is abelian. Sum the
+cocycle identity
+\[
+  xf(y,z)-f(xy,z)+f(x,yz)=f(x,y)
+\]
+over all $z\in Q$ to obtain
+\[
+  x\sigma(y)-\sigma(xy)+\sigma(x)=nf(x,y),
+\]
+as $z$ ranges over all of $Q$, so does $yz$. Since $(m,n)=1$, there are
+integers $s$ and $t$ with $sm+tn=1$. Define $h\colon Q\to K$ by
+$h(x)=t\sigma(x)$. Then $h(1)=0$ and
+\[
+  xh(y)-h(xy)+h(x)=f(x,y)-msf(x,y).
+\]
+But $sf(x,y)\in K$, so that $msf(x,y)=0$. Therefore $f$ is a coboundary.
+\end{proof}
+
+If $K\le G$ has complements $Q$ and $Q'$, then $Q\cong Q'$, because each
+is isomorphic to $G/K$. One can say more if the orders of $K$ and $Q$ are
+relatively prime.
+
+\begin{theorem}
+\label{thm:7.40}
+If $K$ is an abelian normal Hall subgroup of a finite group $G$, then any
+two complements of $K$ are conjugate.
+\end{theorem}
+
+\begin{proof}
+Denote $|K|$ by $m$ and $|G/K|$ by $n$, so that $(m,n)=1$. Let $Q_1$ and
+$Q_2$ be subgroups of $G$ of order $n$. As observed above, each of these is
+a complement of $K$. By Exercise~7.38, there are transversals
+$\ell_i\colon G/K\to G$, for $i=1,2$, with $\ell_i(G/K)=Q_i$ and each
+$\ell_i$ a homomorphism. It follows that the factor sets $f_i$ determined
+by $\ell_i$ are identically zero. If $h(x)$ is defined by
+$\ell_1(x)=h(x)+\ell_2(x)$, then
+\[
+  0=f_1(x,y)-f_2(x,y)=xh(y)-h(xy)+h(x).
+\]
+Summing over all $y\in G/K$ gives the equation in $K$:
+\[
+  0=xa_0-a_0+nh(x),
+\]
+where $a_0=\sum_{y\in G/K}h(y)$. Let $sm+tn=1$ and define $b_0=ta_0$.
+Since $K$ has exponent $m$,
+\[
+  h(x)=h(x)-smh(x)=-tnh(x)=xta_0-ta_0=xb_0-b_0
+\]
+for all $x\in G/K$. We claim that $-b_0+Q_1+b_0=Q_2$. If
+$\ell_1(x)\in Q_1$, then
+\[
+  -b_0+\ell_1(x)+b_0=-b_0+xb_0+\ell_1(x)
+  =-h(x)+\ell_1(x)=\ell_2(x)-\ell_1(x)+\ell_1(x)=\ell_2(x).
+\]
+\end{proof}
+
+We now remove the hypothesis that $K$ is abelian.
+
+\begin{theorem}[Schur--Zassenhaus lemma]
+\label{thm:7.41}
+A normal Hall subgroup $K$ of a finite group $G$ has a complement. Thus $G$
+is a semidirect product of $K$ by $G/K$.
+\end{theorem}
+
+\begin{proof}
+Let $|K|=m$ and $|G|=mn$, where $(m,n)=1$. We prove, by induction on
+$m\ge1$, that $G$ contains a subgroup of order $n$. The base step is
+trivial. If $K$ contains a proper subgroup $T$ which is also normal in $G$,
+then $K/T\triangleleft G/T$ and $(G/T)/(K/T)\cong G/K$ has order $n$. That
+is, $K/T$ is a normal Hall subgroup of $G/T$. If $|K/T|=m'$, then $m'<m$
+and $[G/T:K/T]=n$. The inductive hypothesis gives a subgroup
+$N/T\le G/T$ of order $n$. Now $|N|=n|T|$ and $(n,|T|)=1$, because $|T|$
+divides $m$. Thus $T$ is a normal Hall subgroup of $N$, with $|T|<m$ and
+index $[N:T]=n$. By induction, $N$ and hence $G$ contains a subgroup of
+order $n$.
+
+We may now assume that $K$ is a minimal normal subgroup of $G$. If $p$ is a
+prime dividing $m$ and if $P$ is a Sylow $p$-subgroup of $K$, then the
+Frattini argument (Theorem~4.18) gives $G=KN_G(P)$. By the second
+isomorphism theorem,
+\[
+  G/K=KN_G(P)/K\cong N_G(P)/(K\cap N_G(P))=N_G(P)/N_K(P),
+\]
+so that $|N_K(P)|n=|N_G(P)|$. If $N_G(P)$ is a proper subgroup of $G$,
+then $|N_K(P)|<m$, and induction shows that $N_G(P)$ contains a subgroup
+of order $n$. We may assume that $N_G(P)=G$; that is, $P\triangleleft G$.
+
+Since $K\le P$ and $K$ is a minimal normal subgroup of $G$, we have $K=P$.
+Lemma~5.20(ii) now applies: $Z(P)$ is characteristic in $P$ and
+$P\triangleleft G$. Thus $Z(P)\triangleleft G$. Minimality applies again,
+so $Z(P)=P$ (since $Z(P)\ne1$ for a finite $p$-group). But now $P=K$ is
+abelian, and the proof follows from Theorem~\ref{thm:7.39}.
+\end{proof}
+
+It follows that if a finite group $G$ has a normal Sylow $p$-subgroup $P$
+for some prime $p$, then $P$ has a complement, and $G$ is a semidirect
+product of $P$ by $G/P$.
+
+We can prove part of the generalization of Theorem~\ref{thm:7.41} for $K$
+nonabelian.
+
+\begin{theorem}
+\label{thm:7.42}
+Let $K$ be a normal Hall subgroup of a finite group $G$. If either $K$ or
+$G/K$ is solvable, then any two complements of $K$ in $G$ are conjugate.
+\end{theorem}
+
+\begin{remark}
+The Feit--Thompson theorem says that every group of odd order is solvable.
+Since $|K|$ and $|G/K|$ are relatively prime, at least one of them has odd
+order. Thus complements of normal Hall subgroups are always conjugate.
+\end{remark}
+
+\begin{proof}
+Let $|K|=m$, let $|G/K|=n$, and let $Q_1$ and $Q_2$ be complements of $K$
+in $G$. Of course, $Q_1\cong G/K\cong Q_2$.
+
+Assume first that $K$ is solvable. By Lemma~5.20(ii), $K'\triangleleft G$.
+Moreover, $Q_1K'/K'\cong Q_1/(Q_1\cap K')\cong Q_1$, because
+$Q_1\cap K'\le Q_1\cap K=1$. So $|Q_1K'/K'|=n$. Now $K'<K$, because $K$
+is solvable. If $K'=1$, then $K$ is abelian and the result is
+Theorem~\ref{thm:7.40}. Otherwise, $|G/K'|<|G|$, and induction on $|G|$
+shows that the subgroups $Q_1K'/K'$ and $Q_2K'/K'$ are conjugate in
+$G/K'$. Thus there is $g\in G$ with $g(Q_1K')g^{-1}=Q_2K'$ (where
+$K'g=g$). But $K'<K$ gives $|Q_1K'|<|G|$. Hence the subgroups
+$gQ_1g^{-1}$ and $Q_2$ of order $n$ are conjugate in $Q_2K'$, and so they
+are conjugate in $G$.
+
+Assume now that $G/K$ is solvable. We do an induction on $|G|$ that any two
+complements of $K$ are conjugate. Let $M/K$ be a minimal normal subgroup of
+$G/K$. Since $K\le M$, the Dedekind law (Exercise~2.49) gives
+\[
+  M=M\cap G=M\cap Q_iK=(M\cap Q_i)K\qquad\text{for } i=1,2.
+\]
+Note also that $M\cap Q_i\triangleleft Q_i$. Now solvability of $G/K$ gives
+that $M/K$ is a $p$-group for some prime $p$, by Theorem~5.24. If $M=G$,
+then $G/K$ is a $p$-group. Indeed, since $M/K$ is a minimal normal subgroup
+of $G/K$, we must have $|M/K|=p$. Therefore $Q_1$ and $Q_2$, which are
+isomorphic to $G/K$, are Sylow $p$-subgroups of $G$. Hence they are
+conjugate, by the Sylow theorem.
+
+We may assume that $M<G$. Now $M\cap Q_i$ is a complement of $K$ in $M$,
+for $i=1,2$, because $M=(M\cap Q_i)K$ and
+$(M\cap Q_i)\cap K\le Q_i\cap K=1$. By induction, there is $x\in M\le G$
+with
+\[
+  M\cap Q_1=x(M\cap Q_2)x^{-1}=M\cap xQ_2x^{-1}.
+\]
+Replacing $Q_2$ by its conjugate $xQ_2x^{-1}$ if necessary, we may assume
+that $M\cap Q_1=M\cap Q_2$. If $J=M\cap Q_1=M\cap Q_2$, then
+$J\triangleleft Q_i$ for $i=1,2$, and so $Q_i\le N_G(J)$. Two
+applications of the Dedekind law give
+\[
+  N_G(J)=N_G(J)\cap KQ_i=(N_G(J)\cap K)Q_i
+\]
+and
+\[
+  J[N_G(J)\cap K]\cap Q_i=J([N_G(J)\cap K]\cap Q_i)=J,
+\]
+because $(N_G(J)\cap K)\cap Q_i\le K\cap Q_i=1$. Therefore $Q_1/J$ and
+$Q_2/J$ are complements of $J(N_G(J)\cap K)/J$ in $N_G(J)/J$. By
+induction, there is $y\in N_G(J)/J$ with $Q_1/J=y(Q_2/J)y^{-1}$. It
+follows that $Q_1=yQ_2y^{-1}$, where $Jy=y$, as desired.
+\end{proof}
+
+The proof of the following theorem is a variation on the proof of
+Theorem~\ref{thm:7.39}. Recall Exercise~4.16: a normal $p$-subgroup $K$ of
+a finite group $G$ is contained in every Sylow $p$-subgroup $P$ of $G$.
+
+\begin{theorem}[Gasch\"utz, 1952]
+\label{thm:7.43}
+Let $K$ be a normal abelian $p$-subgroup of a finite group $G$, and let $P$
+be a Sylow $p$-subgroup of $G$. Then $K$ has a complement in $G$ if and
+only if $K$ has a complement in $P$.
+\end{theorem}
+
+\begin{proof}
+Exercise~7.17 shows that if $Q$ is a complement of $K$ in $G$, then $Q\cap
+P$ is a complement of $K$ in $P$.
+
+For the converse, assume that $Q$ is a complement of $K$ in $P$. Then $Q$
+is a transversal of $K$ in $P$. All groups in this proof are written
+additively. If $U$ is a transversal of $P$ in $G$, which need not be a
+subgroup, then $P=\bigcup_{q\in Q}(K+q)$ and
+$G=\bigcup_{u\in U}(P+u)=\bigcup_{q,u}(K+q+u)$. Thus
+$Q+U=\{q+u:q\in Q,u\in U\}$ is a transversal of $K$ in $G$. By
+Exercise~7.37, $-U-Q=-U+Q=\{-u+q:u\in U,q\in Q\}$ is also a transversal
+of $K$ in $G$, because $-Q=Q$ as $Q$ is a subgroup. Denote $-U$ by $T$, so
+that $|T|=[G:P]$ and $T+Q$ is a transversal of $K$ in $G$.
+
+Define $\ell\colon G/K\to G$ by $\ell(K+t+q)=t+q$. The corresponding factor
+set $f\colon G/K\times G/K\to K$ is defined by
+\[
+  \ell(K+t'+q')+\ell(K+t+q)
+  =f(K+t'+q',K+t+q)+\ell(K+t'+q'+t+q).
+\]
+In particular, if $t=0$, then
+\[
+  f(x,K+q)=0\qquad\text{for all } x\in G/K\text{ and all } q\in Q. \tag{$*$}
+\]
+Indeed, $\ell(K+t'+q'+q)=t'+q'+q=\ell(K+t'+q')+\ell(K+q)$ because
+$q'+q\in Q$. Consider the cocycle identity
+\[
+  xf(y,z)-f(x+y,z)+f(x,y+z)-f(x,y)=0
+\]
+for $x,y\in G/K$ and $z=K+q$ with $q\in Q$. Equation $(*)$ shows that the
+first two terms are zero. So
+\[
+  f(x,y+z)=f(x,y)\qquad\text{for } x,y\in G/K,\ z=K+q. \tag{$**$}
+\]
+
+Let $T=\{t_1,\dots,t_n\}$, where $n=[G:P]$. For fixed $y=K+g\in G/K$ and
+any $t_i$, the element $K+g+t_i$ lies in $G/K$. Since $T+Q$ is a
+transversal of $K$ in $G$, there are $t_{\pi i}\in T$ and $q_i\in Q$ with
+$K+g+t_i=K+t_{\pi i}+q_i$. We claim that $\pi$ is a permutation. If
+$K+g+t_j=K+t_{\pi i}+q_j$, then
+\[
+  g+t_i-(t_{\pi i}+q_i)\in K,\qquad g+t_j-(t_{\pi i}+q_j)\in K.
+\]
+Subtracting gives $g+t_i-q_i-t_{\pi i}+t_{\pi i}+q_j-t_j-g\in K$. Since
+$K\triangleleft G$, we have $t_i-q_i+q_j-t_j\in K$. Since $Q$ is a
+subgroup, $-q_i+q_j=q\in Q$. Thus $t_i+q-t_j\in K$ and
+$K+t_j=K+t_i+q$. It follows that $t_j=t_i+q$, so $j=i$ and $q=0$.
+Therefore $\pi$ is an injection and hence a permutation.
+
+Let $\bar T=\{K+t:t\in T\}$. For $x\in G/K$, define
+\[
+  \sigma(x)=\sum_{z\in\bar T} f(x,z).
+\]
+This is well defined because $G/K$ is finite and $K$ is abelian. Summing
+the cocycle identity gives
+\[
+  x\sigma(y)-\sigma(x)+\sum_{z\in\bar T}f(x,y+z)=[G:P]f(x,y).
+\]
+But $y+z=K+g+K+t_i=K+g+t_i=K+t_{\pi i}+q_i$. Thus
+$f(x,y+z)=f(x,K+t_{\pi i}+q_i)=f(x,K+t_{\pi i})$ by $(**)$. Since $\pi$ is
+a permutation, $\sum_{z\in\bar T}f(x,y+z)=\sigma(x)$. Therefore
+\[
+  x\sigma(y)-\sigma(x+y)+\sigma(x)=[G:P]f(x,y).
+\]
+This is an equation in $K\le P$. Since $(|K|,[G:P])=1$, there are integers
+$a$ and $b$ with $a|K|+b[G:P]=1$. Define $h\colon G/K\to K$ by
+$h(x)=b\sigma(x)$. Then $h(1)=0$ and
+\[
+  xh(y)-h(x+y)+h(x)=f(x,y).
+\]
+That is, $f$ is a coboundary, and so $G$ is a semidirect product.
+\end{proof}
+
+\begin{exercise}
+\label{exr:7.41}
+Use the Schur--Zassenhaus lemma and Exercise~7.29 to reclassify all groups
+of order $pq$, where $p$ and $q$ are distinct primes.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.42}
+Prove that every group of order $p^2q$, where $p>q$ are primes, has a
+normal Sylow $p$-subgroup, and classify all such groups.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.43}
+Using Lemma~4.23, reclassify all groups of order $12$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.44}
+Use factor sets to prove the existence of the generalized quaternions
+$Q_n$. (Hint: Exercise~4.42.)
+\end{exercise}
+
+\section{Transfer and Burnside's Theorem}
+\label{sec:7.7}
+
+We have seen several conditions which guarantee that a group is a
+semidirect product: P. Hall's theorem (Theorem~5.28) for solvable groups,
+the Schur--Zassenhaus lemma, and Gasch\"utz's theorem. In each of these
+theorems, one starts with a normal subgroup $K$ of $G$ and constructs a
+complement $Q\cong G/K$. We now aim for a companion theorem, due to
+Burnside, that starts with a Sylow subgroup $Q$ of $G$ and, in certain
+cases, constructs a normal complement $K$. It is natural to seek a
+homomorphism whose kernel is such a normal subgroup. It is called the
+transfer. The next lemma is in the spirit of a portion of the proof of
+Gasch\"utz's theorem given above.
+
+\begin{lemma}
+\label{lem:7.44}
+Let $Q$ be a subgroup of finite index $n$ in a group $G$, and let
+$\{l_1,\dots,l_n\}$ and $\{h_1,\dots,h_n\}$ be left transversals of $Q$ in
+$G$. For fixed $g\in G$ and each $i$, there is a unique $\sigma(i)$ with
+$1\le\sigma(i)\le n$ and a unique $x_i\in Q$ with
+\[
+  g l_i=l_{\sigma(i)}x_i.
+\]
+Moreover, $\sigma$ is a permutation of $\{1,\dots,n\}$.
+\end{lemma}
+
+\begin{proof}
+Since the left cosets of $Q$ partition $G$, there is a unique left coset
+$l_jQ$ containing $gl_i$. The first statement follows by defining
+$\sigma(i)=j$. Assume that $\sigma(i)=\sigma(k)=j$. Then
+$gl_i=l_jx_i$ and $gl_k=l_jx_k$. Thus
+$gl_ix_i^{-1}=gl_kx_k^{-1}$, so $l_i^{-1}l_k=x_i^{-1}x_k\in Q$. Hence
+$l_iQ=l_kQ$ and $i=k$. Therefore $\sigma$ is an injection of a finite set
+to itself, hence is a permutation.
+\end{proof}
+
+This lemma will be used in two cases. The first has $l_i=h_i$ for all $i$;
+that is, the transversals coincide. In this case, $gl_i=l_{\sigma(i)}x_i$,
+where $\sigma\in S_n$ and $x_i\in Q$. The second case has two
+transversals, but we set $g=1$. Now $h_i=l_{\alpha(i)}y_i$, where
+$\alpha\in S_n$ and $y_i\in Q$.
+
+\begin{definition}[Transfer]
+\label{def:7.transfer}
+If $Q$ is a subgroup of finite index $n$ in a group $G$, then the
+\emph{transfer} is the function $V\colon G\to Q/Q'$ defined by
+\[
+  V(g)=\prod_{i=1}^n x_iQ',
+\]
+where $\{l_1,\dots,l_n\}$ is a left transversal of $Q$ in $G$ and
+$gl_i=l_{\sigma(i)}x_i$.
+\end{definition}
+
+\begin{remark}
+The transfer $V\colon G\to Q/Q'$ is often denoted by $V_{G\to Q}$. The
+letter $V$ abbreviates the original German term Verlagerung.
+\end{remark}
+
+\begin{theorem}
+\label{thm:7.45}
+If $Q$ is a subgroup of finite index in a group $G$, then the transfer
+$V\colon G\to Q/Q'$ is a homomorphism whose definition is independent of
+the choice of left transversal of $Q$ in $G$.
+\end{theorem}
+
+\begin{remark}
+Exercise~7.45 below shows that a transfer defined via right transversals
+coincides with $V$.
+\end{remark}
+
+\begin{proof}
+Let $\{l_1,\dots,l_n\}$ and $\{h_1,\dots,h_n\}$ be left transversals of
+$Q$ in $G$. By Lemma~\ref{lem:7.44}, there are equations for each $g\in G$:
+\[
+  gl_i=l_{\sigma(i)}x_i,\qquad
+  gh_i=h_{\tau(i)}y_i,\qquad
+  h_i=l_{\alpha(i)}z_i,
+\]
+where $\sigma,\tau,\alpha\in S_n$ and $x_i,y_i,z_i\in Q$. Now
+\[
+  gh_i=gl_{\alpha(i)}x_{\alpha(i)}=l_{\sigma\alpha(i)}x_{\sigma\alpha(i)}
+  z_i',
+  \]
+so comparing with $gh_i=h_{\tau(i)}y_i=l_{\alpha\tau(i)}z_{\tau(i)}y_i$
+gives, with $j=\alpha\tau(i)=\sigma\alpha(i)$,
+\[
+  \tau(i)=\alpha^{-1}\sigma\alpha(i).
+\]
+Also
+\[
+  h_{\tau(i)}=l_{\alpha\tau(i)}z_{\tau(i)},
+  \qquad
+  gh_i=h_{\tau(i)}y_i=l_{\alpha\tau(i)}z_{\tau(i)}y_i.
+\]
+Thus $gh_i=l_jz_j'y_i$ with $j=\sigma\alpha(i)$ and $z_j'\in Q$. The
+uniqueness assertion of Lemma~\ref{lem:7.44} gives
+$y_i=z_{\sigma\alpha(i)}^{-1}x_{\sigma\alpha(i)}z_i$. Factors may be
+rearranged in the abelian group $Q/Q'$. Thus
+\[
+  \prod_i y_iQ'
+  =\prod_i z_{\sigma\alpha(i)}^{-1}x_{\sigma\alpha(i)}z_iQ'
+  =\prod_i x_{\sigma\alpha(i)}Q',
+\]
+because $\sigma\alpha\in S_n$, so the inverse of each $z_i$ occurs and
+cancels $z_i$. Finally, $x_{\sigma\alpha(i)}Q'=x_iQ'$ since
+$\sigma\alpha\in S_n$. We have shown that $V$ is independent of the choice
+of transversal.
+
+Let $g,g'\in G$ and let $\{l_1,\dots,l_n\}$ be a left transversal of $Q$
+in $G$. Thus $gl_i=l_{\sigma(i)}x_i$ and $g'l_i=l_{\tau(i)}y_i$, where
+$x_i,y_i\in Q$. Then
+\[
+  gg'l_i=g l_{\tau(i)}y_i=l_{\sigma\tau(i)}x_{\tau(i)}y_i.
+\]
+Therefore
+\[
+  V(gg')=\prod_i x_{\tau(i)}y_iQ'
+  =\left(\prod_i x_{\tau(i)}Q'\right)\left(\prod_i y_iQ'\right)
+  =V(g)V(g').
+\]
+\end{proof}
+
+If a subgroup $Q$ of finite index in a group $G$ has a complement $K$, then
+$K=\{a_1,\dots,a_n\}$ is a left transversal of $Q$ in $G$. If $b\in K$,
+then $ba_i\in K$ for all $i$: $ba_i=a_{\sigma(i)}$. But the general formula
+(Lemma~\ref{lem:7.44}) is $ba_i=a_{\sigma(i)}x_i$, so each $x_i=1$. We
+conclude that if $b\in K$, then $V(b)=1$; that is, $K\le\ker V$. If $Q$ is
+abelian, then $Q'=1$ and we may identify $Q/Q'$ with $Q$. Thus
+$\operatorname{im}V\le Q$ in this case. These remarks indicate that
+$K=\ker V$ is a reasonable candidate for a normal complement of $Q$.
+
+The following formula for the transfer says that $V(g)$ is a product of
+conjugates of certain powers of $g$.
+
+\begin{lemma}
+\label{lem:7.46}
+Let $Q$ be a subgroup of finite index $n$ in $G$, and let
+$\{l_1,\dots,l_n\}$ be a left transversal of $Q$ in $G$. For each $g\in G$,
+there exist elements $h_1,\dots,h_m$ of $G$ and positive integers
+$n_1,\dots,n_m$, all depending on $g$, such that:
+\begin{enumerate}[label=(\roman*)]
+  \item each $h_i\in\{l_1,\dots,l_n\}$;
+  \item $h_i^{-1}g^{n_i}h_i\in Q$;
+  \item $\sum n_i=n=[G:Q]$;
+  \item $V(g)=\prod_i (h_i^{-1}g^{n_i}h_i)Q'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We know that $gl_i=l_{\sigma(i)}x_i$, where $\sigma\in S_n$ and $x_i\in Q$.
+Write the complete factorization of $\sigma$ as a product of disjoint
+cycles, including one $1$-cycle for each fixed point:
+$\sigma=\sigma_1\cdots\sigma_m$. If
+$\sigma(t)=(j_1\,j_2\,\cdots\,j_r)$, then
+\[
+  g^r l_{j_1}=g^{r-1}l_{j_2}x_{j_1}=\cdots
+  =l_{j_1}x_{j_r}\cdots x_{j_1},
+\]
+and $Q$ contains
+\[
+  x_{j_r}\cdots x_{j_1}
+  =(l_{j_1}^{-1}gl_{j_r})\cdots(l_{j_1}^{-1}gl_{j_2})(l_{j_1}^{-1}gl_{j_1})
+  =l_{j_1}^{-1}g^rl_{j_1}.
+\]
+Define $h_t=l_{j_1}$ and $n_t=r$. All the conclusions now follow.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.47}
+If $Q$ is an abelian subgroup of finite index $n$ in a group $G$ and if
+$Q\le Z(G)$, then $V(g)=g^n$ for all $g\in G$.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ is abelian, we may regard the transfer as a homomorphism
+$V\colon G\to Q$. The condition $Q\le Z(G)$ implies that $Q$ is normal in
+$G$. If $g\in G$ and $h^{-1}g^rh\in Q$, then normality of $Q$ gives
+$g^r=h(h^{-1}g^rh)h^{-1}\in Q$. But $Q\le Z(G)$ now gives
+$h^{-1}g^rh=g^r$. The result now follows from formulas (iii) and (iv) of
+Lemma~\ref{lem:7.46}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.48}
+If a group $G$ has a subgroup $Q$ of finite index $n$ with $Q\le Z(G)$,
+then $g\mapsto g^n$ is a homomorphism.
+\end{corollary}
+
+\begin{proof}
+We have just seen that this function is the transfer.
+\end{proof}
+
+The reader should try to prove this last corollary without using the
+transfer.
+
+\begin{lemma}
+\label{lem:7.49}
+Let $Q$ be a Sylow $p$-subgroup of a finite group $G$ for some prime $p$.
+If $g,h\in C_G(Q)$ are conjugate in $G$, then they are conjugate in
+$N_G(Q)$.
+\end{lemma}
+
+\begin{proof}
+If $h=y^{-1}gy$ for some $y\in G$, then
+$h\in y^{-1}C_G(Q)y=C_G(y^{-1}Qy)$. Since $Q$ and $y^{-1}Qy$ are contained
+in $C_G(h)$, both are Sylow subgroups of it. The Sylow theorem gives
+$c\in C_G(h)$ with $Q=c^{-1}y^{-1}Qyc$. Clearly $yc\in N_G(Q)$ and
+$c^{-1}y^{-1}gyc=c^{-1}hc=h$.
+\end{proof}
+
+\begin{theorem}[Burnside normal complement theorem, 1900]
+\label{thm:7.50}
+Let $G$ be a finite group and let $Q$ be an abelian Sylow subgroup contained
+in the center of its normalizer: $Q\le Z(N_G(Q))$. Then $Q$ has a normal
+complement $K$. Indeed, $K$ is even a characteristic subgroup of $G$.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ is abelian, we may regard the transfer $V$ as a homomorphism
+from $G$ to $Q$. Let us compute $V(g)$ for each $g\in Q$. By
+Lemma~\ref{lem:7.46}, $V(g)=\prod_i h_i^{-1}g^{n_i}h_i$. Now, if $g\in Q$,
+then, for each $i$, both $g^{n_i}$ and $h_i^{-1}g^{n_i}h_i$ lie in $Q$;
+the latter by Lemma~\ref{lem:7.46}(ii). Hence they are conjugate elements
+of $C_G(Q)$, for $Q$ abelian implies $Q\le C_G(Q)$. By
+Lemma~\ref{lem:7.49}, there is $c\in N_G(Q)$ with
+$h_i^{-1}g^{n_i}h_i=c^{-1}g^{n_i}c$. But $Q\le Z(N_G(Q))$ implies
+$c^{-1}g^{n_i}c=g^{n_i}$. Hence, if $n=[G:Q]$, then $V(g)=g^n$ for all
+$g\in Q$.
+
+If $|Q|=q$, then $(n,q)=1$, because $Q$ is a Sylow subgroup. There are
+integers $\alpha$ and $\beta$ with $\alpha n+\beta q=1$. Therefore, when
+$g\in Q$, we have $g=g^{\alpha n}g^{\beta q}=(g^\alpha)^n$, so that
+$V\colon G\to Q$ is surjective: if $g\in Q$, then $V(g^\alpha)=g^{\alpha n}=g$.
+The first isomorphism theorem gives $G/K\cong Q$, where $K=\ker V$. It
+follows that $G=KQ$ and $K\cap Q=1$, because $|K|=n$ and so
+$(|K|,|Q|)=1$. Therefore $K$ is a normal complement of $Q$. Indeed, $K$ is
+characteristic in $G$ because it is a normal Hall subgroup.
+\end{proof}
+
+\begin{definition}[$p$-nilpotent]
+\label{def:7.pnilpotent}
+If a Sylow $p$-subgroup of a finite group $G$ has a normal
+$p$-complement, then $G$ is called \emph{$p$-nilpotent}.
+\end{definition}
+
+Thus Burnside's theorem says that if $Q\le Z(N_G(Q))$, then $G$ is
+$p$-nilpotent. Here are some consequences of Burnside's theorem.
+
+\begin{theorem}
+\label{thm:7.51}
+Let $G$ be a finite group and let $p$ be the smallest prime divisor of
+$|G|$. If a Sylow $p$-subgroup $Q$ of $G$ is cyclic, then $G$ is
+$p$-nilpotent.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:7.1}, there is an embedding
+$N_G(Q)/C_G(Q)\le \Aut(Q)$. Obviously, $|N/C|$ divides $|G|$. Now $Q$ is
+cyclic of order $p^m$, say, and so Theorem~\ref{thm:7.3} gives
+$|\Aut(Q)|=p^{m-1}(p-1)$; this is true even for $p=2$. Since $Q$ is a
+Sylow subgroup of $G$ and $Q\le C=C_G(Q)$, $p$ does not divide $|N/C|$.
+Hence $|N/C|$ divides $p-1$. But $(p-1,|G|)=1$, because $p$ is the
+smallest prime divisor of $|G|$. So $|N/C|=1$. Therefore
+$N_G(Q)=C_G(Q)$. Since $Q\le G$ is abelian, $Q\le Z(C_G(Q))$, and since
+$N_G(Q)=C_G(Q)$, we have $Q\le Z(C_G(Q))=Z(N_G(Q))$. Thus the hypothesis
+of Burnside's theorem is satisfied, and so $Q$ has a normal complement.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.52}
+A nonabelian simple group cannot have a cyclic Sylow $2$-subgroup.
+\end{corollary}
+
+\begin{remark}
+We have already seen this in Exercise~3.30.
+\end{remark}
+
+\begin{theorem}[H\"older, 1895]
+\label{thm:7.53}
+If every Sylow subgroup of a finite group $G$ is cyclic, then $G$ is
+solvable.
+\end{theorem}
+
+\begin{proof}
+If $p$ is the smallest prime divisor of $|G|$, then Theorem~\ref{thm:7.51}
+provides a normal complement $K$ to a Sylow $p$-subgroup of $G$, and
+$Q\cong G/K$. By induction on $|G|$, $G/K$ is solvable. Since $Q$ is
+solvable (it is cyclic, hence abelian), Theorem~5.17 shows that $G$ is
+solvable.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.54}
+Every group $G$ of squarefree order is solvable.
+\end{corollary}
+
+\begin{proof}
+Every Sylow subgroup of $G$ must be cyclic.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.55}
+Let $G$ be a nonabelian simple group, and let $p$ be the smallest prime
+divisor of $|G|$. Then either $p^3$ divides $|G|$ or $12$ divides $|G|$.
+\end{corollary}
+
+\begin{proof}
+Let $Q$ be a Sylow $p$-subgroup of $G$. By Theorem~\ref{thm:7.51}, $Q$ is
+not cyclic. Hence $|Q|\ge p^2$. If $p^3$ does not divide $|Q|$, then $Q$
+is elementary abelian of order $p^2$. Since $Q$ is a two-dimensional
+vector space over $\Z_p$, Exercise~7.10 gives
+$|\Aut(Q)|=(p^2-1)(p^2-p)=p(p+1)(p-1)^2$. Now
+$N_G(Q)/C_G(Q)\le \Aut(Q)$, so $|N/C|$ is a divisor of $|\Aut(Q)|$, and
+$|N/C|\ne1$ or Burnside's theorem would apply. Since $Q\le C$, $p$ does
+not divide $|N/C|$. Since $p$ is the smallest prime divisor of $|G|$,
+$|N/C|$ must divide $p+1$. But this is impossible if $p$ is odd, for the
+smallest prime divisor of $|N/C|$ is at least $p+2$. We have shown that if
+$p$ is odd, then $p^3$ must divide $|G|$. Moreover, if $p=2$, then
+$|\Aut(Q)|=6$ and $|N/C|=3$, so $|G|$ is divisible by $2^2\times3=12$.
+\end{proof}
+
+The simple group $A_5$ has order $60$, and $60$ is divisible by $12$ but
+not by $8$. There is an infinite class of simple groups, the Suzuki
+groups, whose orders are not divisible by $3$, hence not by $12$; their
+orders are divisible by $8$. The result of Feit and Thompson says that
+every simple nonabelian group $G$ has even order, and so $|G|$ is divisible
+by either $8$ or $12$.
+
+In Chapter~5, we gave an elementary proof of a theorem of Schur
+(Theorem~5.32). We now give a straightforward proof of this theorem using
+the transfer. Indeed, Schur invented the transfer in order to give the
+forthcoming proof of Theorem~\ref{thm:7.57}.
+
+It is not generally true (see Theorem~11.48) that a subgroup of a finitely
+generated group $G$ is itself finitely generated.
+
+\begin{lemma}
+\label{lem:7.56}
+If $G$ is a finitely generated group and $H$ is a subgroup of $G$ of
+finite index, then $H$ is finitely generated.
+\end{lemma}
+
+\begin{proof}
+Let $G=\langle g_1,\dots,g_m\rangle$ and let $t_1,\dots,t_n$ be right
+coset representatives of $H$ with $t_1=1$. Thus
+$G=\bigcup_{i=1}^n Ht_i$. Enlarging the generating set if necessary, we
+may assume that if $g_i$ is a generator, then $g_i^{-1}=g_k$ for some $k$.
+
+For all $i,j$, there is $h(i,j)\in H$ with $t_ig_j=h(i,j)t_{k(i,j)}$. We
+claim that $H$ is generated by all the $h(i,j)$. If $a\in H$, then
+$a=g_{i_1}g_{i_2}\cdots g_{i_s}$; no exponents are needed because the
+inverse of a generator is also a generator. Now
+\begin{align*}
+  a=g_{i_1}g_{i_2}\cdots g_{i_s}
+    &=(t_1g_{i_1})g_{i_2}\cdots g_{i_s}\\
+    &=h(1,i_1)t_{1'}g_{i_2}\cdots g_{i_s}\\
+    &=h(1,i_1)h(1',i_2)t_{2'}g_{i_3}\cdots g_{i_s}\\
+    &\ \,\vdots\\
+    &=h(1,i_1)h(1',i_2)\cdots h((s-1)',i_s)t_{s'}.
+\end{align*}
+Since $a$ and all the $h$'s lie in $H$, we have $t_{s'}\in H$. Therefore
+$t_{s'}=t_1=1$, as desired.
+\end{proof}
+
+\begin{theorem}[Schur]
+\label{thm:7.57}
+If $Z(G)$ has finite index in a group $G$, then $G'$ is finite.
+\end{theorem}
+
+\begin{proof}
+As in the proof of Theorem~5.32, $G'$ has a finite number of generators.
+Now
+\[
+  G'/(G'\cap Z(G))\cong G'Z(G)/Z(G)\le G/Z(G),
+\]
+so $G'/(G'\cap Z(G))$ is finite. By the lemma, $G'\cap Z(G)$ is finitely
+generated. As $G'\cap Z(G)\le Z(G)$ is abelian, it is finite if it has
+finite exponent; this is not true for nonabelian groups. Let
+$V\colon G\to Z(G)$ be the transfer. If $a\in G'$, then $V(a)=1$. If
+$a\in Z(G)$, then $V(a)=a^n$, where $n=[G:Z(G)]$, by
+Theorem~\ref{thm:7.47}. Therefore $G'\cap Z(G)$ has exponent $n$, and
+hence is finite. As $G'$ is an extension of one finite group by another
+finite group, it, too, is finite.
+\end{proof}
+
+We state some other theorems guaranteeing $p$-nilpotence.
+
+\begin{theorem}[Tate, 1964]
+Let $G$ be a finite group, and let $P\le G$ be a Sylow $p$-subgroup of
+$G$. If $N\triangleleft G$ and $N\cap P\le\Phi(P)$, then $N$ is
+$p$-nilpotent.
+\end{theorem}
+
+The original proof is short and uses the five-term exact sequence in
+cohomology of groups. A longer proof using the transfer is in Huppert
+(1967, p.~431).
+
+Call a subgroup $H$ of a group $G$ \emph{$p$-local}, for some prime $p$,
+if there is some nontrivial $p$-subgroup $Q$ of $G$ with $H=N_G(Q)$.
+
+\begin{theorem}[Frobenius]
+A group $G$ is $p$-nilpotent if and only if every $p$-local subgroup $H$
+of $G$ is $p$-nilpotent.
+\end{theorem}
+
+See Aschbacher, p.~203, for a proof.
+
+If $p$ is a prime and $P$ is a Sylow $p$-subgroup of a group $G$, define
+$E(P)=\{x\in Z(P):x^p=1\}$. If $p^{d(P)}$ is the largest order of an
+elementary abelian subgroup of $P$, then the \emph{Thompson subgroup}
+$J(P)$ is the subgroup of $G$ generated by all the elementary abelian
+$p$-subgroups of $G$ of order $p^{d(P)}$.
+
+\begin{theorem}[Thompson]
+Let $p$ be an odd prime, and let $P$ be a Sylow $p$-subgroup of a group
+$G$. If $C_G(E(P))$ and $N_G(J(P))$ are $p$-nilpotent, then $G$ is
+$p$-nilpotent.
+\end{theorem}
+
+See Aschbacher, p.~203, for a proof.
+
+\begin{exercise}
+\label{exr:7.45}
+Let $Q$ be a subgroup of finite index $n$ in a group $G$, and let
+$\{y_1,\dots,y_n\}$ be a right transversal of $Q$ in $G$. For $a\in G$,
+write $y_i a=p_i y_{\tau i}$ for $p_i\in Q$ and $\tau\in S_n$. Prove that
+$R\colon G\to Q/Q'$, defined by $R(a)=\prod_i p_iQ'$, is the transfer;
+that is, $R(a)=V(a)$ for all $a\in G$. (Hint: Exercise~7.37.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.46}
+(i) Let $p_1<p_2<\cdots<p_t$ be primes and let $n=p_1\cdots p_t$. Prove
+that every group $G$ of order $n$ has a normal Sylow $p_1$-subgroup.
+(Hint: Exercise~4.38.) (ii) If, in addition, $(p_i,p_j-1)=1$ for all
+$i<j$, then $G$ must be cyclic. One can characterize such integers $n$ by
+$(n,\varphi(n))=1$, where $\varphi$ is the Euler function. (iii) Find all
+integers $n$ such that every group $G$ of order $n$ is abelian.
+\end{exercise}
+
+\begin{remark}
+We sketch a proof that there exist arbitrarily large sets of primes
+$\{p_1,\dots,p_t\}$ which satisfy condition (ii) of Exercise~7.46. Let
+$p_1=3$, and suppose that $p_1<p_2<\cdots<p_t$ are primes with
+$(p_i,p_j-1)=1$ for all $i<j$. Dirichlet's theorem states: if $(a,b)=1$,
+then the arithmetic progression $a,a+b,a+2b,\dots$ contains infinitely many
+primes. Since $(2,p_1\cdots p_t)=1$, there is a positive integer $m$ such
+that $p_{t+1}=2+mp_1\cdots p_t$ is prime. The set
+$\{p_1,\dots,p_{t+1}\}$ satisfies all the desired conditions.
+\end{remark}
+
+\begin{exercise}
+\label{exr:7.47}
+(i) Let $q$ and $p$ be primes such that $q\equiv1\pmod{p^e}$. Show that the
+multiplicative group $\Z_q^\times$ contains a cyclic subgroup isomorphic to
+$\Z_{p^e}$. (Hint: Theorem~2.18.) (ii) Let
+$G=C_1\times\cdots\times C_n$, where $C_i$ is cyclic of order $p_i^{e_i}$
+for not necessarily distinct primes $p_i$. Use Dirichlet's theorem to show
+that there are $n$ distinct primes $q_i$ with $q_i\equiv1\pmod{p_i^{e_i}}$
+for $i=1,\dots,n$. (iii) If $G$ is a finite abelian group, then $G$ can be
+embedded in $\Z_m^\times$ for some $m$. (Hint: let $m=\prod_i q_i$ and use
+Theorem~\ref{thm:7.3}(iii).) This proof is due to G. McCormick.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.48}
+(i) If $V\colon G\to Q/Q'$ is the transfer, then $G'\le\ker V$, and $V$
+induces a homomorphism $\bar V\colon G/G'\to Q/Q'$, namely,
+$G'a\mapsto V(a)$. (ii) Prove that the transfer is transitive: if
+$P\le Q\le G$ are subgroups of finite index, and if $T\colon G\to Q/Q'$,
+$U\colon G\to P/P'$, and $V\colon Q\to P/P'$ are transfers, then $U=VT$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.49}
+If $Q$ has index $n$ in $G$, and if $K\le G$ satisfies $G=KQ$ and
+$Q\le C_G(K)$, then $V(a)=a^nQ'$ for all $a\in G$. (Hint: there is a
+transversal of $Q$ contained in $K$; if $a\in K$ and $g\in K$, then
+$g^{-1}a^rg\in Q\le C_G(K)$, and this implies $a^r\in C_G(K)$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.50}
+If $G$ is a finite group of order $mn$, where $(m,n)=1$, and if
+$Q\le Z(G)$ is a Hall subgroup of order $m$, then $K=\ker V$ is a normal
+complement of $Q$ (where $V\colon G\to Q/Q'$ is the transfer), and
+$G=K\times Q$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.51}
+Let $G$ be a torsion-free group having a cyclic subgroup of finite index.
+Prove that $G$ is cyclic.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.52}
+If $p$ and $q$ are primes, prove that every group of order $p^2q^2$ is
+solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.53}
+If $G$ is a nonabelian group with $|G|\le100$ and $|G|\ne60$, then $G$ is
+not simple. (See Exercise~4.36. The next order of a nonabelian simple group
+is $168$.)
+\end{exercise}
+
+\section{Projective Representations and the Schur Multiplier}
+\label{sec:7.8}
+
+We have already seen the usefulness of $H^2(Q,K,\theta)$, where $K$ is
+abelian and $\theta\colon Q\to\Aut(K)$ is a homomorphism. When $\theta$ is
+trivial, that is, $\theta_x=1_K$ for all $x\in Q$, we drop it from the
+notation and write $H^2(Q,K)$.
+
+\begin{definition}[Central extension]
+\label{def:7.centralext}
+A \emph{central extension} of $K$ by $Q$ is an extension $G$ of $K$ by $Q$
+with $K\le Z(G)$.
+\end{definition}
+
+It is easy to see that if $G=K\rtimes_\theta Q$ is a central extension, then
+$\theta$ is trivial. In that case, $G$ is the direct product $K\times Q$.
+
+\begin{lemma}
+\label{lem:7.58}
+Given data $(Q,K,\theta)$, the homomorphism $\theta$ is trivial if and only
+if every extension realizing the data is a central extension.
+\end{lemma}
+
+\begin{proof}
+Recall that $\theta$ arises from the equation
+\[
+  \theta_x(a)=\ell(x)+a-\ell(x)
+\]
+for all $x\in Q$ and $a\in K$, where $\ell(x)$ is a lifting of $x$. Assume
+that $\theta$ is trivial. Every $g\in G$ has the form $g=b+\ell(x)$ for
+some $b\in K$ and $x\in Q$. If $a\in K$, then $a$ commutes with $\ell(x)$
+for all $x\in Q$. Since $K$ is abelian, $a$ commutes with $g$, and so
+$a\in Z(G)$. Conversely, if $G$ is a central extension, then each $a\in K$
+commutes with every $\ell(x)$. Thus $\theta_x(a)=a$ for all $x\in Q$ and
+$a\in K$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:7.59}
+There is a bijection from the set of all equivalence classes of central
+extensions realizing data $(Q,K,\theta)$, where $\theta$ is trivial, to
+$H^2(Q,K)$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:7.34} specializes to this result once we take account of
+Lemma~\ref{lem:7.58}.
+\end{proof}
+
+\begin{definition}[Schur multiplier]
+\label{def:7.schur}
+If $Q$ is a group, then its \emph{Schur multiplier} (or \emph{multiplicator})
+is the abelian group
+\[
+  M(Q)=H^2(Q,\C^\times),
+\]
+where $\C^\times$ is the multiplicative group of nonzero complex numbers.
+\end{definition}
+
+Since $\C^\times$ is written multiplicatively, it is more convenient to
+write $M(Q)=H^2(Q,\C^\times)$ multiplicatively as well. Thus, with $\theta$
+trivial, a function $f\colon Q\times Q\to\C^\times$ is a factor set if and
+only if, for all $x,y\in Q$,
+\[
+  f(1,y)=1=f(x,1),\qquad
+  f(x,y)f(xy,z)^{-1}f(x,yz)f(x,y)^{-1}=1.
+\]
+A function $g\colon Q\times Q\to\C^\times$ is a coboundary if and only if
+there is a function $h\colon Q\to\C^\times$ with $h(1)=1$ such that
+\[
+  g(x,y)=h(y)h(xy)^{-1}h(x).
+\]
+Two factor sets $f$ and $g$ are equivalent if and only if $fg^{-1}$ is a
+coboundary.
+
+\begin{definition}[Minimal exponent]
+\label{def:7.exp}
+If $G$ is a finite group, its \emph{minimal exponent}, denoted by
+$\exp(G)$, is the least positive integer $e$ for which $x^e=1$ for all
+$x\in G$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:7.60}
+If $Q$ is a finite group, then $M(Q)$ is a finite abelian group and
+$\exp(M(Q))$ divides $|Q|$.
+\end{theorem}
+
+\begin{remark}
+The first paragraph of the proof repeats, in multiplicative notation, a
+portion of the proof given in Theorem~\ref{thm:7.39}.
+\end{remark}
+
+\begin{proof}
+If $f\colon Q\times Q\to\C^\times$ is a factor set, define
+$u\colon Q\to\C^\times$ by
+\[
+  u(x)=\prod_{z\in Q}f(x,z).
+\]
+Note that $u(1)=1$. Multiply the cocycle identity
+\[
+  f(y,z)f(xy,z)^{-1}f(x,yz)f(x,y)^{-1}=1
+\]
+over all $z\in Q$ to obtain
+\[
+  u(y)u(xy)^{-1}u(x)=f(x,y)^n,
+\]
+where $n=|Q|$, as $z$ ranges over all of $Q$, so does $yz$. But this
+equation says that $(fB^2(Q,\C^\times))^n=1$. That is, $M(Q)^n=1$. Thus
+the minimal exponent of $M(Q)$ divides $n$ when $Q$ is finite.
+
+For each $x\in Q$, define $h\colon Q\to\C^\times$ by choosing $h(1)=1$ and
+$h(x)$ to be some $n$th root of $u(x)^{-1}$, so $h(x)^n=u(x)^{-1}$. Define
+$g\colon Q\times Q\to\C^\times$ by
+$g(x,y)=f(x,y)h(y)h(xy)^{-1}h(x)$. Clearly $f$ and $g$ are equivalent,
+because they differ by a coboundary. On the other hand,
+\begin{align*}
+  g(x,y)^n
+    &=f(x,y)^nh(y)^nh(xy)^{-n}h(x)^n\\
+    &=u(y)u(xy)^{-1}u(x)u(y)^{-1}u(xy)u(x)^{-1}=1.
+\end{align*}
+Therefore each element $[f]\in M(Q)$ determines a function
+$g\colon Q\times Q\to\Z_n$, where $\Z_n$ denotes the subgroup of
+$\C^\times$ consisting of all the $n$th roots of unity. The result follows,
+for there are only finitely many such functions $g$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.61}
+If $Q$ is a finite $p$-group, then $M(Q)$ is a finite abelian $p$-group.
+\end{corollary}
+
+The Schur multiplier arises in representation theory, more precisely in the
+study of projective representations.
+
+\begin{definition}[Projective representation]
+\label{def:7.projrep}
+A \emph{projective representation} of a group $Q$ is a homomorphism
+$\Gamma\colon Q\to \operatorname{PGL}(n,\C)=\GL(n,\C)/Z(n,\C)$, the group
+of all nonsingular $n\times n$ complex matrices modulo its center $Z(n,\C)$
+of all nonzero scalar matrices.
+\end{definition}
+
+Just as $\GL(n,\C)$ consists of automorphisms of a vector space,
+$\operatorname{PGL}(n,\C)$ consists of automorphisms of a projective space.
+An important example of a central extension is provided by $\GL(n,\C)$,
+which is a central extension of $\C^\times$ by $\operatorname{PGL}(n,\C)$.
+Note that $Z(n,\C)\cong\C^\times$.
+
+Ordinary representations of $Q$ are homomorphisms $Q\to\GL(n,\C)$; they
+have been well studied and contain valuable information about $Q$. The
+question whether a given irreducible representation $\varphi$ of a normal
+subgroup $H\triangleleft Q$ can be extended to a representation of $Q$
+leads naturally to a projective representation of $Q$. If $x\in Q$, one can
+define a new representation $\varphi^x\colon H\to\GL(n,\C)$ by
+$\varphi^x(h)=\varphi(xhx^{-1})$; this makes sense because
+$xhx^{-1}\in H$ for all $h\in H$. To make it easier to extend $\varphi$,
+assume that the representations $\varphi$ and $\varphi^x$ are all similar.
+That is, there is a nonsingular matrix $P_x$ with
+$\varphi(xhx^{-1})=P_x\varphi(h)P_x^{-1}$ for all $h\in H$. We may choose
+$P_1$ to be the identity matrix $E$.
+
+Now choose a transversal $T$ of $H$ in $Q$, so that each $x\in Q$ has a
+unique expression $x=th$ with $t\in T$ and $h\in H$. The obvious candidate
+for an extension $\Phi\colon Q\to\GL(n,\C)$ of $\varphi$ is
+$\Phi(th)=P_t\varphi(h)$. It is clear that $\Phi$ is a well defined
+function that extends $\varphi$. If $h'\in H$ and $x=th\in Q$, then
+\[
+  \varphi(xh'x^{-1})=\varphi(thh'h^{-1}t^{-1})
+  =P_t\varphi(hh'h^{-1})P_t^{-1}
+  =\Phi(x)\varphi(h')\Phi(x)^{-1}.
+\]
+It follows that if $x,y\in Q$, then
+\[
+  \varphi(xyh'y^{-1}x^{-1})=\Phi(xy)\varphi(h')\Phi(xy)^{-1}.
+\]
+On the other hand,
+\[
+  \varphi(x(yh'y^{-1})x^{-1})
+  =\Phi(x)\varphi(yh'y^{-1})\Phi(x)^{-1}
+  =\Phi(x)\Phi(y)\varphi(h')\Phi(y)^{-1}\Phi(x)^{-1}.
+\]
+Hence $\Phi(xy)^{-1}\Phi(x)\Phi(y)$ centralizes $\varphi(h')$ for all
+$h'\in H$. Now Schur's lemma states that if $\varphi$ is irreducible, then
+any matrix $A$ centralizing every $\varphi(h')$ must be a scalar matrix.
+Therefore $\Phi(xy)^{-1}\Phi(x)\Phi(y)$ is a scalar. So there is
+$f(x,y)\in\C^\times$ with
+\[
+  \Phi(x)\Phi(y)=\Phi(xy)f(x,y)E,
+\]
+where $E$ is the $n\times n$ identity matrix. This equation says that
+$\Phi$ defines a homomorphism $Q\to\operatorname{PGL}(n,\C)$, namely,
+$x\mapsto\Phi(x)Z(n,\C)$.
+
+It is more convenient for the coming computations to think of projective
+representations $\Gamma\colon Q\to\operatorname{PGL}(n,\C)$ not as
+homomorphisms whose values are cosets modulo $Z(n,\C)$, but as
+matrix-valued functions $T$ satisfying the equation
+\[
+  T(x)T(y)=f_\Gamma(x,y)T(xy)
+\]
+for all $x,y\in Q$, where $f_\Gamma\colon Q\times Q\to\C^\times$ is a
+function. One can always obtain this form by choosing matrix
+representatives of the cosets $\Gamma(x)$ in $\operatorname{PGL}(n,\C)$.
+That is, if $\pi\colon\GL(n,\C)\to\operatorname{PGL}(n,\C)$ is the natural
+map, choose $T(x)$ with $\pi T(x)=\Gamma(x)$. We always choose the identity
+matrix $E$ as the representative of $\Gamma(1)$; that is, $T(1)=E$.
+
+\begin{lemma}
+\label{lem:7.62}
+Let $\Gamma\colon Q\to\operatorname{PGL}(n,\C)$ be a projective
+representation. If $T\colon Q\to\GL(n,\C)$ is a matrix-valued function of
+$\Gamma$, that is, $T(x)T(y)=f_\Gamma(x,y)T(xy)$, then $f_\Gamma$ is a
+factor set. If $T'$ is another matrix-valued function of $\Gamma$, so that
+$T'(x)T'(y)=g_\Gamma(x,y)T'(xy)$, then $f_\Gamma g_\Gamma^{-1}$ is a
+coboundary. Therefore $\Gamma$ determines a unique element
+$[f_\Gamma]\in M(Q)$.
+\end{lemma}
+
+\begin{remark}
+This result is the reason factor sets are so called.
+\end{remark}
+
+\begin{proof}
+Since $T(1)=E$, we have $f_\Gamma(1,y)=1=f_\Gamma(x,1)$. The cocycle
+identity follows from associativity: $T(x(yz))=T((xy)z)$.
+
+Since $\pi T(x)=\Gamma(x)=\pi T'(x)$ for all $x\in Q$, we have
+$T(x)T'(x)^{-1}=h(x)E$, where $h(x)\in\C^\times$. It is easy to see, as in
+Lemma~\ref{lem:7.31}, that
+$f_\Gamma(x,y)g_\Gamma(x,y)^{-1}=h(y)h(xy)^{-1}h(x)$. That is,
+$f_\Gamma g_\Gamma^{-1}$ is a coboundary.
+\end{proof}
+
+Schur proved, for every finite group $Q$, that there is a cover $V$ with
+$Q=V/M$ such that every projective representation of $Q$ determines an
+ordinary representation of $V$. Moreover, it turns out that
+$M\cong M(Q)$ and $V$ is a central extension of $M(Q)$ by $Q$. The reader
+can now see why $M(Q)$ is of interest. For example, if $M(Q)=1$, then
+$V=Q$, and every projective representation of $Q$ gives a representation of
+$Q$ itself. We now begin the proof of these assertions.
+
+\begin{definition}[Lifting a projective representation]
+\label{def:7.lift}
+Let $\nu\colon V\to Q$ be a surjective homomorphism with kernel $K$, and
+assume that $V$ is a central extension of $K$ by $Q$. If
+$\Gamma\colon Q\to\operatorname{PGL}(n,\C)$ is a projective
+representation, then $\Gamma$ can be \emph{lifted} to $V$ if there exists a
+homomorphism $\tilde\Gamma$ making the diagram
+\[
+\begin{tikzcd}
+  V \arrow[r,"\tilde\Gamma"] \arrow[d,"\nu"'] & \GL(n,\C) \arrow[d,"\pi"]\\
+  Q \arrow[r,"\Gamma"'] & \operatorname{PGL}(n,\C)
+\end{tikzcd}
+\]
+commute. We say that $V$ has the \emph{projective lifting property} if
+every projective representation of $Q$ can be lifted to $V$.
+\end{definition}
+
+By Theorem~\ref{thm:7.30}, the elements of the central extension $V$ may be
+viewed as ordered pairs $(a,x)\in K\times Q$, where $K=\ker\nu$. With this
+understanding, $\Gamma$ can be lifted to $V$ if and only if
+$\pi\tilde\Gamma(a,x)=\Gamma\nu(a,x)=\Gamma(x)$ for all $(a,x)\in V$. As
+usual, we replace $\Gamma$ by a matrix-valued function $T$. The equation
+$\pi\tilde\Gamma((a,x))=\Gamma(x)$ in $\operatorname{PGL}(n,\C)$ is now
+replaced by a matrix equation in $\GL(n,\C)$:
+\[
+  \tilde\Gamma(a,x)=\mu(a,x)T(x)
+\]
+for some function $\mu\colon V\to\C^\times$, where $V=K\times Q$.
+
+\begin{definition}[Character group]
+\label{def:7.char}
+If $K$ and $A$ are groups with $A$ abelian, then
+\[
+  \operatorname{Hom}(K,A)=\{\text{all homomorphisms }K\to A\}.
+\]
+If $\varphi,\psi\in\operatorname{Hom}(K,A)$, define
+$\varphi\psi\colon K\to A$ by
+$\varphi\psi\colon x\mapsto\varphi(x)+\psi(x)$ for all $x\in K$. Note
+that $\varphi\psi$ is a homomorphism because $A$ is abelian. It is easy to
+see that $\operatorname{Hom}(K,A)$ is an abelian group under this operation.
+In particular, if $K$ is also an abelian group, define its \emph{character
+group} $K^*=\operatorname{Hom}(K,\C^\times)$.
+
+Since $\C^\times$ is a multiplicative group, it is more convenient to write
+$K^*$ as a multiplicative abelian group: if $a\in K$ and
+$\varphi,\psi\in K^*$, then $\varphi\psi\colon a\mapsto\varphi(a)\psi(a)$.
+We will prove, in Theorem~10.56, that $K\cong K^*$ for every finite abelian
+group $K$.
+\end{definition}
+
+If $V$ is any central extension of $Q$ with kernel $K$, define a function
+$\delta\colon K^*\to H^2(Q,\C^\times)=M(Q)$ as follows. By
+Theorem~\ref{thm:7.34}, $V$ corresponds to an element $[e]\in H^2(Q,K)$,
+where $e\colon Q\times Q\to K$ is a factor set, and $V$ consists of all
+$(a,x)\in K\times Q$, where $(a,x)(b,y)=(abe(x,y),xy)$. If
+$\varphi\in K^*$, it is routine to check that the composite
+$\varphi\circ e\colon Q\times Q\to\C^\times$ is a factor set, and so
+$[\varphi\circ e]\in H^2(Q,\C^\times)$. Moreover, if $e$ and $e'$ are
+equivalent factor sets, then $\varphi\circ e$ and $\varphi\circ e'$ are
+also equivalent. Indeed, if
+$e'(x,y)=e(x,y)h(y)h(xy)^{-1}h(x)$, then
+\[
+  \varphi\circ e'(x,y)
+  =\varphi\circ e(x,y)\varphi h(y)\varphi h(xy)^{-1}\varphi h(x).
+\]
+
+\begin{definition}[Transgression]
+\label{def:7.transgression}
+Let $V$ be a central extension of $K$ by $Q$. If $e\colon Q\times Q\to K$
+is a factor set of $V$, then the \emph{transgression}
+$\delta=\delta_V$ is the homomorphism $\delta\colon K^*\to M(Q)$ defined
+by $\delta(\varphi)=[\varphi\circ e]$.
+\end{definition}
+
+The preceding discussion shows that the transgression does not depend on
+the choice of factor set $e$ arising from the central extension $V$.
+
+\begin{lemma}
+\label{lem:7.63}
+Let $V$ be a central extension of $K$ by $Q$. Then the transgression
+$\delta\colon K^*\to M(Q)$ is surjective if and only if $V$ has the
+projective lifting property.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:7.34}, the central extension $V$ of $K$ by $Q$
+determines $[e]\in H^2(Q,K)$, where $e\colon Q\times Q\to K$ is a factor
+set. The strategy is to show that if
+$\Gamma\colon Q\to\operatorname{PGL}(n,\C)$ corresponds to a
+matrix-valued function $T$ with $T(x)T(y)=f_\Gamma(x,y)T(xy)$, then
+$\Gamma$ can be lifted to $V$ if and only if $[f_\Gamma]\in\operatorname{im}\delta$.
+That is, there is $\varphi\in K^*$ with
+$\delta(\varphi)=[\varphi\circ e]=[f_\Gamma]$.
+
+If $[f_\Gamma]\in\operatorname{im}\delta$, then, for all $x,y\in Q$, there
+is $\varphi\in K^*$ and $h\colon Q\to\C^\times$ with
+\[
+  \varphi\circ e(x,y)=f_\Gamma(x,y)h(y)h(xy)^{-1}h(x). \tag{3}
+\]
+As in Theorem~\ref{thm:7.30}, regard the elements of $V$ as ordered pairs
+$(a,x)\in K\times Q$. Define $\tilde\Gamma\colon V\to\GL(n,\C)$ by
+\[
+  \tilde\Gamma(a,x)=\varphi(a)h(x)T(x).
+\]
+We compute:
+\begin{align*}
+  \tilde\Gamma((a,x)(b,y))
+    &=\tilde\Gamma((abe(x,y),xy))\\
+    &=\varphi(abe(x,y))h(xy)T(xy)\\
+    &=\varphi(ab)\varphi\circ e(x,y)h(xy)f_\Gamma(x,y)T(x)T(y).
+\end{align*}
+On the other hand, since $\C^\times$ is abelian,
+\[
+  \tilde\Gamma((a,x))\tilde\Gamma((b,y))
+  =\varphi(a)h(x)T(x)\varphi(b)h(y)T(y)
+  =\varphi(ab)h(x)h(y)T(x)T(y).
+\]
+By (3), $\tilde\Gamma$ is a homomorphism. But
+$\Gamma\nu(a,x)=\Gamma(x)$ and
+$\pi\tilde\Gamma(a,x)=\pi\varphi(a)h(x)T(x)=\pi T(x)=\Gamma(x)$. So
+$\Gamma$ can be lifted to $V$.
+
+Conversely, assume that $\Gamma$ can be lifted to $V$. There is a
+homomorphism $\tilde\Gamma\colon V\to\GL(n,\C)$ and a function
+$\mu\colon K\times Q\to\C^\times$ with
+\[
+  \tilde\Gamma(a,x)=\mu(a,x)T(x)
+\]
+for all $a\in K$ and $x\in Q$. Since $\tilde\Gamma$ is a homomorphism, we
+may evaluate $\tilde\Gamma(a,x)\tilde\Gamma(b,y)$ in two ways. On the one
+hand, it is $\mu(a,x)T(x)\mu(b,y)T(y)$. On the other hand, it is
+$\tilde\Gamma(abe(x,y),xy)$, which is
+$\mu(abe(x,y),xy)T(xy)$. But
+$T(x)T(y)=f_\Gamma(x,y)T(xy)$, so that, for all $a,b\in K$ and $x,y\in Q$,
+\[
+  \mu(abe(x,y),xy)=f_\Gamma(x,y)\mu(a,x)\mu(b,y). \tag{4}
+\]
+If $x=y=1$, then (4) gives
+\[
+  \mu(ab,1)=\mu(a,1)\mu(b,1).
+\]
+That is, the function $\varphi\colon K\to\C^\times$, defined by
+$\varphi(a)=\mu(a,1)$, lies in the character group $K^*$. Define
+$p\colon Q\to\C^\times$ by $p(x)=\mu(1,x)$. If $a=b=1$ in (4), then
+\[
+  \mu(e(x,y),xy)=f_\Gamma(x,y)p(x)p(y).
+\]
+Finally, setting $b=1$ and $x=1$ gives $\mu(a,y)=\varphi(a)p(y)$. Hence
+\[
+  \varphi\circ e(x,y)p(xy)=f_\Gamma(x,y)p(x)p(y),
+\]
+and so $\varphi\circ e(x,y)f_\Gamma(x,y)^{-1}$ is a factor set.
+Therefore $[f_\Gamma]=[\varphi\circ e]=\delta(\varphi)$, as desired.
+\end{proof}
+
+Several properties of character groups, proved in Chapter~10, will be used
+in the next proof. A multiplicative abelian group $D$ is called
+\emph{divisible} if every element $d\in D$ has an $n$th root in $D$. That
+is, for every $n>0$, there exists $x\in D$ with $x^n=d$. For example,
+$\C^\times$ is a divisible group.
+
+\begin{lemma}
+\label{lem:7.64}
+Let $V$ be a central extension of $K$ by $Q$. Then the transgression
+$\delta\colon K^*\to M(Q)$ is injective if and only if $K\le V'$.
+\end{lemma}
+
+\begin{proof}
+We first show that if $\varphi\in K^*$ and $\varphi(K\cap V')=1$, then
+$\delta(\varphi)=[\varphi\circ e]=1$ in $M(Q)$. The second isomorphism
+theorem gives $K/(K\cap V')\cong KV'/V'$. Define
+$\psi\colon KV'/V'\to\C^\times$ by $\psi(aV')=\varphi(a)$ for all
+$a\in K$. Then $\psi$ is a well defined homomorphism because
+$K\cap V'\le\ker\varphi$. But $KV'/V'$ is a subgroup of the abelian group
+$V/V'$. Thus the injective property (Theorem~10.23) of the divisible group
+$\C^\times$ gives a homomorphism $\eta\colon V/V'\to\C^\times$ extending
+$\psi$. Now, for all $x,y\in Q$,
+\begin{align*}
+  \eta((1,x)V')\eta((1,y)V')
+    &=\eta((1,x)(1,y)V')\\
+    &=\eta((e(x,y),xy)V')\\
+    &=\varphi(e(x,y))\eta((1,xy)V').
+\end{align*}
+Define $h\colon Q\to\C^\times$ by $h(x)=\eta((1,x)V')$. A routine
+calculation shows that
+\[
+  \varphi\circ e(x,y)=h(y)h(xy)^{-1}h(x),
+\]
+so that $\delta(\varphi)=[\varphi\circ e]=1$ in $M(Q)$. Since $\delta$ is
+injective, $\varphi=1$. But Theorem~10.58 shows that if
+$K\cap V'<K$, then there exists $\varphi\in K^*$ with $\varphi\ne1$ and
+$K\cap V'\le\ker\varphi$. We conclude that $K\cap V'=K$; that is,
+$K\le V'$.
+
+Conversely, if $\varphi\in\ker\delta$, then
+$1=\delta(\varphi)=[\varphi\circ e]$, where $e$ is a factor set of the
+extension $V$ of $K$ by $Q$. Thus $\varphi\circ e$ is a coboundary. There
+is a function $h\colon Q\to\C^\times$ with $h(1)=1$ such that, for all
+$x,y\in Q$,
+\[
+  \varphi\circ e(x,y)=h(y)h(xy)^{-1}h(x).
+\]
+If we define $\Phi\colon V\to\C^\times$ by
+$\Phi(a,x)=\varphi(a)h(x)$, then a routine calculation shows that $\Phi$ is
+a homomorphism with $\Phi|_K=\varphi$. As $\C^\times$ is abelian,
+$V'\le\ker\Phi$, and so $V'\cap K\le\ker\varphi$. The hypothesis
+$K\le V'$ gives $V'\cap K=K$, and so $\varphi$ is trivial. That is,
+$\delta$ is injective.
+\end{proof}
+
+\begin{definition}[Cover]
+\label{def:7.cover}
+If $Q$ is a group, then a \emph{cover} (or \emph{representation group})
+of $Q$ is a central extension $V$ of $K$ by $Q$, for some abelian group
+$K$, with the projective lifting property and with $K\le V'$.
+\end{definition}
+
+The following lemma will be used in proving the existence of covers. It
+follows from the preceding two lemmas that if a cover $V$ of a finite group
+$Q$ exists, where $V$ is a central extension of $K$ by $Q$, then
+$K\cong M(Q)$.
+
+\begin{lemma}
+\label{lem:7.65}
+If $Q$ is a finite group, then the subgroup $B^2(Q,\C^\times)$ has a finite
+complement $M\cong M(Q)$ in $Z^2(Q,\C^\times)$.
+\end{lemma}
+
+\begin{proof}
+We first show that $B^2(Q,\C^\times)$ is a divisible group. If
+$f\in B^2(Q,\C^\times)$, then there is $h\colon Q\to\C^\times$ with
+$h(1)=1$ and, for all $x,y\in Q$,
+\[
+  f(x,y)=h(y)h(xy)^{-1}h(x).
+\]
+For $n>0$ and each $x\in Q$, let $k(x)$ be an $n$th root of $h(x)$ with
+$k(1)=1$. Then $g\colon Q\times Q\to\C^\times$, defined by
+$g(x,y)=k(y)k(xy)^{-1}k(x)$, is a coboundary with $g^n=f$. By
+Corollary~10.24, $B^2(Q,\C^\times)$ has a complement $M$ in
+$Z^2(Q,\C^\times)$. But
+$M\cong Z^2(Q,\C^\times)/B^2(Q,\C^\times)=M(Q)$, which is finite, by
+Theorem~\ref{thm:7.60}.
+\end{proof}
+
+\begin{theorem}[Schur, 1904]
+\label{thm:7.66}
+Every finite group $Q$ has a cover $V$ which is a central extension of
+$M(Q)$ by $Q$.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be a complement of $B^2(Q,\C^\times)$ in $Z^2(Q,\C^\times)$, as in
+the lemma. Note that the elements of $M$ are factor sets
+$Q\times Q\to\C^\times$. Define $K=M^*$. We first define a factor set
+$s\colon Q\times Q\to M^*$, and then construct the desired central
+extension from it.
+
+For each $(x,y)\in Q\times Q$, define $s(x,y)\colon M\to\C^\times$ by
+$f\mapsto f(x,y)$. Thus $s(x,y)\in M^*$, and there is a function
+$s\colon Q\times Q\to M^*$ given by $(x,y)\mapsto s(x,y)$. Now $s$
+satisfies the cocycle identity. For all $x,y,z\in Q$,
+\[
+  s(y,z)s(xy,z)^{-1}s(x,yz)s(x,y)^{-1}\colon
+  f\mapsto f(y,z)f(xy,z)^{-1}f(x,yz)f(x,y)^{-1},
+\]
+and the last term is $1$ because every $f\in M$ is a factor set. Similarly,
+$s(1,y)=1=s(x,1)$ for all $x,y\in Q$. For example, $s(1,y)\colon
+f\mapsto f(1,y)=1$. Therefore $s\in Z^2(Q,M^*)$. Let $V$ be the
+corresponding central extension of $M^*$ by $Q$.
+
+To see that $V$ is a cover of $Q$, it suffices, by
+Lemmas~\ref{lem:7.63} and~\ref{lem:7.64}, to prove that the transgression
+$\delta\colon M^{**}\to M(Q)$ is an isomorphism. If $[f]\in M(Q)$, then
+$f\in Z^2(Q,\C^\times)$. Since $Z^2=B^2M$, $f$ has a unique expression
+$f=bf'$, where $b\in B^2(Q,\C^\times)$, $f'\in M$, and $[f]=[bf']=[f']$.
+Now $\mu(f')\in\C^\times$ makes sense for all $\mu\in M^*$ because
+$f'\in M$. It is easy to check that $\varphi\colon M^{**}\to\C^\times$,
+given by $\varphi\colon\mu\mapsto\mu(f')$, is a homomorphism. By
+definition, $\delta(\varphi)=[\varphi\circ s]$. The composite
+$\varphi\circ s\colon Q\times Q\to M^*\to\C^\times$ sends
+$(x,y)\mapsto s(x,y)\mapsto\varphi(s(x,y))=s(x,y)(f')=f'(x,y)$. That is,
+$\varphi\circ s=f'$ and $\delta(\varphi)=[\varphi\circ s]=[f']=[f]$.
+Therefore $\delta$ is surjective. But $|M^{**}|=|M(Q)|$, since
+$M\cong M(Q)$ is finite, and so $\delta$ must be an isomorphism.
+\end{proof}
+
+It should not be surprising that calculations of the multiplier are best
+done using techniques of homological algebra, cohomology of groups, and
+representation theory. For example, see Huppert (1967, \S V.25) and
+Karpilovsky (1987). Indeed, the proofs given above fit into a general
+scheme. The transgression homomorphism $\delta$ arises in the five-term
+exact sequence as the map $H^1(K,\C^\times)\to H^2(Q,\C^\times)$. When $Q$
+is finite, we mention that $M(Q)$ has been calculated in many cases;
+sometimes it is $1$, and sometimes it is not.
+
+\begin{example}
+\label{ex:7.17}
+Covers $U$ of a finite group $Q$ need not be unique.
+\end{example}
+
+If $V$ is the four-group, consider the central extensions $U$ of
+$K\cong\Z_2$ by $V$, where $U\cong D_8$ or $U\cong Q$, the quaternions. In
+each case, $K=Z(U)=U'$, so that $U$ is a central extension with
+$K\le U'$. It follows from Lemma~\ref{lem:7.64} that $M(V)\ne1$. We will
+see in Chapter~11 that $M(V)=\Z_2$. It will then follow from
+Lemma~\ref{lem:7.63} that both $D_8$ and $Q$ are nonisomorphic covers of
+$V$.
+
+The following discussion compares two central extensions of a group $Q$.
+It will be completed in Chapter~11, where we show that covers of perfect
+groups, in particular, covers of simple groups, are unique. Consider the
+commutative diagram
+\[
+\begin{tikzcd}
+  1 \arrow[r] & K \arrow[r] \arrow[d,"\alpha"'] & U \arrow[r] \arrow[d,"\beta"] & Q \arrow[r] \arrow[d,equal] & 1\\
+  1 \arrow[r] & L \arrow[r] & V \arrow[r] & Q \arrow[r] & 1,
+\end{tikzcd}
+\]
+where both rows are central extensions. We claim that $\alpha(K)\le L$. If
+$a\in K$, then $1=\nu\alpha(a)=\mu\alpha(a)$, so that
+$\alpha(a)\in\ker\mu=L$. Denote the restriction of $\alpha$ by
+$\beta\colon K\to L$. If $\beta\colon K\to L$ is any homomorphism, then
+there is a homomorphism $\beta^*\colon L^*\to K^*$ given by
+$\psi\mapsto\psi\circ\beta$, where $\psi\colon L\to\C^\times$ is in $L^*$.
+The diagram gives two transgressions: denote them by
+$\delta_U\colon K^*\to M(Q)$ and by $\delta_V\colon L^*\to M(Q)$.
+
+\begin{lemma}
+\label{lem:7.67}
+Consider the commutative diagram
+\[
+\begin{tikzcd}
+  1 \arrow[r] & K \arrow[r] \arrow[d,"\beta"'] & U \arrow[r,"\nu"] \arrow[d,"\alpha"] & Q \arrow[r] \arrow[d,equal] & 1\\
+  1 \arrow[r] & L \arrow[r] & V \arrow[r,"\mu"'] & Q \arrow[r] & 1,
+\end{tikzcd}
+\]
+whose rows are central extensions. Then $\delta_U\beta^*=\delta_V$.
+\end{lemma}
+
+\begin{proof}
+Let $e\colon Q\times Q\to K$ be a factor set of the top extension. We may
+assume that $U$ consists of all $(a,x)\in K\times Q$ with multiplication
+$(a,x)(b,y)=(abe(x,y),xy)$ and with $\nu(a,x)=x$. Similarly, let
+$f\colon Q\times Q\to L$ be a factor set of the bottom extension, so that
+$V$ consists of all $(c,x)\in L\times Q$ with $(c,x)(d,y)=(cdf(x,y),xy)$
+and with $\mu(c,x)=x$.
+
+Now $\alpha((1,x))=(h(x),l(x))\in V$, and
+$x=\nu(1,x)=\mu\alpha(1,x)=\mu((h(x),l(x)))=l(x)$. Hence $l(x)=x$, and
+$\alpha(1,x)=(h(x),x)$. Note also that $(a,x)=(a,1)(1,x)$ for all
+$a\in K$ and $x\in Q$. For all $x,y\in Q$,
+\begin{align*}
+  \alpha((1,x)(1,y))
+    &=\alpha((e(x,y),xy))\\
+    &=\alpha((e(x,y),1)(1,xy))\\
+    &=\alpha((e(x,y),1))\alpha((1,xy))\\
+    &=(\beta\circ e(x,y),1)(h(xy),xy).
+\end{align*}
+On the other hand,
+\begin{align*}
+  \alpha((1,x)(1,y))
+    &=\alpha((1,x))\alpha((1,y))\\
+    &=(h(x),x)(h(y),y)\\
+    &=(h(x)h(y)f(x,y),xy).
+\end{align*}
+Therefore
+\[
+  \beta\circ e(x,y)=f(x,y)h(y)h(xy)^{-1}h(x).
+\]
+That is, $[\beta\circ e]=[f]\in M(Q)$. It follows easily, for any
+$\psi\in L^*$, that $[\psi\circ\beta\circ e]=[\psi\circ f]$. Hence
+$\delta_U\beta^*(\psi)=\delta_U(\psi\circ\beta)
+=[\psi\circ\beta\circ e]=[\psi\circ f]=\delta_V(\psi)$, as desired.
+\end{proof}
+
+\begin{theorem}[Alperin--Kuo, 1967]
+\label{thm:7.68}
+If $Q$ is a finite group, $e=\exp(M(Q))$, and $e'=\exp(Q)$, then $ee'$
+divides $|Q|$.
+\end{theorem}
+
+\begin{proof}
+This proof is due to Brandis. We first show that if $V$ is a finite group
+with a subgroup $K\le V'\cap Z(V)$, then $\exp(K)\exp(V/K)$ divides
+$|V/K|$. Let $A$ be an abelian subgroup with $K\le A\le V$, and let
+$V\colon V\to A$ be the transfer. Since $A$ is abelian,
+$K\le V'\le\ker V$, so that $u\in K$ implies $V(u)=1$. By
+Theorem~\ref{thm:7.47}, if $u\in Z(V)$, then $V(u)=u^n$. Therefore, if
+$u\in K\le V'\cap Z(V)$, then $u^n=1$, and so $e_0=\exp(K)$ divides
+$n=[V:A]=[V/K:A/K]$. Hence $e_0|[A/K]|$ divides $|V/K|$. In particular,
+this holds for all cyclic subgroups $A/K\le V/K$ (since $|V/K|$ does not
+depend on $n$). But $e'=\exp(V/K)$ divides $|A/K|$ for all cyclic $A/K$,
+and so $ee'$ divides $|V/K|$.
+
+If $V$ is a cover of $Q$, then $M(Q)\cong K\le Z(V)$, for $V$ is a central
+extension. Now $K\le V'$, by definition of cover, so that
+$K\le V'\cap Z(V)$. By the first paragraph, $\exp(K)\exp(V/K)$ divides
+$|V/K|$. But $K\cong M(Q)$ and $V/K\cong Q$, and this gives the result.
+\end{proof}
+
+Schur proved that if $e=\exp(M(Q))$, then $e^2$ divides $|Q|$.
+
+\begin{theorem}
+\label{thm:7.69}
+If every Sylow subgroup of a finite group $Q$ is cyclic, then $M(Q)=1$.
+\end{theorem}
+
+\begin{proof}
+For such a group, $\exp(Q)=|Q|$. By Theorem~\ref{thm:7.68},
+$\exp(M(Q))=1$, and so $M(Q)=1$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:7.70}
+(i) For every $n\ge1$, $M(\Z_n)=1$. (ii) If $Q$ has squarefree order, then
+$M(Q)=1$.
+\end{corollary}
+
+There is a more general result which implies Theorem~\ref{thm:7.69}: if $p$
+is a prime divisor of $|Q|$ and $P$ is a Sylow $p$-subgroup of $Q$, then
+the $p$-primary component of $M(Q)$ can be embedded in $M(P)$. We will
+return to the Schur multiplier in Chapter~11, for it is also related to
+presentations of groups.
+
+\section{Derivations}
+\label{sec:7.9}
+
+We again consider general data $(Q,K,\theta)$ consisting of a group $Q$, an
+additive abelian group $K$, and a not necessarily trivial homomorphism
+$\theta\colon Q\to\Aut(K)$ giving an action of $Q$ on $K$.
+
+\begin{definition}[Derivation]
+\label{def:7.derivation}
+Given data $(Q,K,\theta)$, a \emph{derivation} (or \emph{crossed
+homomorphism}) is a function $d\colon Q\to K$ such that
+\[
+  d(xy)=xd(y)+d(x).
+\]
+The set $\operatorname{Der}(Q,K,\theta)$ of all derivations is an abelian
+group under the following operation: if $d,d'\in\operatorname{Der}(Q,K,\theta)$,
+then $d+d'\colon x\mapsto d(x)+d'(x)$. In particular, if $\theta$ is
+trivial, then $\operatorname{Der}(Q,K)=\operatorname{Hom}(Q,K)$.
+\end{definition}
+
+\begin{example}
+\label{ex:7.18}
+Let data $(Q,K,\theta)$ be given. For fixed $a\in K$, the function
+$d_a\colon Q\to K$, defined by $x\mapsto a-xa$, is easily checked to be a
+derivation. It is called the \emph{principal derivation} determined by $a$.
+\end{example}
+\lean{GroupTheoryBook.Chapter7.principal_isDerivation}
+\leancaption{Lean proof of Example~\ref{ex:7.18}: every principal derivation is a derivation}
+\begin{leancode}
+-- Lean proof of Example 7.18: every principal derivation is a derivation.
+import Mathlib.GroupTheory.SemidirectProduct
+
+namespace GroupTheoryBook.Chapter7
+
+section Derivation
+
+variable {Q A : Type*} [Group Q] [AddCommGroup A] [DistribMulAction Q A]
+
+/-- A derivation (crossed homomorphism) from `Q` to `A`. -/
+def IsDerivation (d : Q → A) : Prop := ∀ x y : Q, d (x * y) = x • d y + d x
+
+/-- The principal derivation determined by `a ∈ A`. -/
+def principalDerivation (a : A) : Q → A := fun x => a - x • a
+
+/-- Example 7.18: every principal derivation is a derivation. -/
+theorem principal_isDerivation (a : A) :
+    IsDerivation (principalDerivation (Q := Q) a) := by
+  intro x y
+  simp [principalDerivation, mul_smul, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+
+end Derivation
+
+end GroupTheoryBook.Chapter7
+\end{leancode}
+
+\begin{example}
+\label{ex:7.19}
+Let $G$ be a semidirect product $K\rtimes Q$, so that $G$ consists of all
+$(a,x)\in K\times Q$ with $(a,x)+(b,y)=(a+xb,xy)$. If $\gamma\colon G\to G$
+is a stabilizing homomorphism, then $\gamma\colon(a,x)\mapsto(a+d(x),x)$
+for some $d(x)\in K$. Evaluating $\gamma((0,x)+(0,y))$ in two ways shows
+that $d$ is a derivation.
+\end{example}
+
+\begin{theorem}
+\label{thm:7.71}
+Let $G$ be an extension realizing data $(Q,K,\theta)$. If $A$ is the
+stabilizer of this extension, then
+\[
+  A\cong \operatorname{Der}(Q,K,\theta).
+\]
+\end{theorem}
+
+\begin{proof}
+Regard $G$ as all $(a,x)\in K\times Q$. As in Example~\ref{ex:7.19}, if
+$\gamma\in A$, then $\gamma\colon(a,x)\mapsto(a+d(x),x)$, where $d$ is a
+derivation. Define $\varphi\colon A\to\operatorname{Der}(Q,K,\theta)$ by
+$\varphi(\gamma)=d$. Now $\varphi$ is a homomorphism: if $\gamma'\in A$,
+then $\gamma'\colon(a,x)\mapsto(a+d'(x),x)$, and
+$\gamma'\gamma\colon(a,x)\mapsto(a+d(x)+d'(x),x)$. We see that $\varphi$
+is an isomorphism by constructing its inverse: if $d$ is a derivation,
+define $\gamma\colon G\to G$ by $\gamma\colon(a,x)\mapsto(a+d(x),x)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:7.72}
+Let $G$ be a semidirect product $K\rtimes_\theta Q$, and let
+$\gamma\colon(a,x)\mapsto(a+d(x),x)$ be a stabilizing automorphism of $G$.
+Then $\gamma$ is an inner automorphism if and only if $d$ is a principal
+derivation.
+\end{lemma}
+
+\begin{proof}
+If $d$ is a principal derivation, then there is $b\in K$ with
+$d(x)=b-xb$. Hence
+\[
+  \gamma(a,x)=(a+b-xb,x)=(b,1)+(a,x)-(b,1),
+\]
+so $\gamma$ is conjugation by $(b,1)$.
+
+Conversely, if $\gamma$ is conjugation by $(b,y)$, then for all $x\in G$,
+\begin{align*}
+  \gamma(0,x)
+    &=(b,y)+(0,x)-(b,y)\\
+    &=(b,yx)+(-y^{-1}b,y^{-1})\\
+    &=(b-yxy^{-1}b,yxy^{-1}).
+\end{align*}
+Since $\gamma$ is stabilizing, we must have $yxy^{-1}=x$, so that
+\[
+  \gamma(0,x)=(b-xb,x).
+\]
+But $\gamma(0,x)=(d(x),x)$, so that $d(x)=b-xb$ is a principal derivation.
+\end{proof}
+
+It is easy to see that $\operatorname{PDer}(Q,K,\theta)$, the set of all
+principal derivations, is a subgroup of $\operatorname{Der}(Q,K,\theta)$.
+
+\begin{definition}[$H^1$]
+\label{def:7.H1}
+Given data $(Q,K,\theta)$, the first cohomology group is
+\[
+  H^1(Q,K,\theta)
+  =\operatorname{Der}(Q,K,\theta)/\operatorname{PDer}(Q,K,\theta).
+\]
+\end{definition}
+
+If $\theta$ is trivial, then $H^1(Q,K,\theta)=\operatorname{Hom}(Q,K)$. In
+particular, if $Q$ is abelian and $K=\C^\times$, then $H^1(Q,K)$ is the
+character group $\operatorname{Hom}(Q,\C^\times)=Q^*$.
+
+\begin{theorem}
+\label{thm:7.73}
+If $(Q,K,\theta)$ are data and $G=K\rtimes_\theta Q$, then
+\[
+  H^1(Q,K,\theta)\cong \Aut(G)/\Inn(G).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A$ be the stabilizer of the extension and let
+$\varphi\colon A\to\operatorname{Der}(Q,K,\theta)$ be the isomorphism of
+Theorem~\ref{thm:7.71}. By Lemma~\ref{lem:7.72},
+$\varphi(A\cap\Inn(G))=\operatorname{PDer}(Q,K,\theta)$. Hence
+\[
+\begin{gathered}
+  H^1(Q,K,\theta)
+  =\operatorname{Der}(Q,K,\theta)/\operatorname{PDer}(Q,K,\theta)\\
+  \cong A/(A\cap\Inn(G))
+  \cong A\Inn(G)/\Inn(G)\cong \Aut(G)/\Inn(G).
+\end{gathered}
+\]
+\end{proof}
+
+In the next theorem we use two transversals. So we write
+the elements of a semidirect product $G=K\rtimes_\theta Q$ not as ordered
+pairs $(a,x)$, but as sums $a+\ell(x)$, where $\ell\colon Q\to G$ is a
+transversal.
+
+\begin{theorem}
+\label{thm:7.74}
+Let $G=K\rtimes_\theta Q$, where $K$ is abelian, and let $C$ and $C'$ be
+complements of $K$ in $G$. If $H^1(Q,K,\theta)=0$, then $C$ and $C'$ are
+conjugate.
+\end{theorem}
+
+\begin{remark}
+By Theorem~\ref{thm:7.34}, the hypothesis is satisfied if
+$H^2(Q,K,\theta)=0$.
+\end{remark}
+
+\begin{proof}
+Since $C$ and $C'$ are complements of $K$, they are isomorphic:
+$C\cong G/K\cong Q\cong C'$. Choose isomorphisms $\ell\colon Q\to C$ and
+$\ell'\colon Q\to C'$. Both $C$ and $C'$ are also transversals of $K$ in
+$G$, and so they determine factor sets $f$ and $f'$, where, for example,
+$\ell(x)+\ell(y)=f(x,y)+\ell(xy)$. By Lemma~\ref{lem:7.31}, there is a
+function $h\colon Q\to K$, namely $h(x)=\ell'(x)-\ell(x)$, with
+\[
+  f'(x,y)-f(x,y)=xh(y)-h(xy)+h(x).
+\]
+Since $\ell$ and $\ell'$ are homomorphisms, it follows that both $f$ and
+$f'$ are identically zero. Thus $f'(x,y)-f(x,y)$ is identically zero,
+$h(xy)=xh(y)+h(x)$, and $h$ is a derivation. The hypothesis
+$H^1(Q,K,\theta)=0$ says that $h$ is a principal derivation. That is, there
+is $b\in K$ with
+\[
+  \ell'(x)-\ell(x)=h(x)=b-xb.
+\]
+Therefore
+\[
+  \ell'(x)=b+(-xb+\ell(x))=b+\ell(x)-b.
+\]
+That is, $C'=b+C-b$ is a conjugate of $C$.
+\end{proof}
+
+\begin{definition}[Kernel of a derivation]
+\label{def:7.derker}
+If $d\colon Q\to K$ is a derivation, then its \emph{kernel} is
+\[
+  \ker d=\{x\in Q:d(x)=0\}.
+\]
+\end{definition}
+
+For example, if $d_a$ is a principal derivation, then $\ker d_a$ is the set
+of all $x\in Q$ which fix $a$.
+
+\begin{lemma}
+\label{lem:7.75}
+Let $(Q,K,\theta)$ be data, and let $d\colon Q\to K$ be a derivation.
+\begin{enumerate}[label=(\roman*)]
+  \item $d(1)=0$.
+  \item $d(x^{-1})=-x^{-1}d(x)$.
+  \item $\ker d$ is a subgroup of $Q$.
+  \item $d(x)=d(y)$ if and only if $x^{-1}y\in\ker d$.
+\end{enumerate}
+\end{lemma}
+\lean{GroupTheoryBook.Chapter7.derivation_eq_iff}
+\leancaption{Lean proof of Lemma~\ref{lem:7.75}: kernel of a derivation and ordered values}
+\begin{leancode}
+-- Lean proof of Lemma 7.75: kernel of a derivation and ordered values.
+import Mathlib.GroupTheory.SemidirectProduct
+
+namespace GroupTheoryBook.Chapter7
+
+section Derivation
+
+variable {Q A : Type*} [Group Q] [AddCommGroup A] [DistribMulAction Q A]
+
+/-- A derivation (crossed homomorphism) from `Q` to `A`. -/
+def IsDerivation (d : Q → A) : Prop := ∀ x y : Q, d (x * y) = x • d y + d x
+
+theorem IsDerivation.one {d : Q → A} (hd : IsDerivation d) : d 1 = 0 := by
+  have h := hd 1 1
+  simpa using h.symm
+
+theorem IsDerivation.inv {d : Q → A} (hd : IsDerivation d) (x : Q) :
+    d x⁻¹ = -(x⁻¹ • d x) := by
+  have h := hd x⁻¹ x
+  rw [inv_mul_cancel, hd.one] at h
+  rw [eq_neg_iff_add_eq_zero, add_comm]
+  exact h.symm
+
+/-- The kernel of a derivation is a subgroup of `Q`. -/
+def derivationKer {d : Q → A} (hd : IsDerivation d) : Subgroup Q where
+  carrier := {x | d x = 0}
+  one_mem' := hd.one
+  mul_mem' {x y} hx hy := by
+    change d x = 0 at hx
+    change d y = 0 at hy
+    change d (x * y) = 0
+    rw [hd x y, hx, hy, smul_zero, add_zero]
+  inv_mem' {x} hx := by
+    change d x = 0 at hx
+    change d x⁻¹ = 0
+    rw [hd.inv x, hx, smul_zero, neg_zero]
+
+/-- Lemma 7.75(iv): `d(x) = d(y)` exactly when `x⁻¹ y` lies in the kernel. -/
+theorem derivation_eq_iff {d : Q → A} (hd : IsDerivation d) (x y : Q) :
+    d x = d y ↔ x⁻¹ * y ∈ derivationKer hd := by
+  show d x = d y ↔ d (x⁻¹ * y) = 0
+  rw [hd x⁻¹ y, hd.inv x]
+  constructor
+  · intro h
+    rw [h]
+    exact add_neg_cancel _
+  · intro h
+    have h2 : x⁻¹ • d y = x⁻¹ • d x := by
+      have h1 : x⁻¹ • d y - x⁻¹ • d x = 0 := by simpa [sub_eq_add_neg] using h
+      exact sub_eq_zero.mp h1
+    have h3 := congrArg (x • ·) h2
+    simpa [mul_smul] using h3.symm
+
+end Derivation
+
+end GroupTheoryBook.Chapter7
+\end{leancode}
+
+\begin{proof}
+(i) We have $d(1)=d(1\cdot1)=1d(1)+d(1)$.
+
+(ii) We have
+$0=d(1)=d(x^{-1}x)=x^{-1}d(x)+d(x^{-1})$.
+
+(iii) By (i), $1\in\ker d$. If $x,y\in\ker d$, then $d(x)=0=d(y)$. Hence
+\[
+  d(xy^{-1})=xd(y^{-1})+d(x)=-xy^{-1}d(y)+d(x)=0.
+\]
+Therefore $xy^{-1}\in\ker d$, and so $\ker d$ is a subgroup of $Q$.
+
+(iv) Now
+\[
+  d(x^{-1}y)=x^{-1}d(y)+d(x^{-1})=x^{-1}d(y)-x^{-1}d(x).
+\]
+Hence, if $d(x)=d(y)$, then $d(x^{-1}y)=0$. Conversely, if
+$d(x^{-1}y)=0$, then $x^{-1}d(y)=x^{-1}d(x)$ and $d(y)=d(x)$.
+\end{proof}
+
+The subgroup $\ker d$ need not be a normal subgroup.
+
+We are going to use derivations to give another proof of the
+Schur--Zassenhaus lemma. Given data $(Q,K,\theta)$, it is now more
+convenient to write the abelian group $K$ multiplicatively. Assume that an
+abelian normal subgroup $K$ has finite index $n$ in a group $E$, and let
+$l_1,\dots,l_n$ be a left transversal of $K$ in $E$; that is,
+$E=\bigcup_{i=1}^n l_iK$. As in Lemma~\ref{lem:7.44}, if $e\in E$, then
+there is a unique $K_i(e)\in K$ with $el_i=l_{\sigma(i)}K_i(e)$, where
+$\sigma$ is a permutation depending on $e$. Define
+$a_i(e)=l_{\sigma(i)}K_i(e)l_i^{-1}$, so that
+\[
+  el_i=a_i(e)l_{\sigma(i)},
+\]
+and define a function $d\colon E\to K$ by
+\[
+  d(e)=\prod_{i=1}^n a_i(e).
+\]
+
+\begin{lemma}[Gruenberg]
+\label{lem:7.76}
+Let $K$ be an abelian normal subgroup of finite index in a group $E$, and
+let $L=\{l_1,\dots,l_n\}$ be a left transversal of $K$ in $E$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\theta\colon E\to\Aut(K)$ is defined by $\theta_e(k)=eke^{-1}$,
+        then the function $d$ defined above is a derivation.
+  \item If $k\in K$, then $d(k)=k^n$.
+  \item If $L$ is a complement of $K$ in $E$, then $L\le\ker d$.
+  \item If $k\in K$ and $e\in E$, then
+        $d(k^{-1}ek)=d(k)^{-1}d(e)d(k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $f\in E$, then $fl_i=a_i(f)l_{\tau(i)}$, where $\tau$ is a
+permutation. Now
+\[
+  e(fl_i)=ea_i(f)l_{\tau(i)}
+  =ea_i(f)e^{-1}el_{\tau(i)}
+  =a_i(f)^e a_{\tau(i)}(e)l_{\sigma\tau(i)},
+\]
+since $(ef)l_i=a_i(ef)l_{\sigma\tau(i)}$ for some permutation $\sigma$.
+Thus $a_i(ef)=a_i(f)^ea_{\tau(i)}(e)$. Since each $a_i(e)$ lies in the
+abelian group $K$, for $e\in E$ and $1\le i\le n$, and since $\tau$ is a
+permutation, it follows that
+\[
+  d(ef)=\prod_i a_i(ef)
+  =\prod_i a_i(f)^e a_{\tau(i)}(e)
+  =\left(\prod_i a_i(f)\right)^e\left(\prod_i a_{\tau(i)}(e)\right)
+  =d(f)^e d(e).
+\]
+Therefore $d$ is a derivation.
+
+(ii) If $k\in K$, then $K\triangleleft E$ implies $l_i^{-1}kl_i\in K$.
+Thus $kl_i=l_i(l_i^{-1}kl_i)$, so that $K_i(k)=l_i^{-1}kl_i$ and the
+permutation $\sigma$ determined by $k$ is the identity. But
+$a_i(k)=l_iK_i(k)l_i^{-1}=k$ for all $i$, and so
+$d(k)=\prod_{i=1}^n a_i(k)=k^n$.
+
+(iii) Recall that $el_i=l_{\sigma(i)}K_i(e)$. If $e=l_j$, then
+$l_jl_i=l_{\sigma(i)}l_j$ for some $l_j$, because $L$ is now assumed to
+be a subgroup. Hence $K_i(l_j)=1=a_i(l_j)$ for all $i$. Thus
+$d(l_j)=1$ for every $j$.
+
+(iv) First, note that $d(k^{-1})=d(k)^{-1}$, by Lemma~\ref{lem:7.75}(ii),
+because both $k^{-1}$ and $d(k)^{-1}$ lie in the abelian group $K$. Now
+\begin{align*}
+  d(k^{-1}ek)
+    &=d(ek)d(k^{-1})\\
+    &=d(k)^ed(e)d(k^{-1})\\
+    &=d(k)d(e)d(k)^{-1}.
+\end{align*}
+The second equality uses that both $d(ek)$ and $k^{-1}$ lie in the abelian
+group $K$, and the definition of a derivation.
+\end{proof}
+
+The definition of the derivation $d$ is reminiscent of the transfer.
+Indeed, it is now easy to see that $d|_K$ is the transfer.
+
+The following proof is due to K. Gruenberg and B. A. F. Wehrfritz.
+
+\begin{theorem}
+\label{thm:7.77}
+Given data $(Q,K,\theta)$ with $Q$ a finite group, $K$ a finite abelian
+group, and $(|K|,|Q|)=1$, then every extension $G$ of $K$ by $Q$ realizing
+the data is a semidirect product. Moreover, any two complements of $K$ in
+$G$ are conjugate.
+\end{theorem}
+
+\begin{proof}
+Let $E$ be an extension of $K$ by $Q$ realizing the data, and let $|Q|=n$.
+Define $L=\ker d$, where $d\colon Q\to K$ is Gruenberg's derivation. By
+Lemma~\ref{lem:7.75}(iii), $L$ is a subgroup of $Q$. We claim that
+$L\cap K=1$. If $a\in K$, then $d(a)=a^n$, by Lemma~\ref{lem:7.76}(ii).
+If $a\in L$, then $d(a)=1$, by definition of kernel. Hence $a^n=1$ for
+all $a\in L\cap K$. But $(|K|,n)=1$, by hypothesis, so that $a=1$. Let us
+now see that $E=KL$. If $e\in E$, then $d(e)\in K$. Since $(|K|,n)=1$,
+there is $k\in K$ with $d(e)=k^{-n}$, by Exercise~1.31. Hence
+$d(e)=k^{-n}=d(k^{-1})$, by Lemma~\ref{lem:7.76}(ii), and so
+$ke\in L=\ker d$, by Lemma~\ref{lem:7.75}(iv). Therefore
+$e=k^{-1}(ke)\in KL$, and $E$ is a semidirect product.
+
+We now show that if $Y$ is another complement of $K$ in $E$, then $Y$ and
+$L$ are conjugate. Note that each of $Y$ and $L$ is a transversal of $K$ in
+$E$. Let $Y=\{y_1,\dots,y_n\}$ and $L=\{l_1,\dots,l_n\}$, and write
+$y_i=c_il_i$ for $c_i\in K$. The derivation determined by $L$ is
+$d(e)=\prod_i a_i(e)$; the derivation determined by $Y$ is
+$\delta(e)=\prod_i \alpha_i(e)$, where $\alpha_i(e)\in K$ and
+$ey_i=\alpha_i(e)y_{\tau(i)}$. But
+\[
+  ey_i=ec_il_i=(ec_ie^{-1})el_i=c_i^ea_{\sigma(i)}(e)l_{\sigma(i)}
+  =c_i^ea_{\sigma(i)}(e)c_{\sigma(i)}^{-1}y_{\sigma(i)}.
+\]
+It follows that $\tau=\sigma$,
+$\alpha_i(e)=c_i a_{\sigma(i)}(e)c_{\sigma(i)}^{-1}$, and
+\[
+  \delta(e)=\prod_i \alpha_i(e)=\prod_i c_i a_i(e)c_i^{-1}.
+\]
+If we define $c=\prod_j c_j$, then $c\in K$ and
+\[
+  \delta(e)=c\,d(e)\,c^{-1}.
+\]
+By Exercise~1.31, there is $k\in K$ with $c=k^n$, since $(|K|,n)=1$.
+Then $c=d(k)$ by Lemma~\ref{lem:7.76}(ii). Hence
+\[
+  d(k^{-1}ek)=d(k)^{-1}d(e)d(k)
+\]
+by Lemma~\ref{lem:7.76}(iv). Therefore
+$\delta(e)=d(k^{-1}ek)$, so that $L=\ker d=k(\ker\delta)k^{-1}\cong kYk^{-1}$,
+by Lemma~\ref{lem:7.75}(iii). But $|L|=|Y|$, for both are complements of
+$K$, and so $L=kYk^{-1}$.
+\end{proof}
+
+\begin{exercise}
+\label{exr:7.54}
+If $G=K\rtimes_\theta Q$, then every transversal $\ell\colon Q\to G$ has
+the form $\ell(x)=(d(x),x)$ for some $d(x)\in K$. Show that $\ell$ is a
+homomorphism if and only if $d$ is a derivation.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.55}
+Give an example of a derivation $d\colon Q\to K$ whose kernel is not a
+normal subgroup of $Q$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.56}
+If $\theta\colon Q\to\Aut(K)$ is trivial, then
+$H^1(Q,K)\cong\operatorname{Hom}(Q,K)$. Conclude that if $B$ is an abelian
+group, then $H^1(B,\C^\times)\cong B^*$, the character group of $B$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.57}
+Regard the elements of an extension $G$ realizing data $(Q,K,\theta)$ as
+ordered pairs $(a,x)\in K\times Q$, let $\ell\colon Q\to G$ be the
+transversal $\ell(x)=(0,x)$, and let $f\colon Q\times Q\to K$ be the
+corresponding factor set. If $d\colon G\to K$ is Gruenberg's derivation,
+show that $d(a,x)=na+\sum_{y\in Q}f(x,y)$, where $n=|Q|$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.58}
+Let $\Z_3=\langle a\rangle$, let $\Z_2=\langle x\rangle$, and define an
+action $\theta$ of $\Z_2$ on $\Z_3$ by $a^x=a^{-1}$. Show that
+$H^1(\Z_2,\Z_3,\theta)=0$. (Hint: $S_3\cong\Z_3\rtimes\Z_2$, and
+$\Aut(S_3)/\Inn(S_3)=1$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:7.59}
+Let $\varphi\colon G\to G$ be a homomorphism, and let $G$ act on itself by
+conjugation: if $g,x\in G$, then $g^x=xgx^{-1}$. Show that
+$d\colon G\to G$, defined by $d(g)=g\varphi(g)^{-1}$, satisfies the
+equation
+\[
+  d(gg')=d(g')^g d(g).
+\]
+Thus $d$ would be a derivation if $G$ were abelian. This function $d$ has
+already arisen in Exercise~1.50 and in the proof of Theorem~\ref{thm:7.33}.
+\end{exercise}
+
+Given data $(Q,K,\theta)$, there are cohomology groups $H^i(Q,K,\theta)$ for
+all $i\ge0$ and homology groups $H_i(Q,K,\theta)$ for all $i\ge0$.
+Cohomology of groups is the interpretation and computation of these groups.
+We have already discussed the cohomology groups $H^i(Q,K,\theta)$ for $i=1,2$.
+The group $H^0(Q,K,\theta)$ consists of fixed points:
+\[
+  H^0(Q,K,\theta)=\{a\in K:xa=a\text{ for all }x\in Q\}.
+\]
+The group $H^3(Q,K,\theta)$ is involved with obstructions: what sorts of
+data can extensions with nonabelian kernels realize? Now $H_0(Q,K)$ is the
+maximal $Q$-trivial quotient of $K$. If $K=\Z$ and $\theta$ is trivial,
+then the first homology group $H_1(Q,\Z)\cong Q/Q'$, and, when $Q$ is
+finite, the second homology group $H_2(Q,\Z)\cong M(Q)$. There are also
+standard homomorphisms between these groups, one of which, corestriction,
+generalizes the transfer. A fundamental idea is to construct the group ring
+$\Z G$ of a group $G$ and to observe that $G$ acting on an abelian group
+$K$ corresponds to $K$ being a $\Z G$-module. Indeed, our notation
+$H^i(Q,K,\theta)$ is usually abbreviated to $H^i(Q,K)$ by assuming at the
+outset that $K$ is a $\Z G$-module.
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=\textbf{7.\arabic*},leftmargin=2.2em]
+\item[(7.2)] (i) The group $V$ is normal in $A_4$ and $A_4/V\cong\Z_3$.
+      (ii) The extensions of $\Z_3$ by $V$ include $A_4$ and
+      $V\times\Z_3$.
+\item[(7.4)] Take $K=Q=\Z_2$ and $G=\Z_4$. The subgroup
+      $K=2\Z_4$ is normal in $G$, and $G/K\cong\Z_2$. The group $\Z_4$ has
+      only one subgroup of order $2$, namely $K$. Thus $G$ has no complement
+      isomorphic to $Q$.
+\item[(7.7)] Since $G/Z(G)$ is nontrivial, it has a nonzero automorphism
+      that fixes the center; this gives an element of order $p$ in
+      $\Aut(G)$. The inner automorphism group contributes another factor
+      of $p$.
+\item[(7.9)] (i) If $G$ is abelian of order $>2$, then $a\mapsto a^{-1}$
+      is a nontrivial involution in $\Aut(G)$ unless $G$ has exponent $2$.
+      In the exponent $2$ case, $\GL(n,2)$ has even order.
+      (ii) If $\Aut(G)$ were cyclic, then its subgroup $\Inn(G)\cong
+      G/Z(G)$ would be cyclic, so $G/Z(G)$ would be cyclic and $G$ would
+      be abelian, a contradiction.
+\item[(7.10)] An invertible $2\times2$ matrix is determined by its ordered
+      images of a basis. There are $p^2-1$ choices for the first column and
+      $p^2-p$ choices for the second column.
+\item[(7.13)] Since $\Inn(Q)\cong V$ and $C_{\Aut(Q)}(\Inn(Q))=\Inn(Q)$,
+      Theorem~\ref{thm:7.1} gives $\Aut(Q)/V\cong C_3$, and the
+      automorphism group has order $24$. It is isomorphic to $S_4$.
+\item[(7.17)] Every element $l\in L$ can be written as $bk$ with $b\in B$
+      and $k\in K$. Since $L\le G=B\times K$, the components are unique.
+\item[(7.24)] If $Q$ is a complement of $K$, then $G=KQ$ and $K\cap Q=1$,
+      so $|G|=|K||Q|$ and $|Q|=n$. Conversely, if $|Q|=n$, then $KQ$ has
+      order $|K||Q|/|K\cap Q|$. Since $K\cap Q\le K$ has order dividing
+      $m$, and $KQ\le G$ has order at most $mn=|G|$, we get $|K\cap Q|=1$
+      and $KQ=G$.
+\item[(7.28)] If $\theta$ is trivial, then
+      $(a,x)(b,y)=(ab,xy)$ is the direct product multiplication. Conversely,
+      if the multiplication is direct, then $ab^x=ab$ for all $a,b\in K$,
+      so $b^x=b$ and $\theta_x=1$.
+\item[(7.31)] The group $\Z_2\wr\Z_2$ has order $8$ and has two generators
+      $a$ (in the base) and $x$ (in the quotient) with $x^2=1$ and
+      $a^x$ giving the other base generator. The product $ax$ has order
+      $4$, and reflection relations give $D_8$.
+\item[(7.38)] If $\ell$ is a homomorphism, then $\ell(Q)$ is a subgroup
+      isomorphic to $Q$ and a complement of $K$. Conversely, if $Q$ is a
+      complement, its inclusion is a homomorphism transversal.
+\item[(7.41)] If $(p,q)$ are distinct primes, a group of order $pq$ has a
+      normal Sylow subgroup by the Sylow theorems. If $p\equiv1\pmod q$,
+      there are two groups: the cyclic one and a nonabelian semidirect
+      product. Otherwise there is only the cyclic group.
+\item[(7.54)] Write $\ell(x)=(d(x),x)$. Then
+      $\ell(x)\ell(y)=(d(x)+xd(y),xy)$ is equal to
+      $\ell(xy)=(d(xy),xy)$ exactly when $d$ is a derivation.
+\item[(7.56)] If $\theta$ is trivial, every derivation is a homomorphism
+      and every principal derivation is zero, so
+      $H^1(Q,K)=\operatorname{Hom}(Q,K)$. Taking $K=\C^\times$ gives the
+      character group.
+\end{enumerate}
+

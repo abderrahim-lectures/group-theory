@@ -1,0 +1,1949 @@
+\chapter{The Isomorphism Theorems}
+\label{chap:2}
+
+This chapter follows Rotman \cite[Chapter 2]{group-theory}. From now on we
+write $ab$ instead of $a*b$. We write $1$ for the identity element instead
+of $e$.
+
+\section{Subgroups}
+\label{sec:2.1}
+
+We first study subsets of a group that are groups in their own right. For
+example, the identity alone and the whole group are such subsets. The set
+of all even permutations of $S_n$ is another example.
+
+\begin{definition}
+\label{def:2.1}
+A nonempty subset $S$ of a group $G$ is a \emph{subgroup} of $G$ if
+$s\in S$ implies $s^{-1}\in S$, and if $s,t\in S$ implies $st\in S$.
+\end{definition}
+
+If $X$ is a subset of a group $G$, we write $X\subseteq G$. If $X$ is a
+subgroup of $G$, we write $X\le G$.
+
+\begin{theorem}
+\label{thm:2.1}
+If $S\le G$, then $S$ is a group with the operation of $G$.
+\end{theorem}
+
+\begin{proof}
+The hypothesis says that $S$ is closed under products. Thus the operation
+of $G$ restricts to a function $S\times S\to S$. Since $S$ has an element,
+it contains an element $s$. The definition gives $s^{-1}\in S$, so
+$1=ss^{-1}\in S$. Associativity holds in $S$ because it holds in $G$.
+\end{proof}
+
+To check associativity again is the most tiring part of verifying that a
+set with an operation is a group. If $G$ lies inside a known group $G^*$,
+it is much easier to show that $G$ is a subgroup of $G^*$. For example,
+the four permutations of the $4$-group $V$ form a group because they form
+a subgroup of $S_4$.
+
+\begin{theorem}
+\label{thm:2.2}
+A subset $S$ of a group $G$ is a subgroup if and only if $1\in S$ and
+$s,t\in S$ implies $st^{-1}\in S$.
+\end{theorem}
+
+\begin{proof}
+Suppose $S\le G$. Then $S$ is not empty, so it contains some $s$. Then
+$1=ss^{-1}\in S$. Also, $s\in S$ gives $s^{-1}=1s^{-1}\in S$. If $s,t\in S$,
+then $t^{-1}\in S$, so $st^{-1}\in S$. Conversely, assume that $1\in S$
+and that $s,t\in S$ implies $st^{-1}\in S$. Take $s=1$. Then
+$1t^{-1}=t^{-1}\in S$ for every $t\in S$. Now take any $s,t\in S$. Then
+$s(t^{-1})^{-1}=st\in S$. Thus $S$ is a subgroup.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.subgroup_iff_one_and_mul_inv}
+\leancaption{Lean proof: the subgroup criterion}
+\begin{leancode}
+-- Lean proof: the subgroup criterion.
+import Mathlib.Algebra.Group.Subgroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem subgroup_iff_one_and_mul_inv {G : Type u} [Group G] (S : Set G) :
+    (∃ H : Subgroup G, (H : Set G) = S) ↔
+      1 ∈ S ∧ ∀ s ∈ S, ∀ t ∈ S, s * t⁻¹ ∈ S := by
+  constructor
+  · rintro ⟨H, rfl⟩
+    exact ⟨H.one_mem, fun s hs t ht => H.mul_mem hs (H.inv_mem ht)⟩
+  · rintro ⟨h1, h⟩
+    refine ⟨Subgroup.ofDiv S ⟨1, h1⟩ (fun x hx y hy => h x hx y hy), ?_⟩
+    rfl
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{definition}
+\label{def:2.2}
+If $G$ is a group and $a\in G$, then the \emph{cyclic subgroup generated
+by $a$}, denoted by $\langle a\rangle$, is the set of all powers of $a$.
+A group $G$ is \emph{cyclic} if there is $a\in G$ with $G=\langle a\rangle$.
+\end{definition}
+
+The set $\langle a\rangle$ is indeed a subgroup of $G$. Different elements
+may generate the same subgroup. For example, $\langle a\rangle=
+\langle a^{-1}\rangle$.
+
+\begin{definition}
+\label{def:2.3}
+If $G$ is a group and $a\in G$, then the \emph{order} of $a$ is
+$|\langle a\rangle|$, the number of elements in $\langle a\rangle$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:2.3}
+If $G$ is a group and $a\in G$ has finite order $m$, then $m$ is the
+smallest positive integer such that $a^m=1$.
+\end{theorem}
+
+\begin{proof}
+If $a=1$, then $m=1$. Suppose $a\ne 1$. Choose an integer $k>1$ such that
+$1,a,a^2,\dots,a^{k-1}$ are distinct elements of $G$, while $a^k=a^i$ for
+some $0\le i\le k-1$. We claim that $a^k=1=a^0$. If $a^k=a^i$ with
+$i\ge 1$, then $k-i\le k-1$ and $a^{k-i}=1$. This contradicts the fact
+that $1,a,\dots,a^{k-1}$ are distinct. Thus $k$ is the smallest positive
+integer with $a^k=1$.
+
+It remains to prove that $k=m$, that is,
+$\langle a\rangle=\{1,a,a^2,\dots,a^{k-1}\}$. One inclusion is clear.
+For the other, let $a^l$ be a power of $a$. By division, $l=qk+r$ with
+$0\le r<k$. Then $a^l=a^{qk+r}=a^{qk}a^r=a^r$, because $a^k=1$. Thus
+$a^l\in\{1,a,a^2,\dots,a^{k-1}\}$.
+\end{proof}
+
+If $\alpha\in S_n$ is written as a product of cycles with no common moved points
+$\alpha=\beta_1\cdots\beta_t$, where each $\beta_i$ is an $r_i$-cycle,
+then Exercise~\ref{exc:1.12} shows that the order of $\alpha$ is
+$\operatorname{lcm}\{r_1,\dots,r_t\}$.
+
+\begin{corollary}
+\label{cor:2.4}
+If $G$ is a finite group, then a nonempty subset $S$ of $G$ is a subgroup
+if and only if $s,t\in S$ implies $st\in S$.
+\end{corollary}
+
+\begin{proof}
+One direction is clear. For the other, let $s\in S$. Induction shows that
+$S$ contains every power of $s$. Since $G$ is finite, $s$ has finite order
+$m$. Therefore $1=s^m\in S$, and $s^{-1}=s^{m-1}\in S$. Now use
+Theorem~\ref{thm:2.2}.
+\end{proof}
+
+\begin{example}
+\label{ex:2.1}
+If $G$ is a group, then $G$ itself and $\{1\}$ are subgroups. We write $1$
+for the subgroup $\{1\}$. A subgroup $H\ne G$ is \emph{proper}, written
+$H<G$. The subgroup $1$ is the \emph{trivial} subgroup.
+\end{example}
+
+\begin{example}
+\label{ex:2.2}
+Let $f\colon G\to H$ be a homomorphism. Define
+\[
+  \ker f=\{a\in G:f(a)=1\},
+  \qquad
+  \operatorname{im} f=\{h\in H:h=f(a)\text{ for some }a\in G\}.
+\]
+Then $K=\ker f$ is a subgroup of $G$, and $\operatorname{im} f$ is a
+subgroup of $H$. Indeed, $f(1)=1$, so $1\in K$. Also, if $s,t\in K$, then
+$f(s)=1=f(t)$, and so $f(st^{-1})=f(s)f(t)^{-1}=1$. Thus $st^{-1}\in K$.
+The same argument shows that $\operatorname{im} f$ is a subgroup of $H$.
+We usually write $\ker f$ for the kernel and im $f$ for the image.
+\end{example}
+
+\lean{GroupTheoryBook.Chapter2.normal_kernel}
+\leancaption{Lean proof: the kernel of a homomorphism is normal}
+\begin{leancode}
+-- Lean proof: the kernel of a homomorphism is normal.
+import Mathlib.Algebra.Group.Subgroup.Ker
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem normal_kernel {G H : Type u} [Group G] [Group H] (f : G →* H) :
+    f.ker.Normal :=
+  inferInstance
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+We use multiplicative notation, but additive notation is also common. If
+$G$ is an additive group, then a subset $S$ of $G$ that is not empty is a subgroup
+if $s\in S$ implies $-s\in S$, and if $s,t\in S$ implies $s+t\in S$.
+Theorem~\ref{thm:2.2} says that $S$ is a subgroup if and only if $0\in S$
+and $s,t\in S$ implies $s-t\in S$.
+
+\begin{theorem}
+\label{thm:2.5}
+The intersection of any family of subgroups of a group $G$ is again a
+subgroup of $G$.
+\end{theorem}
+
+\begin{proof}
+Let $\{S_i:i\in I\}$ be a family of subgroups of $G$. For every $i$ we
+have $1\in S_i$, so $1\in\bigcap_i S_i$. If $a,b\in\bigcap_i S_i$, then
+$a,b\in S_i$ for every $i$. Hence $ab^{-1}\in S_i$ for every $i$, and so
+$ab^{-1}\in\bigcap_i S_i$. Theorem~\ref{thm:2.2} gives the result.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.intersectionOfSubgroups}
+\leancaption{Lean definition: the intersection of a family of subgroups}
+\begin{leancode}
+-- Lean definition: the intersection of a family of subgroups.
+import Mathlib.Algebra.Group.Subgroup.Lattice
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def intersectionOfSubgroups {G : Type u} [Group G] {ι : Sort*}
+    (S : ι → Subgroup G) : Subgroup G :=
+  ⨅ i, S i
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter2.mem_intersectionOfSubgroups}
+\leancaption{Lean proof: membership in an intersection of subgroups}
+\begin{leancode}
+-- Lean proof: membership in an intersection of subgroups.
+import Mathlib.Algebra.Group.Subgroup.Lattice
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def intersectionOfSubgroups {G : Type u} [Group G] {ι : Sort*}
+    (S : ι → Subgroup G) : Subgroup G :=
+  ⨅ i, S i
+
+theorem mem_intersectionOfSubgroups {G : Type u} [Group G] {ι : Sort*}
+    {S : ι → Subgroup G} {x : G} :
+    x ∈ intersectionOfSubgroups S ↔ ∀ i, x ∈ S i :=
+  Subgroup.mem_iInf
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{corollary}
+\label{cor:2.6}
+If $X$ is a subset of a group $G$, then there is a smallest subgroup $H$
+of $G$ containing $X$. That is, if $X\subseteq S$ and $S\le G$, then
+$H\le S$.
+\end{corollary}
+
+\begin{proof}
+There are subgroups of $G$ that contain $X$; for example, $G$ contains
+$X$. Let $H$ be the intersection of all subgroups of $G$ that contain $X$.
+By Theorem~\ref{thm:2.5}, $H$ is a subgroup, and $X\subseteq H$. If
+$S\le G$ and $X\subseteq S$, then $S$ is one of the subgroups in the
+intersection. Hence $H\le S$.
+\end{proof}
+
+\begin{definition}
+\label{def:2.4}
+If $X$ is a subset of a group $G$, then the smallest subgroup of $G$ that
+contains $X$, denoted by $\langle X\rangle$, is the \emph{subgroup
+generated by $X$}. We say that $X$ generates $\langle X\rangle$. If $H$
+and $K$ are subgroups of $G$, then we write $H\vee K$ for
+$\langle H\cup K\rangle$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter2.generatedBy}
+\leancaption{Lean definition: the subgroup generated by a set}
+\begin{leancode}
+-- Lean definition: the subgroup generated by a set.
+import Mathlib.Algebra.Group.Subgroup.Lattice
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def generatedBy {G : Type u} [Group G] (X : Set G) : Subgroup G :=
+  Subgroup.closure X
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter2.generatedBy_le}
+\leancaption{Lean proof: the subgroup generated by a set is the smallest}
+\begin{leancode}
+-- Lean proof: the subgroup generated by a set is the smallest.
+import Mathlib.Algebra.Group.Subgroup.Lattice
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def generatedBy {G : Type u} [Group G] (X : Set G) : Subgroup G :=
+  Subgroup.closure X
+
+theorem generatedBy_le {G : Type u} [Group G] {X : Set G} {H : Subgroup G}
+    (h : X ⊆ H) : generatedBy X ≤ H :=
+  (Subgroup.closure_le (K := H)).mpr h
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+If $X=\{a\}$ consists of one element, then $\langle X\rangle=\langle a\rangle$.
+If $X=\{a_1,a_2,\dots,a_n\}$ is finite, we write
+$\langle X\rangle=\langle a_1,a_2,\dots,a_n\rangle$. Here is a description
+of the elements of $\langle X\rangle$.
+
+\begin{definition}
+\label{def:2.5}
+If $X$ is a nonempty subset of a group $G$, then a \emph{word} on $X$ is
+an element $w\in G$ of the form
+\[
+  w=x_1^{e_1}x_2^{e_2}\cdots x_n^{e_n},
+\]
+where $x_i\in X$, $e_i=\pm1$, and $n\ge1$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:2.7}
+Let $X$ be a subset of a group $G$. If $X=\emptyset$, then
+$\langle X\rangle=1$. If $X$ is nonempty, then $\langle X\rangle$ is the
+set of all words on $X$.
+\end{theorem}
+
+\begin{proof}
+If $X=\emptyset$, then the subgroup $1=\{1\}$ contains $X$, so
+$\langle X\rangle=1$. Suppose $X$ is not empty, and let $W$ be the set of
+all words on $X$. Then $W$ is a subgroup of $G$ containing $X$: we have
+$1=x_1^{-1}x_1\in W$, the inverse of a word is a word, and the product of
+two words is a word. Since $\langle X\rangle$ is the smallest subgroup
+containing $X$, we have $\langle X\rangle\subseteq W$. For the reverse
+inclusion, every subgroup $H$ containing $X$ must contain every word on
+$X$. Thus $W\le H$, and $W$ is the smallest subgroup containing $X$.
+\end{proof}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.1}
+Show that $A_n$, the set of all even permutations in $S_n$, is a subgroup
+with $n!/2$ elements. It is called the alternating group on $n$ letters.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.2}
+If $k$ is a field, show that $\SL(n,k)$, the set of all $n\times n$
+matrices over $k$ with determinant $1$, is a subgroup of $\GL(n,k)$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.3}
+The set-theoretic union of two subgroups is a subgroup if and only if one
+is contained in the other. Is this true for three subgroups?
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.5}
+Let $f\colon G\to H$ and $g\colon G\to H$ be homomorphisms, and let
+$K=\{a\in G:f(a)=g(a)\}$. Must $K$ be a subgroup of $G$?
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.7}
+If $n>2$, then $A_n$ is generated by all the $3$-cycles. Use
+$(i\,j)(j\,k)=(i\,j\,k)$ and
+$(i\,j)(k\,l)=(i\,j\,k)(j\,k\,l)$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.9}
+(i) Prove that $S_n$ can be generated by $(1\,2),(1\,3),\dots,(1\,n)$.
+(ii) Prove that $S_n$ can be generated by $(1\,2),(2\,3),\dots,(n-1\,n)$.
+(iii) Prove that $S_n$ can be generated by $(1\,2)$ and
+$(1\,2\,\dots\,n)$.
+(iv) Prove that $S_4$ cannot be generated by $(1\,3)$ and
+$(1\,2\,3\,4)$.
+\end{exercise}
+\end{enumerate}
+
+\section{Lagrange's Theorem}
+\label{sec:2.2}
+
+We now count elements of a group by grouping them into translates of a
+subgroup.
+
+\begin{definition}
+\label{def:2.6}
+If $S$ is a subgroup of $G$ and $t\in G$, then a \emph{right coset} of
+$S$ in $G$ is the subset $St=\{st:s\in S\}$. A \emph{left coset} is
+$tS=\{ts:s\in S\}$. We call $t$ a representative of $St$ and of $tS$.
+\end{definition}
+
+\begin{example}
+\label{ex:2.3}
+Let $G$ be the additive group of the plane $\R^2$. Its elements are
+vectors $(x,y)$, and addition is given by
+$(x,y)+(x',y')=(x+x',y+y')$. Let $l$ be a line through the origin, so
+$l=\{rv:r\in\R\}$ for some nonzero vector $v$. Then $l$ is a subgroup of
+$G$. If $u=(a,b)$ is a vector, then the set $u+l$ is the line parallel to
+$l$ through $u$.
+\end{example}
+
+\begin{example}
+\label{ex:2.4}
+Let $G$ be the additive group $\Z$ of all integers. Let $S=\langle n\rangle$
+be the cyclic subgroup generated by $n$, and let $a\in\Z$. Then
+\[
+  a+S=\{a+qn:q\in\Z\}=\{k\in\Z:k\equiv a\pmod n\}.
+\]
+This is exactly the class $[a]$ of $a$ modulo $n$.
+\end{example}
+
+\begin{example}
+\label{ex:2.5}
+Let $G=S_3$ and let $H=\langle\tau\rangle=\{1,\tau\}$, where
+$\tau=(1\,2)$. Cosets of $H$ in $G$ on the right are
+\[
+  H=\{1,\tau\},\qquad
+  H(1\,2\,3)=\{(1\,2\,3),(2\,3)\},\qquad
+  H(1\,3\,2)=\{(1\,3\,2),(1\,3)\}.
+\]
+Cosets of $H$ in $G$ on the left are
+\[
+  H=\{1,\tau\},\qquad
+  (1\,2\,3)H=\{(1\,2\,3),(1\,3)\},\qquad
+  (1\,3\,2)H=\{(1\,3\,2),(2\,3)\}.
+\]
+Two different sets on the right have no common element, and the same holds
+on the left. The right and left sets can be different: $(1\,2\,3)H\ne H(1\,2\,3)$.
+\end{example}
+
+The set $St$ has many representatives. Every element $st$ with
+$s\in S$ is a representative. The next lemma gives a test for equality of
+two such sets.
+
+\begin{lemma}
+\label{lem:2.8}
+If $S\le G$, then $Sa=Sb$ if and only if $ab^{-1}\in S$. Also, $aS=bS$
+if and only if $b^{-1}a\in S$.
+\end{lemma}
+
+\begin{proof}
+Suppose $Sa=Sb$. Since $a=1a\in Sa=Sb$, there is $s\in S$ with $a=sb$.
+Hence $ab^{-1}=s\in S$. Conversely, suppose $ab^{-1}=r\in S$. Then
+$a=rb$. We prove two inclusions. If $x\in Sa$, then $x=sa$ for some
+$s\in S$. Hence $x=srb\in Sb$. Similarly, if $y\in Sb$, then $y=s'b$ for
+some $s'\in S$, and $y=s'r^{-1}a\in Sa$. Thus $Sa=Sb$. The proof for
+sets on the left is symmetric.
+\end{proof}
+
+\begin{theorem}
+\label{thm:2.9}
+If $S\le G$, then any two right cosets of $S$ in $G$ are either equal or
+disjoint. The same statement holds for left cosets.
+\end{theorem}
+
+\begin{proof}
+Suppose that $x\in Sa\cap Sb$. Write $x=sb=ta$ with $s,t\in S$. Then
+$ab^{-1}=t^{-1}s\in S$. Lemma~\ref{lem:2.8} gives $Sa=Sb$.
+\end{proof}
+
+Theorem~\ref{thm:2.9} says that the sets $St$ with $t\in G$ form a partition
+of $G$. Each of them is not empty, and $G$ is the union of separate sets, no two of which meet. The relation $a\equiv b$ if $ab^{-1}\in S$ is an equivalence relation
+on $G$, and its classes are the sets $St$ with $t\in G$.
+
+\begin{theorem}
+\label{thm:2.10}
+If $S\le G$, then the number of right cosets of $S$ in $G$ equals the
+number of left cosets of $S$ in $G$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{R}$ be the family of sets $Sa$ and $\mathcal{L}$ the
+family of sets $aS$. We give a bijection
+$f\colon\mathcal{R}\to\mathcal{L}$. The first guess is $f(Sa)=aS$, but
+this does not work. The second guess is $f(Sa)=a^{-1}S$, and this works.
+We must check that $f$ is well defined: if $Sa=Sb$, then $a^{-1}S=b^{-1}S$.
+By Lemma~\ref{lem:2.8}, $Sa=Sb$ gives $ab^{-1}\in S$. Since $S$ is a
+subgroup, $(ab^{-1})^{-1}=ba^{-1}\in S$. Then $a^{-1}S=b^{-1}S$ by the
+left version of Lemma~\ref{lem:2.8}. A similar argument gives that $f$ is
+bijective.
+\end{proof}
+
+\begin{definition}
+\label{def:2.7}
+If $S\le G$, then the \emph{index} of $S$ in $G$, denoted by $[G:S]$, is
+the number of right cosets of $S$ in $G$.
+\end{definition}
+
+By Theorem~\ref{thm:2.10}, we need not separate a right index and a left
+index.
+
+\begin{definition}
+\label{def:2.8}
+If $G$ is a group, then the \emph{order} of $G$, denoted by $|G|$, is the
+number of elements in $G$.
+\end{definition}
+
+The next theorem was inspired by work of Lagrange (1770). It was probably
+first proved by Galois.
+
+\begin{theorem}
+\label{thm:2.11}
+If $G$ is a finite group and $S\le G$, then $|S|$ divides $|G|$ and
+$[G:S]=|G|/|S|$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:2.9}, the sets $St_i$ partition $G$:
+\[
+  G=St_1\cup St_2\cup\cdots\cup St_n.
+\]
+Hence $|G|=\sum_{i=1}^n|St_i|$. For each $i$, the map
+$f_i\colon S\to St_i$ with $f_i(s)=st_i$ is a bijection, so $|St_i|=|S|$.
+Thus $|G|=n|S|$, where $n=[G:S]$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.lagrange}
+\leancaption{Lean proof: Lagrange's theorem}
+\begin{leancode}
+-- Lean proof: Lagrange's theorem.
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem lagrange {G : Type u} [Group G] [Finite G] (H : Subgroup G) :
+    Nat.card H ∣ Nat.card G ∧ H.index = Nat.card G / Nat.card H :=
+  ⟨⟨H.index, by rw [← H.card_mul_index, mul_comm]⟩, H.index_eq_card_div⟩
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{corollary}
+\label{cor:2.12}
+If $G$ is a finite group and $a\in G$, then the order of $a$ divides $|G|$.
+\end{corollary}
+
+\begin{proof}
+By definition, the order of $a$ is $|\langle a\rangle|$. Now apply
+Theorem~\ref{thm:2.11} to the subgroup $\langle a\rangle$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.order_dvd_card}
+\leancaption{Lean proof: the order of an element divides the group order}
+\begin{leancode}
+-- Lean proof: the order of an element divides the group order.
+import Mathlib.GroupTheory.OrderOfElement
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem order_dvd_card {G : Type u} [Group G] [Finite G] (a : G) :
+    orderOf a ∣ Nat.card G :=
+  orderOf_dvd_natCard a
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{definition}
+\label{def:2.9}
+A group $G$ has \emph{exponent} $n$ if $x^n=1$ for all $x\in G$.
+\end{definition}
+
+\begin{remark}
+Some authors use the word exponent for the smallest such $n$. For us, the
+$4$-group $V$ has exponent $4$ and also exponent $2$. Lagrange's theorem
+shows that a finite group of order $n$ has exponent $n$.
+\end{remark}
+
+\begin{corollary}
+\label{cor:2.13}
+If $p$ is a prime and $|G|=p$, then $G$ is cyclic.
+\end{corollary}
+
+\begin{proof}
+Choose $a\in G$ with $a\ne 1$. Then $\langle a\rangle$ contains $a$ and
+$1$, so $|\langle a\rangle|>1$. By Theorem~\ref{thm:2.11},
+$|\langle a\rangle|$ divides $p$. Since $p$ is prime,
+$|\langle a\rangle|=p=|G|$. Hence $\langle a\rangle=G$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.cyclic_of_prime_card}
+\leancaption{Lean proof: a group of prime order is cyclic}
+\begin{leancode}
+-- Lean proof: a group of prime order is cyclic.
+import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem cyclic_of_prime_card {G : Type u} [Group G] {p : ℕ} [Fact p.Prime]
+    (h : Nat.card G = p) : IsCyclic G :=
+  isCyclic_of_prime_card h
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{corollary}
+\label{cor:2.14}
+(Fermat.) If $p$ is a prime and $a\in\Z$, then $a^p\equiv a\pmod p$.
+\end{corollary}
+
+\begin{proof}
+Let $G=(\Z_p)^\times$ be the multiplicative group of nonzero elements of
+$\Z_p$. Since $p$ is prime, $\Z_p$ is a field and $|G|=p-1$. For
+integers $a,b$, one has $a\equiv b\pmod p$ exactly when $[a]=[b]$ in
+$\Z_p$. If $[a]=[0]$, then $[a]^p=[0]=[a]$. If $[a]\ne[0]$, then
+$[a]\in G$, and Corollary~\ref{cor:2.12} gives $[a]^{p-1}=[1]$.
+Multiplying by $[a]$ gives the result.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.fermat_little}
+\leancaption{Lean proof: Fermat's little theorem in ZMod p}
+\begin{leancode}
+-- Lean proof: Fermat's little theorem in ZMod p.
+import Mathlib.FieldTheory.Finite.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+theorem fermat_little (p : ℕ) [Fact p.Prime] (a : ZMod p) : a ^ p = a :=
+  ZMod.pow_card a
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.10}
+If $G$ is a finite group and $K\le H\le G$, then
+$[G:K]=[G:H][H:K]$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.11}
+Let $a\in G$ have order $n=mk$, where $m,k\ge1$. Prove that $a^k$ has
+order $m$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.12}
+(i) Prove that every group of order $4$ is isomorphic to $\Z_4$ or to the
+$4$-group $V$.
+(ii) If $|G|\le5$, then $G$ is abelian.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.13}
+If $a\in G$ has order $n$ and $k$ is an integer with $a^k=1$, then $n$
+divides $k$. The set $\{k\in\Z:a^k=1\}$ consists of all multiples of $n$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.15}
+Prove that a group $G$ of even order has an odd number of elements of
+order $2$. In particular, it has at least one such element.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.16}
+If $H\le G$ has index $2$, then $a^2\in H$ for every $a\in G$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.18}
+Prove that every subgroup of a cyclic group is cyclic.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.19}
+Prove that two cyclic groups are isomorphic if and only if they have the
+same order.
+\end{exercise}
+\end{enumerate}
+
+\begin{definition}
+\label{def:2.17}
+The \emph{Euler $\varphi$-function} is defined as follows. Set
+$\varphi(1)=1$. If $n>1$, then
+\[
+  \varphi(n)=|\{k:1\le k<n\text{ and }(k,n)=1\}|.
+\]
+\end{definition}
+
+Here $(k,n)$ denotes the greatest common divisor of $k$ and $n$.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.20}
+If $G=\langle a\rangle$ is cyclic of order $n$, then $a^k$ is also a
+generator of $G$ if and only if $(k,n)=1$. Conclude that the number of
+generators of $G$ is $\varphi(n)$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.23}
+(Euler.) If $(r,s)=1$, then $s^{\varphi(r)}\equiv1\pmod r$.
+\end{exercise}
+\end{enumerate}
+
+\section{Cyclic Groups}
+\label{sec:2.3}
+
+We now describe the subgroups of a cyclic group.
+
+\begin{lemma}
+\label{lem:2.15}
+If $G$ is a cyclic group of order $n$, then there is a unique subgroup of
+order $d$ for every positive integer $d$ dividing $n$.
+\end{lemma}
+
+\begin{proof}
+Let $G=\langle a\rangle$. Then $\langle a^{n/d}\rangle$ is a subgroup of
+order $d$, by Exercise~\ref{exc:2.11}. Suppose $S=\langle b\rangle$ is a
+subgroup of order $d$. By Exercise~\ref{exc:2.18}, $S$ is cyclic. Now
+$b^d=1$ and $b=a^m$ for some $m$. By Exercise~\ref{exc:2.13}, $md=nk$
+for some integer $k$. Hence $b=a^m=(a^{n/d})^k$. Therefore
+$\langle b\rangle\le\langle a^{n/d}\rangle$. The two subgroups have the
+same order $d$, so they are equal.
+\end{proof}
+
+\begin{theorem}
+\label{thm:2.16}
+If $n$ is a positive integer, then
+\[
+  n=\sum_{d\mid n}\varphi(d),
+\]
+where the sum runs over all positive integers $d$ that divide $n$.
+\end{theorem}
+
+\begin{proof}
+If $C$ is a cyclic subgroup of a group $G$, let $\operatorname{gen}(C)$
+be the set of generators of $C$. Then the sets $\operatorname{gen}(C)$ are separate, no two of them meet,
+and their union is $G$, where $C$ ranges over the cyclic subgroups of $G$. Now suppose $G$ is cyclic of order $n$. By
+Lemma~\ref{lem:2.15}, there is a unique cyclic subgroup $C_d$ of order
+$d$ for each positive integer $d$ dividing $n$. Therefore
+$n=|G|=\sum_{d\mid n}|\operatorname{gen}(C_d)|$. By Exercise~\ref{exc:2.20},
+$|\operatorname{gen}(C_d)|=\varphi(d)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:2.17}
+A group $G$ of order $n$ is cyclic if and only if, for each positive
+integer $d$ dividing $n$, there is at most one cyclic subgroup of $G$ of
+order $d$.
+\end{theorem}
+
+\begin{proof}
+If $G$ is cyclic, then the result is Lemma~\ref{lem:2.15}. Conversely,
+recall from the previous proof that the sets $\operatorname{gen}(C)$
+partition $G$, where $C$ runs over the cyclic subgroups of $G$.
+Hence
+\[
+  n=|G|=\sum_C|\operatorname{gen}(C)|\le\sum_{d\mid n}\varphi(d)=n,
+\]
+by Theorem~\ref{thm:2.16}. Thus $G$ has a cyclic subgroup of order $d$
+for every $d$ dividing $n$. In particular, $G$ has a cyclic subgroup of
+order $n$, and so $G$ is cyclic.
+\end{proof}
+
+The condition in Theorem~\ref{thm:2.17} holds if, for every positive
+integer $d$ dividing $n$, there are at most $d$ solutions $x\in G$ of
+$x^d=1$. Two cyclic subgroups of order $d$ would contain more than $d$
+solutions.
+
+\begin{theorem}
+\label{thm:2.18}
+(i) If $F$ is a field and $G$ is a finite subgroup of $F^\times$, then
+$G$ is cyclic.
+(ii) If $F$ is a finite field, then $F^\times$ is cyclic.
+\end{theorem}
+
+\begin{proof}
+(i) Let $|G|=n$. If $a\in G$ satisfies $a^d=1$, where $d$ divides $n$,
+then $a$ is a root in $F$ of the polynomial $x^d-1\in F[x]$. A polynomial
+of degree $d$ over a field has at most $d$ roots. Thus the previous
+observation shows that Theorem~\ref{thm:2.17} applies.
+Statement (ii) follows at once from (i).
+\end{proof}
+
+When $F$ is finite, the proof does not construct a generator of
+$F^\times$. Indeed, no algorithm is known that displays a generator of
+$\Z_p^\times$ for all primes $p$.
+
+\begin{theorem}
+\label{thm:2.19}
+Let $p$ be a prime. A group $G$ of order $p^n$ is cyclic if and only if
+$G$ is abelian and has a unique subgroup of order $p$.
+\end{theorem}
+
+\begin{proof}
+If $G$ is cyclic, then the result follows from Lemma~\ref{lem:2.15}.
+Conversely, let $G$ be abelian of order $p^n$ and let $H$ be its unique
+subgroup of order $p$. Choose $a\in G$ of largest order, say $p^k$.
+Every element of $G$ has order dividing $p^k$. Since $G$ is abelian, its
+exponent is the largest order of an element. Hence $g^{p^k}=1$ for all
+$g\in G$.
+
+Suppose that $\langle a\rangle<G$. Choose $x\in G$ with
+$x\notin\langle a\rangle$. Choose the smallest $j\ge1$ such that
+$x^{p^j}\in\langle a\rangle$. Such a $j$ exists because $x^{p^k}=1$.
+Put $b=x^{p^{j-1}}$. Then $b\notin\langle a\rangle$ and $b^p=a^l$ for
+some $l$. Since $b^{p^k}=1$, we have $a^{lp^{k-1}}=1$. The order of $a$
+is $p^k$, so $p^k$ divides $lp^{k-1}$. Thus $p$ divides $l$, say $l=pm$.
+Then $b^p=a^{pm}=(a^m)^p$. Since $G$ is abelian,
+$(ba^{-m})^p=b^pa^{-mp}=1$. Thus $ba^{-m}$ has order $1$ or $p$, so it
+lies in $H\le\langle a\rangle$. Then $b\in\langle a\rangle$, a
+contradiction. Therefore $G=\langle a\rangle$ is cyclic.
+\end{proof}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.24}
+Let $G=\langle A,B\rangle\le\GL(2,\C)$, where
+\[
+  A=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad
+  B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Show that $G$ is a nonabelian group of order $8$ with a unique subgroup
+of order $2$. It is the quaternion group.
+\end{exercise}
+\end{enumerate}
+
+\section{Normal Subgroups}
+\label{sec:2.4}
+
+This section introduces normal subgroups. We begin with a construction
+that extends the earlier ideas.
+
+\begin{definition}
+\label{def:2.10}
+If $S$ and $T$ are nonempty subsets of a group $G$, then
+\[
+  ST=\{st:s\in S\text{ and }t\in T\}.
+\]
+\end{definition}
+
+If $S\le G$, $t\in G$, and $T=\{t\}$, then $ST$ is the set $St$.
+The family of all subsets of $G$ that are not empty is a monoid under this
+operation. If $S,T,U$ are not empty, then $(ST)U=S(TU)$, since
+both sides consist of all products $(st)u=s(tu)$ with $s\in S$, $t\in T$,
+$u\in U$.
+
+\begin{theorem}
+\label{thm:2.20}
+If $S$ and $T$ are subgroups of a finite group $G$, then
+\[
+  |ST|\,|S\cap T|=|S|\,|T|.
+\]
+\end{theorem}
+
+\begin{remark}
+The set $ST$ need not be a subgroup.
+\end{remark}
+
+\begin{proof}
+Define $\varphi\colon S\times T\to ST$ by $\varphi(s,t)=st$. The map
+$\varphi$ is onto. It is enough to show that every $x\in ST$ equals
+$\varphi(s,t)$ for exactly $|S\cap T|$ pairs $(s,t)$. Fix $x=st\in ST$.
+We claim that
+\[
+  \varphi^{-1}(x)=\{(sd,d^{-1}t):d\in S\cap T\}.
+\]
+One inclusion is clear. For the other, let
+$(s,t),(a,f)\in\varphi^{-1}(x)$. Then $s,a\in S$, $t,f\in T$, and
+$st=x=af$. Hence $s^{-1}a=tf^{-1}\in S\cap T$. Let
+$d=s^{-1}a=tf^{-1}$. Then $a=sd$ and $d^{-1}t=f$. Thus there are
+$|S\cap T|$ such pairs.
+\end{proof}
+
+A subgroup $K$ is normal when it is the kernel of a homomorphism.
+
+\begin{definition}
+\label{def:2.11}
+A subgroup $K\le G$ is a \emph{normal subgroup}, written $K\triangleleft G$,
+if $gKg^{-1}=K$ for every $g\in G$.
+\end{definition}
+
+If $K\le G$ and $gKg^{-1}\le K$ for every $g\in G$, then
+$K\triangleleft G$. Indeed, replace $g$ by $g^{-1}$ to get
+$g^{-1}Kg\le K$. This gives the reverse inclusion $K\le gKg^{-1}$.
+
+The kernel $K$ of a homomorphism $f\colon G\to H$ is a normal subgroup.
+If $a\in K$, then $f(a)=1$. For $g\in G$,
+\[
+  f(gag^{-1})=f(g)f(a)f(g)^{-1}=f(g)f(g)^{-1}=1,
+\]
+so $gag^{-1}\in K$. Thus $gKg^{-1}\le K$ for all $g$, and
+$K\triangleleft G$. Conversely, every normal subgroup is the kernel of
+some homomorphism; see Corollary~\ref{cor:2.22}.
+
+In Example~\ref{ex:2.5}, the sets on the right of the subgroup
+$H=\langle(1\,2)\rangle$ of $S_3$ included sets that are not sets on the
+left. When $K$ is normal, every set $gK$ equals a set $Kg$. Indeed,
+$K\triangleleft G$ if and only if $Kg=gK$ for every $g\in G$. To see
+this, use associativity of the product of sets:
+$K=(Kg)g^{-1}=gKg^{-1}$. In terms of elements, normality says that for
+$g\in G$ and $k\in K$ there is $k'\in K$ with $gk=k'g$. The element $g$
+need not commute with every element of $K$. For example, the cyclic
+subgroup $K=\langle(1\,2\,3)\rangle$ of $S_3$ is normal, and
+$(1\,2)K=K(1\,2)$, even though $(1\,2)$ does not commute with $(1\,2\,3)$.
+
+\begin{definition}
+\label{def:2.12}
+If $x\in G$, then a \emph{conjugate} of $x$ in $G$ is an element of the
+form $axa^{-1}$ for some $a\in G$. Equivalently, $x$ and $y$ are
+conjugate if $y=axa^{-1}$ for some $a\in G$.
+\end{definition}
+
+For example, if $k$ is a field, then matrices $A,B\in\GL(n,k)$ are
+conjugate if and only if they are similar.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.25}
+If $S$ is a subgroup of $G$, then $SS=S$. Conversely, show that if $S$
+is a finite nonempty subset of $G$ with $SS=S$, then $S$ is a subgroup.
+Give an example showing that the converse can fail when $S$ is infinite.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.27}
+If $S$ and $T$ are subgroups of $G$, then an $(S,T)$-double coset is a
+subset of the form $SgT$ with $g\in G$. Prove that the family of all
+double cosets partitions $G$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.28}
+Let $S,T\le G$, where $G$ is finite, and suppose that
+$G=\bigcup_{i=1}^n Sg_iT$ is a disjoint union. Prove that
+$[G:T]=\sum_{i=1}^n[S:S\cap g_iTg_i^{-1}]$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.30}
+If $S\le G$ and $[G:S]=2$, then $S\triangleleft G$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.31}
+If $G$ is abelian, then every subgroup of $G$ is normal. The converse is
+false; the quaternion group of Exercise~\ref{exc:2.24} is a counterexample.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.32}
+If $H\le G$, then $H\triangleleft G$ if and only if, for all $x,y\in G$,
+$xy\in H$ exactly when $yx\in H$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.34}
+A subgroup $S$ of $G$ is normal if and only if $s\in S$ implies that
+every conjugate of $s$ is also in $S$. Conclude that $S\le G$ is normal
+if and only if $\gamma(S)\le S$ for every conjugation $\gamma$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.35}
+Prove that $\SL(n,k)\triangleleft\GL(n,k)$ for every $n\ge1$ and every
+field $k$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.36}
+Prove that $A_n\triangleleft S_n$ for every $n$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.39}
+Prove that if a normal subgroup $H$ of $G$ has index $n$, then $g^n\in H$
+for every $g\in G$. Give an example showing that this can fail when $H$
+is not normal.
+\end{exercise}
+\end{enumerate}
+
+\section{Quotient Groups}
+\label{sec:2.5}
+
+The next theorem constructs the quotient group $G/N$. It is also called
+the factor group.
+
+We saw that if $X$ and $Y$ are subsets of $G$ that are not empty, then
+their product $XY=\{xy:x\in X,\ y\in Y\}$ is associative. If $H\le G$,
+then the family of sets $Ht$ need not be closed under this product.
+In Example~\ref{ex:2.5}, take $H=\langle(1\,2)\rangle$ in $S_3$. The
+product
+\[
+  H(1\,2\,3)H(1\,3\,2)=\{1,(2\,3),(1\,2),(1\,2\,3)\}
+\]
+is not a set $Ht$: it has four elements, while each set $Ht$ has two. In
+the next proof we see that if $H$ is normal, then the product of two sets
+$Ht$ is again a set $Ht$.
+
+\begin{theorem}
+\label{thm:2.21}
+If $N\triangleleft G$, then the cosets of $N$ in $G$ form a group,
+denoted by $G/N$, of order $[G:N]$.
+\end{theorem}
+
+\begin{proof}
+The set of the group is the family of all sets $Na$ with $a\in G$. We need
+not separate left and right, because $N$ is normal. The operation is the
+product of subsets of $G$ defined above. This operation is associative.
+Now
+\[
+  NaNb=Na(a^{-1}Na)b=N(aa^{-1})Nab=NNab=Nab,
+\]
+because $N$ is normal and $N\le G$. Thus $NaNb=Nab$, so the product of
+two such sets is again of this form. The identity is the set $N=N1$, and
+the inverse of $Na$ is $N(a^{-1})$. Therefore $G/N$ is a group, and the definition
+of index gives $|G/N|=[G:N]$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:2.22}
+If $N\triangleleft G$, then the natural map $\nu\colon G\to G/N$ with
+$\nu(a)=Na$ is a surjective homomorphism with kernel $N$.
+\end{corollary}
+
+\begin{proof}
+The equation $\nu(a)\nu(b)=\nu(ab)$ is the formula $NaNb=Nab$. Hence
+$\nu$ is a homomorphism. If $Na\in G/N$, then $Na=\nu(a)$, so $\nu$ is
+onto. Finally, $\nu(a)=Na=N$ if and only if $a\in N$, by
+Lemma~\ref{lem:2.8}. Thus $N=\ker\nu$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.quotient_card}
+\leancaption{Lean proof: the order of a quotient group is the index}
+\begin{leancode}
+-- Lean proof: the order of a quotient group is the index.
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem quotient_card {G : Type u} [Group G] [Finite G] (N : Subgroup G)
+    [N.Normal] : Nat.card (G ⧸ N) = N.index :=
+  (Subgroup.index_eq_card N).symm
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter2.quotient_mk_surjective_kernel}
+\leancaption{Lean proof: the natural map to a quotient is onto with kernel N}
+\begin{leancode}
+-- Lean proof: the natural map to a quotient is onto with kernel N.
+import Mathlib.GroupTheory.QuotientGroup.Defs
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem quotient_mk_surjective_kernel {G : Type u} [Group G] (N : Subgroup G)
+    [N.Normal] :
+    Function.Surjective (QuotientGroup.mk' N) ∧ (QuotientGroup.mk' N).ker = N :=
+  ⟨QuotientGroup.mk'_surjective N, QuotientGroup.ker_mk' N⟩
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+Every normal subgroup is the kernel of a homomorphism. Different
+homomorphisms can have the same kernel. For example, let
+$a=(1\,2)$, $b=(1\,3)$ in $S_3$, and let $\gamma_a(x)=axa^{-1}$ and
+$\gamma_b(x)=bxb^{-1}$. The maps $\gamma_a,\gamma_b\colon S_3\to S_3$
+are distinct, but $\ker\gamma_a=1=\ker\gamma_b$.
+
+The quotient construction extends the construction of $\Z_n$ from $\Z$.
+Let $n$ be a fixed integer, and let $[a]$ be the class of $a$ modulo $n$.
+Then $[a]$ is the set $a+\langle n\rangle$. Also $\langle n\rangle\triangleleft\Z$,
+because $\Z$ is abelian. The quotient $\Z/\langle n\rangle$ has elements
+$a+\langle n\rangle$ with $a\in\Z$, and addition
+\[
+  (a+\langle n\rangle)+(b+\langle n\rangle)=a+b+\langle n\rangle,
+\]
+or $[a]+[b]=[a+b]$. Thus $\Z/\langle n\rangle=\Z_n$. For this reason,
+one often calls an arbitrary quotient group $G/N$ ``$G$ modulo $N$''.
+
+\begin{definition}
+\label{def:2.13}
+If $a,b\in G$, then the \emph{commutator} of $a$ and $b$ is
+\[
+  [a,b]=aba^{-1}b^{-1}.
+\]
+The \emph{commutator subgroup} (or derived subgroup) of $G$, denoted by
+$G'$, is the subgroup generated by all commutators.
+\end{definition}
+
+Exercise~\ref{exc:2.43} shows that the set of all commutators need not be
+a subgroup. The product of two commutators need not be a commutator.
+
+\begin{theorem}
+\label{thm:2.23}
+The commutator subgroup $G'$ is a normal subgroup of $G$. Moreover, if
+$H\triangleleft G$, then $G/H$ is abelian if and only if $G'\le H$.
+\end{theorem}
+
+\begin{proof}
+If $f\colon G\to G$ is a homomorphism, then $f(G')\le G'$, because
+$f([a,b])=[f(a),f(b)]$. It follows from Exercise~\ref{exc:2.34} that
+$G'\triangleleft G$. Let $H\triangleleft G$. If $G/H$ is abelian, then
+$HaHb=HbHa$ for all $a,b\in G$. Thus $Hab=Hba$, and
+$ab(ba)^{-1}=aba^{-1}b^{-1}=[a,b]\in H$. By Corollary~\ref{cor:2.6},
+$G'\le H$. Conversely, suppose that $G'\le H$. For all $a,b\in G$,
+$ab(ba)^{-1}=[a,b]\in G'\le H$. Hence $Hab=Hba$, so $G/H$ is abelian.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.commutator_theorem}
+\leancaption{Lean proof: the derived subgroup is normal and controls abelian quotients}
+\begin{leancode}
+-- Lean proof: the derived subgroup is normal and controls abelian quotients.
+import Mathlib.GroupTheory.Commutator.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+theorem commutator_theorem (G : Type u) [Group G] :
+    (commutator G).Normal ∧
+      ∀ (H : Subgroup G) [H.Normal],
+        IsMulCommutative (G ⧸ H) ↔ commutator G ≤ H :=
+  ⟨inferInstance, fun H _ =>
+    Subgroup.Normal.quotient_commutative_iff_commutator_le (N := H)⟩
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.40}
+Let $H\triangleleft G$, let $\nu\colon G\to G/H$ be the natural map, and
+let $X\subseteq G$ be a subset such that $\nu(X)$ generates $G/H$.
+Prove that $G=\langle H\cup X\rangle$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.41}
+Let $G$ be a finite group of odd order, and let $x$ be the product of
+all elements of $G$ in some order. Prove that $x\in G'$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.42}
+(P. Yff.) For any group $G$, show that $G'$ is the set of all long
+commutators
+\[
+  a_1a_2\cdots a_na_1^{-1}a_2^{-1}\cdots a_n^{-1},
+  \qquad a_i\in G,\ n\ge2.
+\]
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.43}
+The set of all commutators in a group need not be a subgroup. Let
+$k[x,y]$ be the ring of polynomials in two variables over a field $k$.
+Let $G$ be the set of matrices
+\[
+  A=\begin{pmatrix}1&f(x)&h(x,y)\\0&1&g(y)\\0&0&1\end{pmatrix},
+\]
+where $f(x)\in k[x]$, $g(y)\in k[y]$, and $h(x,y)\in k[x,y]$. Prove that
+$G$ is a group. Show that $G'$ consists of the matrices with $f=0=g$.
+Use this to show that $G'$ need not equal the set of commutators.
+\end{exercise}
+\end{enumerate}
+
+\section{The Isomorphism Theorems}
+\label{sec:2.6}
+
+There are three theorems, due to E. Noether. They describe how quotient
+groups, normal subgroups, and homomorphisms are related. Analogs hold for
+most types of algebraic systems: groups, rings, vector
+spaces, modules, and operator groups.
+
+\begin{theorem}
+\label{thm:2.24}
+Let $f\colon G\to H$ be a homomorphism with kernel $K$. Then
+$K\triangleleft G$ and $G/K\cong\operatorname{im} f$.
+\end{theorem}
+
+\begin{proof}
+We already know that $K\triangleleft G$. Define
+$\varphi\colon G/K\to H$ by $\varphi(Ka)=f(a)$. To see that $\varphi$
+is well defined, assume that $Ka=Kb$. Then $ab^{-1}\in K$, so
+\[
+  1=f(ab^{-1})=f(a)f(b)^{-1}.
+\]
+Hence $f(a)=f(b)$, and $\varphi(Ka)=\varphi(Kb)$. Now $\varphi$ is a
+homomorphism:
+\[
+  \varphi(KaKb)=\varphi(Kab)=f(ab)=f(a)f(b)=\varphi(Ka)\varphi(Kb).
+\]
+It is clear that $\operatorname{im}\varphi=\operatorname{im} f$. Finally,
+we show that $\varphi$ is one-to-one. If $\varphi(Ka)=\varphi(Kb)$, then
+$f(a)=f(b)$. Thus $f(ab^{-1})=1$, so $ab^{-1}\in K$, and $Ka=Kb$.
+Therefore $\varphi$ is an isomorphism.
+\end{proof}
+
+Many authors call Theorem~\ref{thm:2.24} the First Isomorphism Theorem.
+Thus a quotient group and the image of a homomorphism are the same up to
+isomorphism. If $\nu\colon G\to G/K$ is the natural map, then
+$f=\varphi\circ\nu$. The following commutative diagram records this fact.
+Here $\nu$ is onto and $\varphi$ is one-to-one.
+\[
+\begin{tikzcd}
+  G \arrow[r, "f"] \arrow[d, "\nu"'] & H \\
+  G/K \arrow[ur, "\varphi"'] &
+\end{tikzcd}
+\]
+
+For any homomorphism $f$, one should always ask for its kernel and its
+image. Once these are known, $f$ gives an isomorphism. We illustrate this
+by solving Exercise~\ref{exc:2.19}: if $G=\langle g\rangle$ and
+$H=\langle h\rangle$ are cyclic groups of order $n$, then $G\cong H$.
+Define a homomorphism $f\colon\Z\to G$ by $f(k)=g^k$. It is onto, and
+Exercise~\ref{exc:2.13} shows that $\ker f=\langle n\rangle$. By
+Theorem~\ref{thm:2.24}, $\Z/\langle n\rangle\cong G$. Similarly,
+$\Z/\langle n\rangle\cong H$, so $G\cong H$. Since
+$\Z/\langle n\rangle=\Z_n$, every cyclic group of order $n$ is isomorphic
+to $\Z_n$.
+
+\lean{GroupTheoryBook.Chapter2.first_isomorphism}
+\leancaption{Lean proof: the First Isomorphism Theorem}
+\begin{leancode}
+-- Lean proof: the First Isomorphism Theorem.
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+noncomputable section
+
+def first_isomorphism {G H : Type u} [Group G] [Group H]
+    (f : G →* H) : G ⧸ f.ker ≃* f.range :=
+  QuotientGroup.quotientKerEquivRange f
+
+end
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{lemma}
+\label{lem:2.25}
+If $S$ and $T$ are subgroups of $G$ and one of them is normal, then
+$ST=S\vee T=TS$.
+\end{lemma}
+
+\begin{proof}
+The set $ST$ consists of all products $st$ with $s\in S$ and $t\in T$.
+Hence $ST$ and $TS$ are subsets of $S\vee T$ that contain $S\cup T$. If
+$ST$ and $TS$ are subgroups, then Corollary~\ref{cor:2.6} gives the
+reverse inclusion. Assume that $T\triangleleft G$. Take $s_1t_1$ and
+$s_2t_2$ in $ST$. Then
+\[
+  (s_1t_1)(s_2t_2)^{-1}
+  =s_1t_1t_2^{-1}s_2^{-1}
+  =s_1(s_2^{-1}s_2)t_1t_2^{-1}s_2^{-1}
+  =s_1s_2^{-1}t_3,
+\]
+where $t_3=s_2(t_1t_2^{-1})s_2^{-1}\in T$, because $T\triangleleft G$.
+Thus $ST$ is a subgroup, so $ST=S\vee T$. A similar argument shows that
+$TS$ is a subgroup, and $TS=S\vee T=ST$.
+\end{proof}
+
+Suppose that $S\le H\le G$ are subgroups with $S\triangleleft G$. Then
+$S\triangleleft H$, and the quotient $H/S$ is defined. It is the subgroup
+of $G/S$ consisting of all sets $Sh$ with $h\in H$. In particular, if
+$S\triangleleft G$ and $T$ is any subgroup of $G$, then $S\le ST\le G$.
+The subgroup $ST/S$ of $G/S$ consists of all sets $Sst$ with $st\in ST$.
+Since $Sst=St$, it is exactly the family of sets $St$ with $t\in T$.
+
+Recall the product formula, Theorem~\ref{thm:2.20}: if $S,T\le G$, then
+\[
+  |ST|\,|S\cap T|=|S|\,|T|,
+  \qquad\text{or}\qquad
+  |T|/|S\cap T|=|ST|/|S|.
+\]
+This suggests the next theorem.
+
+\begin{theorem}
+\label{thm:2.26}
+Let $N$ and $T$ be subgroups of $G$ with $N$ normal. Then
+$N\cap T$ is normal in $T$, and
+\[
+  T/(N\cap T)\cong NT/N.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\nu\colon G\to G/N$ be the natural map, and let $\nu_T$ be the
+restriction of $\nu$ to $T$. Then $\nu_T$ is a homomorphism with kernel
+$N\cap T$. Theorem~\ref{thm:2.24} gives $N\cap T\triangleleft T$ and
+$T/(N\cap T)\cong\operatorname{im}\nu_T$. The image $\nu_T(T)$ is the
+family of all sets $Na$ with $a\in T$. This is exactly the family of
+sets $Nx$ with $x\in NT$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.second_isomorphism}
+\leancaption{Lean proof: the Second Isomorphism Theorem}
+\begin{leancode}
+-- Lean proof: the Second Isomorphism Theorem.
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+noncomputable section
+
+def second_isomorphism {G : Type u} [Group G] (N T : Subgroup G)
+    [N.Normal] : T ⧸ N.subgroupOf T ≃* (T ⊔ N : Subgroup G) ⧸ N.subgroupOf (T ⊔ N) :=
+  QuotientGroup.quotientInfEquivProdNormalQuotient T N
+
+end
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{theorem}
+\label{thm:2.27}
+Let $K\le H\le G$, where both $K$ and $H$ are normal subgroups of $G$.
+Then $H/K$ is a normal subgroup of $G/K$, and
+\[
+  (G/K)/(H/K)\cong G/H.
+\]
+\end{theorem}
+
+\begin{proof}
+Define $f\colon G/K\to G/H$ by $f(Ka)=Ha$. This map is well defined,
+because $K\le H$. It is onto, and its kernel is $H/K$. Now apply
+Theorem~\ref{thm:2.24}.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.third_isomorphism}
+\leancaption{Lean proof: the Third Isomorphism Theorem}
+\begin{leancode}
+-- Lean proof: the Third Isomorphism Theorem.
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def third_isomorphism {G : Type u} [Group G] (N M : Subgroup G)
+    [N.Normal] [M.Normal] (h : N ≤ M) :
+    (G ⧸ N) ⧸ M.map (QuotientGroup.mk' N) ≃* G ⧸ M :=
+  QuotientGroup.quotientQuotientEquivQuotient N M h
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+It is hard to prove the Third Isomorphism Theorem directly. The elements
+of $(G/K)/(H/K)$ are sets whose elements are themselves sets.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.44}
+Prove that a homomorphism $f\colon G\to H$ is one-to-one if and only if
+$\ker f=1$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.45}
+(i) Show that the $4$-group $V$ is a normal subgroup of $S_4$.
+(ii) If $K=\langle(1\,2)(3\,4)\rangle$, show that $K\triangleleft V$ but
+$K$ is not normal in $S_4$. Conclude that normality is not transitive.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.46}
+Let $N\triangleleft G$ and let $f\colon G\to H$ be a homomorphism whose
+kernel contains $N$. Show that $f$ induces a homomorphism
+$f^*\colon G/N\to H$ with $f^*(Na)=f(a)$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.47}
+If $S,T\le G$, then $ST$ is a subgroup of $G$ if and only if $ST=TS$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.48}
+(Modular Law.) Let $A,B,C$ be subgroups of $G$ with $A\le B$. If
+$A\cap C=B\cap C$ and $AC=BC$, then $A=B$. Here $AC$ and $BC$ need not
+be subgroups.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.49}
+(Dedekind Law.) Let $H,K,L$ be subgroups of $G$ with $H\le L$. Then
+$HK\cap L=H(K\cap L)$. Here $HK$ and $H(K\cap L)$ need not be subgroups.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.50}
+Let $f\colon G\to G^*$ be a homomorphism and let $S^*$ be a subgroup of
+$G^*$. Then $f^{-1}(S^*)=\{x\in G:f(x)\in S^*\}$ is a subgroup of $G$
+containing $\ker f$.
+\end{exercise}
+\end{enumerate}
+
+\section{Correspondence Theorem}
+\label{sec:2.7}
+
+The theorem in this section is sometimes called the fourth isomorphism
+theorem. Let $X$ and $X^*$ be sets. A function $f\colon X\to X^*$ sends
+each subset $S\subseteq X$ to the subset $f(S)\subseteq X^*$. It also
+sends each subset $S^*\subseteq X^*$ to the subset
+$f^{-1}(S^*)\subseteq X$. When $f$ is onto, these two maps give a
+bijection between all subsets of $X^*$ and certain subsets of $X$. The
+next theorem is the group version of this idea.
+
+\begin{theorem}
+\label{thm:2.28}
+Let $K\triangleleft G$ and let $\nu\colon G\to G/K$ be the natural map.
+Then $S\mapsto\nu(S)=S/K$ is a bijection from the family of all
+subgroups $S$ of $G$ that contain $K$ to the family of all subgroups of
+$G/K$. Moreover, if we write $S^*=S/K$, then:
+\begin{enumerate}[label=(\roman*)]
+  \item $T\le S$ if and only if $T^*\le S^*$, and then
+        $[S:T]=[S^*:T^*]$;
+  \item $T\triangleleft S$ if and only if $T^*\triangleleft S^*$, and
+        then $S/T\cong S^*/T^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first show that $S\mapsto S/K$ is one-to-one. Suppose $S,T\le G$ both
+contain $K$ and $S/K=T/K$. Let $s\in S$. Since $S/K=T/K$, there is
+$t\in T$ with $Ks=Kt$. Hence $s=kt$ for some $k\in K\le T$, so $s\in T$.
+The reverse inclusion follows in the same way. Thus $S=T$.
+
+Next we show that the map is onto. Let $A\le G/K$. By
+Exercise~\ref{exc:2.50}, $S=\nu^{-1}(A)$ is a subgroup of $G$ containing
+$K$. Since $\nu$ is onto, $S/K=\nu(S)=\nu(\nu^{-1}(A))=A$.
+
+It is clear that if $K\le T\le S$, then $T/K\le S/K$. To prove that
+$[S:T]=[S^*:T^*]$, it is enough to give a bijection from the family of
+sets $Ts$, $s\in S$, to the family of sets $T^*s^*$, $s^*\in S^*$. The map $\alpha\colon Ts\mapsto T^*\nu(s)$ is such a
+bijection. The reader may check it. If $G$ is finite, then
+\[
+  [S^*:T^*]=\frac{|S^*|}{|T^*|}
+  =\frac{|S|/|K|}{|T|/|K|}
+  =\frac{|S|}{|T|}=[S:T].
+\]
+
+If $T\triangleleft S$, then the Third Isomorphism Theorem,
+Theorem~\ref{thm:2.27}, gives $T/K\triangleleft S/K$. It also gives
+$(S/K)/(T/K)\cong S/T$. Thus $T^*\triangleleft S^*$ and
+$S^*/T^*\cong S/T$. It remains to show that $T^*\triangleleft S^*$
+implies $T\triangleleft S$. The reader may verify that
+\[
+  T=\ker(\pi\circ\nu_0),
+\]
+where $\nu_0=\nu|_S\colon S\to S^*$ and $\pi\colon S^*\to S^*/T^*$ is
+the natural map.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.correspondenceTheorem}
+\leancaption{Lean proof: the Correspondence Theorem}
+\begin{leancode}
+-- Lean proof: the Correspondence Theorem.
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def correspondenceTheorem {G : Type u} [Group G] (K : Subgroup G) [K.Normal] :
+    Subgroup (G ⧸ K) ≃o Set.Ici K :=
+  QuotientGroup.comapMk'OrderIso K
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.51}
+If $G'\le H\le G$, where $G'$ is the commutator subgroup of $G$, then
+$H\triangleleft G$ and $G/H$ is abelian.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.52}
+Give an example showing that if $H\triangleleft G$, then $G$ need not
+contain a subgroup isomorphic to $G/H$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.53}
+Prove that the circle group $T$ is isomorphic to $\R/\Z$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.54}
+(i) Let $H,K\le G$. If $(|H|,|K|)=1$, then $H\cap K=1$.
+(ii) Let $G$ be finite and let $H\triangleleft G$ with
+$(|H|,[G:H])=1$. Prove that $H$ is the unique subgroup of order $|H|$
+in $G$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.56}
+A subgroup $H\le G$ is a maximal normal subgroup of $G$ if there is no
+normal subgroup $N$ of $G$ with $H<N<G$. Prove that $H$ is a maximal
+normal subgroup if and only if $G/H$ has no normal subgroups except
+itself and $1$.
+\end{exercise}
+\end{enumerate}
+
+\begin{definition}
+\label{def:2.14}
+A group $G\ne1$ is \emph{simple} if it has no normal subgroups other
+than $G$ and $1$.
+\end{definition}
+
+We can now say Exercise~\ref{exc:2.56} in other words: $H$ is a maximal normal
+subgroup of $G$ if and only if $G/H$ is simple.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.57}
+An abelian group is simple if and only if it is finite and of prime
+order.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.58}
+Let $M$ be a maximal subgroup of $G$: there is no subgroup $S$ with
+$M<S<G$. Prove that if $M\triangleleft G$, then $[G:M]$ is finite and
+equal to a prime.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.59}
+(Schur.) Let $f\colon G\to H$ be a homomorphism that does not send every
+element of $G$ to $1$. If $G$ is simple, then $f$ is one-to-one.
+\end{exercise}
+\end{enumerate}
+
+\section{Direct Products}
+\label{sec:2.8}
+
+We can multiply two groups together. This gives a new group.
+
+\begin{definition}
+\label{def:2.15}
+If $H$ and $K$ are groups, then their \emph{direct product} $H\times K$
+is the group whose elements are all ordered pairs $(h,k)$ with $h\in H$
+and $k\in K$. The operation is
+\[
+  (h,k)(h',k')=(hh',kk').
+\]
+\end{definition}
+
+It is easy to check that $H\times K$ is a group. Its identity is $(1,1)$,
+and the inverse of $(h,k)$ is $(h^{-1},k^{-1})$. Neither $H$ nor $K$ is a
+subgroup of $H\times K$. However, $H\times K$ contains copies of them:
+$H\times1=\{(h,1):h\in H\}$ and $1\times K=\{(1,k):k\in K\}$.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.60}
+(i) Show that $(h,1)\in H\times1$ and $(1,k)\in1\times K$ commute.
+(ii) $H\times1$ and $1\times K$ are normal subgroups of $H\times K$.
+(iii) $(H\times1)\cap(1\times K)=1$ and
+$(H\times1)(1\times K)=H\times K$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.62}
+(i) Prove that $\Z_6\cong\Z_2\times\Z_3$.
+(ii) If $(m,n)=1$, then $\Z_{mn}\cong\Z_m\times\Z_n$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.63}
+If $p$ is a prime, prove that $\Z_{p^2}\not\cong\Z_p\times\Z_p$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.65}
+Let $A$ be an abelian group and let $\alpha\colon H\to A$,
+$\beta\colon K\to A$ be homomorphisms. Prove that there is a unique
+homomorphism $\gamma\colon H\times K\to A$ with $\gamma(h,1)=\alpha(h)$
+and $\gamma(1,k)=\beta(k)$. Show that this can fail when $A$ is not
+abelian.
+\end{exercise}
+\end{enumerate}
+
+It is easy to multiply two polynomials, but hard to factor a polynomial.
+We have just seen how to multiply two groups. Can we factor a group?
+
+\begin{theorem}
+\label{thm:2.29}
+Let $G$ be a group with normal subgroups $H$ and $K$. If $HK=G$ and
+$H\cap K=1$, then $G\cong H\times K$.
+\end{theorem}
+
+\begin{proof}
+If $a\in G$, then $a=hk$ for some $h\in H$ and $k\in K$, because
+$G=HK$. We claim that $h$ and $k$ are unique. If $a=h_1k_1$ with
+$h_1\in H$ and $k_1\in K$, then $hk=h_1k_1$. Hence
+$h^{-1}h_1=kk_1^{-1}\in H\cap K=1$, so $h=h_1$ and $k=k_1$.
+
+Define $f\colon G\to H\times K$ by $f(a)=(h,k)$, where $a=hk$. We must
+show that $f$ is a homomorphism. If $a=hk$ and $a'=h'k'$, then
+$aa'=hkh'k'$. This is not in the form $(\text{first})(\text{second})$
+with the first factor in $H$ and the second in $K$. But $h'$ and $k$
+commute. To see this, consider $h'kh'^{-1}k^{-1}$. Since $K$ is normal,
+$h'kh'^{-1}\in K$, so $h'kh'^{-1}k^{-1}\in K$. Since $H$ is normal,
+$kh'^{-1}k^{-1}\in H$, so $h'kh'^{-1}k^{-1}\in H$. Thus
+$h'kh'^{-1}k^{-1}\in H\cap K=1$, and $h'k=kh'$. Now one checks that $f$
+is a homomorphism and a bijection. Therefore $f$ is an isomorphism.
+\end{proof}
+
+The hypotheses of Theorem~\ref{thm:2.29} are all needed. Let $G=S_3$,
+$H=\langle(1\,2\,3)\rangle$, and $K=\langle(1\,2)\rangle$. Then $HK=G$
+and $H\cap K=1$. Also $H\triangleleft G$, but $K$ is not normal in $G$.
+The product $H\times K\cong\Z_3\times\Z_2$ is abelian, so the group
+$G=S_3$, which is not abelian, is not isomorphic to $H\times K$.
+
+\begin{theorem}
+\label{thm:2.30}
+If $A\triangleleft H$ and $B\triangleleft K$, then
+$A\times B\triangleleft H\times K$ and
+\[
+  (H\times K)/(A\times B)\cong(H/A)\times(K/B).
+\]
+\end{theorem}
+
+\begin{proof}
+Define $\varphi\colon H\times K\to(H/A)\times(K/B)$ by
+$\varphi(h,k)=(Ah,Bk)$. This homomorphism is onto, and its kernel is
+$A\times B$. Apply Theorem~\ref{thm:2.24}.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter2.product_quotient}
+\leancaption{Lean proof: quotient of a direct product}
+\begin{leancode}
+-- Lean proof: quotient of a direct product.
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter2
+
+universe u
+
+def product_quotient {G H : Type u} [Group G] [Group H]
+    (A : Subgroup G) (B : Subgroup H) [A.Normal] [B.Normal] :
+    (G × H) ⧸ (A.prod B) ≃* (G ⧸ A) × (H ⧸ B) :=
+  QuotientGroup.prodMulEquiv A B
+
+end GroupTheoryBook.Chapter2
+\end{leancode}
+
+It follows that if $N\triangleleft H$, then $N\times1\triangleleft
+H\times K$.
+
+\begin{corollary}
+\label{cor:2.31}
+If $G=H\times K$, then $G/(H\times1)\cong K$.
+\end{corollary}
+
+There are two versions of the direct product $H\times K$. The external
+version has ordered pairs as elements and contains copies $H\times1$ and
+$1\times K$. The internal version has $H$ and $K$ as normal subgroups,
+with $HK=G$ and $H\cap K=1$. By Theorem~\ref{thm:2.29}, the two versions
+are isomorphic. From now on we do not distinguish them. For example, we
+write Corollary~\ref{cor:2.31} as $(H\times K)/H\cong K$.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.66}
+Prove that $V\cong\Z_2\times\Z_2$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.68}
+Prove that an abelian group $G$ of order $p^2$, where $p$ is prime, is
+either cyclic or isomorphic to $\Z_p\times\Z_p$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.69}
+Let $G$ be a group with normal subgroups $H$ and $K$. Prove that $HK=G$
+and $H\cap K=1$ if and only if every $a\in G$ has a unique expression
+$a=hk$ with $h\in H$ and $k\in K$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.70}
+If $N\triangleleft H\times K$, then either $N$ is abelian or $N$
+intersects one of the factors $H$ or $K$ nontrivially.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.74}
+The direct product is commutative and associative: for groups $H,K,L$,
+\[
+  H\times K\cong K\times H,
+  \qquad
+  H\times(K\times L)\cong(H\times K)\times L.
+\]
+Conclude that the notations $H_1\times\cdots\times H_n$ and
+$\prod_{i=1}^n H_i$ are unambiguous.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.75}
+Let $G$ be a group with normal subgroups $H_1,\dots,H_n$.
+(i) If $G=\left\langle\bigcup_{i=1}^n H_i\right\rangle$ and
+$H_j\cap\left\langle\bigcup_{i\ne j}H_i\right\rangle=1$ for all $j$,
+then $G\cong H_1\times\cdots\times H_n$.
+(ii) If every $a\in G$ has a unique expression $a=h_1\cdots h_n$ with
+$h_i\in H_i$, then $G\cong H_1\times\cdots\times H_n$.
+\end{exercise}
+\end{enumerate}
+
+\begin{definition}
+\label{def:2.16}
+If $p$ is a prime, then an \emph{elementary abelian $p$-group} is a
+finite group $G$ isomorphic to $\Z_p\times\cdots\times\Z_p$.
+\end{definition}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:2.78}
+Prove that if $G$ is an abelian group of prime exponent $p$, then $G$ is
+a vector space over $\Z_p$, and every homomorphism $\varphi\colon G\to G$
+is a linear transformation. Moreover, a finite abelian $p$-group $G$ is
+elementary if and only if it has exponent $p$.
+\end{exercise}
+\end{enumerate}
+
+\section*{Selected Answers}
+\addcontentsline{toc}{section}{Selected Answers}
+
+\begin{enumerate}[label=\textbf{2.\arabic*}]
+\item[\textbf{2.1}] By Exercise~\ref{exc:1.21}, $A_n$ has $n!/2$
+elements. The product of two even permutations is even, and the inverse
+of an even permutation is even. Thus $A_n\le S_n$.
+\item[\textbf{2.2}] The determinant is a homomorphism
+$\GL(n,k)\to k^\times$. Also $\SL(n,k)$ is the kernel of the determinant,
+so it is a subgroup. For $n=1$, $\SL(1,k)=\{1\}$.
+\item[\textbf{2.3}] If $S\le T$, then $S\cup T=T$. If $S\cup T$ is a
+subgroup, take $s\in S\setminus T$ and $t\in T\setminus S$. Then $st\in
+S\cup T$. If $st\in S$, then $t\in S$, and if $st\in T$, then $s\in T$.
+Both cases give a contradiction unless one subgroup contains the other.
+For three subgroups the statement fails: in $V$, the union of
+$\{1,(1\,2)(3\,4)\}$, $\{1,(1\,3)(2\,4)\}$, and
+$\{1,(1\,4)(2\,3)\}$ is $V$.
+\item[\textbf{2.5}] Yes, $K$ is always a subgroup. We have
+$f(1)=1=g(1)$, so $1\in K$. If $a,b\in K$, then
+$f(ab^{-1})=f(a)f(b)^{-1}=g(a)g(b)^{-1}=g(ab^{-1})$. Hence $ab^{-1}\in K$,
+and Theorem~\ref{thm:2.2} gives $K\le G$.
+\item[\textbf{2.9}] (i) Every cycle is a product of transpositions
+$(1\,k)$. (ii) Use $(i\,j)=(i\,i+1)(i+1\,j)(i\,i+1)$ or induction on
+distance. (iii) Conjugate $(1\,2)$ by powers of the $n$-cycle to get
+all adjacent swaps.
+\item[\textbf{2.10}] By Lagrange's theorem,
+$[G:K]=|G|/|K|=|G|/|H|\cdot|H|/|K|$.
+\item[\textbf{2.11}] If $(a^k)^r=1$, then $a^{kr}=1$, so $mk\mid kr$.
+Divide by $k$ to get $m\mid r$.
+\item[\textbf{2.12}] (i) By Lagrange, nonidentity elements have order $2$
+or $4$. If some element has order $4$, the group is cyclic and
+isomorphic to $\Z_4$. Otherwise every nonidentity element has order $2$,
+and the group is isomorphic to $V$. (ii) For orders $1,2,3,4,5$, use the
+classification of order $4$; groups of prime order are cyclic; and for
+order $4$ both $\Z_4$ and $V$ are abelian.
+\item[\textbf{2.13}] Divide $k$ by $n$: $k=qn+r$ with $0\le r<n$. Then
+$a^k=a^r$, so $a^r=1$. If $r>0$, this contradicts the definition of the
+order $n$.
+\item[\textbf{2.15}] Pair each $a$ with $a^{-1}$. Pairs with $a\ne a^{-1}$
+have size $2$, so the number of elements with $a=a^{-1}$ is even. One of
+them is $1$; the others have order $2$. Thus their number is odd.
+\item[\textbf{2.16}] The quotient $G/H$ has order $2$. For every $a\in G$,
+$Ha$ has square $Ha^2=H$, so $a^2\in H$.
+\item[\textbf{2.18}] Let $G=\langle a\rangle$ and let $H\le G$ be
+nonzero. Choose the smallest positive $k$ with $a^k\in H$. Divide any
+$a^m\in H$ by $k$: $m=qk+r$ with $0\le r<k$. Then $a^r\in H$, so $r=0$.
+Thus $H=\langle a^k\rangle$.
+\item[\textbf{2.19}] If $G=\langle a\rangle$ and $H=\langle b\rangle$
+have order $n$, define $f\colon\Z_n\to G$ by $f([k])=a^k$. This map
+is a well defined isomorphism. By the First Isomorphism Theorem,
+$G\cong\Z_n\cong H$. Conversely, an isomorphism preserves the number
+of elements.
+\item[\textbf{2.20}] $a^k$ has order $n/(k,n)$ by Exercise~\ref{exc:2.11}.
+This equals $n$ exactly when $(k,n)=1$. There are $\varphi(n)$ such $k$.
+\item[\textbf{2.23}] The group $U(\Z_r)$ of units has order $\varphi(r)$.
+By Corollary~\ref{cor:2.12}, $[s]^{\varphi(r)}=[1]$ in $U(\Z_r)$.
+\item[\textbf{2.30}] A subgroup of index $2$ has two right cosets, $S$
+and $Sx$. Its two left cosets are $S$ and $xS$. Pick $g\notin S$. Then
+$G=S\cup Sg=S\cup gS$, so $Sg=gS$. Hence $S\triangleleft G$.
+\item[\textbf{2.32}] Let $H\triangleleft G$ and $x,y\in G$. If $xy\in H$,
+then $yx=x^{-1}(xy)x\in H$. The converse follows by symmetry.
+\item[\textbf{2.40}] Let $H\le G$ and let $\nu\colon G\to G/H$ be the
+natural map. If $\nu(X)$ generates $G/H$, then the preimage of
+$\langle\nu(X)\rangle$ is $\langle H\cup X\rangle$ by the Correspondence
+Theorem. Since $\langle\nu(X)\rangle=G/H$, this preimage is $G$.
+\item[\textbf{2.44}] If $f$ is one-to-one and $f(a)=1$, then $a=1$.
+Conversely, if $\ker f=1$ and $f(a)=f(b)$, then $f(ab^{-1})=1$, so
+$ab^{-1}=1$ and $a=b$.
+\item[\textbf{2.45}] (i) $V$ is the kernel of the sign homomorphism
+$S_4\to\{\pm1\}$. (ii) $K$ is normal in the abelian group $V$. The
+conjugate $(1\,2)(1\,2)(3\,4)(1\,2)=(1\,2)(3\,4)$ is in $K$, but
+$(1\,3)(1\,2)(3\,4)(1\,3)=(2\,3)(1\,4)\notin K$.
+\item[\textbf{2.47}] If $ST$ is a subgroup, then
+$(ST)^{-1}=T^{-1}S^{-1}=TS$. But every subgroup equals its inverse, so
+$ST=TS$. Conversely, if $ST=TS$, then $ST$ is closed under products and
+inverses, so it is a subgroup.
+\item[\textbf{2.49}] Clearly $H(K\cap L)\subseteq HK\cap L$. Take
+$x\in HK\cap L$, and write $x=hk$ with $h\in H$, $k\in K$. Then
+$k=h^{-1}x\in L$, because $h,x\in L$. Thus $k\in K\cap L$, so
+$x\in H(K\cap L)$.
+\item[\textbf{2.52}] Take the quaternion group $G$ of
+Exercise~\ref{exc:2.24} and its center $H=\{\pm1\}$. Then $G/H$ has
+order $4$ and is not cyclic, so $G/H\cong V$. However, $G$ has a unique
+element of order $2$, so $G$ has no subgroup isomorphic to $V$.
+\item[\textbf{2.53}] The map $x\mapsto e^{2\pi ix}$ from $\R$ to $T$ is
+a homomorphism with kernel $\Z$. Apply the First Isomorphism Theorem.
+\item[\textbf{2.54}] (i) $H\cap K$ is a subgroup of both $H$ and $K$,
+so its order divides both $|H|$ and $|K|$. It is $1$. (ii) Let $K\le G$
+have order $|H|$. The image $KH/H$ has order
+$|K|/|K\cap H|=|H|/|K\cap H|$, which divides $|H|$. By Lagrange's
+theorem it also divides $|G/H|$. Hence it divides $(|H|,[G:H])=1$, so
+its order is $1$. Thus $|K\cap H|=|H|$, and $K\le H$. Since the orders
+are equal, $K=H$.
+\item[\textbf{2.57}] A simple abelian group has no proper nontrivial
+subgroups, because every subgroup of an abelian group is normal. A group
+with no proper nontrivial subgroups has prime order, by Lagrange's
+theorem and Corollary~\ref{cor:2.13}. Conversely, a group of prime order
+has no proper nontrivial subgroups, so it is simple.
+\item[\textbf{2.59}] If $f$ is not one-to-one, then $1<\ker f\le G$. Since
+$G$ is simple, $\ker f=G$, so $f$ sends every element to $1$, which is a
+contradiction.
+\item[\textbf{2.62}] (i) Define $f\colon\Z_6\to\Z_2\times\Z_3$ by
+$f([k])=([k]_2,[k]_3)$. This map is well defined. It is a homomorphism.
+If $f([k])=(0,0)$, then $2\mid k$ and $3\mid k$, so $6\mid k$ and
+$[k]=0$. Hence $f$ is one-to-one, and both sides have $6$ elements, so
+$f$ is onto. (ii) Use the same map from $\Z_{mn}$ to
+$\Z_m\times\Z_n$; the kernel is trivial by $(m,n)=1$.
+\item[\textbf{2.63}] $\Z_{p^2}$ has an element of order $p^2$, while
+every element of $\Z_p\times\Z_p$ has order dividing $p$.
+\item[\textbf{2.66}] Define $f\colon\Z_2\times\Z_2\to V$ by
+$f(a,b)=x^ay^b$, where $x=(1\,2)(3\,4)$ and $y=(1\,3)(2\,4)$.
+Then $xy=(1\,4)(2\,3)$, and $f$ is a bijection. Since $V$ is abelian,
+$f$ is a homomorphism, hence an isomorphism.
+\item[\textbf{2.68}] If $G$ has an element of order $p^2$, then $G$ is
+cyclic, by Corollary~\ref{cor:2.13}. Otherwise every nonidentity element
+has order $p$. Pick $x\ne1$ and $y\notin\langle x\rangle$. Then
+$\langle x\rangle\cap\langle y\rangle=1$ and $xy$ has order $p$. The
+map $(a,b)\mapsto x^ay^b$ from $\Z_p\times\Z_p$ to $G$ is a bijective
+homomorphism, so $G\cong\Z_p\times\Z_p$.
+\item[\textbf{2.69}] If $HK=G$ and $H\cap K=1$, uniqueness is the first
+part of the proof of Theorem~\ref{thm:2.29}. Conversely, if every $a\in G$
+has a unique expression $a=hk$, then every $a$ lies in $HK$, so $HK=G$.
+If $x\in H\cap K$, then $x=x1=1x$ are two expressions, so $x=1$.
+\item[\textbf{2.74}] Map $(h,k)\mapsto(k,h)$ for commutativity, and
+$((h,k),l)\mapsto(h,(k,l))$ for associativity. Both are isomorphisms.
+\item[\textbf{2.78}] If $G$ has exponent $p$, define scalar
+multiplication by $[k]\cdot g=g^k$. This makes $G$ a vector space over
+$\Z_p$. A homomorphism preserves sums, so it is linear. A finite abelian
+$p$-group is elementary exactly when every element has order dividing
+$p$, that is, when it has exponent $p$.
+\end{enumerate}

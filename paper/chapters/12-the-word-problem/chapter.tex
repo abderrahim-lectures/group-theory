@@ -1,0 +1,1491 @@
+\chapter{The Word Problem}
+\label{chap:12}
+
+We now turn to an undecidable problem in group theory. Given a presentation
+of a group $G$, the word problem asks whether a word in the generators is
+equal to $1$ in $G$. P. S. Novikov and W. W. Boone proved that some finitely
+presented groups have no decision process for this question. I. L. Britton
+gave a shorter proof using HNN extensions. We also prove the Higman
+embedding theorem and some of its consequences. We follow Rotman
+\cite[Chapter 12]{group-theory}.
+
+\section{Introduction}
+\label{sec:12.1}
+
+A decision process is an algorithm that always stops and gives a yes or no
+answer. The word problem for a finitely presented group is the following
+question. Given a word $w$ in the generators, can a computer decide whether
+$w=1$ in the group?
+
+For some classes of groups the answer is yes. A finite group has a solvable
+word problem. One checks all words in the defining relations and stops when
+the word appears. A finitely generated abelian group also has a solvable word
+problem. By the structure theorem from Chapter 10, we can compute with its
+normal form.
+
+Novikov, Boone, and Britton proved, independently, that there is a finitely
+presented group whose word problem is unsolvable. No computer can decide
+this question for every word. Their proofs reduce the halting problem for
+Turing machines to equality of words in a group.
+
+The proof has two main steps. First, we build a finitely presented semigroup
+with an unsolvable word problem. This is the theorem of Markov and Post.
+Second, we convert a presentation of a semigroup into a presentation of a
+group, using HNN extensions. This conversion is Boone's lemma and Britton's
+proof. As a consequence, there is a purely algebraic description of groups
+with a solvable word problem (Theorem~\ref{thm:12.30}). There is also a
+general statement about properties of finitely presented groups
+(Theorem~\ref{thm:12.32}).
+
+We use the following notation throughout. If $w$ and $w'$ are words on an
+alphabet $X$, then $w\equiv w'$ means that they have the same spelling. We
+list all positive words on a finite alphabet by length, and in lexicographic
+order for each length.
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:12.1}
+Sketch a proof that every finite group has a solvable word problem.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.2}
+Sketch a proof that every finitely generated abelian group has a solvable
+word problem.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.3}
+Sketch proofs that if each of $G$ and $H$ has a solvable word problem, then
+the same is true of their free product $G\ast H$ and their direct product
+$G\times H$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.4}
+Let $G=\langle x_1,\dots,x_n\mid r_j=1,\ j\ge1\rangle$ have a solvable word
+problem. Show that every finitely generated subgroup $H$ of $G$ has a solvable
+word problem. Hint: write each generator of $H$ as a word in the $x_i$.
+\end{exercise}
+
+\section{Turing Machines}
+\label{sec:12.2}
+
+Call a subset $E$ of a countable set $\Omega$ enumerable if a computer can
+list the elements of $E$ and no others. We now make this precise with Turing
+machines.
+
+\begin{definition}[Quadruple]
+\label{def:12.1}
+A \emph{quadruple} is a $4$-tuple of one of three types:
+\[
+  q_is_jS_kq_l,\qquad q_is_jRq_l,\qquad q_is_jLq_l.
+\]
+A \emph{Turing machine} $T$ is a finite set of quadruples with no two
+quadruples having the same first two letters. The \emph{alphabet} of $T$ is
+the set $\{s_0,s_1,\dots,s_M\}$ of all $s$-letters that occur in its
+quadruples. Here $s_0$ is the blank symbol.
+\end{definition}
+
+A quadruple $q_is_jRq_l$ means: when the machine is in state $q_i$ and reads
+the symbol $s_j$, it moves right and enters state $q_l$. The other two types
+are similar: the first prints $s_k$ and stays, and the third moves left. The
+condition on the first two letters makes the next move unique.
+
+\begin{definition}[Instantaneous description]
+\label{def:12.2}
+An \emph{instantaneous description} is a positive word of the form
+$\alpha=\alpha q_i\tau$, where $\alpha$ and $\tau$ are $s$-words and $\tau$
+is not empty.
+\end{definition}
+
+For example, the word $s_2s_0q_1s_5s_2s_2$ describes the tape contents
+$s_2s_0s_5s_2s_2$ with blanks elsewhere, the machine in state $q_1$, and the
+head scanning $s_5$.
+
+\begin{definition}[Basic move]
+\label{def:12.3}
+Let $T$ be a Turing machine. An ordered pair $(\alpha,\beta)$ of instantaneous
+descriptions is a \emph{basic move} of $T$, written $\alpha\to\beta$, if there
+are possibly empty positive $s$-words $\alpha'$ and $\tau'$ such that one of
+the following holds:
+\begin{enumerate}[label=(\roman*)]
+  \item $\alpha=\alpha' q_i s_j\tau'$ and $\beta=\alpha' q_l s_k\tau'$, where
+  $q_i s_j S_k q_l\in T$;
+  \item $\alpha=\alpha' q_i s_j s_k\tau'$ and $\beta=\alpha' s_j q_l s_k\tau'$,
+  where $q_i s_j R q_l\in T$;
+  \item $\alpha=\alpha' q_i s_j$ and $\beta=\alpha' s_j q_l s_0$, where
+  $q_i s_j R q_l\in T$;
+  \item $\alpha=\alpha' s_k q_i s_j\tau'$ and $\beta=\alpha' q_l s_k s_j\tau'$,
+  where $q_i s_j L q_l\in T$;
+  \item $\alpha=q_i s_j\tau'$ and $\beta=q_l s_0 s_j\tau'$, where
+  $q_i s_j L q_l\in T$.
+\end{enumerate}
+\end{definition}
+
+The cases (iii) and (v) handle the ends of the tape. When the head reaches the
+end, the tape is lengthened by a blank square. The condition that no two
+quadruples share the first two letters implies that the next move is
+deterministic: if $\alpha\to\beta$ and $\alpha\to\gamma$, then $\beta=\gamma$.
+
+\begin{definition}[Computes and enumerates]
+\label{def:12.4}
+An instantaneous description $\alpha$ is \emph{terminal} if no instantaneous
+description $\beta$ satisfies $\alpha\to\beta$. If $w$ is a positive word on
+the alphabet of $T$, then $T$ \emph{computes} $w$ if there is a finite
+sequence of instantaneous descriptions $\alpha_1=q_1w,\alpha_2,\dots,\alpha_t$
+with $\alpha_i\to\alpha_{i+1}$ for all $i$, such that $\alpha_t$ is terminal.
+Let $\Omega$ be the set of all positive words on $S=\{s_1,\dots,s_M\}$. If $T$
+has alphabet containing $S$, define
+\[
+  e(T)=\{w\in\Omega:T\text{ computes }w\}.
+\]
+We say that $T$ \emph{enumerates} $e(T)$. A subset $E\subseteq\Omega$ is
+\emph{r.e.} (recursively enumerable) if some Turing machine $T$ has
+$e(T)=E$.
+\end{definition}
+
+To specialize to subsets of $\mathbb{N}$, identify each $n\in\mathbb{N}$ with
+the positive word $s_1^{n+1}$. Thus $E\subseteq\mathbb{N}$ is r.e. if some
+Turing machine $T$ with $s_1$ in its alphabet computes $s_1^{n+1}$ exactly
+for $n\in E$.
+
+\begin{definition}[Recursive set]
+\label{def:12.5}
+Let $\Omega$ be the set of all positive words on $\{s_0,s_1,\dots,s_M\}$. A
+subset $E\subseteq\Omega$ is \emph{recursive} if both $E$ and its complement
+$\Omega-E$ are r.e.
+\end{definition}
+
+If $E$ is recursive, then we can decide whether a word lies in $E$ in finite
+time. Run a machine for $E$ and a machine for $\Omega-E$ at the same time.
+One of them will stop. Conversely, if a decision process exists for $E$, then
+machines enumerate $E$ and its complement.
+
+\lean{GroupTheoryBook.Chapter12.Quad}
+\leancaption{Lean definition: quadruples of a Turing machine (Definition~\ref{def:12.1})}
+\begin{leancode}
+-- Lean definition: quadruples of a Turing machine (Definition 12.1).
+namespace GroupTheoryBook.Chapter12
+
+/-- The action of a quadruple: print a symbol, move right, or move left. -/
+inductive QuadKind (Q S : Type) where
+  | print (s t : S) (q' : Q)
+  | right (s : S) (q' : Q)
+  | left (s : S) (q' : Q)
+
+/-- Definition 12.1: a quadruple starts with a state and a scanned symbol,
+and then prescribes one of the three moves. -/
+structure Quad (Q S : Type) where
+  q : Q
+  s : S
+  kind : QuadKind Q S
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.TuringMachine}
+\leancaption{Lean definition: a Turing machine as a finite set of quadruples (Definition~\ref{def:12.1})}
+\begin{leancode}
+-- Lean definition: a Turing machine as a finite set of quadruples.
+import Mathlib.Data.Finset.Card
+
+namespace GroupTheoryBook.Chapter12
+
+/-- The action of a quadruple: print a symbol, move right, or move left. -/
+inductive QuadKind (Q S : Type) where
+  | print (s t : S) (q' : Q)
+  | right (s : S) (q' : Q)
+  | left (s : S) (q' : Q)
+
+/-- Definition 12.1: a quadruple starts with a state and a scanned symbol,
+and then prescribes one of the three moves. -/
+structure Quad (Q S : Type) where
+  q : Q
+  s : S
+  kind : QuadKind Q S
+
+/-- A Turing machine is a finite set of quadruples (Definition 12.1). -/
+structure TuringMachine (Q S : Type) where
+  quads : Finset (Quad Q S)
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.quadStarts}
+\leancaption{Lean definition: the state and symbol read by a quadruple}
+\begin{leancode}
+-- Lean definition: the state and symbol read by a quadruple.
+namespace GroupTheoryBook.Chapter12
+
+/-- The action of a quadruple: print a symbol, move right, or move left. -/
+inductive QuadKind (Q S : Type) where
+  | print (s t : S) (q' : Q)
+  | right (s : S) (q' : Q)
+  | left (s : S) (q' : Q)
+
+/-- Definition 12.1: a quadruple starts with a state and a scanned symbol,
+and then prescribes one of the three moves. -/
+structure Quad (Q S : Type) where
+  q : Q
+  s : S
+  kind : QuadKind Q S
+
+/-- Does a quadruple start with state `q` and scanned symbol `s`? -/
+def quadStarts {Q S : Type} [DecidableEq Q] [DecidableEq S]
+    (d : Quad Q S) (q : Q) (s : S) : Bool :=
+  decide (d.q = q) && decide (d.s = s)
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.turingMachineDeterministic}
+\leancaption{Lean definition: deterministic Turing machine (Definition~\ref{def:12.1})}
+\begin{leancode}
+-- Lean definition: deterministic Turing machine (Definition 12.1).
+import Mathlib.Data.Finset.Card
+
+namespace GroupTheoryBook.Chapter12
+
+/-- The action of a quadruple: print a symbol, move right, or move left. -/
+inductive QuadKind (Q S : Type) where
+  | print (s t : S) (q' : Q)
+  | right (s : S) (q' : Q)
+  | left (s : S) (q' : Q)
+
+/-- Definition 12.1: a quadruple starts with a state and a scanned symbol,
+and then prescribes one of the three moves. -/
+structure Quad (Q S : Type) where
+  q : Q
+  s : S
+  kind : QuadKind Q S
+
+/-- A Turing machine is a finite set of quadruples (Definition 12.1). -/
+structure TuringMachine (Q S : Type) where
+  quads : Finset (Quad Q S)
+
+/-- Does a quadruple start with state `q` and scanned symbol `s`? -/
+def quadStarts {Q S : Type} [DecidableEq Q] [DecidableEq S]
+    (d : Quad Q S) (q : Q) (s : S) : Bool :=
+  decide (d.q = q) && decide (d.s = s)
+
+/-- A machine is deterministic when each state and read symbol starts at most
+one quadruple. -/
+def turingMachineDeterministic {Q S : Type} [DecidableEq Q] [DecidableEq S]
+    (T : TuringMachine Q S) : Prop :=
+  ∀ (q : Q) (s : S), (T.quads.filter fun d => quadStarts d q s).card ≤ 1
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.turingMachine_empty_deterministic}
+\leancaption{Lean proof: the empty Turing machine is deterministic (Definition~\ref{def:12.1})}
+\begin{leancode}
+-- Lean proof: the empty Turing machine is deterministic.
+import Mathlib.Data.Finset.Card
+
+namespace GroupTheoryBook.Chapter12
+
+/-- The action of a quadruple: print a symbol, move right, or move left. -/
+inductive QuadKind (Q S : Type) where
+  | print (s t : S) (q' : Q)
+  | right (s : S) (q' : Q)
+  | left (s : S) (q' : Q)
+
+/-- Definition 12.1: a quadruple starts with a state and a scanned symbol,
+and then prescribes one of the three moves. -/
+structure Quad (Q S : Type) where
+  q : Q
+  s : S
+  kind : QuadKind Q S
+
+/-- A Turing machine is a finite set of quadruples (Definition 12.1). -/
+structure TuringMachine (Q S : Type) where
+  quads : Finset (Quad Q S)
+
+/-- Does a quadruple start with state `q` and scanned symbol `s`? -/
+def quadStarts {Q S : Type} [DecidableEq Q] [DecidableEq S]
+    (d : Quad Q S) (q : Q) (s : S) : Bool :=
+  decide (d.q = q) && decide (d.s = s)
+
+/-- A machine is deterministic when each state and read symbol starts at most
+one quadruple. -/
+def turingMachineDeterministic {Q S : Type} [DecidableEq Q] [DecidableEq S]
+    (T : TuringMachine Q S) : Prop :=
+  ∀ (q : Q) (s : S), (T.quads.filter fun d => quadStarts d q s).card ≤ 1
+
+/-- The empty machine is deterministic. -/
+theorem turingMachine_empty_deterministic (Q S : Type) [DecidableEq Q] [DecidableEq S] :
+    turingMachineDeterministic (⟨∅⟩ : TuringMachine Q S) := by
+  intro q s
+  have h : ((∅ : Finset (Quad Q S)).filter (fun d => quadStarts d q s)).card = 0 := by
+    exact Finset.card_empty
+  rw [h]
+  exact Nat.zero_le 1
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\begin{theorem}
+\label{thm:12.1}
+There exists an r.e. subset of $\mathbb{N}$ that is not recursive.
+\end{theorem}
+
+\begin{proof}
+List all Turing machines with $s_1$ in their alphabet as $T_1,T_2,\dots$.
+Define
+\[
+  K=\{i:T_i\text{ computes }s_1^{i+1}\}.
+\]
+The set $K$ is r.e., because we can run every machine $T_i$ on the word
+$s_1^{i+1}$ in parallel. We claim that $K$ is not recursive. It is enough to
+show that the complement
+\[
+  K'=\{n:T_n\text{ does not compute }s_1^{n+1}\}
+\]
+is not r.e. Suppose that a Turing machine $T'$ enumerates $K'$. Then $T'=T_m$
+for some $m$. If $m\in K'$, then $T_m$ computes $s_1^{m+1}$, so $m\in K$, a
+contradiction. If $m\notin K'$, then $m\in K$, so $T_m$ computes
+$s_1^{m+1}$. Hence $m\in e(T_m)=e(T')=K'$, again a contradiction. Therefore
+$K'$ is not r.e., and $K$ is not recursive.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter12.recursive_iff_re_and_compl_re}
+\leancaption{Lean proof: Post's theorem on recursive and r.e. sets (Definition~\ref{def:12.5})}
+\begin{leancode}
+-- Lean proof: Post's theorem on recursive and r.e. sets (Definition 12.5).
+import Mathlib.Computability.Halting
+
+namespace GroupTheoryBook.Chapter12
+
+/-- Definition 12.5: Post's theorem, a set is recursive exactly when it and
+its complement are recursively enumerable. -/
+theorem recursive_iff_re_and_compl_re (E : Set ℕ) :
+    ComputablePred (fun n => n ∈ E) ↔
+      REPred (fun n => n ∈ E) ∧ REPred (fun n => n ∉ E) :=
+  ComputablePred.computable_iff_re_compl_re'
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.halting_set_not_recursive}
+\leancaption{Lean proof: the halting set is r.e. and not recursive (Theorem~\ref{thm:12.1})}
+\begin{leancode}
+-- Lean proof: the halting set is r.e. and not recursive (Theorem 12.1).
+import Mathlib.Computability.Halting
+
+namespace GroupTheoryBook.Chapter12
+
+/-- Theorem 12.1: the halting set is recursively enumerable and not
+recursive. -/
+theorem halting_set_not_recursive :
+    REPred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c 0).Dom) ∧
+      ¬ ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c 0).Dom) :=
+  ⟨ComputablePred.halting_problem_re 0, ComputablePred.halting_problem 0⟩
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:12.5}
+Prove that there are subsets of $\mathbb{N}$ that are not r.e. Hint: there
+are only countably many Turing machines.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.6}
+Prove that the set of all even natural numbers is r.e.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.7}
+Give an example of a Turing machine $T$, having $s_1$ in its alphabet, which
+does not compute $s_1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.8}
+Let $\Omega$ be the set of all positive words on $\{s_0,s_1,\dots,s_M\}$. If
+$E_1$ and $E_2$ are r.e. subsets of $\Omega$, then both $E_1\cup E_2$ and
+$E_1\cap E_2$ are r.e. subsets.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.9}
+Let $\Omega$ be the set of all positive words on $\{s_0,s_1,\dots,s_M\}$. If
+$E_1$ and $E_2$ are recursive subsets of $\Omega$, then both $E_1\cup E_2$
+and $E_1\cap E_2$ are recursive subsets. Conclude that the recursive subsets
+of $\Omega$ form a Boolean algebra.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.10}
+If $E_1$ and $E_2$ are recursive subsets of $\mathbb{N}$, then
+$E_1\times E_2$ is a recursive subset of $\mathbb{N}\times\mathbb{N}$.
+Hint: first encode the ordered pair $(m,n)$ as $2^m3^n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.11}
+If a Turing machine $T$ enumerates a set $E$, then there is a machine $T^*$
+with the same alphabet and a stopping state $q_0$ that also enumerates $E$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=12.\arabic*.]
+  \item[12.1.] For a finite group, list all identities that can be proved
+  from the relations. Stop when the target word appears. Since the group is
+  finite, the search ends.
+  \item[12.3.] Reduce a word in $G\ast H$ to normal form and use the word
+  problems of $G$ and $H$. In $G\times H$, check both coordinates.
+  \item[12.4.] A word in the generators of $H$ equals $1$ in $H$ exactly
+  when its image equals $1$ in $G$, which is decidable.
+  \item[12.5.] There are countably many Turing machines and uncountably many
+  subsets of $\mathbb{N}$. Hence most subsets are not r.e.
+  \item[12.6.] A machine can write $s_1^{2n+1}$ and compare lengths. Equivalently,
+  check whether the word has even length.
+  \item[12.7.] Let $T=\{q_1s_1Rq_1\}$. It moves right forever, so it never
+  stops and does not compute $s_1$.
+  \item[12.9.] Run the decision processes for $E_1$ and $E_2$ in parallel.
+  Their outputs decide membership in the union and in the intersection.
+  \item[12.10.] Encode $(m,n)$ as $2^m3^n$. This gives a computable bijection
+  between $\mathbb{N}\times\mathbb{N}$ and a recursive subset of
+  $\mathbb{N}$. Then use Exercise~\ref{exer:12.9}.
+\end{enumerate}
+
+\section{The Markov-Post Theorem}
+\label{sec:12.3}
+
+We now link computability to algebra.
+
+\begin{definition}[Unsolvable word problem]
+\label{def:12.6}
+Let $\Gamma$ be a semigroup generated by $X=\{x_1,\dots,x_n\}$. Let
+$\Omega$ be the set of all positive words on $X$. The semigroup $\Gamma$ has
+an \emph{unsolvable word problem} if there is a word $w_0\in\Omega$ such that
+\[
+  \{w\in\Omega:w=w_0\text{ in }\Gamma\}
+\]
+is not recursive.
+\end{definition}
+
+If $F$ is the free group with basis $X=\{x_1,\dots,x_n\}$, we view the set
+$\Omega$ of all words on $X$ as the set of positive words on the alphabet
+$\{x_1,x_1^{-1},\dots,x_n,x_n^{-1}\}$.
+
+\begin{definition}[Solvable word problem]
+\label{def:12.7}
+Let $G$ be a group with presentation $\langle x_1,\dots,x_n\mid\Delta\rangle$,
+and let $\Omega$ be the set of all words on $x_1,\dots,x_n$. Then $G$ has a
+\emph{solvable word problem} if $\{w\in\Omega:w=1\text{ in }G\}$ is recursive.
+\end{definition}
+
+The distinction between r.e. sets and recursive sets appears in group theory.
+
+\begin{theorem}
+\label{thm:12.2}
+Let $G$ be a finitely presented group with presentation
+$G=\langle x_1,\dots,x_n\mid r_1,\dots,r_m\rangle$. If $\Omega$ is the set of
+all words on $x_1,\dots,x_n$, then $E=\{w\in\Omega:w=1\text{ in }G\}$ is r.e.
+\end{theorem}
+
+\begin{proof}
+List the words in $\Omega$ as $w_0,w_1,w_2,\dots$ and the words on
+$\{r_1,\dots,r_m\}$ as $\rho_0,\rho_1,\dots$. Form the table with entries
+$w_i\rho_jw_i^{-1}$. Each such word is equal to $1$ in $G$. Enumerate all
+words that can be obtained by finitely many elementary moves using the
+relations. This is an effective list of $E$. Hence $E$ is r.e.
+\end{proof}
+
+It follows that a finitely presented group $G$ has a solvable word problem
+exactly when $\{w\in\Omega:w\ne1\}$ is r.e.
+
+We now associate a semigroup with each Turing machine. Suppose that $T$ has
+stopping state $q_0$, with $s$-letters $s_0,s_1,\dots,s_M$ and states
+$q_0,q_1,\dots,q_N$. Let $q$ and $h$ be two new letters.
+
+\begin{definition}[Associated semigroup]
+\label{def:12.8}
+If $T$ is a Turing machine with stopping state $q_0$, then its associated
+semigroup $\Gamma(T)$ has the presentation with generators
+$q,h,s_0,\dots,s_M,q_0,\dots,q_N$ and relations $R(T)$ given as follows,
+for all $\beta=0,1,\dots,M$:
+\begin{align*}
+  q_i s_j s_\beta &= s_j q_l s_\beta
+  && \text{if } q_i s_j R q_l\in T,\\
+  q_i s_j h &= s_j q_l s_0 h
+  && \text{if } q_i s_j R q_l\in T,\\
+  s_\beta q_i s_j &= q_l s_\beta s_j
+  && \text{if } q_i s_j L q_l\in T,\\
+  h q_i s_j &= h q_l s_0 s_j
+  && \text{if } q_i s_j L q_l\in T,\\
+  q_0 s_\beta &= q_0,\qquad s_\beta q_0 h=q_0 h,\qquad h q_0 h=q.
+\end{align*}
+\end{definition}
+
+The first five relations describe the basic moves of $T$. The letter $h$
+marks the ends of the tape. It also separates the two right-move cases and
+the two left-move cases.
+
+\begin{definition}[$h$-special word]
+\label{def:12.9}
+A word is \emph{$h$-special} if it has the form $h\alpha h$, where $\alpha$
+is an instantaneous description.
+\end{definition}
+
+Since $T$ has stopping state $q_0$, every $h\alpha h$ with $\alpha$ terminal
+has the form $h\alpha' q_0\tau h$. The last three relations allow us to
+rewrite $h\alpha h$ as $q$ whenever $\alpha$ is terminal.
+
+\begin{lemma}
+\label{lem:12.3}
+Let $T$ be a Turing machine with stopping state $q_0$ and associated
+semigroup $\Gamma(T)$.
+\begin{enumerate}[label=(\roman*)]
+  \item Let $w$ and $w'$ be words not equal to $q$ on the generators of
+  $\Gamma(T)$. If $w\to w'$ is an elementary operation, then $w$ is
+  $h$-special if and only if $w'$ is $h$-special.
+  \item If $w=h\alpha h$ is $h$-special, $w'\ne q$, and $w\to w'$ is an
+  elementary operation of one of the first five types, then $w'=h\beta h$,
+  where either $\alpha\to\beta$ or $\beta\to\alpha$ is a basic move of $T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The only relation that creates or removes $h$ is $h q_0 h=q$. All other
+relations keep the two $h$-letters.
+
+(ii) An elementary move replaces a subword by the other side of a defining
+relation. A relation of one of the first five types comes from a quadruple
+of $T$, and every quadruple gives a basic move. Thus the two instantaneous
+descriptions differ by one basic move, in one direction or the other.
+\end{proof}
+
+\begin{lemma}
+\label{lem:12.4}
+Let $T$ be a Turing machine with stopping state $q_0$, let $\Omega$ be the
+set of all positive words on the alphabet of $T$, and let $E=e(T)$. If
+$w\in\Omega$, then
+\[
+  w\in E\quad\Longleftrightarrow\quad hq_1wh=q\text{ in }\Gamma(T).
+\]
+\end{lemma}
+
+\begin{proof}
+If $w\in E$, there are instantaneous descriptions
+$\alpha_1=q_1w,\alpha_2,\dots,\alpha_p$ with $\alpha_i\to\alpha_{i+1}$ and
+$\alpha_p$ involving $q_0$. The first five relations give
+$h q_1 w h=h\alpha_p h$ in $\Gamma(T)$. The last three relations give
+$h\alpha_p h=q$.
+
+Conversely, suppose that $hq_1wh=q$ in $\Gamma(T)$. Then there are words
+$w_1,\dots,w_t$ with
+\[
+  h q_1 w h=w_1\to w_2\to\cdots\to w_t=h q_0 h\to q.
+\]
+By Lemma~\ref{lem:12.3}(i), each $w_i$ is $h$-special, so
+$w_i=h\alpha_i h$ for some instantaneous description $\alpha_i$. By
+Lemma~\ref{lem:12.3}(ii), either $\alpha_i\to\alpha_{i+1}$ or
+$\alpha_{i+1}\to\alpha_i$.
+
+We prove by induction on $t\ge2$ that all arrows go to the right, that is,
+$\alpha_i\to\alpha_{i+1}$ for all $i\le t-1$. The last arrow goes to the
+right because $\alpha_t$ is terminal. If some arrow goes to the left, choose
+the last such arrow. Then for some $i$,
+\[
+  \alpha_{i-1}\to\alpha_i\leftarrow\alpha_{i+1}.
+\]
+A Turing machine has no choice of next move, so $\alpha_{i-1}=\alpha_{i+1}$.
+Then $w_{i-1}=w_{i+1}$, and we can remove $w_i$ and $w_{i+1}$. This reduces
+$t$, and induction finishes the proof. Hence $\alpha_1\to\cdots\to\alpha_t$
+is a computation of $w$, and $w\in E$.
+\end{proof}
+
+\begin{theorem}[Markov-Post, 1947]
+\label{thm:12.5}
+(i) There is a finitely presented semigroup
+\[
+  \Gamma=\langle q,h,s_0,s_1,\dots,s_M,q_0,q_1,\dots,q_N\mid R\rangle
+\]
+with an unsolvable word problem. (ii) There is no decision process that
+determines, for an arbitrary $h$-special word $h\alpha h$, whether
+$h\alpha h=q$ in $\Gamma$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ be a Turing machine with stopping state $q_0$ whose set $E=e(T)$ is
+r.e. but not recursive (such a machine exists by Theorem~\ref{thm:12.1}). Let
+$\Omega$ be the set of positive words on the alphabet of $T$. Let
+\[
+  \mathcal{E}=\{w\in\Omega:w=q\text{ in }\Gamma(T)\},
+\]
+where $\Omega$ now denotes the set of positive words on the generators of
+$\Gamma(T)$. Define $\varphi\colon\Omega\to\Omega$ by $w\mapsto hq_1wh$, and
+identify $\Omega$ with its image $\Omega_1\subseteq\Omega$. Then $E$ is
+identified with
+\[
+  E_1=\{hq_1wh:w\in E\}.
+\]
+By Lemma~\ref{lem:12.4}, $E_1=\mathcal{E}\cap\Omega_1$. If $\mathcal{E}$ were
+recursive, then its intersection with $\Omega_1$ would be recursive (Exercise
+12.9). Then $E$ would be recursive, a contradiction. Hence $\Gamma(T)$ has an
+unsolvable word problem.
+
+For (ii), let
+\[
+  S=\{h\alpha h\text{ is $h$-special}:h\alpha h=q\text{ in }\Gamma(T)\}.
+\]
+If $S$ were recursive, then $S\cap\Omega_1$ would be recursive. But
+$S\cap\Omega_1=E_1$, which is not recursive.
+\end{proof}
+
+For later use, we rewrite the generators and relations of the Markov-Post
+semigroup.
+
+\begin{corollary}
+\label{cor:12.6}
+(i) There is a finitely presented semigroup
+\[
+  \Gamma=\langle q,q_0,\dots,q_N,s_0,\dots,s_M\mid
+  F_iq_{i1}G_i=H_iq_{i2}K_i,\ i\in I\rangle
+\]
+with an unsolvable word problem. Here $F_i,G_i,H_i,K_i$ are possibly empty
+positive $s$-words, and $q_{i1},q_{i2}\in\{q,q_0,\dots,q_N\}$.
+(ii) There is no decision process that determines, for arbitrary $q_{ij}$ and
+positive $s$-words $X$ and $Y$, whether $Xq_{ij}Y=q$ in $\Gamma$.
+\end{corollary}
+
+\begin{proof}
+(i) Treat the letter $h$ of $\Gamma(T^*)$ as the last $s$-letter, and
+re-index the $s$-letters so that $h=s_M$. The relations in $R(T^*)$ now have
+the displayed form.
+
+(ii) Let $\Omega_2$ be the set of all positive words on the rewritten
+generators of $\Gamma$. Let
+\[
+  A=\{Xq_{ij}Y:X,Y\text{ positive $s$-words and }Xq_{ij}Y=q\text{ in }\Gamma\},
+\]
+and let
+\[
+  S_2=\{s_M\alpha s_M:\alpha=q_i\tau\text{ and }s_M\alpha s_M=q\text{ in }
+  \Gamma\}.
+\]
+Then $S_2$ is the set $S$ of Theorem~\ref{thm:12.5} in the new notation. Also
+$A\cap\Omega_2=S_2$. Since $S_2$ is not recursive, Exercise 12.9 shows that
+$A$ is not recursive.
+\end{proof}
+
+\section[Sufficiency of Boone's Lemma]{The Novikov-Boone-Britton Theorem: Sufficiency of Boone's Lemma}
+\label{sec:12.4}
+
+M. Dehn (1910) and A. Thue (1914) first asked about the word problem. P. S.
+Novikov (1955), W. W. Boone (1954--1957), and I. L. Britton (1958) solved it
+independently. Britton's proof uses HNN extensions and his lemma about them.
+We present Britton's proof with later simplifications by Boone, D. J. Collins,
+and C. F. Miller, III.
+
+We reduce equality of words in a group to equality of words in a semigroup.
+For a word $X=s_{i_1}^{e_1}\cdots s_{i_m}^{e_m}$ (not necessarily positive),
+write
+\[
+  X^\#=s_{i_1}^{-e_1}\cdots s_{i_m}^{-e_m}.
+\]
+Then $(X^\#)^\#=X$ and $(XY)^\#=X^\#Y^\#$.
+
+For each Turing machine $T$, let $\mathfrak{G}=\mathfrak{G}(T)$ be the group
+with the following presentation. Its generators are
+\[
+  q,\ q_0,\dots,q_N,\ s_0,\dots,s_M,\ r_i\ (i\in I),\ x,\ t,\ k.
+\]
+Its relations are, for all $i\in I$ and all $\beta=0,\dots,M$:
+\begin{align*}
+  x s_\beta &= s_\beta x^2, &&(\Delta_1)\\
+  r_i s_\beta &= s_\beta x r_i x, &&(\Delta_2)\\
+  r_i^{-1} F_i^\# q_{i1} G_i r_i &= H_i^\# q_{i2} K_i, &&(\Delta_2)\\
+  t r_i &= r_i t,\qquad t x = x t, &&(\Delta_3)\\
+  k r_i &= r_i k,\qquad k x = x k,\qquad
+  k(q^{-1}tq) &= (q^{-1}tq)k.
+\end{align*}
+The subsets $\Delta_1\subseteq\Delta_2\subseteq\Delta_3$ of the relations are
+marked for later use.
+
+For $s$-words $X$ and $Y$, define
+\[
+  (Xq_jY)^*=X^\# q_j Y,
+\]
+where $q_j\in\{q,q_0,\dots,q_N\}$.
+
+\begin{definition}[Special word]
+\label{def:12.10}
+A word $\Sigma$ is \emph{special} if $\Sigma=X^\#q_jY$, where $X$ and $Y$
+are positive $s$-words and $q_j\in\{q,q_0,\dots,q_N\}$.
+\end{definition}
+
+If $\Sigma=X^\#q_jY$ is special, then
+$\Sigma^*=(X^\#q_jY)^*=Xq_jY$ is a positive word. So $\Sigma^*$ determines an
+element of the semigroup $\Gamma=\Gamma(T)$ from Corollary~\ref{cor:12.6}.
+
+\begin{lemma}[Boone]
+\label{lem:12.7}
+Let $T$ be a Turing machine with stopping state $q_0$ and associated
+semigroup $\Gamma=\Gamma(T)$, rewritten as in Corollary~\ref{cor:12.6}. If
+$\Sigma$ is a special word, then
+\[
+  k(\Sigma^{-1}t\Sigma)=(\Sigma^{-1}t\Sigma)k\quad\text{in }
+  \mathfrak{G}=\mathfrak{G}(T)
+\]
+if and only if $\Sigma^*=q$ in $\Gamma(T)$.
+\end{lemma}
+
+\begin{theorem}[Novikov-Boone-Britton]
+\label{thm:12.8}
+There exists a finitely presented group $\mathfrak{G}$ with an unsolvable
+word problem.
+\end{theorem}
+
+\begin{proof}
+Choose $T$ to be the machine $T^*$ from Theorem~\ref{thm:12.5}. Suppose that
+a decision process decides whether
+\[
+  k\Sigma^{-1}t\Sigma k^{-1}\Sigma^{-1}t^{-1}\Sigma=1
+\]
+in $\mathfrak{G}(T^*)$ for an arbitrary special word $\Sigma$. Then it decides
+whether $\Sigma^*=q$ in $\Gamma(T^*)$. Corollary~\ref{cor:12.6}(ii) says that
+no such decision process exists.
+\end{proof}
+
+\begin{corollary}
+\label{cor:12.9}
+Let $T$ be a Turing machine with stopping state $q_0$ that enumerates a
+subset $E$ of $\Omega$, the set of all positive words on the alphabet of $T$.
+If $w\in\Omega$, then
+\[
+  w\in E\quad\Longleftrightarrow\quad
+  k(h^{-1}q_1wh)=(h^{-1}q_1wh)k\quad\text{in }\mathfrak{G}(T).
+\]
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:12.4}, $w\in E$ if and only if $hq_1wh=q$ in $\Gamma(T)$.
+In $\mathfrak{G}(T)$, $(h^{-1}q_1wh)^\#=hq_1wh$ is the image of the special
+word $h^{-1}q_1wh$. Boone's lemma (Lemma~\ref{lem:12.7}) says that
+$hq_1wh=q$ in $\Gamma(T)$ if and only if
+$k(h^{-1}q_1wh)=(h^{-1}q_1wh)k$ in $\mathfrak{G}(T)$.
+\end{proof}
+
+The proof below works for any Turing machine $T$ with stopping state $q_0$.
+Write $\mathfrak{G}$ for $\mathfrak{G}(T)$ and $\Gamma$ for $\Gamma(T)$.
+The first direction of Boone's lemma is easy.
+
+\begin{lemma}
+\label{lem:12.10}
+(i) If $V$ is a positive $s$-word, then
+\[
+  r_i V = V R\quad\text{in }\mathfrak{G},\qquad
+  r_i^{-1}V=VR'\quad\text{in }\mathfrak{G},
+\]
+where $R$ and $R'$ are words on $\{r_i,x\}$ and $R$ is positive.
+(ii) If $U$ is a positive $s$-word, then
+\[
+  U^\#r_i^{-1}=L'U^\#\quad\text{in }\mathfrak{G},\qquad
+  U^\# r_i=LU^\#\quad\text{in }\mathfrak{G},
+\]
+where $L$ and $L'$ are words on $\{r_i,x\}$.
+\end{lemma}
+
+\begin{proof}
+We prove $r_iV=VR$ by induction on the length $m$ of $V=s_{\beta_1}\cdots
+s_{\beta_m}$. For $m=0$ this is clear. If $m>0$, write $V=V's_{\beta_m}$. By
+induction, $r_iV=r_iV's_{\beta_m}=V'R's_{\beta_m}$ with $R'$ a positive
+word on $\{r_i,x\}$. The relations $xs_{\beta_m}=s_{\beta_m}x^2$ and
+$r_is_{\beta_m}=s_{\beta_m}xr_ix$ give a positive word $R$ on
+$\{r_i,x\}$ with $s_{\beta_m}R=R's_{\beta_m}$ in $\mathfrak{G}$. The other
+three equations are proved in the same way.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Boone's lemma]
+Let $\Sigma$ be special and suppose that $\Sigma^*=Xq_jY=q$ in $\Gamma$.
+Then there is a sequence of elementary operations
+\[
+  w_1\to w_2\to\cdots\to w_n
+\]
+from $\Sigma^*$ to $q$. In each step, one of $w_v,w_{v+1}$ has the form
+$UF_iq_{i1}G_iV$, and the other has the form $UH_iq_{i2}K_iV$, with $U,V$
+positive $s$-words. By Lemma~\ref{lem:12.10}, there are equations in
+$\mathfrak{G}$:
+\[
+  U^\#(H_i^\#q_{i2}K_i)V
+  =U^\#(r_i^{-1}F_i^\#q_{i1}G_ir_i)V
+  =L'U^\#(F_i^\#q_{i1}G_i)VR'.
+\]
+Similarly there are words $L'',R''$ on $\{r_i,x\}$ with
+\[
+  U^\#(F_i^\#q_{i1}G_i)V
+  =U^\#(r_iH_i^\#q_{i2}K_ir_i^{-1})V
+  =L''U^\#(H_i^\#q_{i2}K_i)VR''.
+\]
+Since $w_v=w_{v+1}$ in $\Gamma$ implies $w_v^\#=w_{v+1}^\#$ in
+$\mathfrak{G}$ by the relations labelled $\Delta_2$, we get
+$w_v^\#=L_vw_{v+1}^\#R_v$ in $\mathfrak{G}$ for some words $L_v,R_v$ on
+some $r_i$ and $x$. Hence, with $L=L_1\cdots L_{n-1}$ and
+$R=R_{n-1}\cdots R_1$,
+\[
+  w_1^\#=Lw_n^\#R\quad\text{in }\mathfrak{G}.
+\]
+Now $w_1^\#=(\Sigma^*)^\#=\Sigma$ and $w_n^\#=q^\#=q$. So
+$\Sigma=LqR$ in $\mathfrak{G}$. The generators $t$ and $k$ commute with
+$x$ and all $r_i$, so they commute with $L$ and $R$. Therefore
+\begin{align*}
+  k\Sigma^{-1}t\Sigma k^{-1}\Sigma^{-1}t^{-1}\Sigma
+  &=kR^{-1}q^{-1}L^{-1}tLqRk^{-1}R^{-1}q^{-1}L^{-1}t^{-1}LqR\\
+  &=kR^{-1}q^{-1}tqk^{-1}q^{-1}t^{-1}qR\\
+  &=R^{-1}(kq^{-1}tqk^{-1}q^{-1}t^{-1}q)R\\
+  &=1.
+\end{align*}
+The last word is a conjugate of a relation.
+\end{proof}
+
+\section{Cancellation Diagrams}
+\label{sec:12.5}
+
+We now describe a geometric method for presentations, due to R. Lyndon. We
+use diagrams in a descriptive way, not as formal steps in a proof.
+
+Let $F$ be a free group with basis $X$. A word
+$w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ with each
+$\varepsilon_i=\pm1$ is \emph{freely reduced} if it contains no subword
+$xx^{-1}$ or $x^{-1}x$. A cyclic permutation of $w$ is a word
+$x_i^{\varepsilon_i}\cdots x_n^{\varepsilon_n}x_1^{\varepsilon_1}\cdots
+x_{i-1}^{\varepsilon_{i-1}}$. A word is \emph{cyclically reduced} if every
+cyclic permutation is freely reduced.
+
+For a presentation $\langle X\mid\Delta\rangle$ of a group, a \emph{labeled
+directed polygon} has edges directed and labeled by generators in $X$. A
+cyclically reduced relation gives a relator polygon: draw an $n$-gon and
+label its edges by the letters in order. Distinct generators get distinct
+colors. A \emph{diagram} is a labeled directed polygon whose interior is
+divided into finitely many labeled directed polygons, called regions. Any
+two edges that meet do so at a vertex.
+
+\begin{theorem}[Fundamental theorem of combinatorial group theory]
+\label{thm:12.11}
+Let $G$ have a finite presentation $\langle X\mid\Delta\rangle$ such that:
+(i) each $\delta\in\Delta$ is cyclically reduced; (ii) if
+$\delta\in\Delta$, then $\delta^{-1}\in\Delta$; and (iii) if
+$\delta\in\Delta$, then every cyclic permutation of $\delta$ lies in
+$\Delta$. Let $w$ be a cyclically reduced word on $X$. Then $w=1$ in $G$ if
+and only if there is a diagram with boundary word $w$ whose regions are
+relator polygons of relations in $\Delta$.
+\end{theorem}
+
+The proof is in Lyndon and Schupp. An immediate consequence is a test for
+conjugacy. Let $w$ and $w'$ be cyclically reduced words. Then $w$ and $w'$
+are conjugate in $G$ if and only if the interior of an annulus with the two
+boundary words can be divided into relator polygons.
+
+The proof of sufficiency of Boone's lemma uses such a diagram for
+$\Sigma^{-1}t\Sigma k^{-1}\Sigma^{-1}t^{-1}\Sigma$. The octagon
+$kq^{-1}tqk^{-1}q^{-1}t^{-1}q$ is in the center. Four quadrants around it
+come from the sequence $w_1\to\cdots\to w_n$. The commuting relations of $k$
+and $t$ with $x$ and the $r_i$ fill the gaps between these quadrants and the
+octagon. Hence the boundary word is $1$ in $\mathfrak{G}$.
+
+We now record two small results about free reduction. They are the algebraic
+core of the diagram method.
+
+\lean{GroupTheoryBook.Chapter12.free_word_eq_one_iff}
+\leancaption{Lean proof: a free group word is trivial exactly when its free reduction is empty (Theorem~\ref{thm:12.2}, free case)}
+\begin{leancode}
+-- Lean proof: a free group word is trivial exactly when its reduction is empty.
+import Mathlib.GroupTheory.FreeGroup.Reduce
+
+namespace GroupTheoryBook.Chapter12
+
+universe u
+
+/-- Theorem 12.2 (free case): a word in a free group is trivial exactly when
+its free reduction is empty. -/
+theorem free_word_eq_one_iff {α : Type u} [DecidableEq α] (L : List (α × Bool)) :
+    FreeGroup.mk L = 1 ↔ FreeGroup.reduce L = [] := by
+  constructor
+  · intro h
+    have h' : (FreeGroup.mk L).toWord = [] := FreeGroup.toWord_eq_nil_iff.mpr h
+    rw [FreeGroup.toWord_mk] at h'
+    exact h'
+  · intro h
+    apply FreeGroup.toWord_eq_nil_iff.mp
+    rw [FreeGroup.toWord_mk]
+    exact h
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter12.reduction_preserves_element}
+\leancaption{Lean proof: an elementary free reduction preserves the free group element}
+\begin{leancode}
+-- Lean proof: an elementary free reduction preserves the free group element.
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+namespace GroupTheoryBook.Chapter12
+
+universe u
+
+/-- Lemma 12.11 (free reduction): an elementary cancellation step does not
+change the element of the free group. -/
+theorem reduction_preserves_element {α : Type u} {L₁ L₂ : List (α × Bool)}
+    (h : FreeGroup.Red.Step L₁ L₂) : FreeGroup.mk L₁ = FreeGroup.mk L₂ :=
+  Quot.sound h
+
+end GroupTheoryBook.Chapter12
+\end{leancode}
+
+\section[Necessity of Boone's Lemma]{The Novikov-Boone-Britton Theorem: Necessity of Boone's Lemma}
+\label{sec:12.6}
+
+We now prove the harder direction of Boone's lemma. The method uses a chain
+of HNN extensions, following Britton.
+
+Let $T$ be a Turing machine with stopping state $q_0$. Define the groups
+\[
+  \mathfrak{B}_0=\langle x\mid\emptyset\rangle,\qquad
+  \mathfrak{B}_1=(\mathfrak{B}_0;\ s_0,\dots,s_M\mid\Delta_1),
+\]
+\[
+  \mathfrak{B}_2=(\mathfrak{B}_1*Q;\ r_i,\ i\in I\mid\Delta_2),\qquad
+  \mathfrak{B}_3=(\mathfrak{B}_2;\ t\mid\cdots),\qquad
+  \mathfrak{B}=(\mathfrak{B}_3;\ k\mid\cdots),
+\]
+where $Q$ is the free group with basis $\{q,q_0,\dots,q_N\}$.
+
+\begin{lemma}
+\label{lem:12.11}
+In the chain
+\[
+  \mathfrak{B}_0\le\mathfrak{B}_1\le\mathfrak{B}_1*Q
+  \le\mathfrak{B}_2\le\mathfrak{B}_3\le\mathfrak{B},
+\]
+each group is an HNN extension of its predecessor. In more detail:
+\begin{enumerate}[label=(\roman*)]
+  \item $\mathfrak{B}_1$ is an HNN extension with base $\mathfrak{B}_0$ and
+  stable letters $\{s_0,\dots,s_M\}$.
+  \item $\mathfrak{B}_1*Q$ is an HNN extension with base $\mathfrak{B}_1$ and
+  stable letters $\{q,q_0,\dots,q_N\}$.
+  \item $\mathfrak{B}_2$ is an HNN extension with base $\mathfrak{B}_1*Q$ and
+  stable letters $\{r_i:i\in I\}$.
+  \item $\mathfrak{B}_3$ is an HNN extension with base $\mathfrak{B}_2$ and
+  stable letter $t$.
+  \item $\mathfrak{B}$ is an HNN extension with base $\mathfrak{B}_3$ and
+  stable letter $k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each step adds stable letters and relations that identify two subgroups.
+The relations $\Delta_1$ say $s_\beta^{-1}xs_\beta=x^2$, so $\mathfrak{B}_1$
+is an HNN extension of $\langle x\rangle$ because $x\mapsto x^2$ is an
+isomorphism $\langle x\rangle\to\langle x^2\rangle$. The relations in
+$\Delta_2$ and $\Delta_3$ give the other four steps in the same way. Britton's
+lemma (Theorem 11.81) shows that the associating subgroups are identified
+correctly.
+\end{proof}
+
+\begin{corollary}
+\label{cor:12.12}
+(i) The subgroup $\langle s_1x,\dots,s_Mx\rangle\le\mathfrak{B}_1$ is a
+free group with basis the displayed letters.
+(ii) There is an automorphism $\psi$ of $\mathfrak{B}_1$ with
+$\psi(x)=x^{-1}$ and $\psi(s_\beta)=s_\beta$ for all $\beta$.
+\end{corollary}
+
+\begin{proof}
+Part (i) follows from part (iii) of Lemma~\ref{lem:12.11}, by Exercise 11.8.
+For (ii), send $x$ to $x^{-1}$ and each $s_\beta$ to $s_\beta$. This
+preserves all the relations of $\Delta_1$ and defines an automorphism.
+\end{proof}
+
+\begin{lemma}
+\label{lem:12.13}
+Let $\Sigma$ be a fixed special word satisfying the hypothesis of Boone's
+lemma:
+\[
+  W(\Sigma)=k\Sigma^{-1}t\Sigma k^{-1}\Sigma^{-1}t^{-1}\Sigma=1
+  \quad\text{in }\mathfrak{B}.
+\]
+Then there are freely reduced words $L_1$ and $L_2$ on
+$\{x,r_i:i\in I\}$ such that
+\[
+  L_1\Sigma L_2=q\quad\text{in }\mathfrak{B}_2.
+\]
+\end{lemma}
+
+\begin{proof}[Sketch of proof]
+The word $W(\Sigma)$ involves $k$. Apply Britton's lemma to the HNN
+extension of $\mathfrak{B}_3$ by $k$. A pinch gives words $L_1,L_2$ on
+$\{x,r_i:i\in I\}$ with $L_1\Sigma L_2=q$ in $\mathfrak{B}_2$. Repeated
+applications of Britton's lemma to the layers $\mathfrak{B}_3$,
+$\mathfrak{B}_2$, and $\mathfrak{B}_1$ reduce the word to this equation.
+\end{proof}
+
+\begin{lemma}
+\label{lem:12.14}
+Let $L_1$ and $L_2$ be as in Lemma~\ref{lem:12.13}, and write
+$\Sigma=X^\#q_jY$. Then each of the words $L_1X^\#q_j$ and
+$qL_2^{-1}Y^{-1}$ is $r_i$-reduced for every $i\in I$.
+\end{lemma}
+
+\begin{proof}
+Use Britton's lemma on $\mathfrak{B}_2$, which is an HNN extension with
+stable letters $\{r_i:i\in I\}$. A pinch in $L_1X^\#q_j$ would force a
+relation in $\mathfrak{B}_1*Q$. The normal form theorem for free products
+and the freeness of $\{s_\beta x\}$ then make the pinch impossible.
+\end{proof}
+
+\begin{lemma}
+\label{lem:12.15}
+Let $\Sigma_1$ and $\Sigma_2$ be words on $\{x,r_i:i\in I\}$ that are
+$r_i$-reduced for all $i\in I$. If $X$ and $Y$ are freely reduced words on
+$\{s_0,\dots,s_M\}$ and if
+\[
+  \Sigma_1X^\#q_jY\Sigma_2=q\quad\text{in }\mathfrak{B}_2,
+\]
+then $X$ and $Y$ are positive and
+\[
+  Xq_jY=(X^\#q_jY)^*=q\quad\text{in }\Gamma(T).
+\]
+\end{lemma}
+
+\begin{proof}[Sketch of proof]
+By Lemma~\ref{lem:12.14}, the words $\Sigma_1X^\#q_j$ and
+$q\Sigma_2^{-1}Y^{-1}$ are $r_i$-reduced. Use Britton's lemma repeatedly on
+$\mathfrak{B}_2$, which is an HNN extension with stable letters
+$\{r_i:i\in I\}$. A pinch must lie in the subgroup generated by $s_\beta x$
+and the $q_j$. The normal form theorem for free products (Theorem 11.52)
+then forces the pinch to be trivial. Induction on the number of $r_i$-letters
+gives the stated equality in $\Gamma(T)$.
+\end{proof}
+
+Applying Lemma~\ref{lem:12.13} to $\Sigma$ and Lemma~\ref{lem:12.15} to
+$L_1$ and $L_2$ gives $\Sigma^*=q$ in $\Gamma(T)$. This completes the proof
+of necessity in Boone's lemma, and therefore of the Novikov-Boone-Britton
+theorem.
+
+\begin{definition}[Conjugacy problem]
+\label{def:12.11}
+A finitely generated group $G=\langle X\mid\Delta\rangle$ has a
+\emph{solvable conjugacy problem} if there is a decision process that
+determines whether arbitrary words $w$ and $w'$ on $X$ are conjugate
+elements of $G$.
+\end{definition}
+
+For a finitely presented group, solvability of the conjugacy problem does
+not depend on the choice of presentation. A solvable conjugacy problem
+implies a solvable word problem, because $w=1$ exactly when $w$ is conjugate
+to $1$. The converse is false, as the next result shows.
+
+\begin{corollary}
+\label{cor:12.16}
+There is a finitely presented group with a solvable word problem and an
+unsolvable conjugacy problem.
+\end{corollary}
+
+\begin{proof}[Sketch of proof]
+Let $\mathfrak{B}_4$ be Boone's group $\mathfrak{B}$ without the octagonal
+relation $w(q)$. Fridman (1960) and Boone proved that $\mathfrak{B}_4$ has a
+solvable word problem. This proof is not given here. For a special word
+$\Sigma$, the following statements are equivalent: $W(\Sigma)=1$ in
+$\mathfrak{B}$; $\Sigma^*=q$ in $\Gamma$; and $W(\Sigma)$ is conjugate to
+$w(q)$ in $\mathfrak{B}_4$. The first equivalence is Boone's lemma. The
+second follows from the diagram argument in the annulus. The third implies
+the first because $w(q)=1$ in $\mathfrak{B}$. Thus any decision process for
+the conjugacy problem in $\mathfrak{B}_4$ would solve the word problem in
+$\mathfrak{B}$, which is impossible.
+\end{proof}
+
+We also mention a positive result. W. Magnus (1930) proved the
+\emph{Freiheitssatz}. If $G=\langle x_1,\dots,x_n\mid r\rangle$ has one
+defining relation, then any subset of $\{x_1,\dots,x_n\}$ that does not
+contain all variables in $r$ freely generates its subgroup. In 1932 Magnus
+deduced that such a group has a solvable word problem.
+
+\section{The Higman Imbedding Theorem}
+\label{sec:12.7}
+
+When can a finitely generated group be embedded in a finitely presented
+group? G. Higman answered this question.
+
+\begin{lemma}
+\label{lem:12.17}
+Every group $G$ has a presentation $G=\langle Y\mid\Gamma\rangle$ in which
+every relation is a positive word on $Y$. If $G$ is finitely generated or
+finitely presented, then we can choose $Y$, or both $Y$ and $\Gamma$, finite.
+\end{lemma}
+
+\begin{proof}
+Let $G=\langle X\mid\Delta\rangle$ be a presentation. Take a set $X'$
+disjoint from $X$ with a bijection $x\mapsto x'$. Define
+\[
+  G=\langle X\cup X'\mid\Delta',\ xx'\ (x\in X)\rangle,
+\]
+where $\Delta'$ is obtained from $\Delta$ by replacing each $x^{-1}$ by
+$x'$.
+\end{proof}
+
+\begin{definition}[Recursively presented group]
+\label{def:12.12}
+A group $R$ is \emph{recursively presented} if it has a presentation
+$R=\langle u_1,\dots,u_m\mid w=1,\ w\in E\rangle$, where each $w$ is a
+positive word on $u_1,\dots,u_m$ and $E$ is an r.e. set.
+\end{definition}
+
+By Lemma~\ref{lem:12.17}, the condition that relations are positive is no
+restriction.
+
+\begin{theorem}[G. Higman, 1961]
+\label{thm:12.18}
+Every recursively presented group $R$ can be embedded in a finitely
+presented group.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+We follow the proof of S. Aanderaa (1970). Let
+$R=\langle u_1,\dots,u_m\mid w=1,\ w\in E\rangle$ be a recursive
+presentation, where $E$ is an r.e. set of positive words. Choose a Turing
+machine $T$ enumerating $E$. We build groups
+\[
+  \mathfrak{B}_4'(T)*R\le\mathfrak{B}_4\le\mathfrak{B}_5\le
+  \mathfrak{B}_6
+\]
+such that each is an HNN extension of the previous one, using the groups
+from the proof of Boone's lemma. New generators $a_i,b_i$ and a stable
+letter $d$ encode the presentation of $R$. Lemma~\ref{lem:12.20} identifies
+the words $w\in E$ with relations in the HNN extension. Lemma~\ref{lem:12.25}
+shows that $R$ embeds in $\mathfrak{B}_6$. Lemma~\ref{lem:12.26} shows that
+$\mathfrak{B}_6$ is finitely presented: every relation $w_u=1$ for $w\in E$
+follows from the other relations. This last verification uses the equations
+$dwd^{-1}=ww_b$ and $\kappa^{-1}w_b\kappa=w_bw_u$, and it finishes the
+proof.
+\end{proof}
+
+The technical lemmas in the proof are as follows. They are stated for
+reference.
+
+\begin{lemma}
+\label{lem:12.19}
+(i) $\mathfrak{B}_6'(T)$ is an HNN extension with base
+$\mathfrak{B}_2(T)$ and stable letter $r$. (ii) $\mathfrak{B}_6'(T)$ is an
+HNN extension with base $\mathfrak{B}_5'(T)$ and stable letters.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.20}
+If $w$ is a positive word on $s_0,\dots,s_M$, then $w\in E$ if and only if
+$\kappa^{-1}w^{-1}rww\kappa=w^{-1}rw\kappa$ in $\mathfrak{B}_6'(T)$.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.21}
+The subgroups $\langle a_1,\dots,a_m,\kappa\rangle$ and
+$\langle a_1,\dots,a_m,r\rangle$ of $\mathfrak{B}_6'(T)*R$ are free groups
+with the displayed generating sets as bases.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.22}
+$\mathfrak{B}_4$ is an HNN extension with base $\mathfrak{B}_6'(T)*R$ and
+stable letters $\{b_1,\dots,b_m\}$.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.23}
+$\mathfrak{B}_5$ is an HNN extension with base $\mathfrak{B}_4$ and stable
+letter $d$.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.24}
+The subgroup $A=\langle \kappa,a_1,\dots,a_m,r\rangle\le\mathfrak{B}_6'(T)$
+has the presentation
+\[
+  A=\langle \kappa,a_1,\dots,a_m,r\mid
+  \kappa^{-1}w^{-1}rww\kappa=w^{-1}rw\ (\forall w\in E)\rangle .
+\]
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.25}
+(i) $\mathfrak{B}_6$ is an HNN extension with base $\mathfrak{B}_5$ and
+stable letter $\sigma$. (ii) $R$ embeds in $\mathfrak{B}_6$.
+\end{lemma}
+
+\begin{lemma}
+\label{lem:12.26}
+$\mathfrak{B}_6$ is finitely presented.
+\end{lemma}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:12.12}
+If a group $R$ is recursively presented, then it has a presentation whose
+relations form a recursive set of positive words. Hint: add a generator $y$
+with $y=1$ and $y^kw_k=1$ for all $k$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.13}
+Every finitely generated subgroup of a finitely presented group is
+recursively presented.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:12.14}
+Every recursively presented group can be embedded in a two-generator
+recursively presented group.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=12.\arabic*.]
+  \item[12.12.] The relations $y=1$ and $y^kw_k=1$ let us remove $y$ and
+  enumerate the original relations effectively.
+  \item[12.14.] Use Corollary 11.80 and note that the HNN construction
+  preserves recursive presentability.
+\end{enumerate}
+
+\section{Some Applications}
+\label{sec:12.8}
+
+Higman's theorem describes the finitely generated groups that embed in
+finitely presented groups. Every such group is countable. Also every
+countable group embeds in a two-generator group (Theorem 11.71).
+
+\begin{lemma}
+\label{lem:12.27}
+If $G$ is a countable group and a two-generator group $G_{\mathrm{II}}$
+containing $G$ is recursively presented, then $G$ embeds in a finitely
+presented group.
+\end{lemma}
+
+\begin{proof}
+Higman's theorem embeds $G_{\mathrm{II}}$ in a finitely presented group.
+Then $G$ embeds in that group as well.
+\end{proof}
+
+\begin{theorem}
+\label{thm:12.28}
+There exists a finitely presented group containing an isomorphic copy of
+every countable abelian group as a subgroup.
+\end{theorem}
+
+\begin{proof}
+Every countable abelian group embeds in a sum
+$G=\bigoplus_{i=1}^\infty D_i$ with $D_i\cong\mathbb{Q}$ or
+$D_i\cong(\mathbb{Q}/\mathbb{Z})$. The two-generator group
+$G_{\mathrm{II}}$ from Theorem 11.71 can be chosen recursively presented.
+Apply Lemma~\ref{lem:12.27}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:12.29}
+There exists a universal finitely presented group $\mathfrak{U}$. That is,
+$\mathfrak{U}$ is finitely presented and contains a copy of every finitely
+presented group as a subgroup.
+\end{theorem}
+
+\begin{proof}
+There are only countably many finitely presented groups. Their free product
+is a countable group $H$. Its two-generator extension $H_{\mathrm{II}}$ is
+recursively presented. Lemma~\ref{lem:12.27} embeds $H$, and hence every
+finitely presented group, in a finitely presented group $\mathfrak{U}$.
+\end{proof}
+
+We now give an algebraic characterisation of groups with a solvable word
+problem.
+
+\begin{definition}
+\label{def:12.13}
+A presentation $\langle X_i:i\ge0\mid\Delta\rangle$ is \emph{r.e.} if its
+G\"odel image is an r.e. subset of $\mathbb{N}$. It has a \emph{solvable
+word problem} if the G\"odel image is recursive. A group $G$ is \emph{r.e.}
+or has a solvable word problem if it has some presentation with that
+property.
+\end{definition}
+
+For a finitely generated group, solvability of the word problem does not
+depend on the presentation. For infinitely generated groups, this is false.
+For example, a free group of infinite rank has a presentation with a
+recursive set of words and a presentation with a nonrecursive set.
+
+A. V. Kuznetsov (1958) proved that every recursively presented simple group
+has a solvable word problem.
+
+\begin{theorem}[Boone-Higman, 1974]
+\label{thm:12.30}
+A finitely generated group $G$ has a solvable word problem if and only if
+$G$ embeds in a simple subgroup of some finitely presented group.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Suppose $G=\langle g_1,\dots,g_n\rangle\le S\le H$, where $S$ is simple and
+$H$ is finitely presented. Let $R'$ be the set of words in the generators of
+$H$ that equal $1$. Then $R'$ is r.e. by Theorem~\ref{thm:12.2}. The set of
+words in the $g_i$ that equal $1$ is the intersection of $R'$ with the words
+on the $g_i$. This intersection is r.e. For the complement, choose $s\ne1$
+in $S$ and let $N(w)$ be the normal subgroup of $H$ generated by $w$ and the
+relations of $H$. For a word $w$ in the $g_i$, the following are equivalent:
+$w\ne1$ in $G$; $N(w)\cap S\ne1$; $S\le N(w)$; and $s=1$ in $H/N(w)$. The
+last condition is r.e. in $w$ by Theorem~\ref{thm:12.2}. Hence the complement
+is r.e., and the word problem in $G$ is solvable.
+
+Conversely, assume that $G=\langle g_1,\dots,g_m\rangle$ has a solvable word
+problem. Enumerate all pairs $(u_i,v_i)$ of nontrivial words in $G$. Define
+$G_0=G$, and let $G_1$ be the HNN extension with base
+$G*\langle x_1\rangle$ and stable letters $\{t_i:i\ge0\}$ that conjugate
+the cyclic subgroup generated by $u_ix_j^{-1}u_ix_1$ to the one generated by
+$v_ix_j^{-1}u_ix_1$. The result $G_1$ has a solvable word problem by a
+normal form argument. Repeat this construction for all $k$, and let
+$S=\bigcup_{k\ge1}G_k$. Every two nontrivial elements $u,v\in S$ generate a
+normal subgroup containing a conjugate of $v$, so $S$ is simple. One can
+show that $S$ is recursively presented. By Theorem 11.71, $S$ embeds in a
+two-generator group $S_{\mathrm{II}}$, which is also recursively presented.
+Higman's theorem then embeds $S$, and hence $G$, in a finitely presented
+group $H$.
+\end{proof}
+
+It is open whether every group with a solvable word problem embeds in a
+finitely presented simple group.
+
+We now prove a result that shows how hard it is to read information from a
+presentation. A family of presentations $\mathcal{P}(w)$ is \emph{uniform}
+in $w$ if each $\mathcal{P}(w')$ is obtained from $\mathcal{P}(w)$ by
+substituting $w'$ for each occurrence of $w$. A presentation is
+\emph{finite} if both its generating set and its relation set are finite.
+
+\begin{lemma}[Rabin, 1958]
+\label{lem:12.31}
+Let $G=\langle\Xi\mid\Delta\rangle$ be a finite presentation of a group and
+let $\Omega$ be the set of all words on $\Xi$. There are finite
+presentations $\{\mathcal{P}(w):w\in\Omega\}$, uniform in $w$, such that if
+$R(w)$ is the group presented by $\mathcal{P}(w)$, then:
+(i) if $w\ne1$ in $G$, then $G$ embeds in $R(w)$; and
+(ii) if $w=1$ in $G$, then $\mathcal{P}(w)$ presents the trivial group.
+\end{lemma}
+
+\begin{proof}[Sketch of proof]
+By Corollary 11.80, the group $G*\langle x\rangle$ embeds in a two-generator
+group $A=\langle a_1,a_2\rangle$ in which both generators have infinite
+order. One can choose $A$ finitely presented. Build HNN extensions
+\[
+  B=\langle A;b_1,b_2\mid b_i^{-1}a_ib_i=a_i^2\rangle,\qquad
+  C=\langle B;c\mid c^{-1}b_1c=b_1^2,\ c^{-1}b_2c=b_2^2\rangle .
+\]
+Both steps preserve embeddings, so $G\le C$. If $w\ne1$ in $G$, then the
+commutator $[w,x]$ has infinite order in $A$. Britton's lemma shows that
+$\langle c,[w,x]\rangle$ is free with basis $\{c,[w,x]\}$.
+
+Now define
+\[
+  S=\langle r,s\mid s^{-1}rs=r^2\rangle,\qquad
+  T=\langle S;t\mid t^{-1}st=s^2\rangle .
+\]
+Then $\{r,t\}$ freely generates a subgroup of $T$. Form the amalgam
+$R(w)=T*_{\varphi}C$ with $r=c$ and $t=[w,x]$. By Theorem 11.67(i), if
+$w\ne1$ in $G$, then $G\le C\le R(w)$. The presentation $\mathcal{P}(w)$
+is uniform in $w$. If $w=1$ in $G$, then $[w,x]=1$, so $t=1$, $s=1$,
+$r=1$, $c=1$, and then $b_1=b_2=a_1=a_2=1$. Thus $R(w)=1$.
+\end{proof}
+
+\begin{definition}[Markov property]
+\label{def:12.14}
+A property $\mathcal{M}$ of finitely presented groups is a \emph{Markov
+property} if:
+\begin{enumerate}[label=(\roman*)]
+  \item every group isomorphic to a group with $\mathcal{M}$ also has
+  $\mathcal{M}$;
+  \item there is a finitely presented group $G_1$ with $\mathcal{M}$; and
+  \item there is a finitely presented group $G_2$ that cannot embed in any
+  finitely presented group with $\mathcal{M}$.
+\end{enumerate}
+\end{definition}
+
+Examples of Markov properties are: order $1$; finite; finite exponent;
+$p$-group; abelian; solvable; nilpotent; torsion; torsion-free; free; and
+having a solvable word problem. Being simple is also a Markov property by
+Theorem~\ref{thm:12.30}. Having a solvable conjugacy problem is Markov too.
+
+\begin{theorem}[Adian-Rabin, 1958]
+\label{thm:12.32}
+If $\mathcal{M}$ is a Markov property, then there is no decision process
+that determines, for an arbitrary finite presentation, whether the
+presented group has property $\mathcal{M}$.
+\end{theorem}
+
+\begin{proof}
+Let $G_1$ and $G_2$ be finitely presented groups as in
+Definition~\ref{def:12.14}, and let $\mathfrak{H}$ be a finitely presented
+group with an unsolvable word problem. Put $G=G_2*\mathfrak{H}$, construct
+the groups $R(w)$ from Lemma~\ref{lem:12.31}, and define the finitely
+presented groups
+\[
+  \mathcal{E}(w)=G_1*R(w).
+\]
+Restrict to words $w$ on the generators of $\mathfrak{H}$. If $w\ne1$ in
+$\mathfrak{H}$, then $G_2\le G\le R(w)\le\mathcal{E}(w)$. By the defining
+property of $G_2$, the group $\mathcal{E}(w)$ does not have property
+$\mathcal{M}$. If $w=1$ in $\mathfrak{H}$, then $R(w)=1$ and
+$\mathcal{E}(w)\cong G_1$, which has property $\mathcal{M}$. Thus any
+decision process for $\mathcal{M}$ would solve the word problem in
+$\mathfrak{H}$. This is impossible.
+\end{proof}
+
+\begin{corollary}
+\label{cor:12.33}
+There is no decision process that determines, for an arbitrary finite
+presentation, whether the presented group has any of the following
+properties: order $1$; finite; finite exponent; $p$-group; abelian; solvable;
+nilpotent; simple; torsion; torsion-free; free; solvable word problem;
+solvable conjugacy problem.
+\end{corollary}
+
+\begin{proof}
+Each of these properties is a Markov property. Apply
+Theorem~\ref{thm:12.32}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:12.34}
+There is no decision process that determines, for an arbitrary pair of
+finite presentations, whether the two presented groups are isomorphic.
+\end{corollary}
+
+\begin{proof}
+Enumerate all finite presentations and the groups they present. If a
+decision process for isomorphism existed, then it could decide whether a
+given presentation presents the trivial group. This contradicts
+Corollary~\ref{cor:12.33}.
+\end{proof}
+
+The property of being infinite is not a Markov property. Still, a decision
+process for finiteness would decide triviality, so Corollary~\ref{cor:12.33}
+also rules out deciding whether a presentation defines an infinite group.
+The Adian-Rabin theorem applies to the complement of a Markov property too.
+
+\begin{theorem}
+\label{thm:12.35}
+A finitely presented group $H$ satisfies no Markov property if and only if
+$H$ is a universal finitely presented group; that is, $H$ contains a copy
+of every finitely presented group.
+\end{theorem}
+
+\begin{proof}
+Let $H$ be universal and suppose that $H$ has a Markov property
+$\mathcal{M}$. By Definition~\ref{def:12.14}, there is a finitely presented
+group $G_2$ that cannot embed in any finitely presented group with
+$\mathcal{M}$. But $G_2$ embeds in $H$, a contradiction. Conversely, if $H$
+is not universal, then the property ``not universal'' is a Markov property
+for $H$.
+\end{proof}

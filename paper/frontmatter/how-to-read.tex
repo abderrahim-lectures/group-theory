@@ -1,0 +1,29 @@
+\chapter{How to read this book}
+
+\section*{Prerequisites}
+You should know basic set theory and linear algebra, including matrices and
+vector spaces. You should also know the definition of a group and a ring. The
+book starts from first principles, so no prior course in group theory is
+needed.
+
+\section*{A note on the notation}
+We write $f x$ for the value of a function $f$ at $x$. We write $g \circ f$
+for the composite: first $f$, then $g$. We write $H \le G$ when $H$ is a
+subgroup of a group $G$. We write $H \triangleleft G$ when $H$ is a normal
+subgroup of $G$.
+
+\section*{The Lean companion}
+After each definition, example and proof, the book prints a line of the form
+\begin{center}
+  \texttt{Lean: GroupTheoryBook.Ch1.Basic.example\_name},
+\end{center}
+printed in gray. That identifier names a declaration in the Lean~4 companion
+of this book. The declaration is a precise version of the item above it. When
+the Lean statement is weaker or more general than the text, the line says so.
+
+Each Lean code block has a caption line above it. The caption says whether the
+block is a Lean definition, example or proof, and it names the statement that
+the block is about. The first line inside the block repeats this label in a
+comment, so the reader can see the kind of block at a glance. A block repeats
+any helper definition that it uses, so that every block compiles on its own.
+The Notation chapter has a table of the Lean symbols and their meanings.

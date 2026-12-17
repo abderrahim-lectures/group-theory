@@ -1,0 +1,4253 @@
+\chapter{Permutations and the Mathieu Groups}
+\label{chap:9}
+
+The Mathieu groups are five simple groups that E. Mathieu discovered in 1861
+and 1873 \cite[Chapter 9]{group-theory}. They do not belong to one infinite
+family of simple groups. They are the first examples of simple groups that
+do not lie in one of the known infinite families. These groups are now called
+sporadic simple groups. This chapter proves that they exist and describes
+some of their main properties. We follow Rotman's treatment.
+
+\section{Multiple transitivity}
+\label{sec:9.1}
+
+We recall the basic definitions about permutation groups, orbits and
+stabilizers from Chapter 3. The symmetric group gives a first example.
+
+The group $S_n$ acts on the set $X=\{1,\dots,n\}$ by
+$\sigma\cdot i=\sigma(i)$. Thus $X$ is an $S_n$-set of degree $n$.
+
+\begin{definition}
+\label{def:9.1}
+Let $X$ be a set and let $G$ be a group. Then $X$ is a $G$-set if there is
+a function $\alpha\colon G\times X\to X$, called an action, written
+$\alpha(g,x)=gx$, such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $1x=x$ for all $x\in X$; and
+  \item $g(hx)=(gh)x$ for all $g,h\in G$ and $x\in X$.
+\end{enumerate}
+One also says that $G$ acts on $X$. If $|X|=n$, then $n$ is the degree of the
+$G$-set $X$.
+\end{definition}
+
+Throughout this chapter we assume that all groups $G$ and all $G$-sets $X$
+are finite. We also assume that all vector spaces are finite-dimensional over
+their fields.
+
+If $X$ is a $G$-set and $H\le G$, then $X$ is also an $H$-set. We obtain the
+$H$-action by restricting $G\times X\to X$ to $H\times X$. Recall that
+$G$-sets are another way to view permutation representations.
+
+\begin{proposition}
+\label{prop:9.1}
+Let $X$ be a $G$-set with action $\alpha$. Then there is a homomorphism
+$\alpha\colon G\to S_X$ given by $\alpha(g)\colon x\mapsto gx$. Conversely,
+every homomorphism $\varphi\colon G\to S_X$ defines an action by
+$gx=\varphi(g)(x)$.
+\end{proposition}
+
+\begin{proof}
+For each $g\in G$, the map $x\mapsto gx$ is a bijection with inverse
+$x\mapsto g^{-1}x$. The two axioms of Definition~\ref{def:9.1} say that this
+map respects multiplication. The converse direction is direct: define
+$gx=\varphi(g)(x)$ and check the two axioms from the fact that $\varphi$ is a
+homomorphism.
+\end{proof}
+
+\begin{definition}
+\label{def:9.2}
+A $G$-set $X$ with action $\alpha$ is faithful if the homomorphism
+$\alpha\colon G\to S_X$ is injective.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter9.IsFaithfulAction}
+\leancaption{Lean definition: a faithful $G$-set (Definition~\ref{def:9.2})}
+\begin{leancode}
+-- Lean definition: a faithful G-set (Definition 9.2).
+import Mathlib.GroupTheory.GroupAction.Basic
+
+namespace GroupTheoryBook.Chapter9
+
+universe u v
+
+/-- A `G`-set is faithful when only the identity fixes every point. -/
+def IsFaithfulAction (G : Type u) (X : Type v) [Group G] [MulAction G X] : Prop :=
+  ∀ g : G, (∀ x : X, g • x = x) → g = 1
+
+end GroupTheoryBook.Chapter9
+\end{leancode}
+
+Thus a $G$-set $X$ is faithful exactly when the condition $gx=x$ for all
+$x\in X$ implies $g=1$.
+
+\begin{example}
+\label{ex:9.1}
+Let $X$ be a set with some structure, and let $\Aut(X)$ be the group of all
+permutations of $X$ that preserve this structure. Then $X$ is a faithful
+$\Aut(X)$-set. In fact, $X$ is a faithful $G$-set for every
+$G\le\Aut(X)$.
+\end{example}
+
+If $X$ is a $G$-set and $gx=x$ for $g\in G$ and $x\in X$, we say that $g$
+fixes $x$. A $G$-set in which every $g\in G$ fixes every $x\in X$ is a
+trivial $G$-set.
+
+\begin{example}
+\label{ex:9.2}
+Let $X$ be a $G$-set with action $\alpha$, and let
+$N=\{g\in G: gx=x\ \text{for all}\ x\in X\}$. Then $N=\ker\alpha$, so
+$N\triangleleft G$. The set $X$ is a faithful $(G/N)$-set, where
+$(Ng)x=gx$.
+\end{example}
+
+Recall that a $G$-set $X$ is transitive if for every $x,y\in X$ there is
+$g\in G$ with $y=gx$. If $x\in X$, we write $Gx$ or $\mathcal{O}(x)$ for
+its $G$-orbit $\{gx:g\in G\}$. Thus $X$ is transitive if $X=Gx$ for some
+$x\in X$. The first observation is that we can study transitive $G$-sets
+only.
+
+\begin{theorem}
+\label{thm:9.1}
+Every $G$-set $X$ has a unique decomposition into transitive $G$-sets. More
+precisely, $X$ is partitioned into its $G$-orbits, and each orbit is a
+transitive $G$-set. Conversely, if $X$ is partitioned into transitive
+$G$-sets $\{X_i:i\in I\}$, then the $X_i$ are the $G$-orbits of $X$.
+\end{theorem}
+
+\begin{proof}
+It is clear that the orbits partition $X$ into transitive $G$-sets. For the
+converse, let $\{X_i:i\in I\}$ be a partition into transitive $G$-sets. If
+$x_i\in X_i$, then $Gx_i\subseteq X_i$, because $X_i$ is a $G$-set. If
+$y\in X_i$, then $y=gx_i$ for some $g\in G$, because $X_i$ is a transitive
+$G$-set.
+Thus $y\in Gx_i$, so $X_i\subseteq Gx_i$. Hence $X_i=Gx_i$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter9.orbit_eq_or_separate}
+\leancaption{Lean proof of Theorem~\ref{thm:9.1}: orbits are equal or disjoint}
+\begin{leancode}
+-- Lean proof of Theorem 9.1: orbits are equal or disjoint.
+import Mathlib.GroupTheory.GroupAction.Basic
+
+namespace GroupTheoryBook.Chapter9
+
+universe u v
+
+/-- Orbits of a `G`-set are equal or separate (Theorem 9.1). -/
+theorem orbit_eq_or_separate
+    (G : Type u) (X : Type v) [Group G] [MulAction G X] (x y : X) :
+    MulAction.orbit G x = MulAction.orbit G y ∨
+      Disjoint (MulAction.orbit G x) (MulAction.orbit G y) := by
+  by_cases h : y ∈ MulAction.orbit G x
+  · left
+    exact MulAction.orbit_eq_iff.mpr (MulAction.mem_orbit_symm.mp h)
+  · right
+    rw [Set.disjoint_left]
+    intro z hzx hzy
+    apply h
+    obtain ⟨g, rfl⟩ := MulAction.mem_orbit_iff.mp hzx
+    obtain ⟨g', hg'⟩ := MulAction.mem_orbit_iff.mp hzy
+    refine ⟨g'⁻¹ * g, ?_⟩
+    calc (g'⁻¹ * g) • x = g'⁻¹ • (g • x) := by rw [mul_smul]
+      _ = g'⁻¹ • (g' • y) := by rw [hg']
+      _ = y := by rw [← mul_smul, inv_mul_cancel, one_smul]
+
+end GroupTheoryBook.Chapter9
+\end{leancode}
+
+Recall that the stabilizer of $x\in X$ is
+\[
+  G_x=\{g\in G: gx=x\}.
+\]
+
+\begin{theorem}
+\label{thm:9.2}
+Let $X$ be a transitive $G$-set of degree $n$, and let $x\in X$. Then
+\[
+  |G|=n\,|G_x|.
+\]
+If $X$ is faithful, then $|G_x|$ divides $(n-1)!$.
+\end{theorem}
+
+\begin{proof}
+By the orbit-stabilizer theorem, $|Gx|=[G:G_x]$. Since $X$ is transitive, we
+have $Gx=X$, and so $|G|=|X|\,|G_x|=n|G_x|$. If $X$ is faithful, then
+$G_x\le S_{X-\{x\}}$, and $|X-\{x\}|=n-1$. Hence $|G_x|$ divides $(n-1)!$.
+\end{proof}
+
+Here is a solution to Exercise 3.4. Suppose that a finite group $G$ has only
+two classes of conjugate elements. Then every two elements different from $1$ are
+conjugate. Hence $G^\#=G-\{1\}$ is a transitive $G$-set under conjugation.
+Theorem~\ref{thm:9.2} says that $|G|-1$ divides $|G|$. This can happen only
+when $|G|=2$.
+
+\begin{theorem}
+\label{thm:9.3}
+Let $X$ be a transitive $G$-set, and let $x,y\in X$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $tx=y$ for some $t\in G$, then $G_y=tG_x t^{-1}$.
+  \item $X$ has the same number of $G_x$-orbits as of $G_y$-orbits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $g\in G_x$, then $tgt^{-1}y=tgx=tx=y$, so $tgt^{-1}\in G_y$.
+Hence $tG_xt^{-1}\le G_y$. Similarly, $t^{-1}G_yt\le G_x$, which gives the
+reverse inclusion.
+
+(ii) Since $X$ is transitive, there is $t\in G$ with $tx=y$. Write the
+$G_x$-orbits as $\{G_xz_i:i\in I\}$, where $z_i\in X$. Put $w_i=tz_i\in X$.
+We claim that the sets $G_yw_i$ are the $G_y$-orbits of $X$. These sets are
+transitive $G_y$-sets. Also
+\[
+  G_yw_i=tG_xt^{-1}tz_i=tG_xz_i.
+\]
+The map $t$ carries one partition of $X$ to another. The claim follows from
+Theorem~\ref{thm:9.1}.
+\end{proof}
+
+\begin{definition}
+\label{def:9.3}
+If $X$ is a transitive $G$-set, then the rank of $X$ is the number of
+$G_x$-orbits of $X$, where $x\in X$.
+\end{definition}
+
+Theorem~\ref{thm:9.3} shows that the rank of $X$ does not depend on the
+choice of $x\in X$. The set $\{x\}$ is a $G_x$-orbit, so the rank describes
+the action of $G_x$ on $X-\{x\}$.
+
+\begin{theorem}
+\label{thm:9.4}
+Let $X$ be a transitive $G$-set and let $x\in X$. Then the rank of $X$ is the
+number of $(G_x,G_x)$-double cosets in $G$.
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+  f\colon\{G_x\text{-orbits}\}\to\{G_xgG_x:g\in G\},\qquad
+  f(G_xy)=G_xgG_x,
+\]
+where $gx=y$. This map is well defined. Indeed, if $hx=y$, then $gx=hx$,
+so $g^{-1}h\in G_x$. Hence $h=gg^{-1}h\in G_xgG_x$, and
+$G_xgG_x=G_xhG_x$.
+
+We check that $f$ is one-to-one. Suppose that
+$f(G_xy)=G_xgG_x=G_xhG_x=f(G_xz)$, where $gx=y$ and $hx=z$. Then
+$g=ahb$ for some $a,b\in G_x$. Hence $y=gx=ahbx=ahx=az\in G_xz$, and so
+$G_xy=G_xz$.
+
+Finally, every set of the form $G_xgG_x$ arises this way. If $g\in G$ and $gx=y$, then
+$f(G_xy)=G_xgG_x$.
+\end{proof}
+
+Observe that if $X$ is transitive and $|X|\ge 2$, then the rank of $X$ is at
+least $2$. Otherwise $G=G_xG_x$, and every $g\in G$ fixes $x$. This is
+impossible because the action of $G$ is transitive. Consider the smallest case, where
+the rank of $X$ is $2$. The $G_x$-orbits are $\{x\}$ and $X-\{x\}$, so $X-\{x\}$ is a single
+$G_x$-orbit.
+
+\begin{definition}
+\label{def:9.4}
+Let $X$ be a $G$-set of degree $n$ and let $k\le n$ be a positive integer.
+Then $X$ is $k$-transitive if for every pair of $k$-tuples of distinct
+elements of $X$, say $(x_1,\dots,x_k)$ and $(y_1,\dots,y_k)$, there is
+$g\in G$ with $gx_i=y_i$ for $i=1,\dots,k$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter9.IsKTransitiveAction}
+\leancaption{Lean definition: a $k$-transitive $G$-set (Definition~\ref{def:9.4})}
+\begin{leancode}
+-- Lean definition: a k-transitive G-set (Definition 9.4).
+import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+
+namespace GroupTheoryBook.Chapter9
+
+universe u v
+
+/-- A `G`-set is `k`-transitive when every ordered list of `k` distinct points
+can be moved to every other such list. -/
+def IsKTransitiveAction (G : Type u) (X : Type v) [Group G] [MulAction G X]
+    (k : ℕ) : Prop :=
+  MulAction.IsMultiplyPretransitive G X k
+
+end GroupTheoryBook.Chapter9
+\end{leancode}
+
+Of course, a $1$-transitive $G$-set is just a transitive $G$-set. If $k>1$,
+then every $k$-transitive $G$-set is $(k-1)$-transitive. A $k$-transitive
+$G$-set is doubly transitive when $k\ge 2$, $3$-transitive when $k\ge 3$,
+and so on.
+We also say that a group $G$ is $k$-transitive if there is a $k$-transitive
+$G$-set. The easiest example is $X=\{1,\dots,k\}$ with $G=S_k$. It is clear
+that $X$ is a $k$-transitive $S_k$-set.
+
+\begin{lemma}
+\label{lem:9.5}
+Let $X$ be a $G$-set and let $k\ge 2$. Then $X$ is $k$-transitive if and
+only if, for each $x\in X$, the $G_x$-set $X-\{x\}$ is $(k-1)$-transitive.
+\end{lemma}
+
+\begin{proof}
+Assume that $X$ is $k$-transitive. Let $(x_1,\dots,x_{k-1})$ and
+$(y_1,\dots,y_{k-1})$ be ordered lists of $k-1$ distinct elements of $X-\{x\}$.
+There is $g\in G$ with $gx=x$ and $gx_i=y_i$ for all $i$. Hence
+$g\in G_x$, as needed.
+
+Conversely, let $(x_1,\dots,x_k)$ and $(y_1,\dots,y_k)$ be ordered lists of
+$k$ distinct elements of $X$. By hypothesis there is $g\in G_{x_k}$ with
+\[
+  g(x_1,\dots,x_{k-1},x_k)=(y_1,\dots,y_{k-1},x_k).
+\]
+Also there is $h\in G_{y_1}$ with
+\[
+  h(y_1,y_2,\dots,y_{k-1},x_k)=(y_1,y_2,\dots,y_{k-1},y_k).
+\]
+Thus $hg$ carries $(x_1,\dots,x_k)$ to $(y_1,\dots,y_k)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.6}
+Every doubly transitive $G$-set has rank $2$. If $x\in X$ and $g\notin G_x$,
+then
+\[
+  G=G_x\cup G_xgG_x.
+\]
+\end{theorem}
+
+\begin{proof}
+If $X$ is doubly transitive, then Lemma~\ref{lem:9.5} shows that
+$X-\{x\}$ is a single $G_x$-orbit. Thus, as a $G_x$-set, $X$ has two orbits,
+$\{x\}$ and $X-\{x\}$. Hence the rank of $X$ is $2$. By
+Theorem~\ref{thm:9.4}, the sets of the form $G_xgG_x$ that partition $G$ are
+exactly two. One is $G_x$, and the other is $G_xgG_x$ for any $g\notin G_x$.
+\end{proof}
+
+\begin{definition}
+\label{def:9.5}
+If $X$ is a $G$-set and $x_1,\dots,x_t\in X$, then the stabilizer is the
+subgroup
+\[
+  G_{x_1,\dots,x_t}=\{g\in G: gx_i=x_i\ \text{for}\ i=1,\dots,t\}.
+\]
+\end{definition}
+
+It is easy to see that $G_{x_1,\dots,x_t}=\bigcap_i G_{x_i}$. In particular,
+if $x,y\in X$, then $X$ is both a $G_x$-set and a $G_y$-set, and
+\[
+  (G_x)_y=G_{x,y}=(G_y)_x=G_x\cap G_y.
+\]
+The proof of Theorem~\ref{thm:9.3}(i) gives the following more general
+statement. If $X$ is a $k$-transitive $G$-set, then stabilizers of $k$
+distinct points are conjugate. More precisely, if $(x_1,\dots,x_k)$ and
+$(y_1,\dots,y_k)$ are lists of $k$ distinct points and $tx_i=y_i$ for all
+$i$, then
+$G_{y_1,\dots,y_k}=tG_{x_1,\dots,x_k}t^{-1}$.
+
+There is another stabilizer that we must not confuse with
+$G_{x_1,\dots,x_t}$. If $Y=\{x_1,\dots,x_t\}$, define
+\[
+  G_Y=\{g\in G:g(Y)=Y\}.
+\]
+Thus $g\in G_Y$ exactly when $g$ maps $Y$ onto itself. By contrast,
+$g\in G_{x_1,\dots,x_t}$ exactly when $g$ fixes every point of $Y$. Hence
+$G_{x_1,\dots,x_t}\le G_Y$, and the inclusion is usually strict.
+
+\begin{theorem}
+\label{thm:9.7}
+Let $X$ be a $k$-transitive $G$-set of degree $n$. Then
+\[
+  |G|=n(n-1)(n-2)\cdots(n-k+1)|G_{x_1,\dots,x_k}|
+\]
+for every choice of $k$ distinct elements $x_1,\dots,x_k\in X$. If $X$ is
+faithful, then $|G_{x_1,\dots,x_k}|$ divides $(n-k)!$.
+\end{theorem}
+
+\begin{proof}
+If $x_1\in X$, then $|G|=n|G_{x_1}|$ by Theorem~\ref{thm:9.2}. Since
+$X-\{x_1\}$ is a $(k-1)$-transitive $G_{x_1}$-set by
+Lemma~\ref{lem:9.5}, induction gives
+\[
+  |G_{x_1}|=(n-1)\cdots(n-k+1)|G_{x_1,\dots,x_k}|.
+\]
+This proves the formula. When $X$ is faithful, $G_{x_1,\dots,x_k}$ is
+isomorphic to a subgroup of the symmetric group on $X-\{x_1,\dots,x_k\}$.
+This gives the stated division of orders.
+\end{proof}
+
+\begin{definition}
+\label{def:9.6}
+A $k$-transitive $G$-set $X$ is sharply $k$-transitive if only the identity
+fixes $k$ distinct elements of $X$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:9.8}
+The following conditions are equivalent for a faithful $k$-transitive
+$G$-set $X$ of degree $n$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $X$ is sharply $k$-transitive.
+  \item If $(x_1,\dots,x_k)$ and $(y_1,\dots,y_k)$ are $k$-tuples of distinct
+        elements of $X$, then there is a unique $g\in G$ with $gx_i=y_i$ for
+        all $i$.
+  \item $|G|=n(n-1)\cdots(n-k+1)$.
+  \item The stabilizer of any $k$ elements of $X$ is trivial.
+\end{enumerate}
+If $k\ge 2$, then these conditions are also equivalent to:
+\begin{enumerate}[label=(\roman*), leftmargin=2em, start=5]
+  \item For every $x\in X$, the $G_x$-set $X-\{x\}$ is sharply
+        $(k-1)$-transitive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The equivalence of (i), (ii), (iii) and (iv) follows from
+Theorem~\ref{thm:9.7} and from the definition. For (v), use
+Lemma~\ref{lem:9.5} and the fact that the stabilizer of $k$ points in $X$ is
+the stabilizer of $k-1$ points in $X-\{x\}$ inside $G_x$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.9}
+For every $n$, the symmetric group $S_n$ acts sharply $n$-transitively on
+$X=\{1,\dots,n\}$. For every $n\ge 3$, the alternating group $A_n$ acts
+sharply $(n-2)$-transitively on $X$.
+\end{theorem}
+
+\begin{proof}
+The first statement is clear, because $S_n$ contains every permutation of
+$X$. We prove the second statement by induction on $n\ge 3$. If $n=3$, then the action of
+$A_3=\langle(1\ 2\ 3)\rangle$ on $X$ is sharply transitive. If $n>3$,
+then $(A_n)_i$, the stabilizer of $i$, is isomorphic to $A_{n-1}$. By
+induction, $X-\{i\}$ is a sharply $(n-3)$-transitive $A_{n-1}$-set.
+Theorem~\ref{thm:9.8}(v) now completes the proof.
+\end{proof}
+
+\begin{example}
+\label{ex:9.3}
+Let $f(x)\in\mathbb{Q}[x]$ have degree $n$ and distinct roots
+$X=\{\alpha_1,\dots,\alpha_n\}\subset\mathbb{C}$. Let
+$E=\mathbb{Q}(\alpha_1,\dots,\alpha_n)$ be the splitting field of $f(x)$, and
+let $G=\operatorname{Gal}(E/\mathbb{Q})$ be its Galois group. Then $X$ is a
+$G$-set. It is transitive if and only if $f(x)$ is irreducible over
+$\mathbb{Q}$.
+
+Write $f(x)=(x-\alpha_1)f_1(x)$ in $\mathbb{Q}(\alpha_1)[x]$. The stabilizer
+$G_1=\operatorname{Gal}(E/\mathbb{Q}(\alpha_1))$ is isomorphic to a subgroup
+of $G$ and acts on $X-\{\alpha_1\}$. It is the Galois group of $f_1(x)$.
+Hence $X-\{\alpha_1\}$ is a transitive $G_1$-set if and only if $f_1(x)$ is
+irreducible over $\mathbb{Q}(\alpha_1)$. Thus the action of $G$ on $X$ is
+doubly transitive if and only if both $f(x)$ and $f_1(x)$ are irreducible,
+over $\mathbb{Q}$ and $\mathbb{Q}(\alpha_1)$ respectively. Repeating this argument shows that $X$
+is a $k$-transitive $G$-set if and only if the polynomials
+$f(x),f_1(x),\dots,f_{k-1}(x)$ are all irreducible over
+$\mathbb{Q},\mathbb{Q}(\alpha_1),\dots,\mathbb{Q}(\alpha_1,\dots,\alpha_{k-1})$
+respectively.
+
+There are no faithful $k$-transitive groups for $k>5$ other than the
+symmetric and alternating groups. Thus, if the Galois group $G$ of a
+polynomial is $6$-transitive, then $G$ is $S_n$ or $A_n$. If $G$ is
+$4$-transitive, then the only other possibilities are four of the Mathieu
+groups.
+\end{example}
+
+The sharply $k$-transitive property is interesting for small $k$.
+
+\begin{definition}
+\label{def:9.7}
+A sharply $1$-transitive $G$-set $X$ is called regular.
+\end{definition}
+
+A faithful $G$-set $X$ is regular if and only if it is transitive and only
+the identity has a fixed point. The left regular representation of a group
+$G$ in Cayley's theorem makes $G$ into a regular $G$-set. Our study of
+sharply $2$-transitive $G$-sets starts with a technical definition.
+
+\begin{definition}
+\label{def:9.8}
+Let $X$ be a $G$-set. The Frobenius kernel $N$ of $G$ is the subset
+\[
+  N=\{1\}\cup\{g\in G: g\ \text{has no fixed points}\}.
+\]
+\end{definition}
+
+The Frobenius kernel need not be a subgroup of $G$. It may fail to be closed
+under multiplication.
+
+\begin{lemma}
+\label{lem:9.10}
+Let $X$ be a faithful sharply $2$-transitive $G$-set of degree $n$. Then the
+Frobenius kernel $N$ of $G$ has exactly $n$ elements.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:9.8}(iii), $|G|=n(n-1)$. For each $x\in X$, the
+stabilizer $G_x$ has order $n-1$, because $|G|=n|G_x|$. Hence
+$|G_x^\#|=n-2$, where $G_x^\#=G_x-\{1\}$. If $x\ne y$, then
+$G_x\cap G_y=G_{x,y}=1$, by Theorem~\ref{thm:9.8}(iv). Thus the sets in the
+family $\{G_x^\#:x\in X\}$ do not overlap, and
+\[
+  \left|\bigcup_{x\in X}G_x^\#\right|=n(n-2).
+\]
+Since $N$ is the complement of this union in $G$, we get
+$|N|=n(n-1)-n(n-2)=n$.
+\end{proof}
+
+The basic idea is that permutation representations of a group $G$ can give
+important information about $G$. We now classify the groups $G$ that have a
+$G$-set $X$ as in Lemma~\ref{lem:9.10}, in the special case where $n=|X|$ is
+odd. The case of even $n$ is known, but it is more difficult.
+
+\begin{theorem}
+\label{thm:9.11}
+Let $X$ be a faithful sharply $2$-transitive $G$-set of odd degree $n$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Each $G_x$ contains a unique involution.
+  \item $G_x$ has a center of even order, and a Sylow $2$-subgroup of $G_x$
+        is cyclic or generalized quaternion.
+  \item The Frobenius kernel $N$ of $G$ is a normal subgroup of $G$.
+  \item The degree $n$ is a power of an odd prime $p$.
+  \item $N$ is an elementary abelian $p$-group.
+  \item $G$ is a semidirect product of $N$ by $G_x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $|G|=n(n-1)$ is even, $G$ contains an involution $g$. As a
+permutation of $X$, the element $g$ is a product of separate $2$-cycles,
+say $g=\tau_1\cdots\tau_m$. Since $|X|$ is odd, $g$ fixes some $x\in X$, so
+$g\in G_x$. Because the action is sharp, $g$ fixes no other point, so
+$m=\frac{1}{2}(n-1)$.
+
+Let $h$ be another involution. Then $h\in G_y$ for some $y\in X$, and $h$ is
+a product of separate $2$-cycles. Suppose that $g$ and $h$ share a
+$2$-cycle, say $\tau_m=(a\ b)$. Then $gh^{-1}$ fixes $a$ and $b$, so it
+is the identity. Hence $g=h$.
+
+Assume that $G_x$ has $t$ involutions. The sharply $2$-transitive property
+implies that the sets in the family $\{G_x^\#:x\in X\}$ do not overlap.
+Thus $G$ contains $nt$ such elements, and each involves $m$ $2$-cycles.
+There are only $\frac{1}{2}n(n-1)$ $2$-cycles in $S_X$. Counting shows that
+$ntm\le \frac{1}{2}n(n-1)$. Since $m=\frac{1}{2}(n-1)$ and every $2$-cycle
+occurs at most once (as we just proved), we get $t=1$.
+
+(ii) Let $g,h\in G_x$ with $g$ an involution. Then $hgh^{-1}$ is an
+involution, so $hgh^{-1}=g$ by (i). Hence $g\in Z(G_x)$. The statement about
+a Sylow $2$-subgroup follows from Theorem 5.46.
+
+(iii) Let $T$ be the set of all involutions in $G$. We claim that
+$TT\subseteq N$. If not, there are $g,h\in T$ with $gh\ne 1$ and $gh\notin N$.
+Thus $gh$ fixes some $y\in X$. Put $z=hy$. Then $g$ and $h$ both contain the
+transposition $(y\ z)$. By (i), $g=h$, so $gh=1$, a contradiction.
+
+For fixed $g\in T$, the maps $T\to N$, $h\mapsto gh$ and $h\mapsto hg$, are
+one-to-one. By (i), $|T|=n$, because each $G_x$ contains exactly one
+involution. By Lemma~\ref{lem:9.10}, $|N|=n=|T|$. Hence both one-to-one maps
+are onto, so $gT=N=Tg$ for every $g\in T$.
+
+The Frobenius kernel always contains $1$. If it contains $g$, it also
+contains $g^{-1}$, and it is closed under conjugation by elements of $G$. Here $N$ is also closed under multiplication.
+Choose $g\in T$. Then
+\[
+  NN=(Tg)(gT)=Tg^2T=TT\subseteq N.
+\]
+Hence $N\triangleleft G$.
+
+(iv) Choose an element $h\in N$ of prime order $p$. Since $N$ is a subgroup
+of odd order $n$, $p$ is odd. We claim that $C_G(h)\subseteq N$. If
+$f\in G^\#$ commutes with $h$, then $hfh^{-1}=f$. If $f\in G_x$ for some
+$x\in X$, then
+\[
+  f\in G_x\cap hG_xh^{-1}=G_x\cap G_{hx}=1,
+\]
+because $hx\ne x$. Hence $f\notin\bigcup_{x\in X}G_x$, so $f\in N$. Thus
+$C_G(h)\subseteq N$, and
+\[
+  [G:C_G(h)]=[G:N][N:C_G(h)]\ge [G:N]=n-1.
+\]
+But $[G:C_G(h)]$ is the number of conjugates of $h$, and all these
+conjugates lie in the normal subgroup $N$ of order $n$. Hence $N^\#$ consists
+exactly of all conjugates of $h$. Therefore $N$ is a $p$-group of exponent
+$p$, and $n=|N|$ is a power of $p$.
+
+(v) If $g\in G$ is an involution, then conjugation by $g$ is an automorphism
+of $N$ with the conditions of Exercise 1.50(ii). Hence $N$ is an abelian
+group of exponent $p$. Thus $N$ is a vector space over $\mathbb{Z}_p$, and
+$N$ is an elementary abelian $p$-group.
+
+(vi) We know that $N\triangleleft G$, $N\cap G_x=1$, and $NG_x=G$ by the
+product formula. The Schur--Zassenhaus lemma also applies, because the orders
+of $N$ and $G_x$ are consecutive integers and hence are relatively prime.
+\end{proof}
+
+Here is the proper context for this theorem. Let $X$ be a faithful transitive
+$G$-set in which each $g\in G^\#$ has at most one fixed point. If no such $g$
+has a fixed point, then $X$ is a regular $G$-set. If some $g\in G^\#$ does
+have a fixed point, then $G$ is called a Frobenius group. An equivalent
+description is given in Exercise~\ref{exer:9.9}: a group $G$ is a Frobenius
+group if and only if it contains a proper subgroup $H\ne 1$, called a
+Frobenius complement, such that $H\cap gHg^{-1}=1$ for all $g\notin H$.
+
+If there is a faithful sharply $2$-transitive $G$-set $X$ of any degree, then
+$G$ is a Frobenius group. To see this, take $H=G_x$. Then
+$G_x\cap gG_xg^{-1}=G_x\cap G_{gx}=G_{x,gx}=1$ for all $g\notin G_x$. In
+1901 Frobenius proved that Frobenius kernels of Frobenius groups are normal
+subgroups. He also proved that every Frobenius group is a split extension of
+its Frobenius kernel by a complement $G_x$. In 1959 Thompson proved that
+Frobenius kernels are nilpotent. Every Sylow subgroup of a Frobenius
+complement has a restricted form. Such complements are usually solvable,
+but not always. For example, $\operatorname{SL}(2,5)$ is a Frobenius
+complement. Let $V$ be a two-dimensional vector space over
+$\operatorname{GF}(29)$, and let $\operatorname{GL}(2,29)$ act on $V$. There
+is a copy $H$ of $\operatorname{SL}(2,5)$ in $\operatorname{GL}(2,29)$, and
+$G=V\rtimes H$ is a Frobenius group with complement $H\cong
+\operatorname{SL}(2,5)$.
+
+\begin{exercise}
+\label{exer:9.1}
+If $V$ is a vector space, then $\operatorname{GL}(V)$ acts faithfully on $V$
+and on $V^\#=V-\{0\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.2}
+Let $H$ be a proper subgroup of $G$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that the action of $G$ on $G/H$ (the sets of the form $gH$)
+        makes $G/H$ into a transitive $G$-set of degree $[G:H]$. Show that
+        $G/H$ need not be faithful.
+  \item Show that the representation of $G$ on the conjugates of $H$ makes
+        the family of all conjugates of $H$ into a transitive $G$-set of
+        degree $[G:N_G(H)]$. This action need not be faithful.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.3}
+Let $n\ge 5$ and $2<t<n$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Show that $S_n$ has no transitive action on a set with $t$ elements.
+        Conclude that every orbit of an $S_n$-set with more than two
+        elements has at least $n$ elements.
+  \item Show that $S_n$ has no subgroup of index $t$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.4}
+If $X$ is a $G$-set and $H\le G$, then every $G$-orbit is a union of
+$H$-orbits that do not overlap.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.5}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $G$ is a finite group with $G^\#$ a transitive $\Aut(G)$-set, then
+        $G$ is elementary abelian.
+  \item Show that $\mathbb{Q}^\#$ is a transitive $\Aut(\mathbb{Q})$-set.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.6}
+If $X$ is a transitive $G$-set and $N\triangleleft G$, then $X$ is an $N$-set
+and $|Nx|=|Ny|$ for all $x,y\in X$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.7}
+Let $G$ be a group with $|G|<n$. Prove that $G$ is isomorphic to a
+transitive subgroup of $S_n$ if and only if $G$ contains a subgroup $H$ of
+index $n$ such that neither $H$ nor any proper subgroup of $H$ is normal in
+$G$. (Hint: for necessity use Theorem 3.12; for sufficiency take $H$ to be
+the stabilizer of any symbol.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.8}
+Let $X$ be a $G$-set and $H\le G$. If the $H$-orbits of $X$ are
+$\{\mathcal{O}_1,\dots,\mathcal{O}_t\}$, then the orbits of $gHg^{-1}$ are
+$\{g\mathcal{O}_1,\dots,g\mathcal{O}_t\}$. Use this to give a new proof of
+Theorem~\ref{thm:9.3}(ii).
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.9}
+A finite group $G$ acting on a set $X$ is a Frobenius group if and only if
+there is a subgroup $H$ with $1<H<G$ and $H\cap gHg^{-1}=1$ for all
+$g\notin H$. (Hint: take $H$ to be the stabilizer of a point.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.10}
+If $G$ is abelian, then a faithful transitive $G$-set is regular. (Hint: if
+$x,y\in X$, then $G_x=G_y$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.11}
+If $X$ is a sharply $k$-transitive $G$-set, then $X$ is not
+$(k+1)$-transitive. In particular, no regular $G$-set is doubly transitive.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.12}
+If $X$ is a transitive $G$-set, prove that
+\[
+  |G|\,\operatorname{rank}X=\sum_{g\in G}F(g)^2,
+\]
+where $F(g)$ is the number of $x\in X$ fixed by $g$. (Hint: count the set
+$\{(g,x,y)\in G\times X\times X:gx=x,\ gy=y\}$ in two ways.)
+\end{exercise}
+
+\section{Primitive \texorpdfstring{$G$}{G}-sets}
+\label{sec:9.2}
+
+If $G$ is a group of order $n$, then Cayley's theorem gives a faithful
+permutation representation of $G$ of degree $n$; that is, $G$ can be
+regarded as a subgroup of $S_n$. The discussion that follows often gives
+representations of smaller degree.
+
+\begin{definition}
+\label{def:9.9}
+Let $X$ be a $G$-set. A block is a subset $B\subseteq X$ such that for each
+$g\in G$ either $gB=B$ or $gB\cap B=\varnothing$, where
+$gB=\{gx:x\in B\}$.
+\end{definition}
+
+The sets $\varnothing$, $X$, and one-point subsets are blocks. Any other block
+is called a nontrivial block.
+
+Consider the following $G$-set of degree $6$, where $G\cong S_3$:
+\[
+  G=\{1,(1\ 2\ 3)(a\ b\ c),(1\ 3\ 2)(a\ c\ b),(1\ b)(2\ a)(3\ c),
+       (1\ a)(2\ c)(3\ b),(1\ c)(2\ b)(3\ a)\}.
+\]
+The set $X=\{1,2,3,a,b,c\}$ is a $G$-set under the natural action. It is
+easy to check that either ``triangle'' $\{1,2,3\}$ or $\{a,b,c\}$ is a
+block. Also $\{1,a\}$, $\{2,b\}$, and $\{3,c\}$ are blocks.
+
+\begin{definition}
+\label{def:9.10}
+A transitive $G$-set $X$ is primitive if it contains no nontrivial block.
+Otherwise $X$ is imprimitive.
+\end{definition}
+
+Every partition $\{B_1,\dots,B_m\}$ of a set $X$ determines an equivalence
+relation $\equiv$ on $X$ whose classes are the $B_i$. If $X$ is a $G$-set and
+$B$ is a block, then there is an equivalence relation on $X$ given by
+$x\equiv y$ if some $gB$ contains both $x$ and $y$. This relation is
+$G$-invariant: if $x\equiv y$, then $gx\equiv gy$ for all $g\in G$.
+Conversely, if $\equiv$ is a $G$-invariant equivalence relation on a $G$-set
+$X$, then each class of $\equiv$ is a block. Thus a $G$-set is primitive if
+and only if it has no nontrivial $G$-invariant equivalence relation.
+
+\begin{theorem}
+\label{thm:9.12}
+Every doubly transitive $G$-set $X$ is primitive.
+\end{theorem}
+
+\begin{proof}
+Suppose that $X$ has a nontrivial block $B$. Choose $x,y\in B$ and
+$z\notin B$. Since $X$ is doubly transitive, there is $g\in G$ with $gx=x$
+and $gy=z$. Hence $x\in B\cap gB$ and $B\ne gB$. This contradicts the
+definition of a block.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter9.twoTransitive_imp_primitive}
+\leancaption{Lean proof of Theorem~\ref{thm:9.12}: a doubly transitive $G$-set is primitive}
+\begin{leancode}
+-- Lean proof of Theorem 9.12: a doubly transitive G-set is primitive.
+import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+
+namespace GroupTheoryBook.Chapter9
+
+universe u v
+
+/-- A `G`-set is `k`-transitive when every ordered list of `k` distinct points
+can be moved to every other such list. -/
+def IsKTransitiveAction (G : Type u) (X : Type v) [Group G] [MulAction G X]
+    (k : ℕ) : Prop :=
+  MulAction.IsMultiplyPretransitive G X k
+
+/-- A doubly transitive `G`-set is primitive (Theorem 9.12). -/
+theorem twoTransitive_imp_primitive
+    (G : Type u) (X : Type v) [Group G] [MulAction G X]
+    (h : IsKTransitiveAction G X 2) : MulAction.IsPreprimitive G X :=
+  (MulAction.isPreprimitive_of_is_two_pretransitive h : MulAction.IsPreprimitive G X)
+
+end GroupTheoryBook.Chapter9
+\end{leancode}
+
+\begin{theorem}
+\label{thm:9.13}
+Let $X$ be a transitive $G$-set of degree $n$ and let $B$ be a nontrivial
+block of $X$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $g\in G$, then $gB$ is a block.
+  \item There are elements $g_1,\dots,g_m\in G$ such that
+        $Y=\{g_1B,\dots,g_mB\}$ is a partition of $X$.
+  \item $|B|$ divides $n$, and $Y$ is a transitive $G$-set of degree
+        $m=n/|B|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Suppose that $gB\cap hgB\ne\varnothing$ for some $h\in G$. Then
+$B\cap g^{-1}hgB\ne\varnothing$. Since $B$ is a block, we get
+$B=g^{-1}hgB$ and hence $gB=hgB$.
+
+(ii) Choose $b\in B$ and $x_1\notin B$. Since $X$ is transitive, there is
+$g_1\in G$ with $g_1b=x_1$. Now $B\ne g_1B$ implies $B\cap g_1B=\varnothing$,
+because $B$ is a block. If $X=B\cup g_1B$, we are done. Otherwise choose
+$x_2\notin B\cup g_1B$ and $g_2\in G$ with $g_2b=x_2$. Then $g_2B$ is
+different from $B$ and from $g_1B$. Hence $g_2B$ meets neither set, because
+$B$ and $g_1B$ are blocks. Repeating this process finishes the proof.
+
+(iii) Since $|B|=|g_iB|$ for all $i$, we get $n=|X|=m|B|$, so
+$|Y|=m=n/|B|$. To see that $Y$ is a transitive $G$-set, let $g_iB,g_jB\in Y$
+and choose $x\in B$. Since $X$ is transitive, there is $g\in G$ with
+$gg_ix=g_jx$. Hence
+\[
+  \varnothing\ne gg_iB\cap g_jB=(gg_ig_j^{-1})g_jB\cap g_jB.
+\]
+Since $g_jB$ is a block, it follows that $gg_iB=g_jB$.
+\end{proof}
+
+\begin{definition}
+\label{def:9.11}
+Let $B$ be a block of a transitive $G$-set $X$, and let
+$Y=\{g_1B,\dots,g_mB\}$ be a partition of $X$ with $g_1,\dots,g_m\in G$.
+Then $Y$ is the imprimitive system generated by $B$.
+\end{definition}
+
+\begin{corollary}
+\label{cor:9.14}
+A transitive $G$-set of prime degree is primitive.
+\end{corollary}
+
+\begin{proof}
+This follows from Theorem~\ref{thm:9.13}(iii).
+\end{proof}
+
+Here is a characterization of primitive $G$-sets.
+
+\begin{theorem}
+\label{thm:9.15}
+Let $X$ be a transitive $G$-set. Then $X$ is primitive if and only if $G_x$
+is a maximal subgroup of $G$ for each $x\in X$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $G_x$ is not maximal. Then there is a subgroup $H$ with
+$G_x<H<G$. We claim that $Hx=\{gx:g\in H\}$ is a nontrivial block. If
+$g\in G$ and $Hx\cap gHx\ne\varnothing$, then $hx=gh'x$ for some $h,h'\in H$.
+Hence $h^{-1}gh'$ fixes $x$, so $h^{-1}gh'\in G_x<H$ and $g\in H$. Therefore
+$gHx=Hx$, and $Hx$ is a block.
+
+We show that $Hx$ is nontrivial. It is not empty. Choose $g\in G$ with
+$g\notin H$. If $Hx=X$, then for every $y\in X$ there is $h\in H$ with
+$y=hx$. In particular, $gx=hx$ for some $h\in H$. Then $g^{-1}h\in G_x<H$,
+so $g\in H$, a contradiction. If $Hx$ is a singleton, then $H\le G_x$,
+contradicting $G_x<H$. Thus $X$ is not primitive.
+
+Conversely, assume that every $G_x$ is maximal, but suppose that $X$ has a
+nontrivial block $B$. Define
+\[
+  H=\{g\in G:gB=B\}.
+\]
+Choose $x\in B$. If $gx=x$, then $x\in B\cap gB$, and so $gB=B$ because $B$
+is a block. Hence $G_x\le H$. Since $B$ is nontrivial, there is $y\in B$
+with $y\ne x$. Transitivity gives $g\in G$ with $gx=y$. Then
+$y\in B\cap gB$, so $gB=B$. Thus $g\in H$ while $g\notin G_x$, so
+$G_x<H$. If $H=G$, then $gB=B$ for all $g\in G$, against $X\ne B$ being a
+transitive $G$-set. Hence $G_x<H<G$, which contradicts the choice of $G_x$
+as a maximal subgroup.
+\end{proof}
+
+\begin{example}
+\label{ex:9.4}
+Let $X$ be a transitive $G$-set and let $1\ne H\triangleleft G$. It need not
+be true that $X$ is a transitive $H$-set. For example, let $V$ be a vector
+space. Then $V^\#=V-\{0\}$ is a transitive $\operatorname{GL}(V)$-set.
+However, if $H$ is the center of $\operatorname{GL}(V)$, the subgroup of all
+scalar transformations, then $V^\#$ is not a transitive $H$-set.
+\end{example}
+
+\begin{lemma}
+\label{lem:9.16}
+Let $X$ be a $G$-set and let $x,y\in X$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $H\le G$, then $Hx\cap Hy\ne\varnothing$ implies $Hx=Hy$.
+  \item If $H\triangleleft G$, then the sets $Hx$ are blocks of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Note that $Hy=Hx$ if and only if $y\in Hx$. If $Hy\cap Hx\ne\varnothing$,
+then there are $h,h'\in H$ with $hy=h'x$. Hence $y=h^{-1}h'x\in Hx$, and so
+$Hy=Hx$.
+
+(ii) Assume that $gHx\cap Hx\ne\varnothing$. Since $H\triangleleft G$, we have
+$gHx\cap Hx=Hgx\cap Hx$. There are $h,h'\in H$ with $hgx=h'x$. Hence
+$gx=h^{-1}h'x\in Hx$, and so $gHx=Hx$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.17}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $X$ is a faithful primitive $G$-set of degree $n\ge 2$, if
+        $H\triangleleft G$, and if $H\ne 1$, then $X$ is a transitive
+        $H$-set.
+  \item In this situation, $n$ divides $|H|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The lemma shows that $Hx$ is a block for every $x\in X$. Since $X$ is
+primitive, either $Hx=\varnothing$, $Hx=\{x\}$, or $Hx=X$. The first case is
+impossible. If $Hx=\{x\}$ for some $x\in X$, then $H\le G_x$. For any
+$g\in G$, normality of $H$ gives $H=gHg^{-1}\le gG_xg^{-1}=G_{gx}$. Since $X$
+is transitive and faithful, $H\le\bigcap_{y\in X}G_y=1$, a contradiction.
+Therefore $Hx=X$, and $X$ is a transitive $H$-set.
+
+(ii) This follows from Theorem~\ref{thm:9.2}.
+\end{proof}
+
+Using this theorem, we see that the $\operatorname{GL}(V)$-set $V^\#$ in
+Example~\ref{ex:9.4} is transitive but not primitive.
+
+\begin{corollary}
+\label{cor:9.18}
+Let $X$ be a faithful primitive $G$-set of degree $n$. If $G$ is solvable,
+then $n=p^m$ for some prime divisor $p$ of $|G|$. If $G$ is nilpotent, then
+$n$ is a prime divisor of $|G|$.
+\end{corollary}
+
+\begin{proof}
+If $G$ is solvable, then a minimal normal subgroup $H$ of $G$ is elementary
+abelian of order $p^k$ by Theorem 5.24. The theorem now gives that $n$
+divides $p^k$, so $n$ is a power of $p$. If $G$ is nilpotent, then $G$ has a
+normal subgroup $H$ of prime order $p$. For example, take $H=\langle g\rangle$
+where $g\in Z(G)$ has order $p$. The theorem gives that $n$ divides $p$, so
+$n=p$.
+\end{proof}
+
+\begin{exercise}
+\label{exer:9.13}
+Let $X$ be a $G$-set that is not primitive, and let $B$ be a maximal
+nontrivial block of $X$. Show that the partition $Y$ generated by
+$B$ is a primitive $G$-set. Give an example with $X$ faithful and $Y$ not
+faithful.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.14}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Let $X$ be a transitive $G$-set, let $x\in X$, and let $A$ be a
+        subset $A$ of $X$ that is not empty. Show that the intersection of
+        all $gA$
+        containing $x$, where $g\in G$, is a block.
+  \item Let $X$ be a primitive $G$-set and let $A$ be a proper subset of
+        $X$ that is not empty. If $x$ and $y$ are distinct elements of $X$, then
+        there exists $g\in G$ with $x\in gA$ and $y\notin gA$. (Hint: the
+        block in part (i) must be $\{x\}$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.15}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Prove that if a group $G$ has a faithful primitive $G$-set, then its
+        Frattini subgroup $\Phi(G)=1$.
+  \item Prove that a $p$-group $G$ that is not elementary abelian has no
+        faithful primitive $G$-set. (Hint: Theorem 5.47.)
+\end{enumerate}
+\end{exercise}
+
+\section{Simplicity criteria}
+\label{sec:9.3}
+
+We now prepare the way for new proofs that the alternating groups and the
+projective special linear groups are almost always simple.
+
+\begin{definition}
+\label{def:9.12}
+Let $X$ be a $G$-set and let $H\triangleleft G$. Then $H$ is a regular normal
+subgroup if $X$ is a regular $H$-set.
+\end{definition}
+
+If $H$ is a regular normal subgroup, then $|H|=|X|$. Thus all regular normal
+subgroups have the same order.
+
+\begin{theorem}
+\label{thm:9.19}
+Let $X$ be a faithful primitive $G$-set with $G_x$ a simple group. Then
+either $G$ is simple, or every nontrivial normal subgroup $H$ of $G$ is a
+regular normal subgroup.
+\end{theorem}
+
+\begin{proof}
+Let $H\triangleleft G$ with $H\ne 1$. Theorem~\ref{thm:9.17}(i) says that $X$
+is a transitive $H$-set. We have $H\cap G_x\triangleleft G_x$ for every
+$x\in X$. Since $G_x$ is simple, either $H\cap G_x=1$ and $X$ is regular as
+an $H$-set, or $H\cap G_x=G_x$; that is, $G_x\le H$ for some $x\in X$. In
+the latter case, Theorem~\ref{thm:9.15} says that $G_x$ is a maximal subgroup
+of $G$. Thus either $G_x=H$ or $H=G$. The first case cannot occur, because
+$H$ is transitive and $G_x$ fixes $x$. Hence $H=G$, and $G$ is simple.
+\end{proof}
+
+Burnside proved that if a group $G$ has a faithful doubly transitive $G$-set
+$X$ whose degree is not a prime power, then either $G$ is simple or $G$ has a
+simple normal subgroup. This result may fail when the degree is a prime power;
+$S_4$ is a counterexample.
+
+Here is the right notion of a homomorphism of $G$-sets.
+
+\begin{definition}
+\label{def:9.13}
+Let $X$ and $Y$ be $G$-sets. A function $f\colon X\to Y$ is a $G$-map if
+$f(gx)=gf(x)$ for all $x\in X$ and $g\in G$. If $f$ is also a bijection, then
+$f$ is a $G$-isomorphism. Two $G$-sets $X$ and $Y$ are isomorphic, written
+$X\cong Y$, if there is a $G$-isomorphism $f\colon X\to Y$.
+\end{definition}
+
+By Proposition~\ref{prop:9.1}, every $G$-set $X$ determines a homomorphism
+$\varphi\colon G\to S_X$. When we compare two $G$-sets, we write $X$ more
+precisely as $(X,\varphi)$. The action of $g\in G$ on $x\in X$ is now
+written $\varphi_gx$ instead of $gx$. The definition of a $G$-map
+$f\colon(X,\varphi)\to(Y,\psi)$ reads
+\[
+  f(\varphi_gx)=\psi_gf(x)
+\]
+for all $g\in G$ and $x\in X$.
+
+\begin{example}
+\label{ex:9.5}
+Let $G$ be a group, and let $\lambda,\rho\colon G\to S_G$ be the left and
+right regular representations of $G$; recall that $\lambda_g\colon x\mapsto gx$
+and $\rho_g\colon x\mapsto xg^{-1}$ for all $x,g\in G$. We claim that
+$(G,\lambda)$ and $(G,\rho)$ are isomorphic $G$-sets. Define
+$f\colon G\to G$ by $f(x)=x^{-1}$. Clearly $f$ is a bijection. Also
+\[
+  f(\lambda_g(x))=f(gx)=x^{-1}g^{-1}=f(x)g^{-1}=\rho_g(f(x)),
+\]
+so $f$ is a $G$-map.
+\end{example}
+
+\begin{example}
+\label{ex:9.6}
+This is the Chinese Remainder Theorem in the language of $G$-sets. Let
+$S\le G$ be any subgroup, not necessarily normal. We write $G/S$ for the
+family of all sets of the form $xS$ in $G$; it is a $G$-set with action
+$g(xS)=(gx)S$. If $X$ and $Y$ are $G$-sets, then their Cartesian product
+$X\times Y$ is a $G$-set with the diagonal action $g(x,y)=(gx,gy)$.
+
+If $G$ is a finite group and $H,K\le G$ satisfy $HK=G$, then there is a
+$G$-isomorphism
+\[
+  f\colon G/(H\cap K)\xrightarrow{\sim}(G/H)\times(G/K),
+\]
+where the right side has the diagonal action. Define
+$f(x(H\cap K))=(xH,xK)$. This is a well-defined one-to-one $G$-map. Since
+$HK=G$, the product formula $|HK|\,|H\cap K|=|H|\,|K|$ gives
+$|G|/|H|\,|K|=1/|H\cap K|$. Multiplying both sides by $|G|$ gives
+$[G:H][G:K]=[G:H\cap K]$, so $f$ is also onto. Therefore $f$ is a
+$G$-isomorphism, and the following diagram commutes:
+\[
+  \begin{tikzcd}
+    G/(H\cap K) \arrow[r, "f"] \arrow[d, "\pi"'] &
+    (G/H)\times(G/K) \arrow[d, "{(\pi_H,\pi_K)}"] \\
+    (G/H)\times(G/K) \arrow[r, equal] &
+    (G/H)\times(G/K)
+  \end{tikzcd}
+\]
+where $\pi$, $\pi_H$, and $\pi_K$ are the natural maps.
+\end{example}
+
+\begin{theorem}
+\label{thm:9.20}
+Every transitive $G$-set $X$ is isomorphic to the $G$-set $G/G_x$ of all
+left cosets of $G_x$, on which $G$ acts by left multiplication.
+\end{theorem}
+
+\begin{proof}
+Write $X=\{x_1,\dots,x_n\}$, let $H=G_{x_1}$, and for each $i$ choose
+$g_i\in G$ with $g_ix_1=x_i$. Such $g_i$ exists because $X$ is transitive.
+Define $f\colon X\to G/H$ by $f(x_i)=g_iH$. This is a well-defined bijection
+because $n=|X|=[G:H]$. To check that $f$ is a $G$-map, let $g\in G$. For
+each $i$ there is $j$ with $gx_i=x_j$, and so $f(gx_i)=f(x_j)=g_jH$. On the
+other hand, $gf(x_i)=gg_iH$. But $gg_ix_1=gx_i=x_j=g_jx_1$, so
+$g_j^{-1}gg_i\in G_{x_1}=H$. Hence $g_jH=gg_iH$, as needed.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter9.orbitEquivCosets}
+\leancaption{Lean proof of Theorem~\ref{thm:9.20}: a transitive $G$-set is a quotient by a stabilizer}
+\begin{leancode}
+-- Lean proof of Theorem 9.20: a transitive G-set is a quotient by a stabilizer.
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+namespace GroupTheoryBook.Chapter9
+
+universe u v
+
+noncomputable section
+
+/-- A transitive `G`-set is isomorphic to the coset `G`-set `G/G_x`
+(Theorem 9.20). -/
+def orbitEquivCosets
+    (G : Type u) (X : Type v) [Group G] [MulAction G X]
+    [MulAction.IsPretransitive G X] (x : X) :
+    X ≃ G ⧸ MulAction.stabilizer G x :=
+  (Equiv.ofBijective (fun y : X => (⟨y, by
+      rw [MulAction.orbit_eq_univ]; trivial⟩ : MulAction.orbit G x))
+    ⟨fun _ _ h => congrArg Subtype.val h, fun ⟨y, _⟩ => ⟨y, rfl⟩⟩).trans
+    (MulAction.orbitEquivQuotientStabilizer G x)
+
+end
+
+end GroupTheoryBook.Chapter9
+\end{leancode}
+
+\begin{theorem}
+\label{thm:9.21}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Let $H,K\le G$. Then the $G$-sets $G/H$ and $G/K$, with $G$ acting
+        by left multiplication, are isomorphic if and only if $H$ and $K$ are
+        conjugate in $G$.
+  \item Two transitive $G$-sets $(X,\varphi)$ and $(Y,\psi)$ are isomorphic
+        if and only if stabilizers of points in each are conjugate in $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Assume that there is a $G$-isomorphism $f\colon G/H\to G/K$. In
+particular, there is $g\in G$ with $f(H)=gK$. If $h\in H$, then
+\[
+  gK=f(H)=f(hH)=hf(H)=hgK.
+\]
+Therefore $g^{-1}hg\in K$, and $g^{-1}Hg\le K$. Now
+$f(g^{-1}H)=g^{-1}f(H)=g^{-1}gK=K$ gives $f^{-1}(K)=g^{-1}H$. The same
+argument, with $f^{-1}$ instead of $f$, gives the reverse inclusion
+$gKg^{-1}\le H$.
+
+Conversely, if $g^{-1}Hg=K$, define $f\colon G/H\to G/K$ by
+$f(aH)=agK$. It is routine to check that $f$ is a well-defined
+$G$-isomorphism.
+
+(ii) Let $H$ and $K$ be stabilizers of points in $(X,\varphi)$ and
+$(Y,\psi)$, respectively. By Theorem~\ref{thm:9.20}, $(X,\varphi)\cong G/H$
+and $(Y,\psi)\cong G/K$. The result now follows from part (i).
+\end{proof}
+
+\begin{corollary}
+\label{cor:9.22}
+If $G$ is solvable, then every maximal subgroup has index a prime power. If
+$G$ is nilpotent, then every maximal subgroup has prime index.
+\end{corollary}
+
+\begin{remark}
+The second statement was proved in Theorem 5.40.
+\end{remark}
+
+\begin{proof}
+If $H\le G$ is maximal, then the stabilizer of the point $H$ in the
+transitive $G$-set $G/H$ is the subgroup $H$. Hence $G/H$ is a primitive
+$G$-set by Theorem~\ref{thm:9.15}, and so $|G/H|=[G:H]$ is a prime power by
+Corollary~\ref{cor:9.18}. The same argument works when $G$ is nilpotent.
+\end{proof}
+
+\begin{lemma}
+\label{lem:9.23}
+Let $X$ be a transitive $G$-set and let $H$ be a regular normal subgroup of
+$G$. Choose $x\in X$ and let $G_x$ act on $H^\#$ by conjugation. Then the
+$G_x$-sets $H^\#$ and $X-\{x\}$ are isomorphic.
+\end{lemma}
+
+\begin{proof}
+Define $f\colon H^\#\to X-\{x\}$ by $f(h)=hx$. Note that $hx\ne x$ because
+$H$ is regular. If $f(h)=f(k)$, then $h^{-1}k\in H_x=1$ by regularity, so
+$f$ is one-to-one. Now $|X|=|H|$ by regularity and
+$|H^\#|=|X-\{x\}|$, so $f$ is onto. Finally, let $g\in G_x$ and
+$h\in H^\#$, and write $g*h=ghg^{-1}$. Then
+\[
+  f(g*h)=f(ghg^{-1})=ghg^{-1}x=ghx,
+\]
+because $g^{-1}\in G_x$. On the other hand, $g\cdot f(h)=g(hx)$, so
+$f(g*h)=g\cdot f(h)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:9.24}
+Let $k\ge 2$ and let $X$ be a $k$-transitive $G$-set of degree $n$. If $G$
+has a regular normal subgroup $H$, then $k\le 4$. Moreover:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item if $k\ge 2$, then $H$ is an elementary abelian $p$-group for some
+        prime $p$ and $n$ is a power of $p$;
+  \item if $k\ge 3$, then either $H\cong\mathbb{Z}_3$ and $n=3$, or $H$ is
+        an elementary abelian $2$-group and $n$ is a power of $2$;
+  \item if $k\ge 4$, then $H\cong V$ and $n=4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:9.5}, the $G_x$-set $X-\{x\}$ is $(k-1)$-transitive for
+each fixed $x\in X$. By Lemma~\ref{lem:9.23}, $H^\#$ is a
+$(k-1)$-transitive $G_x$-set, where $G_x$ acts by conjugation.
+
+(i) Since $k\ge 2$, the set $H^\#$ is a transitive $G_x$-set. The stabilizer
+$G_x$ acts by conjugation, which is an automorphism, so all elements of
+$H^\#$ have the same prime order $p$. Hence $H$ is a group of exponent $p$.
+Now $Z(H)\triangleleft G$, because $Z(H)$ is a nontrivial characteristic
+subgroup. Thus $|X|=|Z(H)|=|H|$, because $Z(H)$ and $H$ are regular normal
+subgroups of $G$. Therefore $Z(H)=H$, $H$ is elementary abelian, and $|X|$
+is a power of $p$.
+
+(ii) If $h\in H^\#$, then it is easy to check that $\{h,h^{-1}\}$ is a
+block. If $k\ge 3$, then $H^\#$ is a doubly transitive $G_x$-set, and hence
+primitive by Theorem~\ref{thm:9.12}. Thus either $\{h,h^{-1}\}=H^\#$ or
+$\{h,h^{-1}\}=\{h\}$. In the first case, $|H|=3$, $H\cong\mathbb{Z}_3$, and
+$n=3$. In the second case, $h$ has order $2$, so the prime $p$ in part (i)
+must be $2$.
+
+(iii) If $k\ge 4$, then $k-1\ge 3$ and $|H^\#|\ge 3$. Thus both
+$H\cong\mathbb{Z}_3$ and $H\cong\mathbb{Z}_2$ are excluded. Hence $H$
+contains a copy of $V$, say $\{1,h,k,hk\}$. The action of $(G_x)_h$
+on $H^\#-\{h\}$ is doubly transitive, and hence primitive. It is easy to check that
+$\{k,hk\}$ is a block, so $H^\#-\{h\}=\{k,hk\}$. We conclude that
+$H=\{1,h,k,hk\}\cong V$ and $n=4$.
+
+Finally, we cannot have $k\ge 5$, because $n\le 4$.
+\end{proof}
+
+The case $k=4$ does occur: take $G=S_4$ and $H=V$. Compare the case $k=2$
+with Theorem~\ref{thm:9.11}.
+
+\begin{theorem}
+\label{thm:9.25}
+Let $X$ be a faithful $k$-transitive $G$-set, where $k\ge 2$, and assume
+that $G_x$ is simple for some $x\in X$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $k\ge 4$, then $G$ is simple.
+  \item If $k\ge 3$ and $|X|$ is not a power of $2$, then either
+        $G\cong S_3$ or $G$ is simple.
+  \item If $k\ge 2$ and $|X|$ is not a prime power, then $G$ is simple.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:9.19}, either $G$ is simple or $G$ has a regular normal
+subgroup $H$. In the latter case, Lemma~\ref{lem:9.24} gives $k\le 4$.
+Moreover, if $k=4$, then $H\cong V$ and $|X|=4$. The only $4$-transitive
+subgroup of $S_4$ is $S_4$ itself, but the stabilizer of a point is the
+group $S_3$, which is not simple. Therefore no such $H$ exists, and $G$ is simple. The
+other two cases also follow from the lemma. Note that the stabilizer of a
+point of an $S_3$-set is the simple group $S_2\cong\mathbb{Z}_2$, so $S_3$
+is a genuine exception in part (ii).
+\end{proof}
+
+Here is another proof of the simplicity of the large alternating groups.
+
+\begin{theorem}
+\label{thm:9.26}
+$A_n$ is simple for all $n\ge 5$.
+\end{theorem}
+
+\begin{proof}
+The proof is by induction on $n\ge 5$. If $n=5$, then the result is
+Lemma 3.8. By Theorem~\ref{thm:9.9}, the action of $A_n$ on
+$X=\{1,2,\dots,n\}$ is $(n-2)$-transitive. Hence, if $n\ge 6$, then the
+action of $A_n$ is $k$-transitive with $k\ge 4$. The stabilizer $(A_n)_n$ of $n$ is $A_{n-1}$, because it
+consists of all even permutations of $\{1,\dots,n-1\}$. By induction it is
+simple. Therefore $A_n$ is simple by Theorem~\ref{thm:9.25}(i).
+\end{proof}
+
+Here is another simplicity criterion. We will use it later to give another
+proof of the simplicity of the projective special linear groups.
+
+\begin{theorem}
+\label{thm:9.27}
+(Iwasawa, 1941.) Let $G=G'$, so $G$ is perfect, and let $X$ be a faithful
+primitive $G$-set. Suppose that there is $x\in X$ and an abelian normal
+subgroup $K\triangleleft G_x$ whose conjugates $\{gKg^{-1}:g\in G\}$ generate
+$G$. Then $G$ is simple.
+\end{theorem}
+
+\begin{proof}
+Let $H\ne 1$ be a normal subgroup of $G$. By Theorem~\ref{thm:9.17}, $X$ is a
+transitive $H$-set. By hypothesis, each $g\in G$ has the form
+$g=\prod_i g_ik_ig_i^{-1}$, where $g_i\in G$ and $k_i\in K$. Since $G=HG_x$
+by Exercise 4.9(i), we have $g_i=h_is_i$ for each $i$, where $h_i\in H$ and
+$s_i\in G_x$. Normality of $K$ in $G_x$ now gives
+\[
+  g=\prod_i h_is_ik_is_i^{-1}h_i^{-1}\in HKH\le HK.
+\]
+Here $H$ lies in the subgroup $HK$, so $G=HK$. Since $K$ is abelian,
+$G/H=HK/H\cong K/(H\cap K)$ is abelian. Hence $H\ge G'=G$. Therefore $G$ is
+simple.
+\end{proof}
+
+\begin{exercise}
+\label{exer:9.16}
+If $X$ is a $G$-set, let $\Aut(X)$ be the group of all $G$-isomorphisms of
+$X$ with itself. Prove that if $X$ is a transitive $G$-set and $x\in X$,
+then $\Aut(X)\cong N_G(G_x)/G_x$. (Hint: if $\varphi\in\Aut(X)$, there is
+$g\in G$ with $gx=\varphi(x)$; the desired isomorphism is
+$\varphi\mapsto g^{-1}G_x$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.17}
+Let $X$ be a transitive $G$-set, and let $x,y\in X$. Prove that $G_x=G_y$ if
+and only if there is $\varphi\in\Aut(X)$ with $\varphi(x)=y$.
+\end{exercise}
+
+\section{Affine geometry}
+\label{sec:9.4}
+
+All vector spaces in this section are limited to finite dimension.
+
+\begin{theorem}
+\label{thm:9.28}
+Let $V$ be an $n$-dimensional vector space over a field $K$. Then
+$V^\#=V-\{0\}$ is a transitive $\operatorname{GL}(V)$-set, and it is regular
+when $n=1$. If $n\ge 2$, then $V^\#$ is doubly transitive if and only if
+$K=\mathbb{Z}_2$.
+\end{theorem}
+
+\begin{proof}
+The group $\operatorname{GL}(V)$ is transitive on $V^\#$, because every
+nonzero vector is part of a basis and $\operatorname{GL}(V)$ is transitive on
+the set of all ordered bases of $V$. If $n=1$, only the identity can fix a
+nonzero vector, so $V^\#=K^\times$ is regular.
+
+Assume that $n\ge 2$, and let $\{y,z\}$ be a linearly independent subset. If
+$K\ne\mathbb{Z}_2$, choose $\lambda\in K$ with $\lambda\ne 0,1$. For
+$x\in V^\#$, the set $\{x,\lambda x\}$ is linearly dependent. Hence there is
+no $g\in\operatorname{GL}(V)$ with $gx=y$ and $g\lambda x=z$. Therefore
+$\operatorname{GL}(V)$ is not doubly transitive in this case. If
+$K=\mathbb{Z}_2$, then every pair of distinct nonzero vectors is linearly
+independent. Hence it is part of a basis. The action is doubly transitive because
+$\operatorname{GL}(V)$ is transitive on ordered bases.
+\end{proof}
+
+\begin{definition}
+\label{def:9.14}
+Let $V$ be a vector space and let $y\in V$. Translation by $y$ is the
+function $t_y\colon V\to V$ defined by $t_y(x)=x+y$ for all $x\in V$. Let
+$\operatorname{Tr}(V)$ be the group of all translations under composition. We
+may also write $\operatorname{Tr}(n,K)$ or $\operatorname{Tr}(n,q)$.
+\end{definition}
+
+\begin{definition}
+\label{def:9.15}
+Let $V$ be a vector space over a field $K$. The affine group
+$\operatorname{Aff}(V)$ is the group under composition of all functions
+$\alpha\colon V\to V$, called affinities, for which there is $y\in V$ and
+$g\in\operatorname{GL}(V)$ such that
+\[
+  \alpha(x)=gx+y
+\]
+for all $x\in V$. Of course, $\alpha$ is the composite $t_yg$. We may also
+write $\operatorname{Aff}(V)$ as $\operatorname{Aff}(n,K)$ or
+$\operatorname{Aff}(n,q)$.
+\end{definition}
+
+Since $gt_yg^{-1}=t_{gy}$, we have
+$\operatorname{Tr}(V)\triangleleft\operatorname{Aff}(V)$. Also, the map
+$t_y\mapsto y$ is an isomorphism from $\operatorname{Tr}(V)$ onto the
+additive abelian group $V$.
+
+\begin{theorem}
+\label{thm:9.29}
+Let $V$ be a vector space of dimension $n$ over a field $K$. Then $V$ is a
+doubly transitive $\operatorname{Aff}(V)$-space, and it is sharply
+$2$-transitive when $n=1$.
+\end{theorem}
+
+\begin{proof}
+The group $\operatorname{Tr}(V)$ is transitive on $V$. Thus it is enough to
+show that if $x\ne 0$ and $y\ne z$ are vectors, then there exists
+$\alpha\in\operatorname{Aff}(V)$ with $\alpha(x)=y$ and $\alpha(0)=z$. By
+Theorem~\ref{thm:9.28}, there exists $g\in\operatorname{GL}(V)$ with
+$g(x)=y-z$. Then $\alpha\colon v\mapsto g(v)+z$ belongs to
+$\operatorname{Aff}(V)$ and sends $(x,0)$ to $(y,z)$. If $n=1$, then $g$ is
+unique and hence $\alpha$ is unique, so the action is sharp.
+\end{proof}
+
+When $n=1$ and $K=\operatorname{GF}(q)$, we have
+$|\operatorname{Aff}(1,q)|=q(q-1)$, because the action of
+$\operatorname{Aff}(1,q)$ on a set with $q$ elements is sharply $2$-transitive.
+Indeed, $\operatorname{Aff}(1,q)$ is the split extension $K\rtimes K^\times$,
+where $K^\times$ acts on $K$ by multiplication. If $q$ is a power of an
+odd prime, then $K=\operatorname{GF}(q)$ is a sharply $2$-transitive
+$\operatorname{Aff}(1,q)$-set of odd degree, so Theorem~\ref{thm:9.11}
+describes $\operatorname{Aff}(1,q)$.
+
+Let us consider linear subsets of a vector space $V$: lines, planes, and so
+on, not necessarily passing through the origin.
+
+\begin{definition}
+\label{def:9.16}
+Let $S$ be an $m$-dimensional subspace of a vector space $V$. A coset
+$W=S+v$, where $v\in V$, is an affine $m$-subspace of $V$. The dimension of
+$S+v$ is the dimension of the subspace $S$.
+\end{definition}
+
+There are special names for some of these sets, and we collect them in the
+next definition.
+
+\begin{definition}
+\label{def:9.16b}
+If $m=0,1,$ or $2$, an affine $m$-subspace is called a point, an affine
+line, or an affine plane, respectively. If $\dim V=n$, then an affine
+$(n-1)$-subspace of $V$ is called an affine hyperplane.
+\end{definition}
+
+We focus on the subspaces of the form $S+v$ in a vector space $V$, that is,
+on the family of all such sets. Here is a description of this aspect of $V$.
+
+\begin{definition}
+\label{def:9.17}
+Let $V$ be an $n$-dimensional vector space over a field $K$, let $A$ be a
+set, and for $0\le m\le n$, let $\mathscr{A}_m(A)$ be a family of subsets of
+$A$, called affine $m$-subspaces. Suppose that $\alpha\colon V\to A$ is a
+bijection such that a subset $W$ of $V$ is an affine $m$-subspace
+($W=S+v$) if and only if $\alpha(W)\in\mathscr{A}_m(A)$. Then
+$(A,\mathscr{A}_*(A),\alpha)$ is an affine $n$-space over $K$ with
+associated vector space $V$.
+\end{definition}
+
+\begin{example}
+\label{ex:9.7}
+Let $V$ be an $n$-dimensional vector space over a field $K$. Define
+$\mathscr{A}_m(V)$ to be the family of all sets $S+v$ in $V$ with $\dim S=m$,
+where $S$ is a subspace, and define $\alpha\colon V\to V$ to be the identity.
+Then $(V,\mathscr{A}_*(V),I_V)$ satisfies Definition~\ref{def:9.17}. It is the
+standard example.
+\end{example}
+
+\begin{example}
+\label{ex:9.8}
+Let $(V,\mathscr{A}_*(V),I_V)$ be the standard example over $K$, and let
+$v\in V$. Then $(V,\mathscr{A}_*(V),t_v)$ is another example, where $t_v$ is
+translation by $v$.
+\end{example}
+
+We have not yet given the most important examples of such spaces. These are
+certain subsets of projective spaces, which we define in the next section. A
+projective space $X$ is obtained from a vector space $V$ by adding a
+``boundary at infinity'' whose dimension is one less. The original $V$ inside $X$
+is the ``finite'' part of $X$. The following definition records this name.
+
+\begin{definition}
+\label{def:9.18b}
+The ``finite'' part $V$ inside a projective space $X$ is called an affine
+space.
+\end{definition}
+
+\begin{definition}
+\label{def:9.18}
+Let $(A,\mathscr{A}_*(A),\alpha)$ and $(B,\mathscr{B}_*(B),\beta)$ be spaces
+as in Definition~\ref{def:9.17}. A bijection $f\colon A\to B$ is an
+isomorphism of such spaces if,
+for all $m$, a subset $W$ of $A$ lies in $\mathscr{A}_m(A)$ if and only if
+$f(W)$ lies in $\mathscr{B}_m(B)$. We say that the two spaces are isomorphic
+if there is an affine isomorphism between them.
+\end{definition}
+
+If $(A,\mathscr{A}_*(A),\alpha)$ is such a space over $K$, then the set of
+all automorphisms of $A$ in this sense is a group under composition, denoted
+by $\Aut(A,\mathscr{A}_*(A),\alpha)$. Also, $\alpha\colon V\to A$ is an
+isomorphism from $(V,\mathscr{A}_*(V),I_V)$ to
+$(A,\mathscr{A}_*(A),\alpha)$. Hence every such space is isomorphic to the
+standard example.
+
+\begin{theorem}
+\label{thm:9.30}
+Let $(A,\mathscr{A}_*(A),\alpha)$ be a space as in Definition~\ref{def:9.17}
+with associated vector space $V$. Then
+\[
+  \Aut(V,\mathscr{A}_*(V),I_V)\cong\Aut(A,\mathscr{A}_*(A),\alpha).
+\]
+Moreover, two such spaces $(A,\mathscr{A}_*(A),\alpha)$ and
+$(B,\mathscr{B}_*(B),\beta)$ over $K$ are isomorphic if and only if their
+associated vector spaces have the same dimension.
+\end{theorem}
+
+\begin{proof}
+It is easy to see that
+\[
+  \Aut(V,\mathscr{A}_*(V),I_V)\to\Aut(A,\mathscr{A}_*(A),\alpha),
+  \qquad f\mapsto\alpha f\alpha^{-1},
+\]
+is an isomorphism.
+
+If $(A,\mathscr{A}_*(A),\alpha)$ is such a space with associated vector space
+$V$, then $\dim V$ is the largest $m$ for which $\mathscr{A}_m(A)$ is
+defined. Therefore isomorphic spaces of this kind have associated vector
+spaces of the same dimension.
+
+Conversely, if $\dim V=\dim U$, then there is an invertible linear map
+$g\colon V\to U$. The map $\beta g\alpha^{-1}\colon A\to B$ is an isomorphism
+in the sense above, because it is a composite of such maps.
+\end{proof}
+
+As a consequence of Theorem~\ref{thm:9.30}, we write
+$\Aut(V,\mathscr{A}_*(V),I_V)=\Aut(V)$. If $V$ is an $n$-dimensional vector
+space over a field $K$, we may write $\Aut(n,K)$, and if
+$K=\operatorname{GF}(q)$, we may write $\Aut(n,q)$.
+
+It is clear that $\operatorname{Aff}(V)\le\Aut(V)$, because affinities
+preserve the sets of the form $S+v$. Are there any other automorphisms of this
+kind?
+
+\begin{example}
+\label{ex:9.9}
+Let $K=\mathbb{C}$. The map $f\colon\mathbb{C}^n\to\mathbb{C}^n$ given by
+\[
+  (z_1,\dots,z_n)\mapsto(\overline{z}_1,\dots,\overline{z}_n)
+\]
+is an automorphism of the standard space, where $\overline{z}$ denotes the
+complex conjugate of $z$. More generally, if $\sigma$ is any automorphism of a field $K$, then
+$\sigma^*\colon K^n\to K^n$, defined by
+\[
+  \sigma^*(z_1,\dots,z_n)=(\sigma(z_1),\dots,\sigma(z_n)),
+\]
+is an automorphism of the standard space.
+\end{example}
+
+Here is a description of $\sigma^*$ without coordinates.
+
+\begin{definition}
+\label{def:9.19}
+Let $V$ and $V'$ be vector spaces over $K$. A function $f\colon V\to V'$ is
+a semilinear transformation if there exists $\sigma\in\Aut(K)$ such that, for
+all $x,y\in V$ and all $\lambda\in K$,
+\[
+  f(x+y)=f(x)+f(y),\qquad f(\lambda x)=\sigma(\lambda)f(x).
+\]
+A semilinear transformation $f$ is nonsingular if it is a bijection.
+\end{definition}
+
+Every linear transformation has the form of Definition~\ref{def:9.19}; take
+$\sigma=I_K$. The functions $\sigma^*$ of Example~\ref{ex:9.9} also have this
+form. It is easy to see that every invertible map of
+Definition~\ref{def:9.19} from $V$ to $V$ is an automorphism of the standard
+example.
+
+We claim that each nonzero map $f\colon V\to U$ of
+Definition~\ref{def:9.19} determines a unique automorphism $\sigma$ of $K$. Suppose that $\tau$ is an
+automorphism of $K$ with $f(\lambda v)=\sigma(\lambda)f(v)=\tau(\lambda)f(v)$.
+Since $f$ is nonzero, there is $v_0\in V$ with $f(v_0)\ne 0$. For each
+$\lambda\in K$, we get $\sigma(\lambda)f(v_0)=\tau(\lambda)f(v_0)$, hence
+$\sigma(\lambda)=\tau(\lambda)$ and $\sigma=\tau$.
+
+If $f$ and $g$ are maps $V\to V$ of Definition~\ref{def:9.19} with field
+automorphisms $\sigma$ and $\tau$, then their composite $fg$ also has this
+form, with field automorphism $\sigma\tau$. If $f$ is invertible with field
+automorphism $\sigma$, then $f^{-1}$ also has this form, with field
+automorphism $\sigma^{-1}$.
+
+\begin{definition}
+\label{def:9.20}
+All nonsingular semilinear transformations on a vector space $V$ form a group
+under composition, denoted by $\Gamma\operatorname{L}(V)$. If $V$ is an
+$n$-dimensional vector space over $K$, we may write
+$\Gamma\operatorname{L}(n,K)$, and if $K=\operatorname{GF}(q)$, we may write
+$\Gamma\operatorname{L}(n,q)$.
+\end{definition}
+
+Of course, $\Gamma\operatorname{L}(V)\le\Aut(V)$. The remarkable fact is
+that we have described almost all automorphisms of the standard space. We need
+two lemmas.
+
+\begin{lemma}
+\label{lem:9.31}
+Let $V$ be a vector space of dimension at least $2$ over a field $K$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Two distinct lines $L_1=Kx_1+y_1$ and $L_2=Kx_2+y_2$ are either
+        separate or meet in a unique point.
+  \item Two distinct points $x,y\in V$ lie on a unique line, namely
+        $K(x-y)+y$.
+  \item If $\{x,y\}$ is linearly independent, then
+        $\{x+y\}=(Kx+y)\cap(Ky+x)$.
+  \item Two distinct hyperplanes $H+x$ and $J+y$ are separate if and only if
+        $H=J$. In particular, if $\dim V=2$, then distinct lines $Kx+y$ and
+        $Kz+w$ are separate if and only if $Kx=Kz$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $z\in L_1\cap L_2$, then
+\[
+  L_1\cap L_2=(Kx_1+y_1)\cap(Kx_2+y_2)=(Kx_1\cap Kx_2)+z
+\]
+by Exercise 2.26. Now $Kx_1=Kx_2$ cannot hold unless $L_1$ and $L_2$ are
+distinct translates of the same subgroup $Kx_1$. Distinct translates are
+separate.
+Therefore $Kx_1\cap Kx_2=\{0\}$ and $L_1\cap L_2=\{z\}$.
+
+(ii) Clearly $K(x-y)+y$ is a line containing $x$ and $y$. A second such
+line would meet this line in at least two points, contradicting (i).
+
+(iii) Independence of $\{x,y\}$ implies that the lines $Kx+y$ and $Ky+x$ are
+distinct. Also $x+y\in(Kx+y)\cap(Ky+x)$, and (i) gives the result.
+
+(iv) If $H=J$, then distinct sets of the form $H+x$ are distinct translates
+of $H$, and hence are separate. If $H\ne J$, then $H+J=V$, because $H$ and $J$
+are maximal subspaces. Hence $y-x=h+j$ for some $h\in H$ and $j\in J$.
+Therefore $h+x=-j+y\in(H+x)\cap(J+y)$, and the two sets meet.
+
+The last statement follows, because a subspace of dimension one less in a
+two-dimensional vector space is a line.
+\end{proof}
+
+\begin{lemma}
+\label{lem:9.32}
+Let $V$ and $U$ be vector spaces over $K$, and let $f\colon V\to U$ be an
+affine isomorphism of standard affine spaces with $f(0)=0$. Let $W$ be a
+two-dimensional subspace of $V$ with basis $\{x,y\}$. Then:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $f(Kx)=Kf(x)$;
+  \item $\{f(x),f(y)\}$ is linearly independent;
+  \item $f(W)=\langle f(x),f(y)\rangle$, the subspace spanned by $f(x)$ and
+        $f(y)$;
+  \item $f|_W\colon W\to f(W)$ is an affine isomorphism.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The space $Kx$ is the unique line containing $x$ and $0$. Also $f(Kx)$
+is the unique line containing $f(x)$ and $f(0)=0$.
+
+(ii) If $\{f(x),f(y)\}$ is dependent, then $f(x),f(y),0$ lie on one line.
+Applying the inverse map $f^{-1}$ gives that $x,y,0$ lie on one line. This
+contradicts the independence of $\{x,y\}$.
+
+(iii) For each ordered pair $\lambda,\mu\in K$, not both zero, write
+$L(\lambda,\mu)$ for the line containing $\lambda x$ and $\mu y$. Since
+\[
+  W=\bigcup_{\lambda,\mu}L(\lambda,\mu),
+\]
+it follows that $f(W)=\bigcup_{\lambda,\mu}f(L(\lambda,\mu))$. Write
+$W'=\langle f(x),f(y)\rangle$. To see that $f(W)=W'$, choose a line
+$L(\lambda,\mu)$. By (i), there are $\alpha,\beta\in K$ with
+$f(\lambda x)=\alpha f(x)$ and $f(\mu y)=\beta f(y)$. Now
+$f(\lambda x),f(\mu y)\in W'$ for all $\lambda$ and $\mu$. Hence
+$f(L(\lambda,\mu))\subseteq W'$, and so $f(W)\subseteq W'$. For the reverse
+inclusion, consider $f^{-1}$ and the subset $\{f(x),f(y)\}$, which is
+independent by (ii). As above, $f^{-1}(W')\subseteq W$, so $W'\subseteq f(W)$.
+
+(iv) By (iii), $f(W)$ is a two-dimensional vector space, and so the structure
+on $f(W)$ in the sense of Definition~\ref{def:9.17} agrees with that on $W$,
+by Theorem~\ref{thm:9.30}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.33}
+Let $V$ and $U$ be isomorphic vector spaces of dimension $n\ge 2$ over a
+field $K$. Then every affine isomorphism $f\colon V\to U$ has the form
+$f=t_ug$ for some $u\in U$ and some nonsingular semilinear transformation $g$.
+That is, $f(x)=g(x)+u$ for all $x\in V$.
+\end{theorem}
+
+\begin{remark}
+One must assume that $\dim V\ge 2$, because every bijection between
+one-dimensional vector spaces is an isomorphism in the sense of
+Definition~\ref{def:9.18}.
+\end{remark}
+
+\begin{remark}
+We do not use the full force of the hypothesis
+$f(\mathscr{A}_m(V))=\mathscr{A}_m(U)$ for all $m\le n$. We assume only that
+$f(\mathscr{A}_1(V))=\mathscr{A}_1(U)$; that is, $f$ carries lines to lines.
+\end{remark}
+
+\begin{proof}
+Compose $f$ with the translation $x\mapsto x-f(0)$. We may then assume that
+$f(0)=0$. It is enough to prove that such a map $f$ has the form in
+Definition~\ref{def:9.19}. Since $f$ is a bijection, it preserves
+intersections. In particular, if $L_1$ and $L_2$ are lines, then
+$f(L_1\cap L_2)=f(L_1)\cap f(L_2)$.
+
+If $\{x,y\}$ is independent, then we claim that
+\[
+  f(Kx+y)=Kf(x)+f(y).
+\]
+By Lemma~\ref{lem:9.32}(iii), both $f(Kx+y)$ and $f(Kx)$ are lines contained
+in $\langle f(x),f(y)\rangle$. They are separate because $Kx+y$ and $Kx$ are
+separate. Since $f(Kx)=Kf(x)$ by Lemma~\ref{lem:9.32}(i), we may apply
+Lemma~\ref{lem:9.31}(iv) to $\langle f(x),f(y)\rangle$ and obtain
+\[
+  f(Kx+y)=Kf(x)+z
+\]
+for some $z$. In particular, there are scalars $\alpha,\beta\in K$ with
+$f(y)=\alpha f(x)+z$ and $f(\lambda x+y)=\beta f(x)+z$. Thus
+\[
+  f(\lambda x+y)=\beta f(x)+f(y)-\alpha f(x)
+               =(\beta-\alpha)f(x)+f(y)\in Kf(x)+f(y).
+\]
+Therefore $f(Kx+y)\subseteq Kf(x)+f(y)$. Equality holds because both sets are
+lines.
+
+We now prove that $f(x+y)=f(x)+f(y)$ when $\{x,y\}$ is independent. By
+Lemma~\ref{lem:9.31}(iii), $(Kx+y)\cap(Ky+x)=\{x+y\}$. Since $f$ preserves
+intersections,
+\[
+  \{f(x+y)\}=f(Kx+y)\cap f(Ky+x)
+             =[Kf(x)+f(y)]\cap[Kf(y)+f(x)]
+             =\{f(x)+f(y)\}.
+\]
+The last equality holds because $\{f(x),f(y)\}$ is independent, by
+Lemma~\ref{lem:9.32}(ii). Therefore $f(x+y)=f(x)+f(y)$ when $\{x,y\}$ is
+independent.
+
+It remains to show that $f(\lambda x+\mu x)=f(\lambda x)+f(\mu x)$. Since
+$f(0)=0$, we may assume that $\lambda\ne 0$ and $\mu\ne 0$. Because
+$\dim V\ge 2$, we may choose $w$ so that $\{w,x\}$ is independent. Then
+$\{x+w,-x\}$ is also independent. Now
+\[
+  f(w)=f((x+w)-x)
+      =f(x+w)+f(-x)
+      =f(x)+f(w)+f(-x).
+\]
+Here the second equality uses independence of $\{x+w,-x\}$, and the third
+uses independence of $\{x,w\}$. It follows that $f(-x)=-f(x)$. Consequently,
+if $\lambda+\mu=0$, then $f(\lambda x+\mu x)=0=f(\lambda x)+f(\mu x)$.
+Finally, if $\lambda+\mu\ne 0$, then $\{\lambda x+w,\mu x-w\}$,
+$\{\lambda x,w\}$, and $\{\mu x,-w\}$ are independent sets, because
+$\lambda\ne 0$ and $\mu\ne 0$. Thus
+\[
+  f(\lambda x+\mu x)=f(\lambda x+w)+f(\mu x-w)
+                    =f(\lambda x)+f(w)+f(\mu x)+f(-w)
+                    =f(\lambda x)+f(\mu x).
+\]
+We have proved that $f$ is additive.
+
+If $x\ne 0$ and $\lambda\in K$, then $f(Kx)=Kf(x)$ implies that there is
+$\sigma_x(\lambda)\in K$ with $f(\lambda x)=\sigma_x(\lambda)f(x)$. The
+function $\sigma_x\colon K\to K$ is a bijection with $\sigma_x(1)=1$, because
+$f(Kx)=Kf(x)$. Additivity of $f$ gives
+\[
+  \sigma_x(\lambda+\mu)f(x)=f((\lambda+\mu)x)=f(\lambda x+\mu x)
+    =f(\lambda x)+f(\mu x)=[\sigma_x(\lambda)+\sigma_x(\mu)]f(x).
+\]
+Since $f(x)\ne 0$, we see that $\sigma_x$ is additive.
+
+Next we show that $\sigma_x$ does not depend on $x$. Choose $w$ so that
+$\{x,w\}$ is independent. Now
+\[
+  f(\lambda x+\lambda w)=f(\lambda x)+f(\lambda w)
+    =\sigma_x(\lambda)f(x)+\sigma_w(\lambda)f(w).
+\]
+On the other hand,
+\[
+  f(\lambda x+\lambda w)=\sigma_{x+w}(\lambda)f(x+w)
+    =\sigma_{x+w}(\lambda)[f(x)+f(w)].
+\]
+Equating coefficients gives $\sigma_x(\lambda)=\sigma_{x+w}(\lambda)
+=\sigma_w(\lambda)$. Lastly, if $\mu\in K^\times$, then $\{\mu x,w\}$ is
+independent. Replacing $x$ by $\mu x$ gives $\sigma_{\mu x}(\lambda)
+=\sigma_w(\lambda)$.
+
+It remains to show that $\sigma=\sigma_x$ preserves multiplication, so we
+omit the index. We have
+\[
+  f(\lambda\mu x)=\sigma_x(\lambda\mu)f(x)
+\]
+and also
+\[
+  f(\lambda\mu x)=\sigma_{\mu x}(\lambda)f(\mu x)
+    =\sigma_{\mu x}(\lambda)\sigma_x(\mu)f(x).
+\]
+Therefore $\sigma_x(\lambda\mu)=\sigma_{\mu x}(\lambda)\sigma_x(\mu)$.
+Since $\sigma_x$ does not depend on the index,
+$\sigma(\lambda\mu)=\sigma(\lambda)\sigma(\mu)$. Hence
+$\sigma\in\Aut(K)$, and $f$ has the form in Definition~\ref{def:9.19}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:9.34}
+Let $V$ and $W$ be vector spaces over a field $K$ with
+$\dim(V)=\dim(W)\ge 2$. If $g\colon V\to W$ is an additive function for which
+$g(v)=\lambda_vv$ for all $v\in V$, where $\lambda_v\in K$, then all
+$\lambda_v$ are equal and $g$ is a scalar transformation.
+\end{corollary}
+
+\begin{proof}
+This is essentially contained in the next to last paragraph of the proof of
+Theorem~\ref{thm:9.33}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:9.35}
+Let $(A,\mathscr{A}_*(A),\alpha)$ and $(B,\mathscr{B}_*(B),\beta)$ be affine
+spaces of dimension at least $2$ with associated vector spaces $V$ and $U$.
+If $f\colon A\to B$ is an affine isomorphism, then
+\[
+  f=\beta t_z g\alpha^{-1},
+\]
+where $g\colon V\to U$ is a nonsingular semilinear transformation and
+$z=\beta^{-1}f\alpha(0)$.
+\end{corollary}
+
+\begin{proof}
+The function $g'\colon V\to U$, defined by $g'=\beta^{-1}f\alpha$, is an
+isomorphism of the spaces in Definition~\ref{def:9.17}. Define $g=t_{-z}g'$.
+Then $g\colon V\to U$ is an isomorphism of these spaces with $g(0)=0$. By
+Theorem~\ref{thm:9.33}, $g$ is an invertible map of the form in
+Definition~\ref{def:9.19}. Therefore $g=t_{-z}g'=t_{-z}\beta^{-1}f\alpha$, and
+the result follows.
+\end{proof}
+
+If $V$ is a vector space over a field $K$, we have written $\Aut(V)$ for the
+group of all automorphisms of $V$ in this sense. If $\dim V\ge 2$, then
+Theorem~\ref{thm:9.33} shows that $f\in\Aut(V)$ if and only if
+$f(x)=g(x)+y$, where $g$ is an invertible map as in Definition~\ref{def:9.19}
+and $y\in V$. If $\dim V=1$, then every permutation of $V$ is an automorphism
+of this kind, so the group of all such automorphisms is the symmetric group
+on $V$.
+
+\begin{theorem}
+\label{thm:9.36}
+Let $V$ be an $n$-dimensional vector space over a field $K$. Then
+$\Gamma\operatorname{L}(V)$ is a semidirect product of
+$\operatorname{GL}(V)$ by $\Aut(K)$. If $K=\operatorname{GF}(q)
+=\operatorname{GF}(p^r)$, then
+\[
+  |\Gamma\operatorname{L}(n,q)|=|\Gamma\operatorname{L}(n,p^r)|
+    =r|\operatorname{GL}(n,q)|.
+\]
+\end{theorem}
+
+\begin{proof}
+We have already seen that each $g\in\Gamma\operatorname{L}(V)$ determines a
+unique $\sigma\in\Aut(K)$. This gives a homomorphism from
+$\Gamma\operatorname{L}(V)$ onto $\Aut(K)$ with kernel
+$\operatorname{GL}(V)$. As in Example~\ref{ex:9.9}, choose a basis of $V$.
+For each $\sigma\in\Aut(K)$, consider the map $\sigma^*$. It is easy to see
+that $Q=\{\sigma^*:\sigma\in\Aut(K)\}\le\Gamma\operatorname{L}(V)$,
+$Q\cong\Aut(K)$, and $Q$ is a complement of $\operatorname{GL}(V)$.
+Therefore $\Gamma\operatorname{L}(V)\cong\operatorname{GL}(V)\rtimes\Aut(K)$.
+
+When $K=\operatorname{GF}(q)$, we have
+$|\Gamma\operatorname{L}(V)|=|\Aut(K)|\,|\operatorname{GL}(V)|$. The result
+now follows from Theorem 8.4.
+\end{proof}
+
+When $V$ is finite, $|\operatorname{GL}(V)|$ is given by Theorem 8.5.
+
+\begin{theorem}
+\label{thm:9.37}
+Let $V$ be a vector space of dimension $n$ over a field $K$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $\Aut(V)$, the group of affine automorphisms of $V$, is a semidirect
+        product of $\operatorname{Tr}(V)$ by $\Gamma\operatorname{L}(V)$.
+  \item If $K=\operatorname{GF}(q)$ and $n\ge 2$, then
+        \[
+          |\Aut(V)|=q^n(q^n-1)\cdots(q^n-q^{n-1})r.
+        \]
+  \item $V$ is a doubly transitive $\Aut(V)$-set.
+  \item $\operatorname{Aff}(V)=\Aut(V)$ if and only if $\Aut(K)=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Theorem~\ref{thm:9.33}, if $f\in\Aut(V)$, then $f(x)=g(x)+y$ for
+some $g\in\Gamma\operatorname{L}(V)$ and some $y\in V$. Define
+$\eta\colon\Aut(V)\to\Gamma\operatorname{L}(V)$ by $\eta(f)=g$. Now
+$\ker\eta=\operatorname{Tr}(V)$ and $\eta$ acts as the identity on
+$\Gamma\operatorname{L}(V)$, so $\eta$ is a retraction. Lemma 7.20
+now gives $\Aut(V)\cong\operatorname{Tr}(V)\rtimes
+\Gamma\operatorname{L}(V)$.
+
+(ii) This follows from (i) after recalling that
+$\operatorname{Tr}(V)\cong V$.
+
+(iii) This follows from Theorem~\ref{thm:9.29}, because
+$\operatorname{Aff}(V)\le\Aut(V)$.
+
+(iv) $\Aut(K)=1$ if and only if every map of the form in
+Definition~\ref{def:9.19} is linear.
+\end{proof}
+
+There exist fields $K$ for which $\Aut(K)=1$. For example, the prime fields
+$\mathbb{Q}$ and $\mathbb{Z}_p$ for all primes $p$, and the real numbers
+$\mathbb{R}$.
+
+\begin{exercise}
+\label{exer:9.18}
+Choose a basis of an $n$-dimensional vector space $V$ over a field $K$. To
+the affinity $\alpha\in\operatorname{Aff}(V)$ with $\alpha(x)=g(x)+y$, where
+$g\in\operatorname{GL}(V)$ and $y\in V$, assign the $(n+1)\times(n+1)$
+matrix
+\[
+  \begin{pmatrix}
+    A & b\\
+    0 & 1
+  \end{pmatrix},
+\]
+where $A$ is the matrix of $g$ relative to the chosen basis and $b$ is the
+column vector whose entries are the coordinates of $y$. Show that this
+assignment gives a one-to-one homomorphism
+$\operatorname{Aff}(V)=\operatorname{Aff}(n,K)\to
+\operatorname{GL}(n+1,K)$. Show that its image consists of all matrices whose
+bottom row is $[0\ \cdots\ 0\ 1]$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.19}
+Show that $\operatorname{Aff}(V)\cong\operatorname{GL}(V)\rtimes
+\operatorname{Tr}(V)$, and that
+$|\operatorname{Aff}(n,q)|=q^n|\operatorname{GL}(n,q)|$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.20}
+Let $V$ and $U$ be $n$-dimensional vector spaces over a field $K$, where
+$n\ge 2$, and let $(V,\mathscr{A}_*(V),I_V)$ and
+$(U,\mathscr{A}_*(U),I_U)$ be the standard examples of Definition~\ref{def:9.17}
+over $K$. Show that every isomorphism $f\colon V\to U$ between them has the
+form $f=t_ugt_v$, where $u\in U$, $v\in V$, and $g\colon V\to U$ is an
+invertible map as in Definition~\ref{def:9.19}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.21}
+Show that the center of $\Gamma\operatorname{L}(V)$ consists of all the
+nonzero scalar transformations.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.22}
+Choose a basis of a vector space $V$ over $K$ and, for $\sigma\in\Aut(K)$,
+define $\sigma^*\colon V\to V$ as in Example~\ref{ex:9.9}. If
+$g\in\operatorname{GL}(V)$, let $[A_{ij}]$ be the matrix of $g$ relative to
+the chosen basis. Show that $\sigma^*g(\sigma^*)^{-1}$ is linear and has
+matrix $[\sigma(A_{ij})]$. Conclude that
+$\det(\sigma^*g(\sigma^*)^{-1})=\sigma(\det g)$, and hence that
+$\operatorname{SL}(V)\triangleleft\Gamma\operatorname{L}(V)$.
+\end{exercise}
+
+\section{Projective geometry}
+\label{sec:9.5}
+
+We now turn from the geometry of subspaces to projective geometry. Projective
+space grew from the study of perspective by artists. Parallel lines appear to
+meet on the horizon, and projective space makes this true. We add ``points at
+infinity'' to the usual space. It is easier to begin with the larger space
+and then observe that the usual space sits inside it.
+
+Let $V$ be a vector space over a field $K$. Define an equivalence relation on
+$V^\#=V-\{0\}$ by $x\equiv y$ if there is $\lambda\in K^\times$ with
+$y=\lambda x$. If $x\in V^\#$, denote its equivalence class by $[x]$. Then
+$[x]$ is the family of all nonzero points on the line through $x$ and the
+origin.
+
+\begin{definition}
+\label{def:9.21}
+Let $V$ be an $(n+1)$-dimensional vector space over a field $K$. Then
+\[
+  \mathbb{P}(V)=\{[x]:x\in V^\#\}
+\]
+is projective $n$-space; one says that $\mathbb{P}(V)$ has projective
+dimension $n$.
+\end{definition}
+
+If $V=K^{n+1}$, we denote $\mathbb{P}(V)$ by $\mathbb{P}^n(K)$. If
+$K=\operatorname{GF}(q)$, we may write $\mathbb{P}^n(q)$. If
+$x=(x_0,x_1,\dots,x_n)\in K^{n+1}$, we write $[x]$ as its homogeneous
+coordinates $[x_0,x_1,\dots,x_n]$. If $\lambda\ne 0$, then
+$[\lambda x_0,\lambda x_1,\dots,\lambda x_n]=[x_0,x_1,\dots,x_n]$. However,
+it makes sense to ask whether the $i$th homogeneous coordinate is $0$, because
+$x_i=0$ implies $\lambda x_i=0$ for all $\lambda\in K^\times$.
+
+\begin{definition}
+\label{def:9.22}
+If $W$ is a subset of $V$, define
+\[
+  [W]=\{[x]:x\in W^\#\}\subseteq\mathbb{P}(V).
+\]
+If $W$ is an $(m+1)$-dimensional subspace of $V$, then $[W]$ is a projective
+$m$-subspace, and $[W]$ has projective dimension $m$.
+\end{definition}
+
+If $m=0,1,$ or $2$, projective $m$-subspaces are called projective points,
+projective lines, or projective planes, respectively. The remaining special
+names are collected in the next definition.
+
+\begin{definition}
+\label{def:9.22b}
+Projective $(n-1)$-subspaces of a projective $n$-space are called projective
+hyperplanes.
+\end{definition}
+
+The reason for lowering dimension is now clear: a line in $V$
+through the origin becomes a projective point, because all nonzero points on
+the line are equivalent. A plane in $V$ through the origin becomes a
+projective line, and so on.
+
+\begin{theorem}
+\label{thm:9.38}
+Let $V$ be a vector space over a field $K$ of dimension $n\ge 2$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item If $x,y\in V^\#=V-\{0\}$, then $[x]\ne[y]$ if and only if $\{x,y\}$
+        is linearly independent.
+  \item Every pair of distinct points $[x],[y]\in\mathbb{P}(V)$ lie on a
+        unique projective line.
+  \item If $H$ is a projective hyperplane and $L$ is a projective line not
+        contained in $H$, then $H\cap L$ is a projective point.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The following statements are equivalent: $[x]=[y]$; $y=\lambda x$ for
+some $\lambda\in K^\times$; and $\{x,y\}$ is linearly dependent.
+
+(ii) Since $[x]\ne[y]$, the subspace $W=\langle x,y\rangle$ of $V$ is
+two-dimensional, so $[W]$ is a projective line containing $[x]$ and $[y]$.
+This line is unique. If $[W']$ is another such line, then $W'$ is a
+two-dimensional subspace of $V$ containing the independent set $\{x,y\}$,
+and so $W'=W$.
+
+(iii) Write $H=[U]$ and $L=[W]$, where $U$ and $W$ are subspaces of $V$ of
+dimension $n$ and $2$, respectively. Now $W\nsubseteq U$ because $L\nsubseteq
+H$. Therefore
+\[
+  U+W=V,\qquad
+  \dim(U\cap W)=\dim(U)+\dim(W)-\dim(U+W)=n+2-(n+1)=1.
+\]
+Thus $[U\cap W]$ has projective dimension $0$, so
+$[U\cap W]=[U]\cap[W]=H\cap L$ is a projective point.
+\end{proof}
+
+\begin{definition}
+\label{def:9.23}
+Let $V$ and $V'$ be vector spaces. A collineation, or projective
+isomorphism, is a bijection $\theta\colon\mathbb{P}(V)\to\mathbb{P}(V')$
+such that a subset $S$ of $\mathbb{P}(V)$ is a projective $m$-subspace if and
+only if $\theta(S)$ is a projective $m$-subspace of $\mathbb{P}(V')$. Two
+projective spaces are isomorphic if there is a collineation between them.
+\end{definition}
+
+\begin{notation}
+\label{not:9.1}
+If $g\colon V\to V'$ is an invertible map as in Definition~\ref{def:9.19},
+define
+\[
+  \mathbb{P}(g)\colon\mathbb{P}(V)\to\mathbb{P}(V'),\qquad
+  \mathbb{P}(g)([x])=[g(x)].
+\]
+\end{notation}
+
+\begin{definition}
+\label{def:9.23b}
+The map $\mathbb{P}(g)$ of Notation~\ref{not:9.1} is a collineation. If $g$
+is linear, then $\mathbb{P}(g)$ is called a projectivity.
+\end{definition}
+
+We will see that if $\dim(V)\ge 3$, then every projective isomorphism of
+$\mathbb{P}(V)$ has the form $\mathbb{P}(g)$ for some
+$g\in\Gamma\operatorname{L}(V)$.
+
+\begin{theorem}
+\label{thm:9.39}
+Two projective spaces $\mathbb{P}(V)$ and $\mathbb{P}(V')$ are isomorphic if
+and only if $\dim V=\dim V'$.
+\end{theorem}
+
+\begin{proof}
+Necessity is clear: for all $m$, $\mathbb{P}(V)$ has a projective
+$m$-subspace if and only if $\mathbb{P}(V')$ does. Conversely, if
+$\dim V=\dim V'$, there is a linear isomorphism $g\colon V\to V'$, and hence
+there is a projective isomorphism $\mathbb{P}(g)\colon\mathbb{P}(V)\to
+\mathbb{P}(V')$.
+\end{proof}
+
+By this theorem, every projective $n$-space over $K$ is isomorphic to
+$\mathbb{P}(K^{n+1})=\mathbb{P}^n(K)$.
+
+\begin{theorem}
+\label{thm:9.40}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item For every $n\ge 0$ and every prime power $q$,
+        \[
+          |\mathbb{P}^n(q)|=q^n+q^{n-1}+\cdots+q+1.
+        \]
+        In particular, every projective line in $\mathbb{P}^n(q)$ has $q+1$
+        points.
+  \item The number of projective lines in $\mathbb{P}^2(q)$ is the same as
+        the number of projective points, namely $q^2+q+1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $V=K^{n+1}$ with $K=\operatorname{GF}(q)$, then
+$|V^\#|=q^{n+1}-1$. The set $V^\#$ is partitioned into classes $[x]$, each
+of which has $q-1$ elements. Hence
+\[
+  |\mathbb{P}^n(q)|=(q^{n+1}-1)/(q-1)=q^n+q^{n-1}+\cdots+q+1.
+\]
+
+(ii) We claim that exactly $q+1$ lines pass through any point $[x]$. Choose a
+line $L$ not containing $[x]$. For each of the $q+1$ points $[y]$ on $L$,
+there is a line joining $[y]$ to $[x]$. If $L'$ is any line containing $[x]$,
+however, Theorem~\ref{thm:9.38}(iii) shows that there exists a point
+$[y]\in L'\cap L$. Since two points determine a line, $L'$ coincides with the
+line joining $[x]$ and such a point $[y]$.
+
+Choose a line $L_0$. For each of the $q+1$ points $[x]$ on $L_0$, there are
+exactly $q$ lines different from $L_0$ passing through $[x]$. We have listed
+$q(q+1)+1$ distinct lines; the extra $1$ counts $L_0$. Every line $L'$ meets
+$L_0$, so we have counted all the lines in $\mathbb{P}^2(q)$.
+\end{proof}
+
+Here is the important example of a space as in Definition~\ref{def:9.17}.
+
+\begin{theorem}
+\label{thm:9.41}
+Let $[W]$ be a projective hyperplane in a projective $n$-space
+$\mathbb{P}(V)$, and let $x\in V-W$. Then $A=\mathbb{P}(V)-[W]$ can be given
+the structure of an affine $n$-space $(A,\mathscr{A}_*(A),\alpha)$ with
+associated vector space $W$, where $\alpha\colon W\to A$ is defined by
+$\alpha(w)=[w+x]$ for all $w\in W$.
+\end{theorem}
+
+\begin{proof}
+For $0\le m\le n$, define
+\[
+  \mathscr{A}_m(A)=\{[U]\cap A:U\ \text{is a subspace of}\ V\ \text{with}\
+  \dim(U)=m+1\}.
+\]
+We show that $\alpha$ is a bijection by exhibiting its inverse. Since
+$x\notin W$, every $v\in V$ has a unique expression of the form
+$v=\lambda x+w$ with $w\in W$ and $\lambda\in K$. If $v\notin W$, then
+$\lambda\ne 0$ and there is an element $v'$ equivalent to $v$ with
+$v'-x\in W$, namely $v'=\lambda^{-1}v$. This element $v'$ is unique: if
+$v''=\mu v$ with $\mu\ne\lambda^{-1}$ and $v''-x\in W$, then
+$(v'-x)-(v''-x)=(\lambda^{-1}-\mu)v$ forces $v\in W$, a contradiction. Define
+$\beta\colon A\to W$ by $\beta([v])=v'-x$, where $v'$ is the unique scalar
+multiple of $v$ with $v'-x\in W$. This is well defined, and $\beta$ is
+inverse to $\alpha$. It is now routine to check that
+$(A,\mathscr{A}_m(A),\alpha)$ is a space as in Definition~\ref{def:9.17} with
+associated vector space $W$.
+\end{proof}
+
+We illustrate Theorem~\ref{thm:9.41} with $K=\operatorname{GF}(2)$ and
+$V=K^2$. In this case, the complement of a projective line, which we now call
+a line at infinity, has $4$ points and $6$ lines. There
+are three pairs of parallel lines in $A$. Thus $\mathbb{P}^2(2)$ requires $3$
+points at infinity so that every pair of lines meets. Since
+$|\mathbb{P}^2(2)|=2^2+2+1=7$, the space $\mathbb{P}^2(2)$ has $7$ lines
+instead of $6$. The ``line'' in this picture has nothing to do with a
+Euclidean line drawn on paper. We have added one infinite point to each line
+in $A$ so that any two extended lines meet.
+
+\begin{lemma}
+\label{lem:9.42}
+Let $V$ and $V'$ be vector spaces of dimension at least $2$ over a field
+$K$, let $H$ be a projective hyperplane in $\mathbb{P}(V)$, and let
+$A=\mathbb{P}(V)-H$. If $f,h\colon\mathbb{P}(V)\to\mathbb{P}(V')$ are
+collineations with $f|_A=h|_A$, then $f=h$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be a line in $A$, and choose two distinct points $x$ and $y$
+on $L$. Since $\mathbb{P}(V)$ is a projective space, there is a unique
+projective line $L^*$ containing $x$ and $y$ (and $L$). Since $f(x)=h(x)$ and
+$f(y)=h(y)$, it follows that $f(L^*)=h(L^*)$. By Theorem~\ref{thm:9.38}(iii),
+$H\cap L^*$ is a projective point $z$. Now
+\[
+  f(z)=f(H\cap L^*)=f(H)\cap f(L^*)=h(H)\cap h(L^*)=h(z).
+\]
+Thus $f$ and $h$ also agree on all points of $H$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.43}
+(Fundamental Theorem of Projective Geometry.) Let $V$ and $V'$ be isomorphic
+vector spaces over a field $K$ of dimension $n+1\ge 3$. Then every
+collineation $f\colon\mathbb{P}(V)\to\mathbb{P}(V')$ has the form
+$f=\mathbb{P}(g)$ for some nonsingular semilinear transformation
+$g\colon V\to V'$.
+\end{theorem}
+
+\begin{remark}
+One needs $\dim(V)\ge 3$; then $\mathbb{P}(V)$ has projective dimension at
+least $2$. Every bijection between projective lines is a projective isomorphism.
+\end{remark}
+
+\begin{remark}
+There is a stronger version of this theorem in which $K$ is assumed only to
+be a division ring. For finite groups this does not matter, because
+Wedderburn (1905) proved that every finite division ring is a field.
+\end{remark}
+
+\begin{proof}
+Let $W$ be an $n$-dimensional subspace of $V$, so $[W]$ is a projective
+$(n-1)$-subspace in $\mathbb{P}(V)$. As in Theorem~\ref{thm:9.41},
+$A=\mathbb{P}(V)-[W]$ is a space as in Definition~\ref{def:9.17} with a
+bijection
+$\alpha\colon W\to A$ given by $\alpha(w)=[w+x]$ for any $x\in V-W$. Now
+$f([W])$ is a projective $(n-1)$-subspace in $\mathbb{P}(V')$, since $f$ is a
+projective isomorphism. Hence there is an $n$-dimensional subspace $W'$ of
+$V'$ such that $A'=\mathbb{P}(V')-f([W])=[W']$ is a space as in
+Definition~\ref{def:9.17} with a bijection
+$\beta\colon W'\to A'$ given by $\beta(w')=[w'+y]$ for $y\in V'-W'$. Since any
+such $y$ will serve, choose $y$ with $[y]=f([x])$. Since $f$ is a
+projective isomorphism, its restriction $f|_A\colon A\to A'$ is an
+isomorphism in the sense of Definition~\ref{def:9.18}.
+By Corollary~\ref{cor:9.35}, $f|_A=\beta t_zg\alpha^{-1}$, where
+$g\colon W\to W'$ is an invertible map as in Definition~\ref{def:9.19} and
+$z=\beta^{-1}f\alpha(0)$. Now
+\[
+  z=\beta^{-1}f\alpha(0)=\beta^{-1}f([x])=\beta^{-1}([y]).
+\]
+If $v'\in V'$, then $\beta^{-1}([v'])=v''-y$, where $v''$ is the unique scalar
+multiple of $v'$ for which $v''-y\in W'$. It follows that
+$\beta^{-1}([y])=y-y=0$, and so $t_z=t_0=1_{W'}$. Therefore
+$f|_A=\beta g\alpha^{-1}$.
+
+Now $V=\langle x\rangle\oplus W$. If $\sigma$ is the field automorphism
+determined by the map $g$, define $\bar g\colon V\to V'$ by
+\[
+  \bar g(\lambda x+w)=\lambda^\sigma y+g(w),
+\]
+where $\lambda\in K$ and $w\in W$. It is routine to check that $\bar g$ has
+the form in Definition~\ref{def:9.19} with $\bar g(x)=y$ and $\bar g|_W=g$.
+Also $\bar g$ is invertible because $g$ is invertible and $y\notin W'$. We claim that
+$f=\mathbb{P}(\bar g)$. For all $[v]\in A$,
+\[
+\begin{aligned}
+  f([v])&=\beta g\alpha^{-1}([v])
+        =\beta(g(\lambda v-x))
+        =\beta(\lambda^\sigma g(v)-g(x))\\
+        &=\beta(\lambda^\sigma g(v)-y)
+        =[\lambda^\sigma g(v)-y+y]
+        =[\lambda^\sigma g(v)]
+        =\mathbb{P}(\bar g)([v]).
+\end{aligned}
+\]
+Therefore $f|_A=\mathbb{P}(\bar g)|_A$, and so $f=\mathbb{P}(\bar g)$ by
+Lemma~\ref{lem:9.42}.
+\end{proof}
+
+There are some interesting groups acting on projective space.
+
+\begin{notation}
+\label{not:9.2}
+If $V$ is a vector space over $K$, denote the group of all nonzero scalar
+transformations on $V$ by $Z(V)$. If $\dim(V)=n$, we may denote $Z(V)$ by
+$Z(n,K)$; if $K=\operatorname{GF}(q)$, we may denote $Z(V)$ by $Z(n,q)$.
+\end{notation}
+
+\begin{theorem}
+\label{thm:9.44}
+If $\dim(V)\ge 3$, then the group $\Gamma\operatorname{L}(V)/Z(V)$ is
+isomorphic to the group $C$ of all collineations of $\mathbb{P}(V)$ with
+itself. If $\dim(V)=2$, then $\Gamma\operatorname{L}(V)/Z(V)$ is isomorphic
+to a subgroup of the symmetric group on $\mathbb{P}(V)$; the symmetric group
+is the full collineation group of $\mathbb{P}(V)$ in this case.
+\end{theorem}
+
+\begin{proof}
+Define a homomorphism $\eta\colon\Gamma\operatorname{L}(V)\to C$ by
+$\eta(g)=\mathbb{P}(g)$. If $g\in\ker\eta$, then $\mathbb{P}(g)=1$; that is,
+$[g(v)]=[v]$ for all $v\in V$. Hence there are scalars $\lambda_v$ with
+$g(v)=\lambda_vv$ for all $v$. By Corollary~\ref{cor:9.34}, $g$ is scalar,
+so $\eta$ induces a one-to-one map from $\Gamma\operatorname{L}(V)/Z(V)$
+into $C$. If $\dim(V)\ge 3$, then the Fundamental Theorem~\ref{thm:9.43}
+gives that $\eta$ maps onto $C$, so
+$\Gamma\operatorname{L}(V)/Z(V)\cong C$. If $\dim(V)=2$, then $C$ is the
+symmetric group on $\mathbb{P}(V)$.
+\end{proof}
+
+\begin{definition}
+\label{def:9.24}
+If $V$ is a vector space over a field $K$, then the quotient group
+$\Gamma\operatorname{L}(V)/Z(V)$ is denoted by
+$\operatorname{P}\Gamma\operatorname{L}(V)$, and its subgroup
+$\operatorname{GL}(V)/Z(V)$ is denoted by $\operatorname{PGL}(V)$. As usual,
+one may replace $V$ by $(n,K)$ or by $(n,q)$ when appropriate.
+\end{definition}
+
+Theorem~\ref{thm:9.44} shows that $\operatorname{P}\Gamma\operatorname{L}(V)$
+is isomorphic to the group of all projective isomorphisms of
+$\mathbb{P}(V)$ when $\dim(V)\ge 2$. It is easy to see that
+$\operatorname{PGL}(V)$ is the subgroup of all maps $\mathbb{P}(g)$ with $g$
+linear. The projective
+special linear group
+\[
+  \operatorname{PSL}(V)=\operatorname{SL}(V)/SZ(V)
+\]
+can be embedded in $\operatorname{PGL}(V)$:
+\[
+\begin{aligned}
+  \operatorname{PSL}(V)
+  &=\operatorname{SL}(V)/SZ(V)
+  =\operatorname{SL}(V)/(Z(V)\cap\operatorname{SL}(V))\\
+  &\cong\operatorname{SL}(V)Z(V)/Z(V)
+  \le\operatorname{GL}(V)/Z(V)
+  =\operatorname{PGL}(V).
+\end{aligned}
+\]
+
+\begin{example}
+\label{ex:9.10}
+$\operatorname{P}\Gamma\operatorname{L}(2,4)\cong S_5$ and
+$\operatorname{PGL}(2,4)\cong A_5$.
+
+For all $n\ge 1$, the group $\operatorname{P}\Gamma\operatorname{L}(n+1,q)$
+is the group of all projective isomorphisms of $\mathbb{P}^n(q)$. Hence it
+acts faithfully on $\mathbb{P}^n(q)$. In particular,
+$\operatorname{P}\Gamma\operatorname{L}(2,4)$ acts faithfully on
+$\mathbb{P}^1(4)$. Since $|\mathbb{P}^1(4)|=5$, we have
+\[
+  \operatorname{PGL}(2,4)\le\operatorname{P}\Gamma\operatorname{L}(2,4)\le S_5.
+\]
+By Theorems~\ref{thm:9.36} and 8.5,
+$|\operatorname{P}\Gamma\operatorname{L}(2,4)|=120$ and
+$|\operatorname{PGL}(2,4)|=60$. The isomorphisms follow.
+\end{example}
+
+\begin{theorem}
+\label{thm:9.45}
+For every vector space $V$, the group $\operatorname{PSL}(V)$ (and hence the
+larger groups $\operatorname{PGL}$ and $\operatorname{P}\Gamma\operatorname{L}$)
+acts doubly transitively on $\mathbb{P}(V)$.
+\end{theorem}
+
+\begin{proof}
+Let $([x],[y])$ and $([x'],[y'])$ be ordered pairs of distinct elements of
+$\mathbb{P}(V)$. Then $\{x,y\}$ and $\{x',y'\}$ are linearly independent by
+Theorem~\ref{thm:9.38}. Each of these independent sets can be extended to a
+basis of $V$, say $\{x,y,z_3,\dots,z_n\}$ and $\{x',y',z'_3,\dots,z'_n\}$.
+There exists $g\in\operatorname{GL}(V)$ with $g(x)=x'$, $g(y)=y'$, and
+$g(z_i)=z'_i$ for all $i\ge 3$. Hence $\mathbb{P}(g)[x]=[x']$ and
+$\mathbb{P}(g)[y]=[y']$. If $\det(g)=\lambda$, define
+$h\in\operatorname{GL}(V)$ by $h(x)=\lambda^{-1}x'$, $h(y)=y'$, and
+$h(z_i)=z'_i$ for all $i$. Then $\det(h)=1$, so $h\in\operatorname{SL}(V)$.
+Also $\mathbb{P}(h)[x]=[\lambda^{-1}x']=[x']$ and
+$\mathbb{P}(h)[y]=[y']$. Therefore the action of
+$\operatorname{PSL}(V)$ on $\mathbb{P}(V)$ is doubly transitive.
+\end{proof}
+
+We now give a second proof of the simplicity of the groups
+$\operatorname{PSL}(V)$. Recall that for every map $T=\{\varphi,h\}$ in
+$\operatorname{SL}(V)$, where $V$ is a vector space over $K$, there is a
+linear map $\varphi\colon V\to K$ and a nonzero vector $h\in\ker\varphi$ such
+that
+\[
+  T(v)=v+\varphi(v)h.
+\]
+We use Lemma 8.19, which gives
+$\{\varphi,h\}\{\psi,h\}=\{\varphi+\psi,h\}$ and
+$S\{\varphi,h\}S^{-1}=\{\varphi S^{-1},Sh\}$ for $S\in\operatorname{GL}(V)$.
+
+\begin{theorem}
+\label{thm:9.46}
+The group $\operatorname{PSL}(n,K)$ is simple if $(n,K)\ne(2,2^2)$ and
+$(n,K)\ne(2,2^3)$.
+\end{theorem}
+
+\begin{proof}
+We use Iwasawa's criterion, Theorem~\ref{thm:9.27}. Let
+$G=\operatorname{PSL}(V)$, where $V$ is a vector space over $K$. By
+Theorem~\ref{thm:9.45}, $\mathbb{P}(V)$ is a faithful doubly transitive
+$G$-set, and hence primitive by Theorem~\ref{thm:9.12}.
+
+Choose $h\in V^\#$ and define a subgroup of the stabilizer $G_{[h]}$ by
+\[
+  H=\{\mathbb{P}(\{\varphi,h\}):\varphi(h)=0\}\cup\{1\}.
+\]
+From the formula $\{\varphi,h\}\{\psi,h\}=\{\varphi+\psi,h\}$ of Lemma
+8.19(i), we see that $H$ is abelian. Recall Lemma 8.19(iv): if
+$S\in\operatorname{GL}(V)$, then
+$S\{\varphi,h\}S^{-1}=\{\varphi S^{-1},Sh\}$, and this holds in particular
+for $S\in\operatorname{SL}(V)$. Now $\mathbb{P}(S)\in G_{[h]}$ if and only
+if $Sh=\lambda h$ for some $\lambda\in K$. But
+$\{\psi,\lambda h\}=\{\lambda\psi,h\}$ by Lemma 8.19(ii), and this shows that
+$H\triangleleft G_{[h]}$.
+
+We now show that the conjugates of $H$ generate $G$. By Lemma 8.8(ii),
+$\operatorname{SL}(V)$ is generated by the maps $\{\psi,k\}$. Thus it is
+enough to show that every $\mathbb{P}(\{\psi,k\})$ is a conjugate of some
+$\mathbb{P}(\{\varphi,h\})$. Choose $S\in\operatorname{SL}(V)$ with $Sh=k$.
+Then, for any $\{\varphi,h\}$,
+\[
+  \mathbb{P}(S)\mathbb{P}(\{\varphi,h\})\mathbb{P}(S)^{-1}
+    =\mathbb{P}(\{\varphi S^{-1},k\}).
+\]
+As $\varphi$ ranges over all linear maps that vanish on $h$, the map
+$\varphi S^{-1}$ ranges over all linear maps that vanish on $k=Sh$. In
+particular, given $\psi$, there is $\varphi$ with $\varphi(h)=0$ and
+$\psi=\varphi S^{-1}$.
+
+It remains to prove that $G$ is perfect: $G=G'$. Suppose that some map $T$
+of the form $\{\varphi,h\}$ is a commutator: $T=[M,N]$ for some
+$M,N\in\operatorname{SL}(V)$. If $T'$ is another map of this form, then $T'$
+and $T$ are conjugate in $\operatorname{GL}(V)$ by Corollary 8.18. Therefore
+there is $U\in\operatorname{GL}(V)$ with $T'=T^U=[M,N]^U=[M^U,N^U]$. Both
+$M^U$ and $N^U$ lie in $\operatorname{SL}(V)$, because
+$\operatorname{SL}(V)\triangleleft\operatorname{GL}(V)$. Thus $T'$ is also a
+commutator. It follows that $\operatorname{SL}(V)$ is perfect, and so its
+quotient $\operatorname{PSL}(V)$ is perfect as well.
+
+Let $n\ge 3$ and let $\{e_1,\dots,e_n\}$ be a basis of $V$. Define
+$T\in\operatorname{GL}(V)$ by $T(e_i)=e_i$ for all $i\ne 3$ and
+$T(e_3)=e_3-e_2-e_1$. Note that $T=\{\varphi,h\}$, where $h=-e_2-e_1$ and
+$\varphi$ is the linear map that selects the third coordinate:
+$\varphi(\sum\lambda_ie_i)=\lambda_3$. Define $M=B_{13}(-1)$ and define $N$
+by $Ne_1=-e_2$, $Ne_2=e_1$, and $Ne_i=e_i$ for all $i\ge 3$. Both $M$ and
+$N$ lie in $\operatorname{SL}(V)$, and a routine calculation shows that
+$[M,N]=MNM^{-1}N^{-1}=T$:
+\[
+  \begin{pmatrix}1&0&-1\\0&1&0\\0&0&1\end{pmatrix}
+  \begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}
+  \begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix}
+  \begin{pmatrix}0&1&0\\-1&0&0\\0&0&1\end{pmatrix}
+  =\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&1\end{pmatrix}.
+\]
+If $n=2$ and $|K|>3$, then there exists $\lambda\in K$ with $\lambda^2\ne1$.
+But
+\[
+  \begin{pmatrix}1&\lambda-1\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\1&1\end{pmatrix}
+  \begin{pmatrix}1&1-\lambda\\0&1\end{pmatrix}
+  \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+  =\begin{pmatrix}1&\lambda^2-1\\0&1\end{pmatrix},
+\]
+so the elementary map $B_{12}(\lambda^2-1)$ is a commutator. All the
+conditions of Iwasawa's criterion hold, so we conclude that
+$\operatorname{PSL}(n,K)$ is simple with two exceptions.
+\end{proof}
+
+Note that the proof of Corollary 8.14 does not work for fields of
+characteristic $2$ that are not perfect. The proof above has no such
+limitation. Here is a diagram of the groups that have arisen in this chapter.
+\[
+  \begin{tikzcd}
+    \operatorname{Tr}(V) \arrow[r, hook] \arrow[d, hook] &
+    \operatorname{Aff}(V) \arrow[r, hook] \arrow[d, hook] &
+    \Aut(V) \arrow[d, hook] \\
+    \operatorname{SL}(V) \arrow[r, hook] \arrow[d, hook] &
+    \operatorname{GL}(V) \arrow[r, hook] \arrow[u, phantom] &
+    \Gamma\operatorname{L}(V) \arrow[u, phantom] \\
+    SZ(V) \arrow[r, hook] & Z(V) \arrow[u, hook] &
+  \end{tikzcd}
+\]
+Here is a summary of the relations that have arisen among these groups,
+where $V$ is a vector space over $K$:
+\[
+  \begin{aligned}
+    SZ(V)&=Z(V)\cap\operatorname{SL}(V);\\
+    \operatorname{GL}(V)&\cong\operatorname{SL}(V)\rtimes K^\times;\\
+    \Gamma\operatorname{L}(V)&\cong\operatorname{GL}(V)\rtimes\Aut(K);\\
+    \Aut(V)&\cong\Gamma\operatorname{L}(V)\rtimes\operatorname{Tr}(V);\\
+    \operatorname{Aff}(V)&\cong\operatorname{GL}(V)\rtimes\operatorname{Tr}(V).
+  \end{aligned}
+\]
+
+\begin{exercise}
+\label{exer:9.23}
+Show that if $n\ge 2$, then the action of
+$\operatorname{PSL}(n+1,K)$ on the set of all projective lines in
+$\mathbb{P}^n(K)$ is faithful and transitive. (Hint:
+two points determine a unique line.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.24}
+Let $f\colon\mathbb{P}(V)\to\mathbb{P}(V)$ be a projective isomorphism,
+where $\dim(V)\ge 3$. If there exists a projective line $L$ in
+$\mathbb{P}(V)$ for which $f|_L=\mathbb{P}(g)|_L$ for some linear $g$, then
+$f=\mathbb{P}(h)$ for some linear $h$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.25}
+Prove that $\operatorname{PGL}(2,5)\cong S_5$ and
+$\operatorname{PSL}(2,5)\cong A_5$. (Hint: $|\mathbb{P}^1(5)|=6$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.26}
+Prove that any two simple groups of order $168$ are isomorphic, and conclude
+that $\operatorname{PSL}(2,7)\cong\operatorname{PSL}(3,2)$. (Hint: if $G$ is
+a simple group of order $168$, then a Sylow $2$-subgroup $P$ of $G$ has $7$
+conjugates and $N_G(P)/P\cong\mathbb{Z}_3$. Construct a projective plane
+whose points are the conjugates of $P$. Its lines are the subsets
+$\{\alpha P\alpha^{-1},\beta P\beta^{-1},\gamma P\gamma^{-1}\}$ for which
+$\{\alpha,\beta,\gamma\}$ is a set of representatives for $P$ in $N_G(P)$.)
+\end{exercise}
+
+\section{Sharply 3-transitive groups}
+\label{sec:9.6}
+
+We have seen that the groups $\operatorname{P}\Gamma\operatorname{L}(n,K)$
+are interesting for all $n\ge 3$: they are the groups of projective
+isomorphisms of projective $(n-1)$-space. We now see that
+$\operatorname{P}\Gamma\operatorname{L}(2,K)$ and its subgroup
+$\operatorname{PGL}(2,K)$ are also interesting.
+
+\begin{definition}
+\label{def:9.25}
+Let $K$ be a field and let $\overline{K}=K\cup\{\infty\}$, where $\infty$ is
+a new symbol. Let $\sigma\in\Aut(K)$ and let $ad-bc\ne 0$. A semilinear
+fractional transformation is a function $f\colon\overline{K}\to\overline{K}$
+given by
+\[
+  f(\lambda)=\frac{a\lambda^\sigma+b}{c\lambda^\sigma+d}
+  \qquad(\lambda\in K).
+\]
+The extreme values are defined as follows: $f(\lambda)=\infty$ if
+$c\lambda^\sigma+d=0$; $f(\infty)=\infty$ if $c=0$; and
+$f(\infty)=ac^{-1}$ if $c\ne 0$. If $\sigma$ is the identity, then $f$ is
+called a linear fractional transformation.
+\end{definition}
+
+These functions arise in complex variables. There $K=\mathbb{C}$ and $\sigma$
+is complex conjugation. It is easy to see that the maps of
+Definition~\ref{def:9.25} form a group under composition.
+
+\begin{notation}
+\label{not:9.3}
+$\Gamma\operatorname{LF}(K)$ denotes the group of all maps of
+Definition~\ref{def:9.25} on $\overline{K}$, and $\operatorname{LF}(K)$
+denotes the subgroup of all linear fractional transformations.
+\end{notation}
+
+\begin{theorem}
+\label{thm:9.47}
+For every field $K$, $\operatorname{P}\Gamma\operatorname{L}(2,K)\cong
+\Gamma\operatorname{LF}(K)$ and $\operatorname{PGL}(2,K)\cong
+\operatorname{LF}(K)$.
+\end{theorem}
+
+\begin{proof}
+Choose a basis of a two-dimensional vector space $V$ over $K$. By
+Theorem~\ref{thm:9.36}, each $f\in\Gamma\operatorname{L}(2,K)$ has a unique
+expression $f=g\sigma^*$, where $g\in\operatorname{GL}(2,K)$ and
+$\sigma\in\Aut(K)$. If the matrix of $g$ relative to the chosen basis is
+\[
+  \begin{pmatrix}a&b\\c&d\end{pmatrix},
+\]
+define $\psi\colon\Gamma\operatorname{L}(2,K)\to\Gamma\operatorname{LF}(K)$
+by
+\[
+  \psi(g\sigma^*)(\lambda)=\frac{a\lambda^\sigma+b}{c\lambda^\sigma+d}.
+\]
+It is easy to see that $\psi$ is a homomorphism onto
+$\Gamma\operatorname{LF}(K)$ whose kernel consists of all nonzero scalar
+matrices. The second isomorphism is just the restriction of this map.
+\end{proof}
+
+We have seen that $\mathbb{P}^1(K)$ is a
+$\operatorname{P}\Gamma\operatorname{L}(2,K)$-set and that $\overline{K}$ is
+a $\Gamma\operatorname{LF}(K)$-set. There is an isomorphism
+$\psi\colon\operatorname{P}\Gamma\operatorname{L}(2,K)\to
+\Gamma\operatorname{LF}(K)$ and an obvious bijection
+$\theta\colon\mathbb{P}^1(K)\to\overline{K}$, namely $[\lambda,1]\mapsto\lambda$
+if $\lambda\in K$ and $[1,0]\mapsto\infty$. If $\gamma\in
+\operatorname{P}\Gamma\operatorname{L}(2,K)$ and $\lambda\in\overline{K}$,
+when is it reasonable to identify the action of $\gamma$ on $[\lambda,1]$ with
+the action of $\psi(\gamma)$ on $\theta([\lambda,1])$? More generally, let $X$
+be a $G$-set with action $\alpha\colon G\to S_X$, let $Y$ be an $H$-set with
+action $\beta\colon H\to S_Y$, and let $\theta\colon X\to Y$ be a bijection.
+As in Exercise 1.39, $\theta$ gives an isomorphism
+$\theta^*\colon S_X\to S_Y$ by $\pi\mapsto\theta\pi\theta^{-1}$. Suppose also
+that there is an isomorphism $\psi\colon G\to H$. There are now two ways to
+view $Y$ as a $G$-set: through $\theta^*\alpha$ or through $\beta\psi$.
+
+\begin{definition}
+\label{def:9.26}
+With the notation above, the $G$-set $X$ and the $H$-set $Y$ are isomorphic if
+the following diagram commutes:
+\[
+  \begin{tikzcd}
+    G \arrow[r, "\alpha"] \arrow[d, "\psi"'] & S_X \arrow[d, "\theta^*"]\\
+    H \arrow[r, "\beta"'] & S_Y
+  \end{tikzcd}
+\]
+That is, $X$ and $Y$ are isomorphic if $\theta^*\alpha=\beta\psi$.
+\end{definition}
+
+\begin{example}
+\label{ex:9.11}
+The $\Gamma\operatorname{LF}(K)$-set $\overline{K}$ and the
+$\operatorname{P}\Gamma\operatorname{L}(2,K)$-set $\mathbb{P}^1(K)$ are
+isomorphic.
+
+Let $\psi\colon\operatorname{P}\Gamma\operatorname{L}(2,K)\to
+\Gamma\operatorname{LF}(K)$ be the isomorphism of Theorem~\ref{thm:9.47}, and
+let $\theta\colon\mathbb{P}^1(K)\to\overline{K}$ be the bijection given by
+$[\lambda,1]\mapsto\lambda$ and $[0,1]\mapsto\infty$. Each $\gamma\in
+\operatorname{P}\Gamma\operatorname{L}(2,K)$ is the class of some map $g$.
+Relative to the standard basis of $K^2$, write $g=h\sigma^*$, where $\sigma$
+is the field automorphism and
+\[
+  h=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+The action of $\gamma$ on $[\lambda,\mu]$ is matrix multiplication:
+$g[\lambda,\mu]=h\sigma^*[\lambda,\mu]=h[\lambda^\sigma,\mu^\sigma]$. We must
+show that $\theta^*\alpha_\gamma$ and $\beta_{\psi\gamma}$ agree on
+$K\cup\{\infty\}$. If $\lambda\in K$ and $c\lambda^\sigma+d\ne0$, then
+\[
+  \theta^*\alpha_\gamma(\lambda)
+  =\theta\alpha_\gamma\theta^{-1}(\lambda)
+  =\theta\alpha_\gamma([\lambda,1])
+  =\theta([a\lambda^\sigma+b,c\lambda^\sigma+d])
+  =\frac{a\lambda^\sigma+b}{c\lambda^\sigma+d}
+  =\beta_{\psi\gamma}(\lambda).
+\]
+The reader may check the two remaining cases, $c\lambda^\sigma+d=0$ and
+$\lambda=\infty$.
+\end{example}
+
+\begin{theorem}
+\label{thm:9.48}
+For every field $K$, the projective line $\mathbb{P}^1(K)$ is a faithful
+sharply $3$-transitive $\operatorname{PGL}(2,K)$-set.
+\end{theorem}
+
+\begin{proof}
+As in Example~\ref{ex:9.11}, with the restriction
+$\operatorname{PGL}(2,K)\to\operatorname{LF}(K)$ replacing the isomorphism
+$\operatorname{P}\Gamma\operatorname{L}(2,K)\to
+\Gamma\operatorname{LF}(K)$, it is enough to consider linear fractional
+transformations acting on $\overline{K}$. The stabilizer of $\infty$ is
+$\operatorname{Aff}(1,K)=\{\lambda\mapsto a\lambda+b\}$, the subgroup of
+$\operatorname{LF}(K)$ of maps that fix $\infty$. By
+Theorem~\ref{thm:9.29}, $\overline{K}$ is a sharply $2$-transitive
+$\operatorname{Aff}(1,K)$-set. By Theorem~\ref{thm:9.8}, it is enough to show
+that the action of $\operatorname{LF}(K)$ on $\overline{K}$ is transitive. But if
+$\mu\in K$, then $f(\lambda)=\lambda+\mu$ sends $0$ to $\mu$, and
+$f(\lambda)=1/\lambda$ sends $0$ to $\infty$.
+\end{proof}
+
+If $K=\operatorname{GF}(q)$, then Theorem~\ref{thm:9.8}(iii) gives another
+proof that $|\operatorname{PGL}(2,q)|=(q+1)q(q-1)$.
+
+Let us display a second family of sharply $3$-transitive $G$-sets. These
+groups are subgroups of $\Gamma\operatorname{LF}(q)$. If $h=(\alpha\lambda^\sigma+b)/(c\lambda^\sigma+d)
+\in\Gamma\operatorname{LF}(K)$, then $ad-bc\ne0$. Multiplying the top and bottom of the
+fraction by $\mu\in K^\times$ does not change $h$, but it changes the
+``determinant'' to $\mu^2(ad-bc)$. If $q$ is a power of an odd prime $p$,
+then the nonzero squares form a subgroup of index $2$ in
+$\operatorname{GF}(q)^\times$, namely $\langle\pi^2\rangle$, where $\pi$ is a
+primitive element of $\operatorname{GF}(q)$. If $q$ is a power of $2$, then
+every element of $\operatorname{GF}(q)$ is a square. In the odd prime case, it
+therefore makes sense to say that $\det(h)$ is or is not a square.
+
+A second ingredient is an automorphism $\sigma$ of $\operatorname{GF}(q)$ of
+order $2$. Such $\sigma$ exists and is unique if and only if $q=p^{2n}$, and
+then $\lambda^\sigma=\lambda^{p^n}$.
+
+\begin{definition}
+\label{def:9.27}
+Let $p$ be an odd prime, let $q=p^{2n}$, and let
+$\sigma\in\Aut(\operatorname{GF}(q))$ have order $2$. Define
+$M(q)\le\Gamma\operatorname{LF}(q)$ by $M(q)=S\cup T$, where
+\[
+  S=\{\lambda\mapsto(a\lambda+b)/(c\lambda^\sigma+d):ad-bc\
+     \text{is a square}\}
+\]
+and
+\[
+  T=\{\lambda\mapsto(a\lambda^\sigma+b)/(c\lambda^\sigma+d):ad-bc\
+     \text{is not a square}\}.
+\]
+\end{definition}
+
+It is easy to check that $M(q)$ is a subgroup of
+$\Gamma\operatorname{LF}(q)$: indeed, $S$ is a subgroup of index $2$ in
+$M(q)$, and $T$ is its other part. Since $M(q)$ is a subgroup of maps in
+$\Gamma\operatorname{LF}(q)$, it acts faithfully on
+$\overline{\operatorname{GF}(q)}$.
+
+\begin{theorem}
+\label{thm:9.49}
+Let $p$ be an odd prime, let $q=p^{2n}$, and let $K=\operatorname{GF}(q)$.
+Then $K$ is a faithful sharply $3$-transitive $M(q)$-set.
+\end{theorem}
+
+\begin{proof}
+If $G=M(q)$, then $G=S\cup T$ implies $G_\infty=S_\infty\cup T_\infty$,
+where
+\[
+  S_\infty=\{\lambda\mapsto a\lambda+b:a\ \text{is a square}\}
+\]
+and
+\[
+  T_\infty=\{\lambda\mapsto a\lambda^\sigma+b:a\ \text{is not a square}\}.
+\]
+Let $\alpha$ and $\beta$ be distinct elements of $K$. If $\alpha-\beta$ is a
+square, define $h\in S_\infty$ by $h(\lambda)=(\alpha-\beta)\lambda+\beta$.
+If $\alpha-\beta$ is not a square, define $h\in T_\infty$ by
+$h(\lambda)=(\alpha-\beta)\lambda^\sigma+\beta$. In either case, $h(1)=\alpha$
+and $h(0)=\beta$, so $G_\infty$ is doubly transitive on $K$. In each of
+$S_\infty$ and $T_\infty$, there are $q$ choices for $b$ and
+$\frac{1}{2}(q-1)$ choices for $a$. Thus $|G_\infty|=q(q-1)$. By
+Theorem~\ref{thm:9.8}(iii), this action is sharp. Finally, $G$ is transitive
+on $K$, because the map $\lambda\mapsto-1/\lambda$ lies in $G$: the negative
+sign gives determinant $1$, and $1$ is always a square. This map exchanges $0$
+and $\infty$. The result now follows from Theorem~\ref{thm:9.8}(v).
+\end{proof}
+
+Zassenhaus (1936) proved that the actions of $\operatorname{PGL}(2,q)$ and of
+$M(q)$ on the projective line are the only faithful sharply
+$3$-transitive $G$-sets. The first family of groups is defined for all prime
+powers $q$. The second family is defined for all even powers of odd primes.
+Since each of $\operatorname{PGL}(2,q)$ and $M(q)$ has a sharply
+$3$-transitive action on a set with $q+1$ elements, their common order is
+$(q+1)q(q-1)$ when $q=p^{2n}$ with $p$ odd. It is true that
+$\operatorname{PGL}(2,q)\not\cong M(q)$ in this case. Here is the smallest
+instance of this fact.
+
+\begin{notation}
+\label{not:9.4}
+The group $M(9)$ is denoted by $M_{10}$. It is often called the Mathieu group
+of degree $10$.
+\end{notation}
+
+In the next section we will construct five more Mathieu groups:
+$M_{11},M_{12},M_{22},M_{23},M_{24}$. The indices indicate the degree of each group in its usual permutation
+representation. The phrase ``the Mathieu
+groups'' usually refers to these five groups and not to $M_{10}$.
+
+\begin{theorem}
+\label{thm:9.50}
+$\operatorname{PGL}(2,9)$ and $M_{10}$ are nonisomorphic groups of order $720$
+acting sharply $3$-transitively on $K$, where $K=\operatorname{GF}(9)$.
+\end{theorem}
+
+\begin{proof}
+We already know that each of these groups has a sharply $3$-transitive action
+on $K$, a set with $10$ elements. Hence each group has order
+$10\cdot9\cdot8=720$.
+
+Let $G=\operatorname{PGL}(2,9)$. The double stabilizer
+$G_{0,\infty}=\{h:\lambda\mapsto a\lambda\mid a\ne0\}$ is isomorphic to
+$\operatorname{GF}(9)^\times\cong\mathbb{Z}_8$. A generator of this
+stabilizer is $g\colon\lambda\mapsto\pi\lambda$, where $\pi$ is a primitive
+element of $\operatorname{GF}(9)$. There is an involution $t\in G$, namely
+$t\colon\lambda\mapsto1/\lambda$, such that $tgt=g^{-1}$. It follows that
+$\langle t,G_{0,\infty}\rangle\cong D_{16}$ is a Sylow $2$-subgroup of $G$.
+
+Let $H=M_{10}$. The automorphism $\sigma$ of $\operatorname{GF}(9)$ in the
+definition of $M_{10}$ is $\lambda\mapsto\lambda^3$. The double stabilizer is
+\[
+  H_{0,\infty}=S_{0,\infty}\cup T_{0,\infty}
+  =\{h:\lambda\mapsto a^2\lambda\mid a\ne0\}
+   \cup\{h:\lambda\mapsto a\lambda^3\mid a\ \text{not a square}\}.
+\]
+It is easy to see that $H_{0,\infty}$ is a group of order $8$ that is not
+abelian and has a unique involution. Let $Q$ denote this group. Since $D_{16}$
+has no subgroup isomorphic to $Q$, it follows that $G$ and $H$ have Sylow
+$2$-subgroups that are not isomorphic, and so $G\not\cong H$.
+\end{proof}
+
+T.~Y. Lam and D.~B. Leep found that every subgroup of index $2$ in
+$\Aut(S_6)$, a group of order $1440$, is isomorphic to one of $S_6$, $M_{10}$,
+or $\operatorname{PGL}(2,9)$, and each of these does occur.
+
+\begin{exercise}
+\label{exer:9.27}
+Prove that a Sylow $3$-subgroup of $M_{10}$ is elementary abelian of order
+$9$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.28}
+Prove that $(M_{10})_\infty$ is a group of order $72$ with a normal Sylow
+$3$-subgroup. Conclude that $(M_{10})_\infty$ is isomorphic to
+$(\mathbb{Z}_3\times\mathbb{Z}_3)\rtimes Q$. (Hint: for every
+$b\in\operatorname{GF}(9)^\times$, the map $\lambda\mapsto\lambda+b$ has order
+$3$. The inverse of $\lambda\mapsto\pi^{2i}\lambda+b$ is
+$\lambda\mapsto\pi^{6i}\lambda-\pi^{6i}b$, and the inverse of
+$\lambda\mapsto\pi^{2i+1}\lambda^3+b$ is
+$\lambda\mapsto\pi^{2i+5}\lambda-\pi^{2i+5}b^3$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.29}
+There are exactly $8$ elements of $(M_{10})_\infty$ of order $3$, and they are
+conjugate to one another in $(M_{10})_\infty$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.30}
+Prove that the subgroup $S$ of $M(q)$ is isomorphic to
+$\operatorname{PSL}(2,q)$. Conclude that $M_{10}$ is neither simple nor
+solvable. (Hint: if $h(\lambda)=(a\lambda+b)/(c\lambda^\sigma+d)$ and
+$ad-bc=\mu^2$, multiply the top and bottom by $\mu^{-1}$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.31}
+Show that $M_{10}$ is not isomorphic to $S\rtimes\mathbb{Z}_2$.
+(Hint: $T$ contains no involutions.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.32}
+Regard $\operatorname{GF}(9)$ as a two-dimensional vector space over
+$\mathbb{Z}_3$ with basis $\{1,\pi\}$, where $\pi^2+\pi=1$. Verify the
+following coordinates for the elements of $\operatorname{GF}(9)$:
+\[
+  1=(1,0),\quad \pi=(0,1),\quad \pi^2=(1,-1),\quad \pi^3=(-1,-1),
+\]
+\[
+  \pi^4=(-1,0),\quad \pi^5=(0,-1),\quad \pi^6=(-1,1),\quad \pi^7=(1,1).
+\]
+(Hint: $\pi^4=-1$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.34}
+Prove that $M_{10}$ consists of even permutations of $\mathbb{P}^1(9)$.
+(Hint: write each of the generators $u_i$, $1\le i\le5$, as a product of
+separate cycles.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.35}
+Let $u_6$ and $u_7$ be the permutations of $\operatorname{GF}(9)$ defined by
+$u_6(\lambda)=\pi^2\lambda+\pi\lambda^3$ and $u_7(\lambda)=\lambda^3$.
+Regarding $\operatorname{GF}(9)$ as a vector space over $\mathbb{Z}_3$, prove
+that $u_6$ and $u_7$ are linear transformations.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.36}
+Prove that $\operatorname{GL}(2,3)\cong\langle u_4,u_5,u_6,u_7\rangle$, where
+$u_4$ and $u_5$ are generators of $M_{10}$ and $u_6$ and $u_7$ are as in
+Exercise~\ref{exer:9.35}. (Hint: using the coordinates in
+Exercise~\ref{exer:9.32}, one has
+\[
+  u_5=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  u_7=\begin{pmatrix}1&-1\\0&-1\end{pmatrix}.)
+\]
+\end{exercise}
+
+\section{Mathieu groups}
+\label{sec:9.7}
+
+We have already seen some doubly and $3$-transitive groups. In this section
+we construct the five simple Mathieu groups. One of them is $3$-transitive,
+two are $4$-transitive, and two are $5$-transitive. In 1873 Jordan proved that
+there are no sharply $6$-transitive groups other than the symmetric and
+alternating groups. One consequence of the classification of all finite simple
+groups is that no $6$-transitive groups exist other than the symmetric and
+alternating groups. Indeed, all multiply transitive groups are now known; see
+the survey article of P.~J. Cameron, *Finite permutation groups and finite
+simple groups*, Bull. London Math. Soc. 13 (1981), pp.~1--22.
+
+All $G$-sets in this section are faithful. From now on we call such a $G$ a
+permutation group; that is, $G\le S_X$ for some set $X$. For example, we say
+that $G$ is a doubly transitive group of degree $n$ if there is a faithful
+doubly transitive $G$-set $X$ with $n$ elements.
+
+We know that if $X$ is a $k$-transitive $G$-set and $x\in X$, then
+$X-\{x\}$ is a $(k-1)$-transitive $G_x$-set. Is the converse true? Can we
+begin with a $k$-transitive $G_y$-set $X$ and construct a $(k+1)$-transitive
+$G$-set $X\cup\{y\}$?
+
+\begin{definition}
+\label{def:9.28}
+Let $G$ be a permutation group on $X$ and let $\overline{X}=X\cup\{\infty\}$,
+where $\infty\notin X$. A transitive permutation group $\overline{G}$ on
+$\overline{X}$ is a transitive extension of $G$ if $G\le\overline{G}$ and
+$\overline{G}_\infty=G$.
+\end{definition}
+
+Recall Lemma~\ref{lem:9.5}: if $X$ is a $k$-transitive $G$-set, then
+$\overline{X}$ is a $(k+1)$-transitive $\overline{G}$-set, should
+$\overline{X}$ exist.
+
+\begin{theorem}
+\label{thm:9.51}
+Let $G$ be a doubly transitive permutation group on a set $X$. Suppose that
+there are $x\in X$, $\infty\notin X$, $g\in G$, and a permutation $h$ of
+$\overline{X}=X\cup\{\infty\}$ such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $g\notin G_x$;
+  \item $h(\infty)\in X$;
+  \item $h^2\in G$ and $(gh)^3\in G$; and
+  \item $hG_xh=G_x$.
+\end{enumerate}
+Then $\overline{G}=\langle G,h\rangle\le S_{\overline{X}}$ is a transitive
+extension of $G$.
+\end{theorem}
+
+\begin{proof}
+Condition (ii) shows that $\overline{G}$ is transitive on $\overline{X}$. It
+is enough to prove that $\overline{G}=G\cup GhG$, because then
+$\overline{G}_\infty=G$: nothing in $GhG$ fixes $\infty$. By Corollary 2.4,
+$G\cup GhG$ is a group if it is closed under multiplication. Now
+\[
+  (G\cup GhG)(G\cup GhG)
+  \subseteq GG\cup GGhG\cup GhGG\cup GhGGhG
+  \subseteq G\cup GhG\cup GhGhG,
+\]
+because $GG=G$. It must be shown that $GhGhG\subseteq G\cup GhG$. This follows
+if we show that $hGh\subseteq G\cup GhG$.
+
+Since $G$ is doubly transitive on $X$, Theorem~\ref{thm:9.6} gives
+$G=G_x\cup G_xgG_x$ for $g\notin G_x$. By hypothesis there are $\gamma,\delta\in G$
+with $h^2=\gamma$ and $(gh)^3=\delta$. It follows that
+$h\gamma^{-1}=h^{-1}=\gamma^{-1}h$ and
+$hgh=g^{-1}h^{-1}g^{-1}\delta$. Now
+\[
+\begin{aligned}
+  hGh&=h(G_x\cup G_xgG_x)h\\
+     &=hG_xh\cup hG_xgG_xh\\
+     &=hG_xh\cup(hG_xh)h^{-1}gh^{-1}(hG_xh)\\
+     &=G_x\cup G_xh^{-1}gh^{-1}G_x\\
+     &=G_x\cup G_x(\gamma^{-1}h)g(h\gamma^{-1})G_x\\
+     &=G_x\cup G_x\gamma^{-1}(g^{-1}h^{-1}g^{-1}\delta)\gamma^{-1}G_x\\
+     &\subseteq G\cup Gh^{-1}G=G\cup G\gamma^{-1}hG=G\cup GhG.
+\end{aligned}
+\]
+Here the fourth line uses condition (iv). This proves the claim.
+\end{proof}
+
+We can say a little about the cycle structure of $h$. If $h(\infty)=a\in X$,
+then $h^2\in G=G_\infty$ implies $h(a)=h^2(\infty)=\infty$. Hence
+$h=(\infty\ a)h'$, where $h'\in G_{a,\infty}$ and $h'$ moves no point of
+$\{\infty,a\}$. Similarly, one can show that $gh$ has a $3$-cycle in its
+decomposition into separate cycles.
+
+The reader will better understand the choices in the coming constructions
+once the relation between the Mathieu groups and Steiner systems is seen.
+
+\begin{theorem}
+\label{thm:9.52}
+There exists a sharply $4$-transitive group $M_{11}$ of degree $11$ and order
+\[
+  7920=11\cdot10\cdot9\cdot8=2^4\cdot3^2\cdot5\cdot11,
+\]
+such that the stabilizer of a point is $M_{10}$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:9.49}, $M_{10}$ has a sharply $3$-transitive action on
+$X_0=\operatorname{GF}(9)\cup\{\infty\}$. We construct a transitive extension
+of $M_{10}$ acting on $X=\{X_0,\omega\}$, where $\omega$ is a new symbol. Let
+$\pi$ be a primitive element of $\operatorname{GF}(9)$ with $\pi^2+\pi=1$,
+and put $x=\infty$. Take the map $g\colon\lambda\mapsto1/\lambda$ on
+$\overline{\operatorname{GF}(9)}$ and extend it by $g(\omega)=\omega$. Define
+\[
+  h=(\infty\ \omega)(\pi\ \pi^2)(\pi^3\ \pi^7)(\pi^5\ \pi^6).
+\]
+The element $g$ lies in $M_{10}$, because $\det(g)=-1=\pi^4$ is a square in
+$\operatorname{GF}(9)$. Also $g\notin(M_{10})_\infty$, because $g(\infty)=0$.
+Moreover, $h(\omega)=\infty\in X_0$, $h^2=1\in G$, and $(gh)^3=1$, because
+\[
+  gh=(\omega\ 0\ \infty)(\pi\ \pi^6\ \pi^3)(\pi^2\ \pi^7\ \pi^5).
+\]
+To check the last condition of Theorem~\ref{thm:9.51}, observe that if
+$f\in(M_{10})_\infty$, then
+\[
+  hfh(\infty)=hf(\omega)=h(\omega)=\infty.
+\]
+Hence $h(M_{10})_\infty h\subseteq(M_{10})_\infty$ provided $hfh\in M_{10}$.
+Now $(M_{10})_\infty=S_\infty\cup T_\infty$, so either
+$f(\lambda)=\pi^{2i}\lambda+\alpha$ or
+$f(\lambda)=\pi^{2i+1}\lambda^3+\alpha$, where $i\ge0$ and
+$\alpha\in\operatorname{GF}(9)$. In the first case, a direct calculation with
+$h=(\omega\ \infty)\sigma_6$, where $\sigma_6(\lambda)=\pi^2\lambda+\pi\lambda^3$,
+gives
+\[
+  hfh(\lambda)=(\pi^{2i+4}+\pi^{6i+4})\lambda
+    +(\pi^{2i+3}+\pi^{6i+7})\lambda^3+\pi^2\alpha+\pi\alpha^3.
+\]
+The coefficients of $\lambda$ and $\lambda^3$ are
+$\pi^{2i+4}(1+\pi^{4i})$ and $\pi^{2i+3}(1+\pi^{4i+4})$, respectively. When
+$i=2j$ is even, the second coefficient is $0$ and the first coefficient is
+$\pi^{4j+4}$, which is a square. Hence $hfh\in S_\infty\subseteq M_{10}$ in
+this case. When $i=2j+1$ is odd, the first coefficient is $0$ and the second
+coefficient is $\pi^{4j}\pi^8$, which is not a square. Hence $hfh\in
+T_\infty\subseteq M_{10}$. The second case is similar; the reader may
+calculate
+\[
+  hfh(\lambda)=\pi^{2i+6}(1+\pi^{4i})\lambda
+    +\pi^{2i+1}(1+\pi^{4i+4})\lambda^3+\pi^2\alpha+\pi\alpha^3,
+\]
+which is treated as above. Therefore $h(M_{10})_\infty h=(M_{10})_\infty$,
+and Theorem~\ref{thm:9.8}(v) shows that $M_{11}=\langle M_{10},h\rangle$ has a
+sharply $4$-transitive action on $X$. Thus $|M_{11}|=7920$.
+\end{proof}
+
+Note for later use that both $g$ and $h$ are even permutations, so
+Exercise~\ref{exer:9.34} gives $M_{11}\le A_{11}$.
+
+This procedure can be repeated. Again, the difficulty is to find a good
+permutation to add.
+
+\begin{theorem}
+\label{thm:9.53}
+There exists a sharply $5$-transitive group $M_{12}$ of degree $12$ and order
+\[
+  95{,}040=12\cdot11\cdot10\cdot9\cdot8=2^6\cdot3^3\cdot5\cdot11,
+\]
+such that the stabilizer of a point is $M_{11}$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:9.52}, $M_{11}$ has a sharply $4$-transitive action on
+$Y_0=\{\operatorname{GF}(9),\infty,\omega\}$. We construct a transitive
+extension of $M_{11}$ acting on $Y=\{Y_0,\Omega\}$, where $\Omega$ is a new
+symbol. Let $\pi$ be a primitive element of $\operatorname{GF}(9)$ with
+$\pi^2+\pi=1$, and put $x=\omega$. Define
+\[
+  k=(\omega\ \Omega)(\pi\ \pi^3)(\pi^2\ \pi^6)(\pi^5\ \pi^7).
+\]
+Clearly $k(\Omega)=\omega\in Y_0$, and $k\notin(M_{11})_\omega=M_{10}$. Also
+$k^2=1$, and $hk=(\omega\ \Omega\ \infty)(\pi\ \pi^7\ \pi^6)(\pi^2\ \pi^5\
+\pi^3)$ has order $3$. To check the last condition of
+Theorem~\ref{thm:9.51}, observe first that if
+$f\in(M_{11})_\omega=M_{10}=S\cup T$, then $kfk$ also fixes $\omega$. Finally,
+$kfk\in M_{11}$. If $f(\lambda)=(a\lambda+b)/(c\lambda+d)\in S$, then
+\[
+  kfk(\lambda)=\frac{a^3\lambda+b^3}{c^3\lambda+d^3},
+\]
+whose determinant is $a^3d^3-b^3c^3=(ad-bc)^3$. This is a square because
+$ad-bc$ is a square. A similar argument works when $f\in T$. Thus
+$kM_{10}k=M_{10}$. Therefore Theorem~\ref{thm:9.8}(v) shows that
+$M_{12}=\langle M_{11},k\rangle$ has a sharply $5$-transitive action on $Y$.
+Thus $|M_{12}|=95{,}040$.
+\end{proof}
+
+Note that $k$ is an even permutation, so $M_{12}\le A_{12}$.
+
+The theorem of Jordan mentioned at the start of this section can now be stated
+precisely. The only sharply $4$-transitive groups are $S_4,S_5,A_6$, and
+$M_{11}$. The only sharply $5$-transitive groups are $S_5,S_6,A_7$, and
+$M_{12}$. If $k\ge6$, then the only sharply $k$-transitive groups are $S_k$,
+$S_{k+1}$, and $A_{k+2}$. Zassenhaus (1936) classified all sharply
+$3$-transitive groups: there are only $\operatorname{PGL}(2,q)$ and $M(p^{2n})$
+for odd primes $p$. Thompson completed the classification of sharply
+$2$-transitive groups as certain Frobenius groups. The classification of all
+finite simple groups gives an explicit list of all faithful doubly transitive
+groups. By Cayley's theorem, the classification of all regular groups is the
+classification of all finite groups.
+
+The ``large'' Mathieu groups are also built as a sequence of transitive
+extensions, but they begin with $\operatorname{PSL}(3,4)$, which has a doubly
+transitive action on $\mathbb{P}^2(4)$, instead of with $M_{10}$. Since
+$|\mathbb{P}^2(4)|=4^2+4+1=21$, we begin with a permutation group of degree
+$21$. We describe elements of $\mathbb{P}^2(4)$ by homogeneous coordinates.
+
+\begin{lemma}
+\label{lem:9.54}
+Let $\beta$ be a primitive element of $\operatorname{GF}(4)$. The functions
+$f_i\colon\mathbb{P}^2(4)\to\mathbb{P}^2(4)$, for $i=1,2,3$, defined by
+\[
+  f_1[\lambda,\mu,\nu]=[\lambda^2+\mu\nu,\mu^2,\nu^2],
+\]
+\[
+  f_2[\lambda,\mu,\nu]=[\lambda^2,\mu^2,\beta\nu^2],\qquad
+  f_3[\lambda,\mu,\nu]=[\lambda^2,\mu^2,\nu^2],
+\]
+are involutions that fix $[1,0,0]$. Moreover,
+\[
+  \langle\operatorname{PSL}(3,4),f_2,f_3\rangle
+    =\operatorname{P}\Gamma\operatorname{L}(3,4).
+\]
+\end{lemma}
+
+\begin{proof}
+We leave the first statement as an exercise for the reader, with the reminder
+that all ordered lists of three elements are column vectors. For the second statement, note that
+$\operatorname{PSL}(3,4)\triangleleft\operatorname{P}\Gamma\operatorname{L}(3,4)$
+and $\operatorname{P}\Gamma\operatorname{L}(3,4)/\operatorname{PSL}(3,4)\cong S_3$.
+If $\sigma\colon\lambda\mapsto\lambda^2$ is the unique nontrivial automorphism
+of $\operatorname{GF}(4)$, then $f_3=\sigma^*$ and
+\[
+  f_2=\begin{pmatrix}1&0&0\\0&1&0\\0&0&\beta\end{pmatrix}\sigma^*.
+\]
+Thus $f_2$ and $f_3$ generate a subgroup of order $6$ modulo
+$\operatorname{PSL}(3,4)$, which gives the claim.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.55}
+There exists a $3$-transitive group $M_{22}$ of degree $22$ and order
+\[
+  443{,}520=22\cdot21\cdot20\cdot48=2^7\cdot3^2\cdot5\cdot7\cdot11,
+\]
+such that the stabilizer of a point is $\operatorname{PSL}(3,4)$.
+\end{theorem}
+
+\begin{proof}
+We show that $G=\operatorname{PSL}(3,4)$ acting on
+$X=\mathbb{P}^2(4)$ has a transitive extension. Let
+\[
+  x=[1,0,0],\qquad g[\lambda,\mu,\nu]=[\mu,\lambda,\nu],\qquad
+  h_1=(\infty\ [1,0,0])f_1.
+\]
+In matrix form,
+\[
+  g=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},
+\]
+so $\det(g)=-1=1\in\operatorname{GF}(4)$ and $g\in\operatorname{PSL}(3,4)$.
+Clearly $g\notin G_x$, and $h_1^2=1$ by Lemma~\ref{lem:9.54}. The following
+calculation shows that $(gh_1)^3=1$. If $[\lambda,\mu,\nu]$ is different from
+$\infty$, $[1,0,0]$, and $[0,1,0]$, then
+\[
+  (gh_1)^3[\lambda,\mu,\nu]=
+    [\lambda\nu+\mu^2(\nu^3+1),\ \mu\nu+\lambda^2(\nu^3+1),\ \nu^2].
+\]
+If $\nu\ne0$, then $\nu^3=1$ and $\nu^3+1=0$, so the right side is
+$[\lambda\nu,\mu\nu,\nu^2]=[\lambda,\mu,\nu]$. If $\nu=0$, then the right
+side is $[\mu^2,\lambda^2,0]$. Since $\lambda\mu\ne0$ by our choice of
+$[\lambda,\mu,\nu]$, we have
+$[\mu^2,\lambda^2,0]=[\lambda,\mu,0]$. The reader may show that $(gh_1)^3$
+also fixes $\infty$, $[1,0,0]$, and $[0,1,0]$, so $(gh_1)^3=1$.
+
+Finally, assume that $k\in G_x\le\operatorname{PSL}(3,4)$, so $k$ is the
+class modulo scalar matrices of a matrix $k$ with first column a multiple of
+$(1,0,0)^T$. We may normalize so that $\det(k)=1$. The reader may calculate
+that $h_1kh_1$, modulo scalars, has matrix entries given by squaring the
+entries of $k$. It fixes $[1,0,0]$, and its determinant is
+$(\det k)^2=1$. Thus $h_1G_xh_1=G_x$, and Theorem~\ref{thm:9.51} shows that
+$M_{22}=\langle\operatorname{PSL}(3,4),h_1\rangle$ has a $3$-transitive
+action on $X=\mathbb{P}^2(4)\cup\{\infty\}$ with
+$(M_{22})_\infty=\operatorname{PSL}(3,4)$.
+
+By Theorem~\ref{thm:9.7}, $|M_{22}|=22\cdot21\cdot20\cdot|H|$, where $H$ is
+the stabilizer in $M_{22}$ of three points. Since
+$(M_{22})_\infty=\operatorname{PSL}(3,4)$, we may consider $H$ as the
+stabilizer in $\operatorname{PSL}(3,4)$ of two points, say $[1,0,0]$ and
+$[0,1,0]$. If $A\in\operatorname{SL}(3,4)$ sends $(1,0,0)$ to $(\alpha,0,0)$
+and $(0,1,0)$ to $(0,\beta,0)$, then
+\[
+  A=\begin{pmatrix}\alpha&0&0\\0&\beta&0\\0&0&\gamma\end{pmatrix}
+  \cdot\begin{pmatrix}1&0&0\\0&1&0\\x&y&1\end{pmatrix}
+\]
+or a similar upper triangular form, where $\gamma=(\alpha\beta)^{-1}$. There
+are $3$ choices for each of $\alpha$ and $\beta$, and $4$ choices for each of
+the two remaining entries. Thus there are $144$ such matrices $A$. Dividing
+by $SZ(3,4)$, which has order $3$, gives $|H|=48$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.56}
+There exists a $4$-transitive group $M_{23}$ of degree $23$ and order
+\[
+  10{,}200{,}960=23\cdot22\cdot21\cdot20\cdot48
+  =2^7\cdot3^2\cdot5\cdot7\cdot11\cdot23,
+\]
+such that the stabilizer of a point is $M_{22}$.
+\end{theorem}
+
+\begin{proof}
+The proof is similar to that of Theorem~\ref{thm:9.55}, so we give only the
+necessary ingredients. Add a new symbol $\omega$ to
+$\mathbb{P}^2(4)\cup\{\infty\}$, and let
+\[
+  x=\infty,\qquad g=(\infty\ [1,0,0])f_1=h_1,\qquad
+  h_2=(\omega\ \infty)f_2.
+\]
+Theorem~\ref{thm:9.51} shows that $M_{23}=\langle M_{22},h_2\rangle$ is a
+transitive extension of $M_{22}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.57}
+There exists a $5$-transitive group $M_{24}$ of degree $24$ and order
+\[
+  244{,}823{,}040=24\cdot23\cdot22\cdot21\cdot20\cdot48
+  =2^{10}\cdot3^3\cdot5\cdot7\cdot11\cdot23,
+\]
+such that the stabilizer of a point is $M_{23}$.
+\end{theorem}
+
+\begin{proof}
+Add a new symbol $\Omega$ to $\mathbb{P}^2(4)\cup\{\infty,\omega\}$, and
+define
+\[
+  x=\omega,\qquad g=(\omega\ \Omega)f_2=h_2,\qquad
+  h_3=(\Omega\ \infty)f_3.
+\]
+The reader may check that Theorem~\ref{thm:9.51} gives
+$M_{24}=\langle M_{23},h_3\rangle$ as a transitive extension of $M_{23}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.58}
+(Miller, 1900.) The Mathieu groups $M_{22}$, $M_{23}$, and $M_{24}$ are
+simple groups.
+\end{theorem}
+
+\begin{proof}
+The group $M_{22}$ is $3$-transitive of degree $22$, which is not a power of
+$2$, and the stabilizer of a point is the simple group
+$\operatorname{PSL}(3,4)$. Thus Theorem~\ref{thm:9.25}(ii) gives simplicity of
+$M_{22}$. The group $M_{23}$ is $4$-transitive and the stabilizer of a point
+is the simple group $M_{22}$, so Theorem~\ref{thm:9.25}(i) gives simplicity of
+$M_{23}$. Finally, $M_{24}$ is $5$-transitive and the stabilizer of a point is
+the simple group $M_{23}$, so Theorem~\ref{thm:9.25}(i) applies again and
+gives simplicity of $M_{24}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.59}
+(Cole, 1896; Miller, 1899.) The Mathieu groups $M_{11}$ and $M_{12}$ are
+simple.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:9.25}(i) will give simplicity of $M_{12}$ once we prove that
+$M_{11}$ is simple. The simplicity of $M_{11}$ cannot be proved in this way,
+because the stabilizer of a point is $M_{10}$, which is not simple.
+
+Let $H$ be a nontrivial normal subgroup of $M_{11}$. By
+Theorem~\ref{thm:9.17}, $H$ has a transitive action of degree $11$, so $|H|$
+is divisible by $11$. Let $P$ be a Sylow $11$-subgroup of $H$. Since $11^2$
+does not divide $|M_{11}|$, $P$ is also a Sylow $11$-subgroup of $M_{11}$, and
+$P$ is cyclic of order $11$.
+
+We claim that $P\ne N_H(P)$. Otherwise, $P$ is abelian, so
+$P\le C_H(P)\le N_H(P)$. Thus $N_H(P)/C_H(P)=1$. Burnside's normal complement theorem
+(Theorem 7.50) applies: $P$ has a normal complement $Q$ in $H$. Now $|Q|$ is
+not divisible by $11$, so $Q$ is characteristic in $H$. Since
+$H\triangleleft M_{11}$, Lemma 5.20(ii) gives $Q\triangleleft M_{11}$. If
+$Q\ne1$, then Theorem~\ref{thm:9.17} shows that $|Q|$ is divisible by $11$, a
+contradiction. If $Q=1$, then $P=H$. In this case $H$ is abelian, and
+Exercise~\ref{exer:9.10} gives a regular normal subgroup, contradicting
+Lemma~\ref{lem:9.24}.
+
+Let us compute $N_{M_{11}}(P)$. In $S_{11}$ there are $11!/11=10!$ $11$-cycles,
+and hence $9!$ cyclic subgroups of order $11$, each of which consists of $10$
+$11$-cycles and the identity. Therefore $[S_{11}:N_{S_{11}}(P)]=9!$ and
+$|N_{S_{11}}(P)|=110$. Now $N_{M_{11}}(P)=N_{S_{11}}(P)\cap M_{11}$. We may
+assume that $P=\langle\sigma\rangle$, where $\sigma=(1\ 2\ \dots\ 10\ 11)$.
+Let $\tau=(1\ 11)(2\ 10)(3\ 9)(4\ 8)(5\ 7)$. Then $\tau$ is an involution with
+$\sigma\tau=\sigma^{-1}$ and $\tau\in N_{S_{11}}(P)$. But $\tau$ is an odd
+permutation, while $M_{11}\le A_{11}$. Hence $|N_{M_{11}}(P)|=11$ or $55$.
+
+Now $P\le N_H(P)\le N_{M_{11}}(P)$, so either $P=N_H(P)$ or
+$N_H(P)=N_{M_{11}}(P)$. The first paragraph ruled out the first possibility,
+so $N_H(P)=N_{M_{11}}(P)$, and their common order is $55$. The Frattini
+argument now gives
+\[
+  M_{11}=HN_{M_{11}}(P)=HN_H(P)=H,
+\]
+because $N_H(P)\le H$. Thus $M_{11}$ is simple.
+\end{proof}
+
+\begin{exercise}
+\label{exer:9.37}
+Show that the four-group $V$ has no transitive extension. (Hint: if
+$h\in S_5$ has order $5$, then $\langle V,h\rangle\cong A_5$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.38}
+Let $W=\{g\in M_{12}:g\ \text{maps}\ \{\alpha,\omega,\eta\}\ \text{onto itself}\}$.
+Show that there is a homomorphism of $W$ onto $S_3$ with kernel
+$(M_{12})_{\alpha,\omega,\eta}$. Conclude that $|W|=6\cdot72$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.39}
+Prove that $\Aut(2,3)$, the group of all automorphisms of the standard space
+of Definition~\ref{def:9.17} for a two-dimensional vector space over
+$\mathbb{Z}_3$, is isomorphic to the subgroup $W$ of $M_{12}$ in the previous
+exercise. (Hint: regard $\operatorname{GF}(9)$ as a vector space over
+$\mathbb{Z}_3$.)
+\end{exercise}
+
+\begin{exercise}
+\label{exer:9.40}
+Show that
+\[
+  \langle\operatorname{PSL}(3,4),h_2,h_3\rangle\le M_{24}
+\]
+is isomorphic to $\operatorname{P}\Gamma\operatorname{L}(3,4)$. (Hint:
+Lemma~\ref{lem:9.54}.)
+\end{exercise}
+
+\section{Steiner systems}
+\label{sec:9.8}
+
+A Steiner system is a set together with a family of subsets that one can view
+as generalized lines. It is a kind of geometry that extends the notion of a space as in
+Definition~\ref{def:9.17}, for example. If $X$ is a set with $|X|=v$ and $k\le v$, then
+a $k$-subset of $X$ is a subset $B\subseteq X$ with $|B|=k$.
+
+\begin{definition}
+\label{def:9.29}
+Let $1<t<k<v$ be integers. A Steiner system of type $S(t,k,v)$ is an ordered
+pair $(X,\mathcal{B})$, where $X$ is a set with $v$ elements and
+$\mathcal{B}$ is a family of $k$-subsets of $X$, called blocks, such that
+every $t$ elements of $X$ lie in a unique block.
+\end{definition}
+
+\begin{example}
+\label{ex:9.12}
+Let $X$ be the standard space of Definition~\ref{def:9.17} for
+$\operatorname{GF}(q)^2$, and let $\mathcal{B}$ be the family of all lines in
+$X$. Every line has $q$ points and every two points lie on a unique line. Hence
+$(X,\mathcal{B})$ is a Steiner system of type $S(2,q,q^2)$.
+\end{example}
+
+\begin{example}
+\label{ex:9.13}
+Let $X=\mathbb{P}^2(q)$ and let $\mathcal{B}$ be the family of all projective
+lines in $X$. Every line has $q+1$ points and every two points lie on a unique
+line. Hence $(X,\mathcal{B})$ is a Steiner system of type
+$S(2,q+1,q^2+q+1)$.
+\end{example}
+
+\begin{example}
+\label{ex:9.14}
+Let $X$ be an $m$-dimensional vector space over $\mathbb{Z}_2$, where $m\ge3$,
+and let $\mathcal{B}$ be the family of all planes (sets of the form $S+v$
+with $\dim S=2$). Since three distinct points cannot lie on one line, it is easy to see
+that $(X,\mathcal{B})$ is a Steiner system of type $S(3,4,2^m)$.
+\end{example}
+
+The strict inequalities $1<t<k<v$ remove uninteresting cases. If $t=1$, every
+point lies in a unique block, so $X$ is just a set partitioned into
+$k$-subsets. If $t=k$, every $t$-subset is a block. If $k=v$, there is only
+one block. In the first case all blocks are parallel, in the second case there
+are too many blocks, and in the third case there are too few blocks.
+
+Given parameters $1<t<k<v$, it is an open problem whether a Steiner system of
+type $S(t,k,v)$ exists. For example, one defines a projective plane of order
+$n$ to be a Steiner system of type $S(2,n+1,n^2+n+1)$. One expects that
+$n$ must be a prime power, but it is still unknown whether there exists a
+projective plane of order $12$. Bruck and Ryser (1949) proved that if
+$n\equiv1$ or $2\pmod4$ and $n$ is not a sum of two squares, then there is no
+projective plane of order $n$. Note that $n=10$ is the first integer that
+neither satisfies this hypothesis nor is a prime power. In 1988 C.~Lam
+proved, using much computer time, that there is no projective plane of order
+$10$.
+
+\begin{definition}
+\label{def:9.30}
+If $(X,\mathcal{B})$ is a Steiner system and $x\in X$, then
+\[
+  \operatorname{star}(x)=\{B\in\mathcal{B}:x\in B\}.
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:9.60}
+Let $(X,\mathcal{B})$ be a Steiner system of type $S(t,k,v)$, where $t\ge3$.
+Let $x\in X$, $X'=X-\{x\}$, and
+$\mathcal{B}'=\{B-\{x\}:B\in\operatorname{star}(x)\}$. Then
+$(X',\mathcal{B}')$ is a Steiner system of type $S(t-1,k-1,v-1)$, called the
+contraction of $(X,\mathcal{B})$ at $x$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ be a set of $t-1$ distinct elements of $X'$. Then $T\cup\{x\}$ is a
+set of $t$ distinct elements of $X$, so it lies in a unique block $B$ of
+$\mathcal{B}$. Thus $T$ lies in the unique block $B-\{x\}$ of $\mathcal{B}'$.
+Every block of $\mathcal{B}'$ has $k-1$ elements, and every $t-1$ elements
+determine one such block. This proves the claim.
+\end{proof}
+
+A contraction of $(X,\mathcal{B})$ may depend on the point $x$.
+
+Let $Y$ and $Z$ be finite sets, and let $W\subseteq Y\times Z$. For each
+$y\in Y$, define
+\[
+  \#(y,\ )=\bigl|\{z\in Z:(y,z)\in W\}\bigr|,
+\]
+and for each $z\in Z$, define
+\[
+  \#(\ ,z)=\bigl|\{y\in Y:(y,z)\in W\}\bigr|.
+\]
+Clearly
+\[
+  \sum_{y\in Y}\#(y,\ )=|W|=\sum_{z\in Z}\#(\ ,z).
+\]
+We use the following counting principle. If $\#(y,\ )=m$ for all $y\in Y$ and
+$\#(\ ,z)=n$ for all $z\in Z$, then
+\[
+  m|Y|=n|Z|.
+\]
+
+\begin{theorem}
+\label{thm:9.61}
+Let $(X,\mathcal{B})$ be a Steiner system of type $S(t,k,v)$. Then the number
+of blocks is
+\[
+  |\mathcal{B}|=\frac{v(v-1)\cdots(v-t+1)}{k(k-1)\cdots(k-t+1)}.
+\]
+If $r$ is the number of blocks containing a point $x\in X$, then $r$ does not
+depend on $x$, and
+\[
+  r=\frac{(v-1)(v-2)\cdots(v-t+1)}{(k-1)(k-2)\cdots(k-t+1)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $Y$ be the family of all $t$-subsets of $X$. Then
+$|Y|=\binom vt=v(v-1)\cdots(v-t+1)/t!$. Let $W\subseteq Y\times\mathcal{B}$
+consist of all pairs $(\{x_1,\dots,x_t\},B)$ with
+$\{x_1,\dots,x_t\}\subseteq B$. Every $t$-subset lies in a unique block, so
+$\#(y,\ )=1$. Every block $B$ is a $k$-subset, so
+$\#(\ ,B)=\binom kt=k(k-1)\cdots(k-t+1)/t!$. The counting principle gives the
+formula for $|\mathcal{B}|$.
+
+The formula for $r$ follows from the formula for $|\mathcal{B}|$, because $r$
+is the number of blocks in the contraction $(X',\mathcal{B}')$, where
+$X'=X-\{x\}$. This is a Steiner system of type $S(t-1,k-1,v-1)$. Thus $r$
+does not depend on the choice of $x$.
+\end{proof}
+
+\begin{remark}
+The proof holds for all $t\ge2$; of course, $(X',\mathcal{B}')$ is not a
+Steiner system when $t=2$, because then $t-1=1$.
+
+The same proof gives a formula for the number of blocks containing two points
+$x$ and $y$. If $(X',\mathcal{B}')$ is the contraction at $x$, then the
+number $r'$ of blocks of $(X',\mathcal{B}')$ containing $y$ equals the number
+of blocks of $(X,\mathcal{B})$ containing $x$ and $y$. Therefore
+\[
+  r'=\frac{(v-2)(v-3)\cdots(v-t+1)}{(k-2)(k-3)\cdots(k-t+1)}.
+\]
+Similarly, the number $r^{(p)}$ of blocks containing $p$ points, where
+$1\le p\le t$, is
+\[
+  r^{(p)}=\frac{(v-p)(v-p-1)\cdots(v-t+1)}
+               {(k-p)(k-p-1)\cdots(k-t+1)}.
+\]
+That $|\mathcal{B}|=r,r',\dots,r^{(p)},\dots,r^{(t)}$ are integers is a
+constraint on $t,k,v$.
+\end{remark}
+
+\begin{definition}
+\label{def:9.31}
+If $(X,\mathcal{B})$ and $(Y,\mathcal{C})$ are Steiner systems, then an
+isomorphism is a bijection $f\colon X\to Y$ such that $B\in\mathcal{B}$ if and
+only if $f(B)\in\mathcal{C}$. If $(X,\mathcal{B})=(Y,\mathcal{C})$, then $f$
+is called an automorphism.
+\end{definition}
+
+For some parameters $t,k,v$ there is a unique Steiner system of type
+$S(t,k,v)$ up to isomorphism, but systems of the same type that are not isomorphic may
+exist. For example, there are exactly four projective planes of order $9$;
+that is, there are exactly four Steiner systems of type $S(2,10,91)$.
+
+\begin{theorem}
+\label{thm:9.62}
+All the automorphisms of a Steiner system $(X,\mathcal{B})$ form a group
+$\Aut(X,\mathcal{B})\le S_X$.
+\end{theorem}
+
+\begin{proof}
+We only need to check that the inverse of an automorphism $h$ is also an
+automorphism. Since $S_X$ is finite, $h^{-1}=h^m$ for some $m\ge1$. The result
+follows, because the composite of automorphisms is an automorphism.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.63}
+If $(X,\mathcal{B})$ is a Steiner system, then $\Aut(X,\mathcal{B})$ acts
+faithfully on $\mathcal{B}$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi\in\Aut(X,\mathcal{B})$ with $\varphi(B)=B$ for all blocks $B$.
+We must show that $\varphi=I_X$.
+
+For $x\in X$, let $r=|\operatorname{star}(x)|$, the number of blocks
+containing $x$. Since $\varphi$ is an automorphism,
+$\varphi(\operatorname{star}(x))=\operatorname{star}(\varphi(x))$. Since
+$\varphi$ fixes every block, $\varphi(\operatorname{star}(x))=
+\operatorname{star}(x)$, so $\operatorname{star}(x)=
+\operatorname{star}(\varphi(x))$. Thus $\varphi(x)$ and $x$ lie in exactly
+the same blocks. Hence the number $r'$ of blocks containing
+$\{\varphi(x),x\}$ equals the number $r$ of blocks containing $x$. If
+$\varphi(x)\ne x$, however, the equality $r'=r$ gives $k=v$, using the
+formulas of Theorem~\ref{thm:9.61} and the remark after it. This contradicts
+$k<v$. Therefore $\varphi(x)=x$ for all $x\in X$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:9.64}
+If $(X,\mathcal{B})$ is a Steiner system and $x\in X$, then
+$\bigcap_{B\in\operatorname{star}(x)}B=\{x\}$.
+\end{corollary}
+
+\begin{proof}
+Let $x,y\in X$. If $\operatorname{star}(x)=\operatorname{star}(y)$, then the
+argument above gives the contradiction $r'=r$. Therefore, if $y\ne x$, there
+is a block $B$ with $x\in B$ and $y\notin B$. Thus
+$y\notin\bigcap_{B\in\operatorname{star}(x)}B$.
+\end{proof}
+
+We are going to see that multiply transitive groups may determine Steiner
+systems.
+
+\begin{notation}
+\label{not:9.5}
+If $X$ is a $G$-set and $U\le G$ is a subgroup, then
+\[
+  \mathcal{F}(U)=\{x\in X:gx=x\ \text{for all}\ g\in U\}.
+\]
+\end{notation}
+
+Recall that if $U\le G$ and $g\in G$, then the conjugate $gUg^{-1}$ may be
+denoted by $U^g$.
+
+\begin{lemma}
+\label{lem:9.65}
+If $X$ is a $G$-set and $U\le G$ is a subgroup, then
+\[
+  \mathcal{F}(U^g)=g\mathcal{F}(U)
+\]
+for all $g\in G$.
+\end{lemma}
+
+\begin{proof}
+The following statements are equivalent for $x\in X$: $x\in\mathcal{F}(U^g)$;
+$gug^{-1}(x)=x$ for all $u\in U$; $ug^{-1}(x)=g^{-1}(x)$ for all $u\in U$;
+$g^{-1}(x)\in\mathcal{F}(U)$; and $x\in g\mathcal{F}(U)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.66}
+Let $X$ be a faithful $t$-transitive $G$-set, where $t\ge2$. Let $H$ be the
+stabilizer of $t$ points $x_1,\dots,x_t$ in $X$, and let $U$ be a Sylow
+$p$-subgroup of $H$ for some prime $p$.
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $N_G(U)$ acts $t$-transitively on $\mathcal{F}(U)$.
+  \item (Carmichael, 1931; Witt, 1938.) If $k=|\mathcal{F}(U)|>t$ and $U$ is
+        a nontrivial normal subgroup of $H$, then $(X,\mathcal{B})$ is a
+        Steiner system of type $S(t,k,v)$, where $|X|=v$ and
+        \[
+          \mathcal{B}=\{g\mathcal{F}(U):g\in G\}
+            =\{\mathcal{F}(U^g):g\in G\}.
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Note that $\mathcal{F}(U)$ is an $N_G(U)$-set: if $g\in N_G(U)$, then
+$U=U^g$ and $\mathcal{F}(U)=\mathcal{F}(U^g)=g\mathcal{F}(U)$. Now
+$\{x_1,\dots,x_t\}\subseteq\mathcal{F}(U)$ because $U\le H$, the stabilizer
+of $x_1,\dots,x_t$. Hence $k=|\mathcal{F}(U)|\ge t$. If $y_1,\dots,y_t$ are
+distinct elements of $\mathcal{F}(U)$, then the fact that $G$ is $t$-transitive
+gives
+$g\in G$ with $gy_i=x_i$ for all $i$. If $u\in U$, then
+$gUg^{-1}x_i=gUy_i=gy_i=x_i$, because $y_i\in\mathcal{F}(U)$; that is,
+$U^g\le H$. By the Sylow theorem, there exists $h\in H$ with $U^g=U^h$.
+Therefore $h^{-1}g\in N_G(U)$ and $(h^{-1}g)y_i=h^{-1}x_i=x_i$ for all $i$.
+Thus the action of $N_G(U)$ on $\mathcal{F}(U)$ is $t$-transitive.
+
+(ii) The hypothesis gives $1<t<k\le v$. If $k=v$, then $\mathcal{F}(U)=X$.
+But $U\ne1$, which contradicts the fact that $G$ acts faithfully on $X$. Also
+$k=|\mathcal{F}(U)|=|g\mathcal{F}(U)|$ for all $g\in G$.
+
+If $y_1,\dots,y_t$ are distinct elements of $X$, then there is $g\in G$ with
+$gx_i=y_i$ for all $i$, so $\{y_1,\dots,y_t\}\subseteq g\mathcal{F}(U)$. It
+remains to show that $g\mathcal{F}(U)$ is the unique block containing the
+$y_i$. If $\{y_1,\dots,y_t\}\subseteq h\mathcal{F}(U)$, then there are
+$z_1,\dots,z_t\in\mathcal{F}(U)$ with $y_i=hz_i$ for all $i$. By (i), there
+is $a\in N_G(U)$ with $z_i=ax_i$ for all $i$, and so $gx_i=y_i=hax_i$ for
+all $i$. Hence $g^{-1}ha$ fixes all $x_i$, so $g^{-1}ha\in H$. Now
+$H\le N_G(U)$, because $U\triangleleft H$, so $g^{-1}ha\in N_G(U)$ and
+$g^{-1}h\in N_G(U)$. Therefore $U^g=U^h$ and
+$g\mathcal{F}(U)=\mathcal{F}(U^g)=\mathcal{F}(U^h)=h\mathcal{F}(U)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:9.67}
+Let $H\le M_{24}$ be the stabilizer of the five points
+\[
+  \infty,\ \omega,\ \eta,\ [1,0,0],\ [0,1,0].
+\]
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item $H$ is a group of order $48$ with a normal elementary abelian Sylow
+        $2$-subgroup $U$ of order $16$.
+  \item $\mathcal{F}(U)=L\cup\{\infty,\omega,\eta\}$, where $L$ is the
+        projective line $v=0$, and so $|\mathcal{F}(U)|=8$.
+  \item Only the identity of $M_{24}$ fixes more than $8$ points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider the group $\widetilde{H}$ of all matrices over
+$\operatorname{GF}(4)$ of the form
+\[
+  A=\begin{pmatrix}\alpha&\lambda&0\\0&1&\mu\\0&0&\gamma\end{pmatrix}
+  \quad\text{or a similar blocked form,}
+\]
+with $\alpha,\gamma\ne0$ and suitable entries. There are $3$ choices for each
+of $\alpha$ and $\gamma$, and $4$ choices for each of the remaining two
+entries, so $|\widetilde{H}|=3\cdot48$. Clearly
+$H=\widetilde{H}/Z(3,4)$ has order $48$, lies in
+$\operatorname{PSL}(3,4)\le M_{24}$, and fixes the five listed points (we know
+$|H|=48$ from Theorem~\ref{thm:9.57}). Define $U\le H$ to be the set of those
+matrices above with $\gamma=1$. Then $U$ has order $16$ and consists of
+involutions, so $U$ is elementary abelian. Also $U\triangleleft H$, being the
+kernel of a map from $H$ to a subgroup of $\operatorname{SL}(3,4)$.
+
+(ii) Assume that $[\lambda,\mu,\nu]\in\mathcal{F}(U)$. For $h\in U$ one has
+\[
+  h[\lambda,\mu,\nu]=[\lambda,\mu,\nu]
+\]
+up to scalars. If $\nu=0$, then all points $[\lambda,\mu,0]$ on the projective
+line $L$ ($\nu=0$) are fixed by every $h\in U$; this line has $4+1=5$ points.
+If $\nu\ne0$, then the equations have no solution, and $h$ fixes no other
+projective points. Therefore every $h\in U$ fixes $L,\infty,\omega,\eta$ and
+nothing else, so
+$\mathcal{F}(U)=L\cup\{\infty,\omega,\eta\}$ and $|\mathcal{F}(U)|=8$.
+
+(iii) Since $M_{24}$ is $5$-transitive, it is enough to show that
+$h\in H^\#$ fixes at most $3$ projective points in addition to $[1,0,0]$ and
+$[0,1,0]$. Consider the equations for a fixed point. If $\nu=0$, then we may
+assume that $\lambda\ne0$. The equations give $\gamma=1$, so $h\in U$ and $h$
+fixes exactly $8$ elements, as in (ii). If $\nu\ne0$, then $\nu=\gamma^{-1}\nu$
+is used, and we may assume that $\gamma\ne1$; otherwise $h\in U$. The
+equations then determine $\lambda$ and $\mu$ uniquely, so $h\notin U$ can fix
+only one projective point besides $[1,0,0]$ and $[0,1,0]$; that is, such an
+$h$ can fix at most $6$ points.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.68}
+Neither $M_{12}$ nor $M_{24}$ has a transitive extension.
+\end{theorem}
+
+\begin{proof}
+To show that $M_{12}$ has no transitive extension, it is enough to show that
+there is no sharply $6$-transitive group $G$ of degree $13$. Such a group
+would have order $13\cdot12\cdot11\cdot10\cdot9\cdot8$. If $g\in G$ has order
+$5$, then $g$ is a product of two $5$-cycles and hence fixes $3$ points: $g$
+cannot be a single $5$-cycle, because then it would fix $8>6$ points. Denote
+the fixed points by $\{a,b,c\}$, and let $H=G_{a,b,c}$. Now $\langle g\rangle$
+is a Sylow $5$-subgroup of $H$, and even a Sylow $5$-subgroup of $G$. Thus
+Theorem~\ref{thm:9.66}(i) says that $N=N_G(\langle g\rangle)$ has a
+$3$-transitive action on $\mathcal{F}(\langle g\rangle)=\{a,b,c\}$. Hence there is
+a homomorphism $\varphi\colon N\to S_3$ that maps onto $S_3$. We claim that
+$C=C_G(\langle g\rangle)$ is the kernel of $\varphi$. Otherwise, $\varphi$
+induces a homomorphism $\varphi^*\colon N/C\to S_3$ that maps onto $S_3$. By
+Theorem 7.1, $N/C\cong\Aut(\langle g\rangle)$, which is abelian, so $N/C$ and
+hence $S_3$ would be abelian, a contradiction.
+
+Now $C\triangleleft N$ forces $\varphi(C)\triangleleft\varphi(N)=S_3$. Thus
+$\varphi(C)=A_3$, since we have just seen that $\varphi(C)\ne1$. Hence $3$
+divides $|C|$. There is therefore an element $h\in C$ of order $3$. Since $g$
+and $h$ commute, $gh$ has order $15$. Now $gh$ cannot be a $15$-cycle, because
+$G$ has degree $13$. Hence its cycle structure is $(5,5,3)$, $(5,3,3)$, or
+$(5,3)$. In each case $(gh)^5$, being a $3$-cycle or a product of two
+separate $3$-cycles, fixes more than $6$ points. This contradicts the sharply
+$6$-transitive property, so no such $G$ exists.
+
+A transitive extension $G$ of $M_{24}$ would have degree $25$ and order
+$25\cdot24\cdot23\cdot22\cdot21\cdot20\cdot48$. If $g\in G$ has order $11$,
+then $g$ is a product of two separate $11$-cycles. It cannot be a single
+$11$-cycle, because then it would fix $14>8$ points, contradicting
+Lemma~\ref{lem:9.67}(iii). Arguing as above, there is an element $h\in G$ of
+order $3$ commuting with $g$, so $gh$ has order $33$. Since $G$ has degree
+$25$, $gh$ is not a $33$-cycle. Its cycle structure is therefore either
+$(11,11,3)$ or one $11$-cycle and several $3$-cycles. In either case
+$(gh)^{11}$ has order $3$ and fixes more than $8$ points, contradicting
+Lemma~\ref{lem:9.67}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.69}
+\begin{enumerate}[label=(\roman*), leftmargin=2em]
+  \item Let $X=\mathbb{P}^2(4)\cup\{\infty,\omega,\Omega\}$ be regarded as
+        an $M_{24}$-set. Let $U$ be a Sylow $2$-subgroup of $H$, the
+        stabilizer of $5$ points, and let
+        $\mathcal{B}=\{g\mathcal{F}(U):g\in M_{24}\}$. Then $(X,\mathcal{B})$
+        is a Steiner system of type $S(5,8,24)$.
+  \item If $g\mathcal{F}(U)$ contains $\{\infty,\omega,\Omega\}$, then its
+        remaining $5$ points form a projective line. Conversely, for every
+        projective line $L'$, there is $g\in\operatorname{PSL}(3,4)\le M_{24}$
+        with $g\mathcal{F}(U)=L'\cup\{\infty,\omega,\Omega\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Lemma~\ref{lem:9.67} verifies the conditions of
+Theorem~\ref{thm:9.66}(ii), so $(X,\mathcal{B})$ is a Steiner system of type
+$S(5,8,24)$.
+
+(ii) The remark after Theorem~\ref{thm:9.61} gives a formula for the number
+$r''$ of blocks containing three points. In particular, there are $21$ blocks
+containing $\{\infty,\omega,\Omega\}$. Let $L\subseteq\mathcal{F}(U)$ be the
+projective line $\nu=0$, and let $g\in\operatorname{PSL}(3,4)
+=(M_{24})_{\infty,\omega,\Omega}$. Then
+$g\mathcal{F}(U)=g(L)\cup\{\infty,\omega,\Omega\}$. But
+$\operatorname{PSL}(3,4)$ is transitive on the lines of $\mathbb{P}^2(4)$
+(Exercise~\ref{exer:9.23}), and $\mathbb{P}^2(4)$ has exactly $21$ lines
+(Theorem~\ref{thm:9.40}(ii)). It follows that the $21$ blocks containing the
+three infinite points $\infty,\omega,\Omega$ are exactly as described.
+\end{proof}
+
+The following results relate Mathieu groups to Steiner systems. R.~D.
+Carmichael and E. Witt proved them.
+
+\begin{theorem}
+\label{thm:9.70}
+$M_{24}\cong\Aut(X,\mathcal{B})$, where $(X,\mathcal{B})$ is a Steiner system
+of type $S(5,8,24)$.
+\end{theorem}
+
+\begin{remark}
+There is only one Steiner system with these parameters.
+\end{remark}
+
+\begin{proof}
+Let $(X,\mathcal{B})$ be the Steiner system of Theorem~\ref{thm:9.69}:
+$X=\mathbb{P}^2(4)\cup\{\infty,\omega,\Omega\}$ and
+$\mathcal{B}=\{g\mathcal{F}(U):g\in M_{24}\}$, where
+$\mathcal{F}(U)=L\cup\{\infty,\omega,\Omega\}$ and $L$ is the projective line
+$\nu=0$.
+
+Clearly every $g\in M_{24}$ is a permutation of $X$ that carries blocks to
+blocks, so $M_{24}\le\Aut(X,\mathcal{B})$. For the reverse inclusion, let
+$\varphi\in\Aut(X,\mathcal{B})$. Multiplying $\varphi$ by an element of
+$M_{24}$ if necessary, we may assume that $\varphi$ fixes
+$\{\infty,\omega,\Omega\}$, and hence that
+$\varphi|_{\mathbb{P}^2(4)}$ maps $\mathbb{P}^2(4)$ to itself. By
+Theorem~\ref{thm:9.69}(ii), $\varphi$ carries projective lines to projective
+lines, so $\varphi$ is a projective isomorphism of $\mathbb{P}^2(4)$.
+By Exercise~\ref{exer:9.40}, $M_{24}$ contains a copy of
+$\operatorname{P}\Gamma\operatorname{L}(3,4)$, the group of all projective
+isomorphisms of $\mathbb{P}^2(4)$. There is thus $g\in M_{24}$ with
+$g|_{\mathbb{P}^2(4)}=\varphi|_{\mathbb{P}^2(4)}$, and
+$\varphi g^{-1}\in\Aut(X,\mathcal{B})$ because $M_{24}\le\Aut(X,\mathcal{B})$.
+Now $\varphi g^{-1}$ can move only the three points
+$\infty,\omega,\Omega$. Since every block has $8$ elements, $\varphi g^{-1}$
+must fix at least $5$ elements. As each block is determined by any $5$
+of its elements, $\varphi g^{-1}$ fixes every block. Theorem~\ref{thm:9.63}
+now gives $\varphi g^{-1}=1$, that is, $\varphi=g\in M_{24}$.
+\end{proof}
+
+We interrupt this discussion to prove a result mentioned in Chapter 8.
+
+\begin{theorem}
+\label{thm:9.71}
+$\operatorname{PSL}(4,2)\cong A_8$.
+\end{theorem}
+
+\begin{proof}
+The Sylow $2$-subgroup $U$ in $H$, the stabilizer of $5$ points in $M_{24}$,
+is elementary abelian of order $16$. Thus $U$ is a $4$-dimensional vector
+space over $\mathbb{Z}_2$. Therefore
+$\Aut(U)\cong\operatorname{GL}(4,2)$, and by Theorem 8.5,
+\[
+  |\Aut(U)|=(2^4-1)(2^4-2)(2^4-4)(2^4-8)=8!/2.
+\]
+Let $N=N_{M_{24}}(U)$. By Theorem~\ref{thm:9.66}(ii), the action of $N$ on $\mathcal{F}(U)$ is
+$5$-transitive and faithful, and $\mathcal{F}(U)$ has $8$ elements.
+Therefore $|N|=8\cdot7\cdot6\cdot5\cdot4\cdot s$, where $s\mid6=|S_3|$. If we
+identify the symmetric group on $\mathcal{F}(U)$ with $S_8$, then
+$[S_8:N]=t\mid6$, where $t=6/s$. By Exercise~\ref{exer:9.3}(ii), $S_8$ has no
+subgroup of index $t$ with $2<t<8$. Therefore $t=1$ or $t=2$; that is,
+$N=S_8$ or $N=A_8$.
+
+Now there is a homomorphism $\varphi\colon N\to\Aut(U)$ given by
+$g\mapsto\gamma_g$, conjugation by $g$. Since $A_8$ is simple, the only
+possibilities for $\operatorname{im}\varphi$ are $S_8$, $A_8$, $\mathbb{Z}_2$,
+or $1$. We cannot have $\operatorname{im}\varphi\cong S_8$, since
+$|\Aut(U)|=8!/2$. We cannot have $|\operatorname{im}\varphi|\le2$, because
+$H\le N$ (since $U\triangleleft H$), and it is easy to find $h\in H$ of odd
+order and $u\in U$ with $huh^{-1}\ne u$. We conclude that $N=A_8$ and that
+$\varphi\colon N\to\Aut(U)\cong\operatorname{GL}(4,2)$ is an isomorphism.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.72}
+$M_{23}\cong\Aut(X',\mathcal{B}')$, where $(X',\mathcal{B}')$ is a Steiner
+system of type $S(4,7,23)$.
+\end{theorem}
+
+\begin{remark}
+There is only one Steiner system with these parameters.
+\end{remark}
+
+\begin{proof}
+Let $X'=\mathbb{P}^2(4)\cup\{\infty,\omega\}$, let
+$B'=B'(L')=L'\cup\{\infty,\omega\}$, where $L'$ is the projective line
+$\nu=0$, and let $\mathcal{B}'=\{g(B'):g\in M_{23}\}$. It is easy to see that
+$(X',\mathcal{B}')$ is the contraction at $\eta$ of the Steiner system
+$(X,\mathcal{B})$ in Theorem~\ref{thm:9.69}. Hence it is a Steiner system of
+type $S(4,7,23)$.
+
+Clearly $M_{23}\le\Aut(X',\mathcal{B}')$. For the reverse inclusion, let
+$\varphi\in\Aut(X',\mathcal{B}')$, and regard $\varphi$ as a permutation of
+$X$ with $\varphi(\eta)=\eta$. Multiplying by an element of $M_{23}$ if
+necessary, we may assume that $\varphi$ fixes $\infty$ and $\omega$.
+
+Since $(X',\mathcal{B}')$ is a contraction of $(X,\mathcal{B})$, a block in
+$\mathcal{B}'$ containing $\infty$ and $\omega$ has the form
+$L'\cup\{\infty,\omega\}$, where $L'$ is a projective line. As in the proof of
+Theorem~\ref{thm:9.70}, $\varphi|_{\mathbb{P}^2(4)}$ preserves lines and hence
+is a projective isomorphism of $\mathbb{P}^2(4)$. Since $M_{24}$ contains a
+copy of $\operatorname{P}\Gamma\operatorname{L}(3,4)$, there is $g\in M_{24}$
+with $g|_{\mathbb{P}^2(4)}=\varphi|_{\mathbb{P}^2(4)}$. Therefore $g$ and
+$\varphi$ can disagree only on the infinite points $\infty,\omega,\eta$.
+
+If $B\in\operatorname{star}(\eta)$, then $\varphi(B)$ and $g(B)$ are blocks.
+Moreover, $|\varphi(B)\cap g(B)|\ge5$, because blocks have $8$ points while
+$\varphi$ and $g$ can disagree on at most $3$ points. Since $5$ points
+determine a block, $\varphi(B)=g(B)$ for all $B\in\operatorname{star}(\eta)$.
+By Corollary~\ref{cor:9.64},
+\[
+  \{\eta\}=\{\varphi(\eta)\}=\varphi\Bigl(\bigcap_{\operatorname{star}(\eta)}B\Bigr)
+  =\bigcap_{\operatorname{star}(\eta)}\varphi(B)
+  =\bigcap_{\operatorname{star}(\eta)}g(B)
+  =g\Bigl(\bigcap_{\operatorname{star}(\eta)}B\Bigr)=\{g(\eta)\}.
+\]
+Hence $g(\eta)=\eta$ and $g\in(M_{24})_\eta=M_{23}$. The argument now ends as
+in Theorem~\ref{thm:9.70}: $\varphi g^{-1}\in\Aut(X',\mathcal{B}')$ because
+$M_{23}\le\Aut(X',\mathcal{B}')$, $\varphi g^{-1}$ fixes
+$\mathcal{B}'$, and $\varphi=g\in M_{23}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.73}
+$M_{22}$ is a subgroup of index $2$ in $\Aut(X'',\mathcal{B}'')$, where
+$(X'',\mathcal{B}'')$ is a Steiner system of type $S(3,6,22)$.
+\end{theorem}
+
+\begin{remark}
+There is only one Steiner system with these parameters.
+\end{remark}
+
+\begin{proof}
+Let $X''=X-\{\eta,\omega\}$, let $b''=\mathcal{F}(U)-\{\eta,\omega\}$, and let
+$\mathcal{B}''=\{gb'':g\in M_{22}\}$. It is easy to see that
+$(X'',\mathcal{B}'')$ is doubly contracted from $(X,\mathcal{B})$, so it is a
+Steiner system of type $S(3,6,22)$.
+
+Clearly $M_{22}\le\Aut(X'',\mathcal{B}'')$. For the reverse inclusion, let
+$\varphi\in\Aut(X'',\mathcal{B}'')$ be regarded as a permutation of $X$ which
+fixes $\eta$ and $\omega$. As in the proof of Theorem~\ref{thm:9.72}, we may
+assume that $\varphi(\infty)=\infty$ and that
+$\varphi|_{\mathbb{P}^2(4)}$ is a projective isomorphism. There is thus
+$g\in M_{24}$ with $g|_{\mathbb{P}^2(4)}=\varphi|_{\mathbb{P}^2(4)}$.
+Moreover, consideration of $\operatorname{star}(\omega)$, as in the proof of
+Theorem~\ref{thm:9.72}, gives $g(\omega)=\omega$. Therefore $\varphi g^{-1}$
+is a permutation of $X$ fixing $\mathbb{P}^2(4)\cup\{\omega\}$. If
+$\varphi g^{-1}$ fixes $\eta$, then $\varphi g^{-1}=I_X$ and
+$\varphi=g\in(M_{24})_{\eta,\omega}=M_{22}$. The other possibility is
+$\varphi g^{-1}=(\infty\ \eta)$.
+
+We claim that $[\Aut(X'',\mathcal{B}''):M_{22}]\le2$. If
+$\varphi_1,\varphi_2\in\Aut(X'',\mathcal{B}'')$ and
+$\varphi_1,\varphi_2\notin M_{22}$, then we have just seen that
+$\varphi_i=(\infty\ \eta)g_i$ for $i=1,2$, where $g_i\in M_{24}$. But
+$g_1^{-1}g_2=\varphi_1^{-1}\varphi_2\in(M_{24})_{\eta,\omega}=M_{22}$, since
+both $\varphi_i$ fix $\eta$ and $\omega$. There are thus at most two classes
+of $M_{22}$ in $\Aut(X'',\mathcal{B}'')$.
+
+Recall the definitions of $h_2$ and $h_3$ in $M_{24}$:
+$h_2=(\omega\ \infty)f_2$ and $h_3=(\Omega\ \omega)f_3$, where $f_2,f_3$ act
+on $\mathbb{P}^2(4)$ and fix $\infty,\omega,\Omega$. Note that $h_2$ fixes
+$\Omega$ and $h_3$ fixes $\infty$. Define
+$g=h_3h_2h_3=(\Omega\ \infty)f_3f_2f_3$, and define
+$\varphi\colon X''\to X''$ by $\varphi(\infty)=\infty$ and
+$\varphi|_{\mathbb{P}^2(4)}=f_3f_2f_3$. By Lemma~\ref{lem:9.54},
+$\varphi|_{\mathbb{P}^2(4)}$ is a projective isomorphism. Since $\varphi$
+fixes $\infty$, it follows that $\varphi\in\Aut(X'',\mathcal{B}'')$. On the
+other hand, $\varphi\notin M_{22}$: otherwise
+$\varphi g^{-1}=(\Omega\ \infty)\in M_{24}$, contradicting
+Lemma~\ref{lem:9.67}(iii). We have shown that $M_{22}$ has index $2$ in
+$\Aut(X'',\mathcal{B}'')$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:9.74}
+$M_{22}$ has an outer automorphism of order $2$, and
+$\Aut(X'',\mathcal{B}'')\cong M_{22}\rtimes\mathbb{Z}_2$.
+\end{corollary}
+
+\begin{proof}
+The automorphism $\varphi\in\Aut(X'',\mathcal{B}'')$ with $\varphi\notin M_{22}$
+constructed at the end of the proof of Theorem~\ref{thm:9.73} has order $2$:
+both $f_2$ and $f_3$ are involutions by Lemma~\ref{lem:9.54}, so the
+conjugate $f_3f_2f_3$ is also an involution. It follows that
+$\Aut(X'',\mathcal{B}'')\cong M_{22}\rtimes\mathbb{Z}_2$. Now $\varphi$ gives
+an automorphism of $M_{22}$: if $a\in M_{22}$, then
+$\varphi a\varphi^{-1}\in M_{22}$. If it were inner, there would be $b\in
+M_{22}$ with $\varphi a\varphi^{-1}=bab^{-1}$ for all $a\in M_{22}$; that is,
+$\varphi b^{-1}$ would commute with every element of $M_{22}$. But a routine
+calculation shows that $\varphi$ does not commute with
+$h_1=(\infty\ [1,0,0])f_1\in M_{22}$. Hence $\varphi$ gives an outer
+automorphism of $M_{22}$.
+\end{proof}
+
+The ``small'' Mathieu groups $M_{11}$ and $M_{12}$ are also closely related
+to Steiner systems, but we cannot use Theorem~\ref{thm:9.66} because the
+action is sharp.
+
+\begin{lemma}
+\label{lem:9.75}
+Regard $X=\operatorname{GF}(9)\cup\{\infty,\omega,\Omega\}$ as an
+$M_{12}$-set. There is a subgroup $L\le M_{12}$, isomorphic to $S_6$, with two
+orbits of size $6$, say $Z$ and $Z'$. Also $L$ acts sharply $6$-transitively
+on $Z$, and
+\[
+  L=\{\mu\in M_{12}:\mu(Z)=Z\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Y=\{\infty,\omega,\Omega,1,-1\}$. For each permutation $\tau$ of $Y$, the fact that $M_{12}$ is sharply
+$5$-transitive gives a unique $\tau^*\in M_{12}$ with $\tau^*|_Y=\tau$. It is easy to see that the map $S_Y\to M_{12}$,
+$\tau\mapsto\tau^*$, is a one-to-one homomorphism. We denote its image, which
+is isomorphic to $S_5$, by $Q$.
+
+Let us compute the $Q$-orbits of $X$. One of them is $Y$. If $\tau$ is the
+$3$-cycle $(\infty\ \omega\ \Omega)$, then $\tau^*\in Q$ has order $3$ and
+fixes $1$ and $-1$. Now $\tau^*$ is a product of three separate $3$-cycles;
+fewer than three would fix too many points of $X$. Thus the
+$\langle\tau^*\rangle$-orbits of the $7$-set $X-Y$ have sizes $(3,3,1)$.
+Since the $Q$-orbits of $X$ and of $X-Y$ are unions of
+$\langle\tau^*\rangle$-orbits (Exercise~\ref{exer:9.4}), the $Q$-orbits of
+$X-Y$ have possible sizes $(3,3,1)$, $(6,1)$, $(3,4)$, or $7$. If $Q$ has one
+orbit of size $7$, then $Q$ has a transitive action on $X-Y$. This is
+impossible, because $7$ does not divide $|Q|=120$. Also
+Exercise~\ref{exer:9.3}(i) says that $Q$ has no orbits of size $t$ with
+$2<t<5$. We conclude that $X-Y$ has two $Q$-orbits, of sizes $6$ and $1$. The
+orbit of size $1$ is a point fixed by every element of $Q$.
+
+Let $\sigma=(1\ -1)$ in $S_Y$. Its correspondent $\sigma^*\in Q$ fixes
+$\infty,\omega,\Omega$ and exchanges $1$ and $-1$. But the map
+$\gamma\colon\operatorname{GF}(9)\to\operatorname{GF}(9)$ given by
+$\gamma(\lambda)=-\lambda$ lies in $M_{10}$ (because $-1$ is a square in
+$\operatorname{GF}(9)$), and $\gamma|_Y=\sigma$. Hence $\gamma=\sigma^*$.
+Since the only other point fixed by $\gamma$ is $0$, the one-point $Q$-orbit
+of $X-Y$ must be $\{0\}$.
+
+Define $Z=Y\cup\{0\}=\{\infty,\omega,\Omega,1,-1,0\}$. As in
+Exercise~\ref{exer:9.32}, $M_{10}\le M_{12}$ contains
+$\alpha_1\colon\lambda\mapsto-1/\lambda$, where
+$\alpha_1=(0\ \infty)(1\ -1)(\pi^3\ \pi)(\pi^5\ \pi^7)$. Let
+$L=\langle Q,\alpha_1\rangle\cong S_6$. The set $Z$ is both a $Q$-set and an
+$\langle\alpha_1\rangle$-set, hence $L$ acts on $Z$. The group $L$ is transitive
+on $Z$, and its stabilizer of $0$ is $Q$. Since $Q$ is sharply $5$-transitive
+on $Z-\{0\}=Y$, the action of $L$ on $Z$ is sharply $6$-transitive. Thus
+$L\cong S_6$. The remaining $6$ points $X-Z$ form the other $L$-orbit of $X$.
+
+If $\beta\in Q$, then $\beta(Y)=Y$ and $\beta(0)=0$, so $\beta(Z)=Z$. Since
+$\alpha_1(Z)=Z$, we get $\alpha(Z)=Z$ for all $\alpha\in L$. Conversely,
+suppose $\mu\in M_{12}$ and $\mu(Z)=Z$. Since $L$ is $6$-transitive on $Z$,
+there is $\alpha\in L$ with $\alpha|_Z=\mu|_Z$. Then $\mu\alpha^{-1}$ fixes
+$6$ points, hence is the identity, and $\mu=\alpha\in L$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.76}
+Regard $X=\operatorname{GF}(9)\cup\{\infty,\omega,\Omega\}$ as an
+$M_{12}$-set, and let $\mathcal{B}=\{gZ:g\in M_{12}\}$, where
+$Z=\{\infty,\omega,\Omega,1,-1,0\}$. Then $(X,\mathcal{B})$ is a Steiner
+system of type $S(5,6,12)$.
+\end{theorem}
+
+\begin{proof}
+Clearly every block $gZ$ has $6$ points. If $x_1,\dots,x_5$ are five distinct
+points in $X$, then, since $M_{12}$ is $5$-transitive, there is $g\in M_{12}$
+with $\{x_1,\dots,x_5\}\subseteq gZ$. It remains to prove uniqueness of a block
+containing five given points. It is enough to show that if $Z$ and $gZ$ have
+five points in common, then $Z=gZ$. Write $Z=\{z_1,\dots,z_6\}$. Then
+$gZ=\{gz_1,\dots,gz_6\}$, where $gz_1,\dots,gz_5\in Z$. By
+Lemma~\ref{lem:9.75}, there is $\alpha\in L\le M_{12}$ with
+$\alpha z_i=gz_i$ for $i=1,\dots,5$. Note that $\alpha Z=Z$, because $Z$ is
+an $L$-orbit. On the other hand, $\alpha$ and $g$ agree on five points of
+$X$, so the fact that $M_{12}$ is sharply $5$-transitive gives $\alpha=g$. Therefore
+$Z=\alpha Z=gZ$.
+\end{proof}
+
+If $\operatorname{GF}(9)$ is regarded as a plane over $\mathbb{Z}_3$, then
+the blocks of the Steiner system constructed above can be examined from a
+geometric viewpoint.
+
+\begin{lemma}
+\label{lem:9.77}
+Let $(X,\mathcal{B})$ be the Steiner system constructed from $M_{12}$ in
+Theorem~\ref{thm:9.76}. A subset $B$ of $X$ containing
+$T=\{\infty,\omega,\Omega\}$ is a block if and only if $B=T\cup L$, where $L$
+is a line in $\operatorname{GF}(9)$ regarded as a plane over $\mathbb{Z}_3$.
+\end{lemma}
+
+\begin{proof}
+Note that $Z=T\cup L_0$, where $L_0=\{1,-1,0\}$ and $L_0$ is the line
+consisting of the scalar multiples of $1$. By Exercises~\ref{exer:9.38} and
+\ref{exer:9.39}, $M_{12}$ contains a subgroup $W\cong\Aut(2,3)$ each of whose
+elements maps $T$ onto itself. Hence, for every $g\in W$, $gZ=T\cup gL_0$, and
+$gL_0$ is a line. There are exactly $12$ lines in the plane, so there are $12$
+blocks of the form $T\cup L$. On the other hand, the remark after
+Theorem~\ref{thm:9.61} shows that there are exactly $12$ blocks containing the
+$3$-point set $T$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.78}
+$M_{12}\cong\Aut(X,\mathcal{B})$, where $(X,\mathcal{B})$ is a Steiner system
+of type $S(5,6,12)$.
+\end{theorem}
+
+\begin{remark}
+There is only one Steiner system with these parameters.
+\end{remark}
+
+\begin{proof}
+Let $(X,\mathcal{B})$ be the Steiner system constructed in
+Theorem~\ref{thm:9.76}. Now $M_{12}\le\Aut(X,\mathcal{B})$, because every
+$g\in M_{12}$ carries blocks to blocks. For the reverse inclusion, let
+$\varphi\in\Aut(X,\mathcal{B})$. Composing with an element of $M_{12}$ if
+necessary, we may assume that $\varphi$ maps $T=\{\infty,\omega,\Omega\}$ onto
+itself and maps $\operatorname{GF}(9)$ onto itself. Regarding
+$\operatorname{GF}(9)$ as a plane over $\mathbb{Z}_3$, we see from
+Lemma~\ref{lem:9.77} that $\varphi|_{\operatorname{GF}(9)}$ is an
+automorphism of this plane. By Exercise~\ref{exer:9.39}, there is $g\in M_{12}$
+which maps $T$ onto itself and satisfies
+$g|_{\operatorname{GF}(9)}=\varphi|_{\operatorname{GF}(9)}$. Now
+$\varphi g^{-1}\in\Aut(X,\mathcal{B})$, because $M_{12}\le\Aut(X,\mathcal{B})$;
+also $\varphi g^{-1}$ maps $T$ onto itself and fixes the other $9$ points of
+$X$.
+
+We claim that $\varphi g^{-1}$ fixes every block $B\in\mathcal{B}$. This is
+clear if $|B\cap T|=0,1,$ or $3$. In the remaining case, say
+$B=\{\infty,\omega,x_1,\dots,x_4\}$, the block $\varphi g^{-1}(B)$ must
+contain either $\infty$ or $\omega$ as well as the $x_i$. Hence
+$|B\cap\varphi g^{-1}(B)|\ge5$. Since $5$ points determine a block,
+$B=\varphi g^{-1}(B)$, as claimed. Theorem~\ref{thm:9.63} forces
+$\varphi g^{-1}=1$, and so $\varphi=g\in M_{12}$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:9.79}
+$M_{11}\cong\Aut(X',\mathcal{B}')$, where $(X',\mathcal{B}')$ is a Steiner
+system of type $S(4,5,11)$.
+\end{theorem}
+
+\begin{remark}
+There is only one Steiner system with these parameters.
+\end{remark}
+
+\begin{proof}
+Let $(X',\mathcal{B}')$ be the contraction at $\eta$ of the Steiner system
+$(X,\mathcal{B})$ of Theorem~\ref{thm:9.76}. Clearly
+$M_{11}\le\Aut(X',\mathcal{B}')$. For the reverse inclusion, regard
+$\varphi\in\Aut(X',\mathcal{B}')$ as a permutation of $X$ with
+$\varphi(\eta)=\eta$. Multiplying by an element of $M_{11}$ if necessary, we
+may assume that $\varphi$ maps $\{\infty,\omega\}$ onto itself. By
+Lemma~\ref{lem:9.77}, a block $B'\in\mathcal{B}'$ containing $\infty$ and
+$\omega$ has the form $B'=\{\infty,\omega\}\cup L$, where $L$ is a line in
+the plane over $\mathbb{Z}_3$. As in the proof of Theorem~\ref{thm:9.78},
+$\varphi|_{\operatorname{GF}(9)}$ is an isomorphism of the plane, so there is
+$g\in M_{12}$ with
+$g|_{\operatorname{GF}(9)}=\varphi|_{\operatorname{GF}(9)}$. As in the proof
+of Theorem~\ref{thm:9.72}, an examination of $g(\operatorname{star}(\eta))$
+shows that $g(\eta)=\eta$, so $g\in(M_{12})_\eta=M_{11}$. The argument now
+finishes as in Theorem~\ref{thm:9.78}: $\varphi g^{-1}\in\Aut(X',\mathcal{B}')$,
+$\varphi g^{-1}$ fixes $\mathcal{B}'$, and $\varphi=g\in M_{11}$.
+\end{proof}
+
+The subgroup structures of the Mathieu groups are interesting. There are other
+simple groups inside them: for example, $M_{12}$ contains copies of $A_6$,
+$\operatorname{PSL}(2,9)$, and $\operatorname{PSL}(2,11)$, while $M_{24}$
+contains copies of $M_{12}$, $A_8$, and $\operatorname{PSL}(2,23)$. The copy
+$L$ of $S_6$ in $M_{12}$ leads to another proof of the existence of an outer
+automorphism of $S_6$.
+
+\begin{theorem}
+\label{thm:9.80}
+$S_6$ has an outer automorphism of order $2$.
+\end{theorem}
+
+\begin{remark}
+See Corollary 7.13 for another proof.
+\end{remark}
+
+\begin{proof}
+Recall from Lemma~\ref{lem:9.75} that if
+$X=\{\infty,\omega,\Omega\}\cup\operatorname{GF}(9)$ and $L\cong S_6$ is the
+subgroup of $M_{12}$ in that lemma, then $X$ has two $L$-orbits, say
+$Z=Y\cup\{0\}$ and $Z'=Y'\cup\{0'\}$, each of size $6$. If $a\in L$ has
+order $5$, then $a$ is a product of two separate $5$-cycles, because one
+$5$-cycle would fix too many points. Hence $a$ fixes, say, $0$ and $0'$. It
+follows that if $V=\langle a\rangle$, then each of $Z$ and $Z'$ consists of
+two $V$-orbits, one of size $5$ and one of size $1$. Now
+$H=(M_{12})_{0,0'}\cong M_{10}$, and $V$ is a Sylow $5$-subgroup of $H$. By
+Theorem~\ref{thm:9.66}, $N=N_{M_{12}}(V)$ has a $2$-transitive action on
+$\mathcal{F}(V)=\{0,0'\}$, so there is $\alpha\in N$ of order $2$ that
+exchanges $0$ and $0'$.
+
+Since $\alpha$ has order $2$, $\alpha$ is a product of $m$ separate
+$2$-cycles, where $m\le6$. Because $M_{12}$ is sharply $5$-transitive, we have
+$4\le m$. Also $M_{12}\le A_{12}$, so $m=4$ or $m=6$.
+
+We claim that $\alpha$ exchanges the sets $Z=Y\cup\{0\}$ and
+$Z'=Y'\cup\{0'\}$. Otherwise, there is $y\in Y$ with $\alpha(y)=z\in Y$. Now
+$\alpha a\alpha=a^i$ for some $i$, because
+$\alpha\langle a\rangle\alpha^{-1}=\langle a\rangle$.
+If $a(y)=u$ and $a(z)=v$, then $u,v\in Y$ because $Y\cup\{0\}$ is a
+$\mathcal{F}(V)$-orbit. But $u=a^i(y)=\alpha a\alpha(y)=\alpha a(z)=\alpha(v)$.
+It is easy to see that $y,z,u,v$ are all distinct. Hence the cycle
+decomposition of $\alpha$ involves $(0\ 0')$, $(y\ z)$, and $(v\ u)$. There is
+only one point remaining in $Y$, say $a_0$, and there are two cases: either
+$\alpha(a_0)=a_0$ or $\alpha(a_0)\in Y'$. If $\alpha$ fixes $a_0$, then there
+is $y'\in Y'$ moved by $\alpha$, say $\alpha(y')=z'\in Y'$. Repeating the
+argument above gives $2$-cycles $(y'\ z')$ and $(v'\ u')$ in the cycle
+decomposition of $\alpha$. If $a'_0$ is the remaining point in $Y'$, then the
+$2$-cycle $(a_0\ a'_0)$ must also occur in the decomposition of $\alpha$,
+because $\alpha$ is not a product of $5$ separate $2$-cycles. In either case,
+we have $a_0\in Y$ and $a'_0\in Y'$ with
+\[
+  \alpha=(0\ 0')(y\ z)(v\ u)(a_0\ a'_0)\beta,
+\]
+where $\beta$ maps $Y'-\{a'_0\}$ onto itself. But
+$\alpha a\alpha(a_0)=a^i(a_0)\in Z$. On the other hand, if
+$\alpha(a'_0)=b'\in Y'$, then
+$\alpha a\alpha(a_0)=\alpha a(a'_0)=\alpha(b')$, so $\alpha(b')\in Y$. Since
+$a'_0$ is the only element of $Y'$ that $\alpha$ maps to $Y$, we get
+$b'=a'_0$ and $\alpha(a'_0)=a'_0$; that is, $\alpha$ fixes $a'_0$. This is a
+contradiction, because $\alpha$ fixes only $0$ and $0'$.
+
+It is easy to see that $\alpha L\alpha^{-1}=L$. Recall that $a\in L$ if and
+only if $a(Z)=Z$ (and hence $a(Z')=Z'$). Now
+$\alpha a\alpha(Z)=\alpha a(Z')=\alpha(Z')=Z$, so
+$\alpha a\alpha\in L$. Therefore $\gamma=\gamma_\alpha$, conjugation by
+$\alpha$, is an automorphism of $L$.
+
+Suppose that there is $\beta\in L$ with
+$\beta a^*\beta^{-1}=\alpha a^*\alpha^{-1}$ for all $a^*\in L$; that is,
+$\beta^{-1}\alpha\in C=C_{M_{12}}(L)$. If $C=1$, then $\alpha=\beta\in L$,
+and this contradiction would show that $\gamma$ is an outer automorphism. Let
+$\mu\in C$. Write $a^*=aa'$, where $a$ maps $Z$ onto itself and fixes every point
+of $Z'$, and $a'$ maps $Z'$ onto itself and fixes every point of $Z$.
+Schematically,
+\[
+  a^*=(z\ x\ \cdots)(z'\ x'\ \cdots).
+\]
+If $\mu\in M_{12}$, then, as any element of $S_{12}$,
+\[
+  \mu a^*\mu^{-1}=(\mu z\ \mu x\ \cdots)(\mu z'\ \mu x'\ \cdots).
+\]
+In particular, if $\mu\in C$ (so $\mu a^*\mu^{-1}=a^*$), then either
+$\mu(Z)=Z$ and $\mu(Z')=Z'$, or $\mu$ exchanges $Z$ and $Z'$. In the first
+case, $\mu\in L$ by Lemma~\ref{lem:9.75}, and
+$\mu\in C\cap L=Z(L)=1$. In the second case, $\mu a\mu^{-1}=a'$ (and
+$\mu a'\mu^{-1}=a$), so $a$ and $a'$ have the same cycle structure for all
+$a^*=aa'\in L$. But there is $a^*\in L$ with $a$ a transposition. For such
+$a$, the element $a^*$ would be a product of two separate $2$-cycles and
+would fix $8$ points. This contradicts the fact that $M_{12}$ is sharply
+$5$-transitive. Thus $C=1$, and $\gamma$ is an outer automorphism.
+\end{proof}
+
+There is a similar argument, using an embedding of $M_{12}$ into $M_{24}$,
+which gives an outer automorphism of $M_{12}$. There are several other proofs
+of the existence of the outer automorphism of $S_6$; see, for example, Conway
+and Sloane (1993).
+
+The Steiner systems of types $S(5,6,12)$ and $S(5,8,24)$ appear in algebraic
+coding theory. They are the key ingredients of the ternary and binary Golay
+codes. The Steiner system of type $S(5,8,24)$ is also used to define the Leech
+lattice. This is a configuration in $\mathbb{R}^{24}$ that appears in certain
+sphere-packing problems. It is also used to build other simple sporadic
+groups.
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise~\ref{exer:9.1}.} A linear map that fixes every
+vector is the identity. If a linear map fixes every nonzero vector, it also
+fixes the zero vector. Hence both actions are faithful.
+
+\noindent\textbf{Exercise~\ref{exer:9.4}.} If $x,y$ are in one $G$-orbit,
+then $y=gx$ for some $g\in G$. Every $h\in H$ satisfies $hy=(hg)x$, so
+$Hy\subseteq Gx$. Therefore the $H$-orbit of $y$ is contained in the
+$G$-orbit $Gx$, and the $G$-orbits are separated.
+
+\noindent\textbf{Exercise~\ref{exer:9.6}.} The group $N$ acts on $X$ by
+restriction. If $x,y\in X$, then, since $G$ is transitive, there is $g\in G$ with $gx=y$.
+For $n\in N$, the map $z\mapsto nz$ is a bijection of $X$ that commutes with
+$N$, and $N(gx)=gN(x)$. Hence $Nx$ and $Ny$ have the same size.
+
+\noindent\textbf{Exercise~\ref{exer:9.9}.} Suppose that $G$ acts faithfully
+on $X$ and that $H=G_x$ for some $x\in X$. If $g\notin H$, then $gx\ne x$.
+If $h\in H\cap gHg^{-1}$, then $h=gkg^{-1}$ for some $k\in H$. Hence
+$h(gx)=gk(x)=gx$, so $gx$ is fixed by $h$. But $h$ also fixes $x$, and an
+element of a Frobenius group different from $1$ fixes at most one point. Thus $h=1$.
+The converse follows by taking $X$ to be the set of sets of the form $gH$
+and using the given intersection condition.
+
+\noindent\textbf{Exercise~\ref{exer:9.10}.} Let $X$ be a faithful transitive
+$G$-set and let $x,y\in X$. Since $G$ is abelian, for $g\in G$ we have
+$gx=x$ if and only if $g(g_0x)=g_0(gx)=g_0x$ for $g_0$ with $g_0x=y$. Thus
+$G_x=G_y$. If two elements lie in the same orbit, this shows that their
+stabilizers are equal; hence the stabilizer of every point is trivial, and the
+action is regular.
+
+\noindent\textbf{Exercise~\ref{exer:9.11}.} If $X$ is sharply
+$k$-transitive, then by Theorem~\ref{thm:9.8}(iv) the stabilizer of any $k$
+points is trivial. If $X$ were $(k+1)$-transitive, it would also be
+$k$-transitive, and $|G|=n(n-1)\cdots(n-k)$ by Theorem~\ref{thm:9.7}, which
+gives $|G|=n(n-1)\cdots(n-k+1)$ by Theorem~\ref{thm:9.8}(iii). Since $n\ge k$,
+this forces $n=k$, and then $G$ has only one point to fix; a direct check
+shows the contradiction.
+
+\noindent\textbf{Exercise~\ref{exer:9.13}.} The partition $Y$ is transitive
+by Theorem~\ref{thm:9.13}(iii). If $Y$ had a nontrivial block $\mathcal{C}$,
+its union $B$ would be a block of $X$ that strictly contains the maximal
+block $B_0$ without being all of $X$, a contradiction.
+
+\noindent\textbf{Exercise~\ref{exer:9.16}.} For $\varphi\in\Aut(X)$, choose
+$g\in G$ with $gx=\varphi(x)$. If $h\in G_x$, then
+$\varphi h\varphi^{-1}$ fixes $\varphi(x)=gx$, so $g^{-1}\varphi h\varphi^{-1}g\in
+G_x$. This gives a map $\varphi\mapsto g^{-1}G_x$ that is well defined and
+one-to-one, and it respects multiplication. Its image is $N_G(G_x)/G_x$.
+
+\noindent\textbf{Exercise~\ref{exer:9.17}.} If $G_x=G_y$, theorem
+\ref{thm:9.21}(i) gives a $G$-isomorphism $G/G_x\to G/G_y$, and composing
+with the identifications of Theorem~\ref{thm:9.20} gives
+$\varphi\in\Aut(X)$ with $\varphi(x)=y$. Conversely, if such $\varphi$
+exists, then $g\in G_x$ implies $g\varphi(x)=\varphi(gx)=\varphi(x)$, so
+$\varphi^{-1}g\varphi$ fixes $x$; thus $G_x=G_y$.
+
+\noindent\textbf{Exercise~\ref{exer:9.21}.} If $g\in\Gamma\operatorname{L}(V)$
+commutes with every linear map, then it commutes with every map of the form
+$\sigma^*$. In particular, the induced field automorphism $\sigma$ must be
+trivial, and then $g\in\operatorname{GL}(V)$ commutes with all of
+$\operatorname{GL}(V)$, so $g$ is scalar. Conversely, every nonzero scalar
+transformation commutes with every map of $\Gamma\operatorname{L}(V)$.
+
+\noindent\textbf{Exercise~\ref{exer:9.23}.} The action is faithful because
+$\operatorname{PSL}(n+1,K)$ acts faithfully on $\mathbb{P}^n(K)$ and a
+projective line contains points. If $L_1,L_2$ are projective lines, choose
+points $P_i,Q_i$ on $L_i$ with $P_i\ne Q_i$. Since
+$\operatorname{PSL}(n+1,K)$ is doubly transitive (Theorem~\ref{thm:9.45}), there
+is $g$ with $gP_1=P_2$ and $gQ_1=Q_2$. Since two points determine a unique line,
+$gL_1=L_2$.
+
+\noindent\textbf{Exercise~\ref{exer:9.31}.} If $M_{10}=S\rtimes C$ with
+$C\cong\mathbb{Z}_2$, then the element of order $2$ in $C$ is an involution in
+$M_{10}$ outside $S$, hence lies in $T$. But every map in $T$ has
+the form $\lambda\mapsto(a\lambda^\sigma+b)/(c\lambda^\sigma+d)$, where the
+determinant is not a square. A direct calculation shows that the square of
+such a map has determinant a square. Hence no map in $T$ has order $2$. Thus $T$ has no
+involution.
+
+\noindent\textbf{Exercise~\ref{exer:9.37}.} If $V$ had a transitive extension
+by $h\in S_5$, then Theorem~\ref{thm:9.51} would apply with some $g\in V$.
+Since $V$ is regular of degree $4$, $h$ would have order $5$, and
+$\langle V,h\rangle$ would be a sharply $3$-transitive group of degree $5$.
+By Theorem~\ref{thm:9.9}, this group is $A_5$, so $V$ would lie in $A_5$. The stabilizer of a point in $A_5$ is $A_4$, which is not
+$V$. This contradicts the definition of a transitive extension.
+
+\noindent\textbf{Exercise~\ref{exer:9.40}.} By Lemma~\ref{lem:9.54},
+$\langle\operatorname{PSL}(3,4),f_2,f_3\rangle
+=\operatorname{P}\Gamma\operatorname{L}(3,4)$. The maps $h_2=(\omega\ \infty)f_2$
+and $h_3=(\Omega\ \omega)f_3$ obey the same multiplication rules on
+$\mathbb{P}^2(4)$ as $f_2$ and $f_3$, and they fix the added points as
+needed. The subgroup they generate is therefore isomorphic to
+$\operatorname{P}\Gamma\operatorname{L}(3,4)$.

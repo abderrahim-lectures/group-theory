@@ -1,0 +1,2133 @@
+\chapter{Some Simple Linear Groups}
+\label{chap:8}
+
+The Jordan--H\"older theorem says that once we know extensions and simple
+groups, then we know all finite groups. There are several infinite families
+of finite simple groups, in addition to the cyclic groups of prime order
+and the alternating groups. Our main concern in this chapter is the most
+obvious of these, the projective unimodular groups. These groups arise
+naturally from the group of all matrices of determinant $1$ over a field
+$K$. Such a group is finite only when the field $K$ is finite, so we begin
+by examining finite fields. We follow \cite[Chapter 8]{group-theory}.
+
+\section{Finite Fields}
+\label{sec:8.1}
+
+\begin{definition}[Subfield and prime field]
+\label{def:8.subfield}
+If $K$ is a field, a \emph{subfield} of $K$ is a subring $k$ of $K$ which
+contains the inverse of every nonzero element of $k$. A \emph{prime field}
+is a field $k$ having no proper subfields.
+\end{definition}
+
+\begin{theorem}
+\label{thm:8.1}
+Every field $K$ contains a unique prime subfield $k$, and either
+$k\cong\Q$ or $k\cong\Z_p$ for some prime $p$.
+\end{theorem}
+
+\begin{proof}
+Let $k$ be the intersection of all the subfields of $K$. It is easy to
+check that $k$ is the unique prime subfield of $K$. Define
+$\chi\colon\Z\to K$ by $\chi(n)=n1$, where $1$ denotes the one in $K$. It
+is easy to check that $\chi$ is a ring homomorphism with
+$\operatorname{im}\chi\subseteq k$. Since $K$ is a field,
+$\operatorname{im}\chi$ is a domain, and $\ker\chi$ must be a prime ideal
+in $\Z$. Therefore, either $\ker\chi=0$ or $\ker\chi=(p)$ for some prime
+$p$.
+
+In the first case, $\operatorname{im}\chi\cong\Z$, and $k$ contains an
+isomorphic copy $F$ of the fraction field of $\Z$, namely $\Q$. As $k$ is a
+prime field, $k=F\cong\Q$. In the second case, $k$ contains an isomorphic
+copy $E$ of $\Z/\ker\chi=\Z_p$, which is a field. As $k$ is a prime field,
+$k=E\cong\Z_p$.
+\end{proof}
+
+\begin{definition}[Characteristic]
+\label{def:8.char}
+If $K$ is a field with prime field $k$, then $K$ has \emph{characteristic}
+$0$ if $k\cong\Q$, and $K$ has \emph{characteristic} $p$ if $k\cong\Z_p$.
+\end{definition}
+
+Observe that if $K$ has characteristic $p\ge0$, then $pa=0$ for all $a\in K$.
+
+\begin{corollary}
+\label{cor:8.2}
+If $K$ is a finite field, then $|K|=p^n$ for some prime $p$ and some
+$n\ge1$.
+\end{corollary}
+\lean{GroupTheoryBook.Chapter8.finite_field_card}
+\leancaption{Lean proof of Corollary~\ref{cor:8.2}: a finite field has $p^n$ elements}
+\begin{leancode}
+-- Lean proof of Corollary 8.2: a finite field has p^n elements.
+import Mathlib.FieldTheory.Finite.Basic
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Corollary 8.2: a finite field has `p ^ n` elements. -/
+theorem finite_field_card (K : Type*) [Field K] [Fintype K] :
+    ∃ p : ℕ, p.Prime ∧ ∃ n : ℕ, 0 < n ∧ Fintype.card K = p ^ n := by
+  obtain ⟨p, _, n, hp, hcard⟩ := FiniteField.card' K
+  exact ⟨p, hp, n, n.pos, hcard⟩
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+If $k$ is the prime field of $K$, then $k\not\cong\Q$ because $K$ is
+finite. Therefore $k\cong\Z_p$ for some prime $p$. We may view $K$ as a
+vector space over $\Z_p$: the vectors are the elements of $K$, the scalars
+are the elements of $k$, and scalar multiplication $\alpha a$, for
+$\alpha\in k$ and $a\in K$, is their product in $K$. If $K$ has dimension
+$n$, then $|K|=p^n$.
+\end{proof}
+
+There exist infinite fields of prime characteristic. For example, the
+field of all rational functions over $\Z_p$, that is, the fraction field
+of $\Z_p[x]$, is such a field.
+
+The existence and uniqueness of finite fields are proved in Appendix~VI.
+For every prime $p$ and every integer $n\ge1$, there exists a field with
+$p^n$ elements (Theorem~VI.19). Two finite fields are isomorphic if and
+only if they have the same number of elements (Theorem~VI.20). Finite
+fields are called Galois fields after their discoverer. We denote the field
+with $q=p^n$ elements by $\operatorname{GF}(q)$; another common notation
+is $\mathbb{F}_q$. We usually denote $\operatorname{GF}(p)$ by $\Z_p$.
+
+Recall that if $E$ is a field, $k$ is a subfield, and $\eta\in E$, then
+$k(\eta)$ is the smallest subfield of $E$ containing $k$ and $\eta$. That
+is, $k(\eta)$ is the intersection of all the subfields of $E$ containing
+$k$ and $\eta$.
+
+\begin{definition}[Primitive element]
+\label{def:8.primitive}
+A \emph{primitive element} of a finite field $K$ is an element $\eta\in K$
+with $K=k(\eta)$, where $k$ is the prime field.
+\end{definition}
+
+\begin{lemma}
+\label{lem:8.3}
+There exists a primitive element $\eta$ of $\operatorname{GF}(p^n)$.
+Moreover, $\eta$ may be chosen to be a root of an irreducible polynomial
+$g(x)\in\Z_p[x]$ of degree $n$.
+\end{lemma}
+
+\begin{proof}
+Let $q=p^n$ and let $K=\operatorname{GF}(q)$. By Theorem~2.18(ii), the
+multiplicative group $K^\times$ is cyclic. Clearly, any generator $\eta$ of
+$K^\times$ is a primitive element of $K$. There can be primitive elements
+of $K$ that are not generators of $K^\times$. By Lagrange's theorem,
+$\eta^{q-1}=1$, for $|K^\times|=q-1$. Thus $\eta$ is a root of
+$f(x)=x^{q-1}-1$. Factoring $f(x)$ into a product of irreducible
+polynomials in $k[x]$, where $k\cong\Z_p$ is the prime field, provides an
+irreducible $g(x)\in k[x]$ having $\eta$ as a root. If $g(x)$ has degree
+$d$, then $k(\eta)$ is a subfield of $K$ with $[k(\eta):k]=d$, by
+Theorem~VI.21 in Appendix~VI. Therefore $|k(\eta)|=p^d$. But $k(\eta)=K$,
+because $\eta$ is a primitive element. Hence $d=n$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:8.4}
+If $p$ is a prime, then the group $\Aut(\operatorname{GF}(p^n))$ of all
+field automorphisms of $\operatorname{GF}(p^n)$ is cyclic of order $n$.
+\end{theorem}
+
+\begin{proof}
+Let $k$ be the prime field of $K=\operatorname{GF}(p^n)$. Let $\eta$ be a
+primitive element of $K$, as in the lemma. Then there is an irreducible
+polynomial $g(x)\in k[x]$ of degree $n$ having $\eta$ as a root. Every
+$\varphi\in\Aut(K)$ must fix $k$ pointwise, because $\varphi(1)=1$. Thus
+Lemma~5.1 shows that $\varphi(\eta)$ is also a root of $g(x)$. As
+$K=k(\eta)$, Lemma~5.2 shows that $\varphi$ is completely determined by
+$\varphi(\eta)$. It follows that $|\Aut(K)|\le n$, because $g(x)$, having
+degree $n$, has at most $n$ roots.
+
+The map $\sigma\colon K\to K$, given by $\sigma(a)=a^p$, is an automorphism
+of $K$. If $1\le i<n$ and $\sigma^i=1$, then $a=a^{p^i}$ for every $a\in K$.
+In particular, $\eta^{p^i-1}=1$, contradicting that $\eta$ has order
+$p^n-1$ in $K^\times$. Therefore $\langle\sigma\rangle\cong\Aut(K)$ is
+cyclic of order $n$, and so $\Aut(K)=\langle\sigma\rangle$.
+\end{proof}
+
+We remark that $\Aut(\operatorname{GF}(p^n))$ is the Galois group
+$\operatorname{Gal}(\operatorname{GF}(p^n)/\Z_p)$, for every
+$\varphi\in\Aut(\operatorname{GF}(p^n))$ fixes the prime field $\Z_p$
+pointwise.
+
+\section{The General Linear Group}
+\label{sec:8.2}
+
+Groups of nonsingular matrices are as natural as groups of permutations.
+The latter consist of automorphisms of a set; the former consist of
+automorphisms of a vector space.
+
+\begin{definition}[General linear group]
+\label{def:8.gl}
+If $V$ is an $m$-dimensional vector space over a field $K$, then the
+\emph{general linear group} $\GL(V)$ is the group of all nonsingular linear
+transformations on $V$, with composition as the operation.
+\end{definition}
+
+If one chooses an ordered basis $\{e_1,\dots,e_m\}$ of $V$, then each
+$T\in\GL(V)$ determines a matrix $A=[a_{ij}]$, where
+$Te_j=\sum_i a_{ij}e_i$. The $j$th column of $A$ consists of the
+coordinates of $Te_j$. The function $T\mapsto A$ is an isomorphism
+$\GL(V)\cong\GL(m,K)$, where $\GL(m,K)$ is the multiplicative group of all
+$m\times m$ nonsingular matrices over $K$. When $K=\operatorname{GF}(q)$,
+we may write $\GL(m,q)$ instead of $\GL(m,K)$.
+
+\begin{theorem}
+\label{thm:8.5}
+$|\GL(m,q)|=(q^m-1)(q^m-q)\cdots(q^m-q^{m-1})$.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter8.card_GL}
+\leancaption{Lean proof of Theorem~\ref{thm:8.5}: the order of $\GL(m,q)$}
+\begin{leancode}
+-- Lean proof of Theorem 8.5: the order of GL(m, q).
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Theorem 8.5: the order of `GL(m, q)`. -/
+theorem card_GL (K : Type*) [Field K] [Fintype K] (m : ℕ) :
+    Nat.card (Matrix.GeneralLinearGroup (Fin m) K) =
+      ∏ i : Fin m, (Fintype.card K ^ m - Fintype.card K ^ (i : ℕ)) :=
+  Matrix.card_GL_field m
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+Let $V$ be an $m$-dimensional vector space over a field $K$, and let
+$\{e_1,\dots,e_m\}$ be an ordered basis of $V$. If $\mathcal{B}$ denotes
+the family of all ordered bases of $V$, then there is a bijection
+$\GL(V)\to\mathcal{B}$. If $T$ is nonsingular, then
+$\{Te_1,\dots,Te_m\}$ is an ordered basis of $V$. If
+$\{v_1,\dots,v_m\}$ is an ordered basis, then there exists a unique
+nonsingular $T$ with $Te_i=v_i$ for all $i$.
+
+Let $\{v_1,\dots,v_m\}$ be an ordered basis of $V$. Since there are $q^m$
+vectors in $V$, there are $q^m-1$ candidates for $v_1$; the zero vector is
+not a candidate. Having chosen $v_1$, the candidates for $v_2$ are those
+vectors in $V$ not in $\langle v_1\rangle$, the subspace spanned by $v_1$.
+There are thus $q^m-q$ candidates for $v_2$. More generally, having chosen
+an independent set $\{v_1,\dots,v_i\}$, we may choose $v_{i+1}$ to be any
+vector not in $\langle v_1,\dots,v_i\rangle$. So there are $q^m-q^i$
+candidates for $v_{i+1}$. The result follows.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter8.card_SL}
+\leancaption{Lean proof of Theorem~\ref{thm:8.11}: the order of $\SL(m,q)$}
+\begin{leancode}
+-- Lean proof of Theorem 8.11: the order of SL(m, q).
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Theorem 8.11: `|SL(m, q)| = |GL(m, q)| / (q - 1)`. -/
+theorem card_SL (K : Type*) [Field K] [Fintype K] (m : ℕ) [NeZero m] :
+    Nat.card (Matrix.SpecialLinearGroup (Fin m) K) =
+      (∏ i : Fin m, (Fintype.card K ^ m - Fintype.card K ^ (i : ℕ))) /
+        (Fintype.card K - 1) :=
+  Matrix.card_SL_field m
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{notation}
+If $V$ is an $m$-dimensional vector space over $K=\operatorname{GF}(q)$, if
+$t$ is a nonnegative integer, and if $\eta$ is a primitive element of $K$,
+then
+\[
+  M(t)=\{A\in\GL(V):\det A\text{ is a power of }\eta^t\}.
+\]
+\end{notation}
+
+\begin{lemma}
+\label{lem:8.6}
+If $n=|\GL(m,q)|$ and if $t$ is a divisor of $q-1$, then $M(t)$ is a
+normal subgroup of $\GL(m,q)$ of order $n/t$. Moreover, if
+$q-1=p_1\cdots p_s$, where the $p_i$ are not necessarily distinct primes,
+then the following normal series begins a composition series:
+\[
+  \GL(m,q)=M(1)>M(p_1)>M(p_1p_2)>\cdots>M(q-1)>1.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $K=\operatorname{GF}(q)$. Use the correspondence theorem for the
+surjection $\det\colon\GL(m,q)\to K^\times$. If $t$ divides
+$q-1=|K^\times|$, then the cyclic subgroup $\langle\eta^t\rangle$ of
+$K^\times$ is normal, because $K^\times$ is abelian. It has order
+$(q-1)/t$ and index $t$. Since $M(t)$ is the subgroup of $\GL(m,q)$
+corresponding to $\langle\eta^t\rangle$, it is a normal subgroup of order
+$n/t$. Now
+\[
+  |M(p_1\cdots p_i)/M(p_1\cdots p_{i+1})|
+  =(n/p_1\cdots p_i)/(n/p_1\cdots p_{i+1})=p_{i+1}.
+\]
+Since the factor groups have prime order, they are simple.
+\end{proof}
+
+\begin{definition}[Unimodular matrix]
+\label{def:8.unimodular}
+A matrix or linear transformation having determinant $1$ is called
+\emph{unimodular}.
+\end{definition}
+
+The subgroup $M(q-1)$ consists of all the unimodular matrices, for
+$\eta^{q-1}=1$.
+
+\begin{definition}[Special linear group]
+\label{def:8.sl}
+If $V$ is an $m$-dimensional vector space over a field $K$, then the
+\emph{special linear group} $\SL(V)$ is the subgroup of $\GL(V)$
+consisting of all the unimodular transformations.
+\end{definition}
+
+Choosing an ordered basis of $V$ gives an isomorphism
+$\SL(V)\to\SL(m,K)$, the group of all unimodular matrices. If
+$K=\operatorname{GF}(q)$, we may denote $\SL(m,K)$ by $\SL(m,q)$.
+
+The following elementary matrices are introduced to analyze the structure
+of $\SL(m,K)$.
+
+\begin{definition}[Elementary transvection]
+\label{def:8.transvection}
+Let $\lambda$ be a nonzero element of a field $K$, and let $i\ne j$ be
+integers between $1$ and $m$. An \emph{elementary transvection}
+$B_{ij}(\lambda)$ is the $m\times m$ matrix differing from the identity
+matrix $E$ in that it has $\lambda$ as its $ij$ entry. A
+\emph{transvection} is a matrix $B$ that is similar to some
+$B_{ij}(\lambda)$; that is, $B$ is a conjugate of some $B_{ij}(\lambda)$
+in $\GL(m,K)$.
+\end{definition}
+
+Every transvection is unimodular. Note that the inverse of an elementary
+transvection is another such: $B_{ij}(\lambda)^{-1}=B_{ij}(-\lambda)$. It
+follows that the inverse of any transvection is also a transvection. If
+$A\in\GL(m,K)$, then $B_{ij}(\lambda)A$ is the matrix obtained from $A$
+by adding $\lambda$ times its $j$th row to its $i$th row.
+
+\begin{lemma}
+\label{lem:8.7}
+Let $K$ be a field. If $A\in\GL(m,K)$ and $\det A=\mu$, then
+$A=UD(\mu)$, where $U$ is a product of elementary transvections and
+$D=\operatorname{diag}\{1,1,\dots,1,\mu\}$.
+\end{lemma}
+
+\begin{proof}
+We prove, by induction on $t\le m-1$, that $A$ can be transformed, by a
+sequence of elementary operations which add a multiple of one row to
+another, into a matrix of the form
+\[
+  \begin{pmatrix}
+    E_t & *\\
+    0 & C
+  \end{pmatrix},
+\]
+where $E_t$ is the $t\times t$ identity matrix.
+
+For the base step, note that the first column of $A$ is not zero, because
+$A$ is nonsingular. Adding some row to the second row if necessary, we may
+assume that $\alpha_{21}\ne0$. Now add $\alpha_{21}^{-1}(1-\alpha_{11})$
+times row $2$ to row $1$ to get entry $1$ in the upper left corner. We may
+now make the other entries in column $1$ equal to zero by adding suitable
+multiples of row $1$ to the other rows. Thus $A$ has been transformed into
+$A_1$ of the displayed form with $t=1$.
+
+For the inductive step, we may assume that $A$ has been transformed into a
+matrix $A_t$ as displayed above. Note that $C$ is nonsingular, for
+$\det A_t=\det C$. Assuming that $C$ has at least two rows, we may further
+assume, as in the base step, that its upper left corner
+$\gamma_{t+1,t+1}=1$. This involves only the rows of $C$, so it does not
+disturb the top $t$ rows of $A_t$. Adding a suitable multiple of row $t+1$
+to the other rows of $A_t$ yields a matrix $A_{t+1}$.
+
+We may now assume that $A$ has been transformed into a matrix
+\[
+  \begin{pmatrix}
+    E_{m-1} & *\\
+    0 & \mu
+  \end{pmatrix},
+\]
+where $\mu\in K$ and $\mu\ne0$. Adding suitable multiples of the last row
+to the other rows clears the last column, leaving $D(\mu)$.
+
+In terms of matrix multiplication, we have shown that there is a matrix
+$P$, which is a product of elementary transvections, with $PA=D(\mu)$.
+Therefore $A=P^{-1}D(\mu)$. This completes the proof because the inverse
+of an elementary transvection is another such.
+\end{proof}
+
+\begin{theorem}
+\label{thm:8.8}
+\begin{enumerate}[label=(\roman*)]
+  \item $\GL(m,K)$ is a semidirect product of $\SL(m,K)$ by $K^\times$.
+  \item $\SL(m,K)$ is generated by elementary transvections.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) We know that $\SL\triangleleft\GL$, because $\SL=\ker\det$. It is easy
+to see that $\Delta=\{D(\mu):\mu\in K^\times\}\cong K^\times$ is a
+complement of $\SL$.
+
+(ii) By (i), each $A\in\GL$ has a unique factorization
+$A=UD(\mu)$, where $U\in\SL$, $D(\mu)\in\Delta$, and $\det A=\mu$.
+Therefore $A$ is unimodular if and only if $A=U$. The result now follows
+from Lemma~\ref{lem:8.7}.
+\end{proof}
+
+\begin{notation}
+If $V$ is an $m$-dimensional vector space over a field $K$, let $Z(V)$
+denote the subgroup of $\GL(V)$ of all scalar transformations. Let $SZ(V)$
+be the subgroup of $Z(V)$ of all unimodular scalar transformations. Let $Z(m,K)\cong Z(V)$ denote the subgroup of all
+$m\times m$ scalar matrices $\alpha E$, and let $SZ(m,K)\cong SZ(V)$ denote
+the subgroup of all $\alpha E$ with $\alpha^m=1$. If
+$K=\operatorname{GF}(q)$, we may also denote these subgroups by $Z(m,q)$
+and $SZ(m,q)$, respectively.
+\end{notation}
+
+\begin{theorem}
+\label{thm:8.9}
+\begin{enumerate}[label=(\roman*)]
+  \item The center of $\GL(V)$ is $Z(V)$.
+  \item The center of $\SL(m,K)$ is $SZ(m,K)$.
+\end{enumerate}
+\end{theorem}
+\lean{GroupTheoryBook.Chapter8.center_SL}
+\leancaption{Lean proof of Theorem~\ref{thm:8.9}(ii): the center of $\SL(m,K)$}
+\begin{leancode}
+-- Lean proof of Theorem 8.9(ii): the center of SL(m, K).
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Theorem 8.9(ii): the center of `SL(m, K)` consists of scalar matrices
+whose scalar is an `m`-th root of unity. -/
+theorem center_SL (K : Type*) [Field K] (m : ℕ)
+    (A : Matrix.SpecialLinearGroup (Fin m) K) :
+    A ∈ Subgroup.center (Matrix.SpecialLinearGroup (Fin m) K) ↔
+      ∃ r : K, r ^ m = 1 ∧ Matrix.scalar (Fin m) r = (A : Matrix (Fin m) (Fin m) K) := by
+  simpa using Matrix.SpecialLinearGroup.mem_center_iff (n := Fin m) (R := K) (A := A)
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+(i) If $T\in\GL(V)$ is not a scalar transformation, then there is $v\in V$
+with $\{v,Tv\}$ independent. Extend this to a basis
+$\{v,Tv,u_3,\dots,u_m\}$ of $V$. It is easy to see that
+$\{v,v+Tv,u_3,\dots,u_m\}$ is also a basis of $V$. Thus there is a
+nonsingular linear transformation $S\colon V\to V$ with $Sv=v$,
+$S(Tv)=v+Tv$, and $Su_i=u_i$ for all $i\ge3$. Now $T$ and $S$ do not
+commute, for $TS(v)=Tv$ while $ST(v)=v+Tv$. Therefore
+$T\notin Z(\GL(V))$. It follows that $Z(\GL(V))=Z(V)$.
+
+(ii) Assume now that $T\in\SL(V)$ is not scalar, and let $S$ be the linear
+transformation constructed in (i). The matrix of $S$ relative to the basis
+$\{v,Tv,u_3,\dots,u_m\}$ is the elementary transvection $B_{12}(1)$, so
+that $\det(S)=1$ and $S\in\SL(V)$. As in (i), $T\notin Z(\SL(V))$. That
+is, if $T\in Z(\SL(V))$, then $T=\alpha E$ for some $\alpha\in K$.
+Finally, $\det(\alpha E)=\alpha^m$, and so $\alpha^m=1$. Thus
+$SZ(V)=Z(\SL(V))$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:8.10}
+$|SZ(m,q)|=d$, where $d=(m,q-1)$.
+\end{theorem}
+
+\begin{proof}
+Let $K=\operatorname{GF}(q)$. We first show, for all $\alpha\in K^\times$,
+that $\alpha^m=1$ if and only if $\alpha^d=1$. Since $d$ divides $m$,
+$\alpha^d=1$ implies $\alpha^m=1$. Conversely, there are integers $a$ and
+$b$ with $d=am+b(q-1)$. Thus
+\[
+  \alpha^d=\alpha^{am}\alpha^{b(q-1)}=\alpha^{am}=1,
+\]
+because $\alpha^{q-1}=1$. Hence $\alpha^m=1$ gives $1=\alpha^{ma}=\alpha^d$.
+It follows that
+\[
+  SZ(m,q)\cong\{\alpha\in K^\times:\alpha^m=1\}
+  \cong\{\alpha\in K^\times:\alpha^d=1\}.
+\]
+Therefore, if $\eta$ is a generator of $K^\times$, then
+$SZ(m,q)\cong\langle\eta^{(q-1)/d}\rangle$, and hence $|SZ(m,q)|=d$.
+\end{proof}
+
+Our preceding discussion allows us to lengthen the normal series in
+Lemma~\ref{lem:8.6} as follows:
+\[
+  \GL(m,q)>M(p_1)>M(p_1p_2)>\cdots>\SL(m,q)>SZ(m,q)>1.
+\]
+The center $SZ(m,q)$ is abelian, and so its composition factors are no
+secret. They are cyclic groups of prime order, occurring with
+multiplicity, for all primes dividing $q-1$. We now consider the last
+factor group in this series.
+
+\begin{definition}[Projective unimodular group]
+\label{def:8.psl}
+If $V$ is an $m$-dimensional vector space over a field $K$, the
+\emph{projective unimodular group} $\PSL(V)$ is the group
+$\SL(V)/SZ(V)$.
+\end{definition}
+
+A choice of ordered basis of $V$ induces an isomorphism
+$\varphi\colon\SL(V)\to\SL(m,K)$ with $\varphi(SZ(V))=SZ(m,K)$. So
+$\PSL(V)\cong\SL(m,K)/SZ(m,K)$. The latter group is denoted by
+$\PSL(m,K)$. When $K=\operatorname{GF}(q)$, we may denote $\PSL(m,K)$ by
+$\PSL(m,q)$. We will see in Chapter~9 that these groups are closely
+related to projective geometry. This relation gives them their name.
+
+\begin{theorem}
+\label{thm:8.11}
+If $d=(m,q-1)$, then
+\[
+  |\PSL(m,q)|=(q^m-1)(q^m-q)\cdots(q^m-q^{m-1})/d(q-1).
+\]
+\end{theorem}
+
+\begin{proof}
+This follows immediately from Theorems~\ref{thm:8.5} and~\ref{thm:8.10}.
+\end{proof}
+
+\begin{exercise}
+\label{exr:8.1}
+Let $H\triangleleft\SL(2,K)$, and let $A\in H$. Using the factorization
+$A=UD(\mu)$ in the proof of Theorem~\ref{thm:8.8}, show that if
+$A=P\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}P^{-1}$, then
+there is $\mu\in K^\times$ such that $H$ contains
+$\begin{pmatrix}\alpha&\mu\beta\\\mu^{-1}\gamma&\delta\end{pmatrix}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.2}
+Let $B=B_{ij}(1)\in\GL(m,K)=G$. Prove that $C_G(B)$ consists of all
+those nonsingular matrices $A=[a_{ij}]$ whose $i$th column, aside from
+$a_{ii}$, and whose $j$th row, aside from $a_{ij}$, consist of all $0$'s.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.3}
+Let $\Delta\le\GL(m,K)$ be the subgroup of all nonsingular diagonal
+matrices. (i) Show that $\Delta$ is an abelian self-centralizing subgroup;
+that is, if $A\in\GL(m,K)$ commutes with every $D\in\Delta$, then
+$A\in\Delta$. (ii) Use part (i) to give another proof that
+$Z(\GL(m,K))=Z(m,K)$ consists of the scalar matrices.
+\end{exercise}
+
+\section{$\PSL(2, K)$}
+\label{sec:8.3}
+
+In this section, we concentrate on the case $m=2$, with the aim of proving
+that $\PSL(2,q)$ is simple whenever $q>3$. We are going to see that
+elementary transvections play the same role here that $3$-cycles play in
+the analysis of the alternating groups.
+
+\begin{definition}[Perfect field]
+\label{def:8.perfect}
+A field $K$ is \emph{perfect} if either it has characteristic $0$, or it
+has prime characteristic $p$ and every $\lambda\in K$ has a $p$th root in
+$K$.
+\end{definition}
+
+If $K$ has prime characteristic $p$, then the map $F\colon K\to K$, given
+by $\lambda\mapsto\lambda^p$, is an injective homomorphism. If $K$ is
+finite, then $F$ must be surjective; that is, every finite field is
+perfect. Clearly, every algebraically closed field $K$ is perfect. An
+example of a nonperfect field is $K=\Z_p(x)$, the field of all rational
+functions with coefficients in $\Z_p$. The indeterminate $x$ does not
+have a $p$th root in $\Z_p(x)$.
+
+\begin{lemma}
+\label{lem:8.12}
+Let $K$ be a field which either has characteristic $\ne2$ or is perfect of
+characteristic $2$. If a normal subgroup $H$ of $\SL(2,K)$ contains an
+elementary transvection $B_{12}(\lambda)$ or $B_{21}(\lambda)$, then
+$H=\SL(2,K)$.
+\end{lemma}
+
+\begin{proof}
+Note that if $B_{12}(\lambda)\in H$, then
+$U B_{21}(\lambda)U^{-1}=B_{12}(-\lambda)$, where
+\[
+  U=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+By Theorem~\ref{thm:8.8}(ii), it suffices to prove that $H$ contains every
+elementary transvection. Conjugate $B_{12}(\lambda)$ by a unimodular
+matrix:
+\[
+  \begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}
+  \begin{pmatrix}1&\lambda\\0&1\end{pmatrix}
+  \begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}
+  =
+  \begin{pmatrix}
+    1-\lambda\alpha\gamma&\lambda\alpha^2\\
+    -\lambda\gamma^2&1+\lambda\alpha\gamma
+  \end{pmatrix}.
+\]
+In particular, if $\gamma=0$, then $\alpha\ne0$ and this conjugate is
+$B_{12}(\lambda\alpha^2)$. Since $H$ is normal in $\SL$, these conjugates
+lie in $H$. Define
+\[
+  \Gamma=\{0\}\cup\{\mu\in K:B_{12}(\mu)\in H\}.
+\]
+It is easy to see that $\Gamma$ is a subgroup of the additive group $K$.
+Thus $\Gamma$ contains all elements of the form
+$\lambda(\alpha^2-\beta^2)$, where $\alpha,\beta\in K$.
+
+We claim that $\Gamma=K$, and this will complete the proof. If $K$ has
+characteristic $\ne2$, then each $\mu\in K$ is a difference of squares:
+\[
+  \mu=[\tfrac12(\mu+1)]^2-[\tfrac12(\mu-1)]^2.
+\]
+For each $\mu\in K$, therefore, there are $\alpha,\beta\in K$ with
+$\lambda^{-1}\mu=\alpha^2-\beta^2$, so that
+$\mu=\lambda(\alpha^2-\beta^2)\in\Gamma$, and $\Gamma=K$. If $K$ has
+characteristic $2$ and is perfect, then every element in $K$ has a square
+root in $K$. In particular, there is $\alpha\in K$ with
+$\lambda^{-1}\mu=\alpha^2$, and $\Gamma$ contains $\lambda\alpha^2=\mu$.
+\end{proof}
+
+The next theorem was proved by C. Jordan (1870) for $q$ prime. In 1893,
+after F. Cole had discovered a simple group $G$ of order $504$, E. H.
+Moore recognized $G$ as $\PSL(2,8)$, and then proved the simplicity of
+$\PSL(2,q)$ for all prime powers $q>3$.
+
+\begin{theorem}[Jordan--Moore]
+\label{thm:8.13}
+The groups $\PSL(2,q)$ are simple if and only if $q>3$.
+\end{theorem}
+\lean{GroupTheoryBook.Chapter8.PSL2_simple_finite}
+\leancaption{Lean proof of Theorem~\ref{thm:8.13}: $\PSL(2,q)$ is simple when $q\ge4$}
+\begin{leancode}
+-- Lean proof of Theorem 8.13: PSL(2, F) is simple when |F| >= 4.
+import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Theorem 8.13: `PSL(2, F)` is simple when `|F| ≥ 4`. -/
+theorem PSL2_simple_finite (K : Type*) [Field K] [Finite K] (hK : 4 ≤ Nat.card K) :
+    IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) K) :=
+  Matrix.ProjectiveSpecialLinearGroup.rank_two_simple hK
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+By Theorem~\ref{thm:8.11},
+\[
+  |\PSL(2,q)|=
+  \begin{cases}
+    (q+1)q(q-1) & \text{if } q=2^n,\\
+    \tfrac12(q+1)q(q-1) & \text{if } q=p^n,\ p\text{ an odd prime}.
+  \end{cases}
+\]
+Therefore $\PSL(2,2)$ has order $6$ and $\PSL(2,3)$ has order $12$. There
+are no simple groups of these orders.
+
+Assume now that $q\ge4$. It suffices to prove that a normal subgroup $H$ of
+$\SL(2,q)$ which contains a matrix not in $SZ(2,q)$ must be all of
+$\SL(2,q)$. Suppose that $H$ contains a matrix
+\[
+  A=\begin{pmatrix}\alpha&0\\0&\alpha^{-1}\end{pmatrix},
+\]
+where $\alpha\ne\pm1$; that is, $\alpha^2\ne1$. If $B=B_{21}(1)$, then $H$
+contains the commutator $BAB^{-1}A^{-1}=B_{21}(1-\alpha^{-2})$, which is an
+elementary transvection. Therefore $H=\SL(2,q)$, by
+Lemma~\ref{lem:8.12}.
+
+To complete the proof, we need only display a matrix in $H$ whose top row
+is $[\alpha\ 0]$, where $\alpha\ne\pm1$. By hypothesis, there is a matrix
+$M$ in $H$, not in $SZ(2,q)$. The matrix $M$ is similar to either a
+diagonal matrix or a matrix of the form
+\[
+  \begin{pmatrix}0&-1\\1&\beta\end{pmatrix},
+\]
+for the only rational canonical forms for a $2\times2$ matrix are two
+$1\times1$ blocks, that is, a diagonal matrix, or a $2\times2$ companion
+matrix. The companion matrix has the displayed form because it is
+unimodular.
+
+In the first case, Exercise~8.1 shows that $H$ contains
+\[
+  C=\begin{pmatrix}\alpha&0\\0&\alpha^{-1}\end{pmatrix}
+\]
+after a change of basis. Since $C$ is unimodular, $\alpha\beta=1$. Since
+$M$ is not in $SZ(2,q)$, $\alpha\ne\beta$. It follows that
+$\alpha\ne\pm1$, and $C$ is the desired matrix.
+
+In the second case, Exercise~8.1 shows that $H$ contains
+\[
+  D=\begin{pmatrix}0&\mu\\-\mu^{-1}&\beta\end{pmatrix}.
+\]
+If $T=\operatorname{diag}\{\alpha^{-1},\alpha\}$, where $\alpha$ is to be
+chosen, then $H$ contains the commutator
+\[
+  U=TDT^{-1}D^{-1}
+  =\begin{pmatrix}1&\mu\alpha^{-2}(\alpha^2-1)\\
+  -\mu^{-1}\beta^2\alpha^2(\alpha^2-1)&1\end{pmatrix}.
+\]
+We are done if $\alpha^{-2}\ne\pm1$; that is, if $\alpha^4\ne1$. If
+$q>5$, then such an $\alpha$ exists, for a field contains at most four
+roots of $X^4-1$. If $q=4$, then every $\lambda\in K$ satisfies
+$\lambda^4=\lambda$, so $\alpha\ne1$ implies $\alpha^4\ne1$.
+
+Only the case $\operatorname{GF}(5)\cong\Z_5$ remains. Consider the factor
+$\beta$ occurring in the lower left corner
+$\lambda=\mu^{-1}\beta^2\alpha^2(\alpha^2-1)$ of $U$. If $\beta\ne0$,
+choose $\alpha=[2]\in\Z_5$. Then $\alpha^2-1\ne0$ and $U=B_{21}(\lambda)$.
+Hence $H$ contains the elementary transvection
+$U^2=B_{21}(-2\lambda)$, and we are done. If $\beta=0$, then
+\[
+  D=\begin{pmatrix}0&\mu\\-\mu^{-1}&\beta\end{pmatrix}\in H.
+\]
+Therefore the normal subgroup $H$ contains
+\[
+  B_{12}(v)DB_{12}(-v)=
+  \begin{pmatrix}v\mu&*\\-\mu^{-1}&*\end{pmatrix}
+\]
+for all $v\in\Z_5$. If $v=2\mu^{-1}$, then the top row of this last
+matrix is $[2\ 0]$, and the theorem is proved.
+\end{proof}
+
+\begin{corollary}
+\label{cor:8.14}
+If $K$ is an infinite field which either has characteristic $\ne2$ or is
+perfect of characteristic $2$, then $\PSL(2,K)$ is a simple group.
+\end{corollary}
+\lean{GroupTheoryBook.Chapter8.PSL2_simple_of_exists}
+\leancaption{Lean proof of Corollary~\ref{cor:8.14}: simplicity of $\PSL(2,K)$}
+\begin{leancode}
+-- Lean proof of Corollary 8.14: PSL(2, F) is simple when F has a nonzero
+-- element whose square is not 1.
+import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
+
+namespace GroupTheoryBook.Chapter8
+
+/-- Corollary 8.14: `PSL(2, F)` is simple when `F` has an element `a` with
+`a ≠ 0` and `a ^ 2 ≠ 1`. -/
+theorem PSL2_simple_of_exists (K : Type*) [Field K]
+    (h : ∃ a : K, a ≠ 0 ∧ a ^ 2 ≠ 1) :
+    IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) K) :=
+  Matrix.ProjectiveSpecialLinearGroup.rank_two_simple' h
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+The finiteness of $K$ in the proof of the theorem was used only to satisfy
+the hypotheses of Lemma~\ref{lem:8.12}.
+\end{proof}
+
+\begin{remark}
+In Theorem~9.48, we will prove that $\PSL(2,K)$ is simple for every
+infinite field.
+\end{remark}
+
+\begin{corollary}
+\label{cor:8.15}
+$\SL(2,5)$ is not solvable.
+\end{corollary}
+
+\begin{proof}
+Every quotient of a solvable group is solvable.
+\end{proof}
+
+We have exhibited an infinite family of simple groups. Are any of its
+members distinct from simple groups we already know? Using
+Theorem~\ref{thm:8.11}, we see that both $\PSL(2,4)$ and $\PSL(2,5)$ have
+order $60$. By Exercise~4.37, all simple groups of order $60$ are
+isomorphic:
+\[
+  \PSL(2,4)\cong A_5\cong\PSL(2,5).
+\]
+If $q=7$, however, then we do get a new simple group, for
+$|\PSL(2,7)|=168$, which is neither prime nor $\tfrac12 n!$. If we take
+$q=8$, we see that there is a simple group of order $504$. If $q=11$, we
+see a simple group of order $660$. It is known that the only other
+isomorphisms involving $A_n$'s and projective groups, apart from those
+displayed above, are Exercise~8.12: $\PSL(2,9)\cong A_6$; Exercise~9.26:
+$\PSL(2,7)\cong\PSL(3,2)$; and Theorem~9.73: $\PSL(4,2)\cong A_8$.
+
+\begin{exercise}
+\label{exr:8.4}
+Show that the Sylow $p$-subgroups of $\SL(2,5)$ are either cyclic when $p$
+is odd or quaternion when $p=2$. Conclude that $\SL(2,5)\not\cong S_5$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.5}
+What is the Sylow $2$-subgroup of $\SL(2,3)$?
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.6}
+(i) Show that $\PSL(2,2)\cong S_3$. (ii) Show that $\SL(2,3)\not\cong S_4$
+but that $\PSL(2,3)\cong A_4$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.7}
+What are the composition factors of $\GL(2,7)$?
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.8}
+Show that if $H\triangleleft\GL(2,K)$, where $K$ has more than three
+elements, then either $H\le Z(\GL(2,K))$ or $\SL(2,K)\le H$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.9}
+(i) What is the commutator subgroup of $\GL(2,2)$? (ii) What is the
+commutator subgroup of $\GL(2,3)$? (iii) If $q>3$, prove that the
+commutator subgroup of $\GL(2,q)$ is $\SL(2,q)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.10}
+Prove, for every field $K$, that all transvections are conjugate in
+$\GL(2,K)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.11}
+Let $A$ be a unimodular matrix. Show that $A$ determines an involution in
+$\PSL(2,K)$ if and only if $A$ has trace $0$. Also show that $A$
+determines an element of order $3$ in $\PSL(2,K)$ if and only if $A$ has
+trace $\pm1$. (Hint: use canonical forms.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.12}
+Prove that any two simple groups of order $360$ are isomorphic, and
+conclude that $\PSL(2,9)\cong A_6$. (Hint: show that a Sylow $5$-subgroup
+has six conjugates.)
+\end{exercise}
+
+\section{$\PSL(m, K)$}
+\label{sec:8.4}
+
+The simplicity of $\PSL(m,K)$ for all $m\ge3$ and all fields $K$ will be
+proved in this section. In 1870, C. Jordan proved this theorem for
+$K=\Z_p$. L. E. Dickson extended the result to all finite fields $K$ in
+1897, four years after Moore had proved the result for $m=2$. The proof we
+present is due to E. Artin. It is more elegant than matrix manipulations,
+though we prefer matrices when $m=2$.
+
+An $m\times m$ elementary transvection $B_{ij}(\lambda)$ represents a
+linear transformation $T$ on an $m$-dimensional vector space $V$ over $K$.
+There is an ordered basis $\{v_1,\dots,v_m\}$ of $V$ with $Tv_l=v_l$ for
+all $l\ne i$ and with $Tv_i=v_i+\lambda v_j$. Note that $T$ fixes every
+vector in the $(m-1)$-dimensional subspace $H$ spanned by all $v_l$ with
+$l\ne i$.
+
+\begin{definition}[Hyperplane]
+\label{def:8.hyperplane}
+If $V$ is an $m$-dimensional vector space over a field $K$, then a
+\emph{hyperplane} $H$ in $V$ is a subspace of dimension $m-1$.
+\end{definition}
+
+The linear transformation $T$ arising from an elementary transvection
+fixes the hyperplane $H$ pointwise. If $w\in V$ and $w\notin H$, then
+$\langle w\rangle=\{\mu w:\mu\in K\}$ is a transversal of $H$ in $V$. The
+vector space $V$, considered as an additive group, is the disjoint union of
+the cosets $H+\mu w$. Hence every vector $v\in V$ has a unique expression
+of the form
+\[
+  v=\mu w+h,\qquad \mu\in K,\quad h\in H.
+\]
+
+\begin{lemma}
+\label{lem:8.16}
+Let $H$ be a hyperplane in $V$ and let $T\in\GL(V)$ fix $H$ pointwise. If
+$w\in V$ and $w\notin H$, then
+\[
+  T(w)=\mu w+h_0
+\]
+for some $\mu\in K$ and $h_0\in H$. Moreover, given any $v\in V$,
+\[
+  T(v)=\mu w+h_1
+\]
+for some $h_1\in H$.
+\end{lemma}
+
+\begin{proof}
+We observed above that every vector in $V$ has an expression of the form
+$\lambda w+h$. In particular, $T(w)$ has such an expression. If $v\in V$,
+then $v=\lambda w+h'$ for some $\lambda\in K$ and $h'\in H$. Since $T$
+fixes $H$,
+\begin{align*}
+  T(v)&=\lambda T(w)+h'=\lambda(\mu w+h_0)+h'\\
+      &=\mu(\lambda w+h')+[(1-\mu)h'+\lambda h_0]
+       =\mu v+h_1.
+\end{align*}
+\end{proof}
+
+The scalar $\mu=\mu(T)$ in Lemma~\ref{lem:8.16} is thus determined uniquely
+by any $T$ fixing a hyperplane pointwise.
+
+\begin{definition}[Dilatation and transvection]
+\label{def:8.dilatation}
+Let $T\in\GL(V)$ fix a hyperplane $H$ pointwise, and let $\mu=\mu(T)$. If
+$\mu\ne1$, then $T$ is called a \emph{dilatation}. If $\mu=1$ and
+$T\ne1_V$, then $T$ is called a \emph{transvection}.
+\end{definition}
+
+The next theorem and its corollary show that the transvections just defined
+are precisely those linear transformations arising from matrix
+transvections.
+
+\begin{theorem}
+\label{thm:8.17}
+Let $T\in\GL(V)$ fix a hyperplane $H$ pointwise, and let $\mu=\mu(T)$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $T$ is a dilatation, then $T$ has a matrix
+        $D(\mu)=\operatorname{diag}\{1,\dots,1,\mu\}$ relative to a
+        suitable basis of $V$.
+  \item If $T$ is a transvection, then $T$ has matrix $B_{12}(1)$ relative
+        to a suitable basis of $V$. Moreover, $T$ has no eigenvectors
+        outside of $H$ in this case.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every nonzero vector in $H$ is an eigenvector of $T$ with eigenvalue $1$.
+Are there any others? Choose $w\in V$ with $w\notin H$. Since $T$ fixes $H$
+pointwise,
+\[
+  Tw=\mu w+h,\qquad \text{where } h\in H.
+\]
+If $v\in V$ and $v\notin H$, the lemma gives $Tv=\mu v+h'$, where
+$h'=(1-\mu)h'+\lambda h_0\in H$. If $v$ is an eigenvector of $T$, then
+$Tv=\beta v$ for some $\beta\in K$. But $Tv=\beta v$ if and only if
+$\beta=\mu$ and $\lambda h=(\mu-1)h'$. Sufficiency is obvious. Conversely,
+if $\beta v=\mu v+h'$, then $(\beta-\mu)v=h'\in\langle v\rangle\cap H=0$.
+
+(i) If $T$ is a dilatation, then $\mu-1\ne0$ and
+$h'=\lambda(\mu-1)^{-1}h$. It follows that $v=w+(\mu-1)^{-1}h$ is an
+eigenvector of $T$ for the eigenvalue $\mu$. If
+$\{v_1,\dots,v_{m-1}\}$ is a basis of $H$, then adjoining $v$ gives a
+basis of $V$, and the matrix of $T$ relative to this basis is
+$D(\mu)=\operatorname{diag}\{1,\dots,1,\mu\}$.
+
+(ii) If $T$ is a transvection, then $\mu=1$. Choose $w\notin H$ so that
+$Tw=w+h$, where $h\in H$ and $h\ne0$. If $v\notin H$ is an eigenvector of
+$T$, then $cw=Tv=v+h$ for some $c\in K$. Hence
+$(c-1)v\in\langle v\rangle\cap H=0$, so that $c=1$ and $Tv=v$. It follows
+that $T=1_V$, contradicting the proviso in the definition of transvection
+that excludes the identity. Therefore $T$ has no eigenvectors outside of
+$H$. If $\{h,h_3,\dots,h_m\}$ is a basis of $H$, then adjoining $w$ as the
+first vector gives an ordered basis of $V$, and the matrix of $T$
+relative to this basis is $B_{12}(1)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:8.18}
+All transvections in $\GL(m,K)$ are conjugate.
+\end{corollary}
+
+\begin{proof}
+Since transvections are, by definition, conjugates of elementary
+transvections, it suffices to prove that any two elementary transvections
+are conjugate to $B_{21}(1)$. Let $V$ be an $m$-dimensional vector space
+over $K$ with basis $\{v_1,\dots,v_m\}$, and let $T$ be the linear
+transformation with $Tv_1=v_1+v_2$ and $Tv_l=v_l$ for all $l\ge2$. If
+$i\ne j$ and $\lambda\ne0$, define a new ordered basis
+$\{u_1,\dots,u_m\}$ of $V$ as follows: put $v_1$ in position $i$, put
+$\lambda^{-1}v_2$ in position $j$, and fill the remaining $m-2$ positions
+with $v_3,\dots,v_m$ in this order. The matrix of $T$ relative to this new
+ordered basis is easily seen to be $B_{ij}(\lambda)$. Therefore
+$B_{21}(1)$ and $B_{ij}(\lambda)$ are similar, for they represent the same
+linear transformation relative to different choices of ordered basis.
+\end{proof}
+
+If $T\in\GL(V)$ is a transvection fixing a hyperplane $H$ and if $w\notin
+H$, then $Tw=w+h$ for some nonzero $h\in H$. If $v\in V$, then
+$v=\lambda w+h'$ for some $\lambda\in K$ and $h'\in H$, and $Tv=v+\lambda h$
+because $1-\mu=0$. The function $\varphi\colon V\to K$, defined by
+$\varphi(v)=\varphi(\lambda w+h)=\lambda$, is a $K$-linear transformation,
+that is, a linear functional, with kernel $H$. For each transvection $T$,
+there is thus a linear functional $\varphi$ and a vector $h\in\ker\varphi$
+with
+\[
+  Tv=v+\varphi(v)h\qquad\text{for all }v\in V.
+\]
+
+\begin{notation}
+Given a nonzero linear functional $\varphi$ on $V$ and a nonzero vector
+$h\in\ker\varphi$, define $\{\varphi,h\}\colon V\to V$ by
+\[
+  \{\varphi,h\}\colon v\mapsto v+\varphi(v)h.
+\]
+\end{notation}
+
+It is clear that $\{\varphi,h\}$ is a transvection. Moreover, for every
+transvection $T$, there exist $\varphi\ne0$ and $h\ne0$ with
+$T=\{\varphi,h\}$.
+
+\begin{lemma}
+\label{lem:8.19}
+Let $V$ be a vector space over $K$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\varphi$ and $\psi$ are linear functionals on $V$, and if
+        $h,l\in V$ satisfy $\varphi(h)=\psi(h)=\varphi(l)=0$, then
+        \[
+          \{\varphi,h\}\circ\{\varphi,l\}=\{\varphi,h+l\}
+          \quad\text{and}\quad
+          \{\varphi,h\}\circ\{\psi,h\}=\{\varphi+\psi,h\}.
+        \]
+  \item For all $\alpha\in K^\times$,
+        $\{\alpha\varphi,h\}=\{\varphi,\alpha h\}$.
+  \item $\{\varphi,h\}=\{\psi,l\}$ if and only if there is a scalar
+        $\alpha\in K^\times$ with $\psi=\alpha\varphi$ and $h=\alpha l$.
+  \item If $S\in\GL(V)$, then
+        $S\{\varphi,h\}S^{-1}=\{\varphi S^{-1},Sh\}$.
+\end{enumerate}
+\end{lemma}
+\lean{GroupTheoryBook.Chapter8.transvection_comp_left}
+\leancaption{Lean proof of Lemma~\ref{lem:8.19}(i): composing transvections with one functional}
+\begin{leancode}
+-- Lean proof of Lemma 8.19(i): composing transvections with one functional.
+import Mathlib.LinearAlgebra.Transvection.Basic
+
+namespace GroupTheoryBook.Chapter8
+
+section Transvections
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-- Lemma 8.19(i): transvections with the same functional compose by adding
+their vectors. -/
+theorem transvection_comp_left (f : Module.Dual K V) (v w : V) (hw : f w = 0) :
+    (LinearMap.transvection f v).comp (LinearMap.transvection f w) =
+      LinearMap.transvection f (v + w) :=
+  LinearMap.transvection.comp_of_left_eq hw
+
+end Transvections
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter8.transvection_comp_right}
+\leancaption{Lean proof of Lemma~\ref{lem:8.19}(i): composing transvections with one vector}
+\begin{leancode}
+-- Lean proof of Lemma 8.19(i): transvections with the same vector compose by
+-- adding their functionals.
+import Mathlib.LinearAlgebra.Transvection.Basic
+
+namespace GroupTheoryBook.Chapter8
+
+section Transvections
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-- Lemma 8.19(i): transvections with the same vector compose by adding
+their functionals. -/
+theorem transvection_comp_right (f g : Module.Dual K V) (v : V) (hf : f v = 0) :
+    (LinearMap.transvection f v).comp (LinearMap.transvection g v) =
+      LinearMap.transvection (f + g) v :=
+  LinearMap.transvection.comp_of_right_eq hf
+
+end Transvections
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter8.transvection_smul}
+\leancaption{Lean proof of Lemma~\ref{lem:8.19}(ii): scaling a transvection}
+\begin{leancode}
+-- Lean proof of Lemma 8.19(ii): scaling a transvection.
+import Mathlib.LinearAlgebra.Transvection.Basic
+
+namespace GroupTheoryBook.Chapter8
+
+section Transvections
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-- Lemma 8.19(ii): scaling the functional equals scaling the vector. -/
+theorem transvection_smul (f : Module.Dual K V) (v : V) (a : K) :
+    LinearMap.transvection (a • f) v = LinearMap.transvection f (a • v) := by
+  ext x
+  rw [LinearMap.transvection.apply, LinearMap.transvection.apply, LinearMap.smul_apply]
+  simp only [smul_eq_mul]
+  rw [smul_smul, mul_comm]
+
+end Transvections
+
+end GroupTheoryBook.Chapter8
+\end{leancode}
+
+\begin{proof}
+All are routine. For example, let us prove half of (iii). If
+$\{\varphi,h\}=\{\psi,l\}$, then $\varphi(v)h=\psi(v)l$ for all $v\in V$.
+Since $\varphi\ne0$, there is $v\in V$ with $\varphi(v)\ne0$. So
+$h=\varphi(v)^{-1}\psi(v)l$. If $\alpha=\varphi(v)^{-1}\psi(v)$, then
+$h=\alpha l$. To see that $\psi(u)=\alpha\varphi(u)$ for all $u\in V$,
+note that $\varphi(u)=0$ if and only if $\psi(u)=0$, because both $h$ and
+$l$ are nonzero. If $\psi(u)$ and $\varphi(u)$ are nonzero, then
+$h=\varphi(u)^{-1}\psi(u)l$ implies
+$\varphi(u)^{-1}\psi(u)=\varphi(v)^{-1}\psi(v)=\alpha$. Hence
+$\psi=\alpha\varphi$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:8.20}
+The commutator subgroup of $\GL(V)$ is $\SL(V)$ unless $V$ is a
+two-dimensional vector space over $\Z_2$.
+\end{theorem}
+
+\begin{proof}
+Now $\det\colon\GL\to K^\times$ has kernel $\SL$ and
+$\GL/\SL\cong K^\times$. Since $K^\times$ is abelian, $(\GL)'\le\SL$.
+
+For the reverse inclusion, let $\nu\colon\GL\to\GL/(\GL)'$ be the natural
+map. By Corollary~\ref{cor:8.18}, all transvections are conjugate in
+$\GL$, and so $\nu(T)=\nu(T')$ for all transvections $T,T'$. Let $d$
+denote their common value. Let $T=\{\varphi,h\}$ be a transvection. If we
+avoid the exceptional case in the statement, then $V$ contains a nonzero
+vector $l$, not necessarily distinct from $h$, with $h+l\ne0$. By the
+lemma, $\{\varphi,h\}\circ\{\varphi,l\}=\{\varphi,h+l\}$; these are
+transvections because $l\ne0$ and $h+l\ne0$. Applying $\nu$ to this
+equation gives $d^2=d$ in $\GL/(\GL)'$, and so $d=1$. Thus every
+transvection $T\in\ker\nu=(\GL)'$. But $\SL$ is generated by the
+transvections, by Theorem~\ref{thm:8.8}(ii), and so $\SL\le(\GL)'$.
+\end{proof}
+
+If $V$ is a two-dimensional vector space over $\Z_2$, then $\GL(V)$ is a
+genuine exception to the theorem. In this case,
+\[
+  \GL(V)=\SL(V)\cong\SL(2,2)\cong\PSL(2,2)\cong S_3,
+\]
+and $(S_3)'=A_3$, a proper subgroup.
+
+We have seen that any two transvections are conjugate in $\GL$. It is easy
+to see that
+\[
+  \begin{pmatrix}1&1\\0&1\end{pmatrix}
+  \qquad\text{and}\qquad
+  \begin{pmatrix}1&\lambda\\0&1\end{pmatrix}
+\]
+are not conjugate in $\SL(2,3)$ for a non-square $\lambda$. Indeed, these
+transvections are not conjugate in $\SL(2,K)$ for any field $K$ in which
+$-1$ is not a square. The assumption $m\ge3$ in the next result is thus
+essential.
+
+\begin{theorem}
+\label{thm:8.21}
+If $m\ge3$, then all transvections are conjugate in $\SL(V)$.
+\end{theorem}
+
+\begin{proof}
+Let $\{\varphi,h\}$ and $\{\psi,l\}$ be transvections, and let
+$H=\ker\varphi$ and $L=\ker\psi$ be the hyperplanes fixed by each. Choose
+$v,u\in V$ with $\varphi(v)=1=\psi(u)$; hence $v\notin H$ and $u\notin L$.
+There are bases $\{h,h_2,\dots,h_{m-1}\}$ and $\{l,l_2,\dots,l_{m-1}\}$ of
+$H$ and $L$, respectively. Adjoining $v$ and $u$ gives bases
+$\{v,h,h_2,\dots,h_{m-1}\}$ and $\{u,l,l_2,\dots,l_{m-1}\}$ of $V$. If
+$S\in\GL(V)$ takes the first of these ordered bases to the second, then
+\[
+  S(v)=u,\qquad S(H)=L,\qquad S(h)=l. \tag{$*$}
+\]
+Let $\det S=d$. We now show that we can force $S$ to have determinant $1$.
+Since $m\ge3$, the first basis of $V$ constructed above contains at least
+one other vector, say $h_{m-1}$, besides $v$ and $h$. Redefine $S$ so that
+$S(h_{m-1})=d^{-1}l_{m-1}$. Relative to the basis
+$\{v,h,h_2,\dots,h_{m-1}\}$, the matrix of the new transformation differs
+from the matrix of the original one in that its last column is multiplied
+by $d^{-1}$. The new $S$ thus has determinant $1$ as well as the other
+properties $(*)$ of $S$.
+
+Now $S\{\varphi,h\}S^{-1}=\{\varphi S^{-1},Sh\}=\{\varphi S^{-1},l\}$,
+by Lemma~\ref{lem:8.19}(iv). Since $\varphi S^{-1}$ and $\psi$ agree on
+the basis $\{u,l,l_2,\dots,l_{m-1}\}$ of $V$, they are equal. Therefore
+$\{\varphi,h\}$ and $\{\psi,l\}$ are conjugate in $\SL$, as desired.
+\end{proof}
+
+\begin{notation}
+If $H$ is a hyperplane in a vector space $V$, then
+\[
+  \mathcal{T}(H)=\{\text{all transvections fixing }H\}\cup\{1_V\}.
+\]
+\end{notation}
+
+\begin{lemma}
+\label{lem:8.22}
+Let $H$ be a hyperplane in an $m$-dimensional vector space $V$ over $K$.
+\begin{enumerate}[label=(\roman*)]
+  \item There is a linear functional $\varphi$ with $H=\ker\varphi$ so
+        that
+        \[
+          \mathcal{T}(H)=\{\{\varphi,h\}:h\in H\}\cup\{1_V\}.
+        \]
+  \item $\mathcal{T}(H)$ is an abelian subgroup of $\SL(V)$, and
+        $\mathcal{T}(H)\cong H$.
+  \item The centralizer $C_{\SL(V)}(\mathcal{T}(H))=SZ(V)\mathcal{T}(H)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Observe that linear functionals $\varphi$ and $\psi$ have the same
+kernel if and only if there is a nonzero $\alpha\in K$ with
+$\psi=\alpha\varphi$. Clearly $\psi=\alpha\varphi$ implies
+$\ker\psi=\ker\varphi$. Conversely, if $H$ is their common kernel, choose
+$w\in V$ with $w\notin H$. Now $\psi(w)=\alpha\varphi(w)$ for some
+$\alpha\in K^\times$. If $v\in V$, then $v=\lambda w+h$ for some
+$\lambda\in K$ and $h\in H$. Then
+$\psi(v)=\lambda\psi(w)=\lambda\alpha\varphi(w)=\alpha\varphi(\lambda w+h)
+=\alpha\varphi(v)$.
+
+If $\{\varphi,h\},\{\psi,l\}\in\mathcal{T}(H)$, then
+Lemma~\ref{lem:8.19}(ii) gives $\{\psi,l\}=\{\alpha\varphi,l\}
+=\{\varphi,\alpha l\}$. Since $\{\varphi,h\}^{-1}=\{\varphi,-h\}$,
+Lemma~\ref{lem:8.19}(i) gives
+$\{\varphi,h\}\circ\{\psi,l\}^{-1}=\{\varphi,h-\alpha l\}\in\mathcal{T}(H)$.
+Therefore $\mathcal{T}(H)\le\SL(V)$.
+
+(ii) Let $\varphi$ be a linear functional with $H=\ker\varphi$. By (i),
+each $T\in\mathcal{T}(H)$ has the form $T=\{\varphi,h\}$ for some $h\in H$,
+and this form is unique, by Lemma~\ref{lem:8.19}(iii). It is now easy to
+see that the function $\mathcal{T}(H)\to H$, given by
+$\{\varphi,h\}\mapsto h$, is an isomorphism.
+
+(iii) Since $\mathcal{T}(H)$ is abelian,
+$SZ(V)\mathcal{T}(H)\le C_{\SL(V)}(\mathcal{T}(H))$. For the reverse
+inclusion, assume that $S\in\SL(V)$ commutes with every $\{\varphi,h\}$.
+For all $h\in H$,
+$S\{\varphi,h\}S^{-1}=\{\varphi,h\}$. By Lemma~\ref{lem:8.19}(iv),
+$S\{\varphi,h\}S^{-1}=\{\varphi S^{-1},Sh\}$. So
+Lemma~\ref{lem:8.19}(iii) gives $\alpha\in K^\times$ with
+\[
+  \varphi S^{-1}=\alpha\varphi
+  \qquad\text{and}\qquad
+  Sh=\alpha h. \tag{$**$}
+\]
+Hence $\alpha S$ fixes $H$ pointwise, so that $\alpha S$ is either a
+transvection or a dilatation. If $\alpha S$ is a transvection, then
+$\alpha S\in\mathcal{T}(H)$, and so
+$S=\alpha^{-1}(\alpha S)\in SZ(V)\mathcal{T}(H)$. If $\alpha S$ is a
+dilatation, then it has an eigenvector $w$ outside of $H$, and
+$\alpha Sw=\mu w$, where $1\ne\mu=\det\alpha S=\alpha^m$, for
+$\det S=1$. Hence $Sw=\alpha^{m-1}w$. But
+$\varphi S^{-1}w=\varphi(\alpha^{-m+1}w)=\alpha^{-m+1}\varphi(w)$, so
+$(**)$ gives $\varphi(w)=\alpha^m\varphi(w)$. Since $\varphi(w)\ne0$
+because $w\notin H$, we reach the contradiction $\alpha^m=1$.
+\end{proof}
+
+\begin{theorem}[Jordan--Dickson]
+\label{thm:8.23}
+If $m\ge3$ and $V$ is an $m$-dimensional vector space over a field $K$,
+then the groups $\PSL(V)$ are simple.
+\end{theorem}
+
+\begin{proof}
+We show that if $N$ is a normal subgroup of $\SL(V)$ containing some $A$
+not in $SZ(V)$, then $N=\SL(V)$. By Theorem~\ref{thm:8.17}, it suffices to
+show that $N$ contains a transvection.
+
+Since $\SL(V)$ is generated by transvections, there exists a transvection
+$T$ which does not commute with $A$. The commutator
+$B=T^{-1}A^{-1}TA\ne1$. Note that $N\triangleleft\SL$ gives $B\in N$.
+Thus
+\[
+  B=T^{-1}(A^{-1}TA)=T_1T_2,
+\]
+where each $T_i$ is a transvection. Now $T_i=\{\varphi_i,h_i\}$, where
+$h_i\in H_i=\ker\varphi_i$ for $i=1,2$. That is,
+\[
+  Bv=v+\varphi_2(v)h_2+\varphi_1(T_2v)h_1
+  \qquad\text{for all }v\in V.
+\]
+Let $W=\langle h_1,h_2\rangle\le V$, so that $\dim W\le2$. Since
+$\dim V\ge3$, there is a hyperplane $L$ of $V$ containing $W$. We claim
+that $B(L)\le L$. If $l\in L$, then
+\[
+  B(l)=T_1T_2(l)=T_2(l)+\varphi_1(T_2(l))h_1
+  =l+\varphi_2(l)h_2+\varphi_1(T_2(l))h_1\in L+W\le L.
+\]
+
+We now claim that $H_1\cap H_2\ne0$. This is surely true if $H_1=H_2$.
+If $H_1\ne H_2$, then $H_1+H_2=V$, since hyperplanes are maximal
+subspaces. Since
+\[
+  \dim H_1+\dim H_2=\dim(H_1+H_2)+\dim(H_1\cap H_2),
+\]
+we have $\dim(H_1\cap H_2)=m-2\ge1$.
+
+If $z\in H_1\cap H_2$ with $z\ne0$, then
+\[
+  B(z)=T_1T_2(z)=z.
+\]
+We may assume that $B$ is not a transvection, or we are done. Therefore
+$B\notin\mathcal{T}(L)$, which consists entirely of transvections. If
+$B=\alpha S$, where $S\in\mathcal{T}(L)$, then $z$ is an eigenvector of
+$S$, since $z=Bz=\alpha Sz$ and so $Sz=\alpha^{-1}z$. As eigenvectors of
+transvections lie in the fixed hyperplane, $z\in L$, and so $\alpha=1$,
+giving the contradiction $S=B$. Therefore
+$B\notin SZ(V)\mathcal{T}(L)=C_{\SL(V)}(\mathcal{T}(L))$, by
+Lemma~\ref{lem:8.22}(iii). Hence there exists $U\in\mathcal{T}(L)$ not
+commuting with $B$:
+\[
+  C=UBU^{-1}B^{-1}\ne1.
+\]
+Of course, $C=(UBU^{-1})B^{-1}\in N$. If $l\in L$, then
+\[
+  C(l)=UBU^{-1}B^{-1}(l)=UB(B^{-1}(l))=l,
+\]
+because $B^{-1}(l)\in L$ and $U^{-1}\in\mathcal{T}(L)$ fixes $L$.
+Therefore the transformation $C$ fixes the hyperplane $L$. Thus $C$ is
+either a transvection or a dilatation. But $C$ is not a dilatation because
+$\det C=1$. Therefore $C$ is a transvection in $N$, and the proof is
+complete.
+\end{proof}
+
+We will give different proofs of Theorems~\ref{thm:8.13} and
+\ref{thm:8.23} in Chapter~9. Observe that
+$|\PSL(3,4)|=20160=\tfrac12 8!$. So $\PSL(3,4)$ and $A_8$ are simple
+groups of the same order.
+
+\begin{theorem}[Schottenfels, 1900]
+\label{thm:8.24}
+$\PSL(3,4)$ and $A_8$ are nonisomorphic simple groups of the same order.
+\end{theorem}
+
+\begin{proof}
+The permutations $(1\,2)(3\,4)$ and $(1\,2)(3\,4)(5\,6)(7\,8)$ are even,
+hence lie in $A_8$. They are involutions and are not conjugate in $A_8$;
+indeed, they are not even conjugate in $S_8$, for they have different cycle
+structures. We prove the theorem by showing that all involutions in
+$\PSL(3,4)$ are conjugate.
+
+A nonscalar matrix $A\in\SL(3,4)$ corresponds to an involution in
+$\PSL(3,4)$ if and only if $A^2$ is scalar. Also, $A^2$ is scalar if and
+only if $(PAP^{-1})^2$ is scalar for every nonsingular matrix $P$. Thus
+$A$ can be replaced by anything similar to it, so we may assume that $A$
+is a rational canonical form. If $A$ is a direct sum of $1\times1$
+companion matrices, then $A=\operatorname{diag}\{\alpha,\beta,\gamma\}$.
+But $A^2$ scalar implies $\alpha^2=\beta^2=\gamma^2$. As
+$\operatorname{GF}(4)$ has characteristic $2$, this gives
+$\alpha=\beta=\gamma$ and $A$ is scalar, a contradiction.
+
+If $A$ is a $3\times3$ companion matrix,
+\[
+  A=\begin{pmatrix}\alpha&0&0\\1&\alpha&0\\0&1&\alpha\end{pmatrix},
+\]
+then $A^2$ has $1$ as the entry in position $(3,1)$, and so $A^2$ is not
+scalar. We conclude that $A$ is a direct sum of a $1\times1$ companion
+matrix and a $2\times2$ companion matrix:
+\[
+  A=\begin{pmatrix}\alpha&0&0\\0&0&\beta\\0&1&\gamma\end{pmatrix}.
+\]
+Now $\det A=1=\alpha\beta$ (remember that $-1=1$ here), so that
+$\beta=\alpha^{-1}$. Also $A^2$ scalar forces $\gamma=0$. Thus
+\[
+  A=\begin{pmatrix}\alpha&0&0\\0&0&\alpha^{-1}\\0&1&0\end{pmatrix}.
+\]
+There are only three such matrices. If $\eta$ is a primitive element of
+$\operatorname{GF}(4)$, they are
+\[
+  A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\quad
+  B=\begin{pmatrix}\eta&0&0\\0&0&\eta^2\\0&1&0\end{pmatrix},\quad
+  C=\begin{pmatrix}\eta^2&0&0\\0&0&\eta\\0&1&0\end{pmatrix}.
+\]
+Note that $A^2=E$, $B^2=\eta^2E$, and $C^2=\eta E$. It follows that if
+$M\in\SL(2,3)$ and $M^2=E$, which is stronger than $M^2$ being scalar,
+then $M$ is similar to $A$. That is, $M=PAP^{-1}$ for some
+$P\in\GL(3,4)$. In particular, $\eta^2 B$ and $\eta C$ are involutions, so
+there are $P,Q\in\GL(3,4)$ with
+\[
+  PAP^{-1}=\eta^2B,\qquad QAQ^{-1}=\eta C.
+\]
+Since $[\GL(3,4):\SL(3,4)]=3$ (for $\GL/\SL\cong\operatorname{GF}(4)^\times$)
+and since the matrix $\operatorname{diag}\{\eta,1,1\}$ of determinant
+$\eta\ne1$ commutes with $A$, Exercise~3.7 allows us to assume that $P$
+and $Q$ lie in $\SL(3,4)$. It follows that $A$, $B$, and $C$ become
+conjugate in $\PSL(3,4)$, as desired.
+\end{proof}
+
+Theorem~\ref{thm:8.24} can also be proved by showing that $\PSL(3,4)$
+contains no element of order $15$, while $A_8$ does contain such an
+element, namely $(1\,2\,3)(4\,5\,6\,7\,8)$. One can display infinitely many
+pairs of nonisomorphic simple groups having the same finite order. The
+classification of the finite simple groups shows that there do not exist
+three nonisomorphic simple groups of the same order.
+
+
+\section{Classical Groups}
+\label{sec:8.5}
+
+At the end of the nineteenth century, the study of differential equations
+led to complex Lie groups. These groups are closely related to simple Lie
+algebras of matrices over $\C$. There are similar objects over more general
+fields. We now discuss them, without proving all the results. In this
+section, all vector spaces are finite-dimensional.
+
+\begin{definition}[Bilinear form]
+\label{def:8.bilinear}
+If $V$ is a vector space over a field $K$, a function $f\colon V\times
+V\to K$ is called a \emph{bilinear form} if, for each $v\in V$, the
+functions $f(v,\cdot)$ and $f(\cdot,v)$ are linear functionals on $V$.
+\end{definition}
+
+\begin{definition}[Symmetric and alternating forms]
+\label{def:8.sym-alt}
+A bilinear form $f$ is \emph{symmetric} if $f(v,u)=f(u,v)$ for all
+$u,v\in V$. It is \emph{alternating} if $f(v,v)=0$ for all $v\in V$.
+\end{definition}
+
+Let $f$ be alternating. If $u,v\in V$, then
+\[
+  0=f(u+v,u+v)=f(u,u)+f(u,v)+f(v,u)+f(v,v)=f(u,v)+f(v,u).
+\]
+Thus $f(v,u)=-f(u,v)$. Conversely, suppose that $f$ is a bilinear form
+with $f(v,u)=-f(u,v)$ for all $u,v\in V$. Then $2f(v,v)=0$ for all
+$v\in V$. If $K$ has characteristic different from $2$, then $f$ is
+alternating. If $K$ has characteristic $2$, then $f$ is symmetric.
+
+\begin{definition}[Hermitian form]
+\label{def:8.hermitian}
+Let $K$ be a field with an automorphism $\sigma$ of order $2$, and write
+$\alpha^\sigma=\sigma(\alpha)$. A \emph{Hermitian form} on a vector space
+$V$ over $K$ is a function $h\colon V\times V\to K$ such that, for all
+$u,v,w\in V$ and $\alpha\in K$,
+\begin{enumerate}[label=(\roman*)]
+  \item $h(u,v)=h(v,u)^\sigma$;
+  \item $h(\alpha u,v)=\alpha h(u,v)$;
+  \item $h(u+v,w)=h(u,w)+h(v,w)$.
+\end{enumerate}
+\end{definition}
+
+If $h$ is Hermitian, then $h(u,\beta v)=\beta^\sigma h(u,v)$ for all
+$\beta\in K$. Also, $h$ is additive in the second variable. Complex
+conjugation $z\mapsto\overline z$ is an automorphism of $\C$ of order
+$2$. If $V$ is a complex vector space with basis $\{x_1,\dots,x_n\}$,
+then
+\[
+  h(u,v)=\sum_{j=1}^n \alpha_j\overline{\beta_j}
+\]
+is a Hermitian form, where $u=\sum_j\alpha_jx_j$ and
+$v=\sum_j\beta_jx_j$. If $K$ is a finite field, then $K$ has an
+automorphism $\sigma$ of order $2$ if and only if $K\cong
+\operatorname{GF}(q^2)$ for some prime power $q$. In this case
+$\alpha^\sigma=\alpha^q$ for all $\alpha\in K$ (Theorem~\ref{thm:8.4}).
+
+\begin{definition}[Inner product space]
+\label{def:8.inner-product}
+If $f\colon V\times V\to K$ is symmetric, alternating, or Hermitian, then
+the pair $(V,f)$ is called an \emph{inner product space}.
+\end{definition}
+
+\begin{definition}[Inner product matrix]
+\label{def:8.ip-matrix}
+Let $(V,f)$ be an inner product space, and let $\{v_1,\dots,v_n\}$ be an
+ordered basis of $V$. The \emph{inner product matrix} of $f$ relative to
+this basis is the matrix $A=[f(v_i,v_j)]$.
+\end{definition}
+
+Let $u=\sum_i \alpha_i v_i$ and $w=\sum_i \beta_i v_i$. Then
+\[
+  f(u,w)=\sum_{i,j}\alpha_i f(v_i,v_j)\beta_j,
+\]
+or
+\[
+  f(u,w)=\sum_{i,j}\alpha_i f(v_i,v_j)\beta_j^\sigma
+\]
+when $f$ is Hermitian. Thus the matrix of $f$ determines $f$.
+
+\begin{lemma}
+\label{lem:8.25}
+Let $(V,f)$ be an inner product space, let $\{v_1,\dots,v_n\}$ and
+$\{u_1,\dots,u_n\}$ be ordered bases of $V$, and let the corresponding
+inner product matrices be $A$ and $B$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $f$ is bilinear, then $A$ and $B$ are congruent. That is, there
+        is a nonsingular matrix $P$ with $B=P^tAP$.
+  \item If $f$ is Hermitian, then $A$ and $B$ are $\sigma$-congruent. That
+        is, there is a nonsingular matrix $P=[p_{ij}]$ with
+        $B=P^tAP^\sigma$, where $P^\sigma=[p_{ij}^\sigma]$.
+\end{enumerate}
+In either case, $B$ is nonsingular if and only if $A$ is nonsingular.
+\end{lemma}
+
+\begin{proof}
+(i) Write $u_j=\sum_i p_{ij}v_i$. The matrix $P=[p_{ij}]$ is nonsingular.
+Then
+\[
+  f(u_i,u_j)=f\Bigl(\sum_k p_{ki}v_k,\sum_l p_{lj}v_l\Bigr)
+   =\sum_{k,l}p_{ki}f(v_k,v_l)p_{lj}.
+\]
+In matrix form, this equation is $B=P^tAP$. It follows that
+$\det B=(\det P)^2\det A$. If $f$ is Hermitian, the same calculation
+with $\sigma$ gives $B=P^tAP^\sigma$. The last statement follows from
+$\det B=(\det P)^2\det A$ and $\det B=\det P\det P^\sigma\det A$.
+\end{proof}
+
+\begin{definition}[Non-degenerate space]
+\label{def:8.nondegenerate}
+An inner product space $(V,f)$ is \emph{non-degenerate} if one (and hence
+any) inner product matrix of $f$ is nonsingular.
+\end{definition}
+
+\begin{lemma}
+\label{lem:8.26}
+An inner product space $(V,f)$ over a field $K$ is non-degenerate if and
+only if $f(u,v)=0$ for all $v\in V$ implies $u=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\{v_1,\dots,v_n\}$ be a basis of $V$, and let $A$ be the inner
+product matrix of $f$ relative to this basis. Suppose that $A$ is
+singular. Then there is a nonzero row vector
+$X=(\mu_1,\dots,\mu_n)$ with $XA=0$. Let $u=\sum_i\mu_i v_i$. Then
+$u\ne0$, and $f(u,v_j)=\sum_i\mu_i f(v_i,v_j)=0$ for all $j$. Hence
+$f(u,v)=0$ for all $v\in V$. Conversely, suppose that $u\ne0$ satisfies
+$f(u,v)=0$ for all $v\in V$. Write $u=\sum_i\mu_i v_i$, with not all
+$\mu_i$ zero. Then $f(u,v_j)=0$ for all $j$, so $XA=0$ for the nonzero
+row vector $X=(\mu_1,\dots,\mu_n)$. Thus $A$ is singular.
+\end{proof}
+
+\begin{definition}[Isometry]
+\label{def:8.isometry}
+Let $(V,f)$ be a non-degenerate space. An \emph{isometry} of $(V,f)$ is a
+linear map $T\colon V\to V$ such that $f(Tu,Tv)=f(u,v)$ for all $u,v\in V$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:8.27}
+If $(V,f)$ is a non-degenerate space, then every linear map that preserves
+$f$ is nonsingular. Thus these maps form a subgroup
+$\operatorname{Isom}(V,f)$ of $\GL(V)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $T\colon V\to V$ is linear and satisfies $f(Tu,Tv)=f(u,v)$
+for all $u,v\in V$. If $Tu=0$, then
+$f(u,v)=f(Tu,Tv)=f(0,Tv)=0$ for all $v\in V$. Since $f$ is
+non-degenerate, $u=0$. Thus $T$ is injective. Since $V$ is
+finite-dimensional, $T$ is nonsingular.
+\end{proof}
+
+\begin{lemma}
+\label{lem:8.28}
+Let $(V,f)$ be a non-degenerate space. Let $A$ be the inner product matrix
+of $f$ relative to an ordered basis $\{v_1,\dots,v_n\}$ of $V$, and let
+$T$ be a linear map on $V$ with matrix $M=[m_{ij}]$ relative to this basis.
+\begin{enumerate}[label=(\roman*)]
+  \item If $f$ is bilinear, then $T$ preserves $f$ if and only if
+        $M^tAM=A$. In this case, $\det M=\pm1$.
+  \item If $f$ is Hermitian, then $T$ preserves $f$ if and only if
+        \[ M^tAM^\sigma=A. \]
+        In this case, $(\det M)(\det M^\sigma)=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have
+\[
+  f(Tv_i,Tv_j)=f\Bigl(\sum_k m_{ki}v_k,\sum_l m_{lj}v_l\Bigr)
+   =\sum_{k,l}m_{ki}f(v_k,v_l)m_{lj}=f(v_i,v_j).
+\]
+In matrix form, this equation is $M^tAM=A$. It follows that
+$(\det M)^2\det A=\det A$. Since $A$ is nonsingular, $\det M=\pm1$.
+(ii) The same calculation, using the automorphism $\sigma$, gives
+$M^tAM^\sigma=A$ and $(\det M)(\det M^\sigma)=1$.
+\end{proof}
+
+The group $\GL(V)$ acts on the set $\mathcal F(V)$ of all functions
+$V\times V\to K$. If $f\in\mathcal F(V)$ and $P\in\GL(V)$, define
+$f^P\colon V\times V\to K$ by
+\[
+  f^P(u,v)=f(P^{-1}u,P^{-1}v).
+\]
+If $Q\in\GL(V)$, then $(f^P)^Q=f^{PQ}$. If $f$ is symmetric,
+alternating, or Hermitian, then so is $f^P$.
+
+\begin{theorem}
+\label{thm:8.29}
+Let $V$ be a vector space over a field $K$, and let $\mathcal F(V)$ be the
+$\GL(V)$-set of all functions $V\times V\to K$. Let $f\in\mathcal F(V)$ be
+symmetric, alternating, or Hermitian. Then the stabilizer of $f$ is
+$\operatorname{Isom}(V,f)$. Moreover, if $g$ lies in the orbit of $f$,
+then $\operatorname{Isom}(V,g)$ is isomorphic to
+$\operatorname{Isom}(V,f)$; indeed, these groups are conjugate in $\GL(V)$.
+\end{theorem}
+
+\begin{proof}
+The stabilizer of $f$ is the set of $P\in\GL(V)$ with $f^P=f$. This
+condition says that $f(u,v)=f(P^{-1}u,P^{-1}v)$ for all $u,v\in V$.
+Thus $P^{-1}$ preserves $f$, and so $P\in\operatorname{Isom}(V,f)$. The
+second statement follows from the stabilizer formula for a conjugate
+point in a group action.
+\end{proof}
+
+\begin{definition}
+\label{def:8.equivalent}
+Two functions $f,g\in\mathcal F(V)$ are \emph{equivalent} if $g=f^P$ for
+some $P\in\GL(V)$.
+\end{definition}
+
+It follows from Theorem~\ref{thm:8.29} that equivalent symmetric,
+alternating, or Hermitian forms determine isomorphic groups
+$\operatorname{Isom}(V,f)$.
+
+\begin{lemma}
+\label{lem:8.30}
+Two bilinear forms $f,g\in\mathcal F(V)$ are equivalent if and only if
+their inner product matrices are congruent. Two Hermitian forms associated
+with the same automorphism $\sigma$ are equivalent if and only if their
+inner product matrices are $\sigma$-congruent.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:8.25}(i), we may use the same basis to compute both
+inner product matrices. Let $A$ and $B$ be these matrices. Let $X$ and $Y$
+be column vectors. If $g=f^P$, then
+\[
+  X^tBY=g(X,Y)=f(P^{-1}X,P^{-1}Y)
+   =X^t[(P^{-1})^tAP^{-1}]Y.
+\]
+Since this holds for all $X,Y$, we have $B=(P^{-1})^tAP^{-1}$. Thus $A$
+and $B$ are congruent. Conversely, if $B=Q^tAQ$ for a nonsingular $Q$,
+then $g(X,Y)=(QX)^tA(QY)=f(QX,QY)$, so $g=f^{Q^{-1}}$. The same argument
+works for Hermitian forms, if one uses $Q^\sigma$ in the second variable.
+\end{proof}
+
+Let $(V,f)$ be a non-degenerate space. All non-degenerate alternating
+forms on $V$ are equivalent, and so there is, up to isomorphism, one
+group $\operatorname{Isom}(V,f)$. It is called the Symplectic group. If
+$V$ has dimension $n$, then this group is denoted $\operatorname{Sp}(V)$
+or $\operatorname{Sp}(n,K)$. When $K=\operatorname{GF}(q)$, one writes
+$\operatorname{Sp}(n,q)$. All non-degenerate Hermitian forms are also
+equivalent. The resulting group is called the Unitary group and is
+denoted $\operatorname{U}(V)$, $\operatorname{U}(n,K)$, or
+$\operatorname{U}(n,q^2)$ when $K=\operatorname{GF}(q^2)$. Not all
+symmetric forms over a finite field are equivalent, and non-equivalent
+forms give non-isomorphic groups. These groups are called Orthogonal
+groups. Over a finite field of odd characteristic, there is only one
+Orthogonal group in odd dimension. In even dimension, there are two. They
+are denoted $\operatorname{O}^+(V)$ and $\operatorname{O}^-(V)$.
+
+\begin{definition}[Classical group]
+\label{def:8.classical}
+A group is a \emph{classical group} if it is a general linear group, a
+symplectic group, a unitary group, or an orthogonal group.
+\end{definition}
+
+The term classical group is not always defined this precisely. Many
+authors also include related groups such as $\SL(V)$ and $\PSL(V)$.
+
+\begin{lemma}
+\label{lem:8.31}
+If $(V,f)$ is a non-degenerate space with bilinear $f$, then for every
+linear functional $\varphi\in V^*$ there is a unique $x\in V$ with
+$\varphi=f(x,\cdot)$.
+\end{lemma}
+
+\begin{proof}
+Let $\{v_1,\dots,v_n\}$ be a basis of $V$. We first show that the
+functionals $f(v_1,\cdot),\dots,f(v_n,\cdot)$ form a basis of $V^*$.
+Since $\dim V^*=n$, it is enough to show that they are linearly
+independent. Suppose that $\sum_i\lambda_i f(v_i,\cdot)=0$. For each
+$x\in V$, this gives $f(z,x)=0$, where $z=\sum_i\lambda_i v_i$. Since
+$f$ is non-degenerate, $z=0$. Thus every $\lambda_i$ is zero. Now let
+$\varphi\in V^*$. Then $\varphi=\sum_i\mu_i f(v_i,\cdot)$ for some
+scalars $\mu_i$. Put $x=\sum_i\mu_i v_i$. Then
+$\varphi(v)=\sum_i\mu_i f(v_i,v)=f(x,v)$ for all $v\in V$. For
+uniqueness, suppose that $f(x,v)=f(y,v)$ for all $v$. Then
+$f(x-y,v)=0$ for all $v$, and so $x=y$.
+\end{proof}
+
+\begin{definition}
+\label{def:8.orthogonal}
+Let $(V,f)$ be an inner product space. Two vectors $x,y\in V$ are
+\emph{orthogonal} if $f(x,y)=0$. If $Y$ is a nonempty subset of $V$, its
+\emph{orthogonal complement} is
+\[
+  Y^\perp=\{v\in V: f(v,y)=0 \text{ for all } y\in Y\}.
+\]
+\end{definition}
+
+It is easy to check that $Y^\perp$ is a subspace of $V$. The space
+$(V,f)$ is non-degenerate if and only if $V^\perp=0$.
+
+\begin{lemma}
+\label{lem:8.32}
+Let $(V,f)$ be an inner product space with bilinear $f$, and let $W$ be a
+subspace of $V$.
+\begin{enumerate}[label=(\roman*)]
+  \item If the restriction of $f$ to $W\times W$ is non-degenerate, then
+        $V=W\oplus W^\perp$.
+  \item If $(V,f)$ is non-degenerate and $V=W\oplus W^\perp$, then the
+        restriction of $f$ to $W^\perp\times W^\perp$ is non-degenerate.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $x\in W\cap W^\perp$, then $f(x,W)=0$. Non-degeneracy of the
+restriction gives $x=0$. Let $v\in V$. The map $w\mapsto f(v,w)$ is a
+linear functional on $W$. By non-degeneracy of the restriction, there is
+$w_0\in W$ with $f(v,w)=f(w_0,w)$ for all $w\in W$. Then
+$v=w_0+(v-w_0)$, where $w_0\in W$ and $v-w_0\in W^\perp$.
+(ii) Let $\{v_1,\dots,v_r\}$ be a basis of $W$, and let
+$\{v_{r+1},\dots,v_n\}$ be a basis of $W^\perp$. The inner product matrix
+of $f$ relative to their union has block form
+\[
+  A=\begin{pmatrix} B&0\\ 0&C\end{pmatrix}.
+\]
+Thus $\det A=(\det B)(\det C)$. Since $A$ is nonsingular, $C$ is
+nonsingular. Hence the restriction of $f$ to $W^\perp\times W^\perp$ is
+non-degenerate.
+\end{proof}
+
+Let $(V,f)$ be an inner product space with alternating $f$. If $f$ is
+not zero, there are $x,y\in V$ with $f(x,y)=a\ne0$. Replacing $x$ by
+$a^{-1}x$ if needed, we may assume that $f(x,y)=1$. If $\dim V=2$, then
+the inner product matrix is
+\[
+  \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+
+\begin{definition}
+\label{def:8.hyperbolic-plane}
+A \emph{hyperbolic plane} is a two-dimensional non-degenerate space
+$(V,f)$ with alternating $f$.
+\end{definition}
+
+The argument above shows that every two-dimensional inner product space
+$(V,f)$ with alternating $f\ne0$ is a hyperbolic plane.
+
+\begin{theorem}
+\label{thm:8.33}
+If $(V,f)$ is a non-degenerate space with alternating $f$, then $V$ is
+even-dimensional. Indeed,
+\[
+  V=W_1\oplus\cdots\oplus W_l,
+\]
+where each $W_i$ is a hyperbolic plane. Also, $f(W_i,W_j)=0$ for
+$i\ne j$.
+\end{theorem}
+
+\begin{proof}
+We use induction on $\dim V$. The base case $\dim V=0$ is clear. Suppose
+that $\dim V>0$. The argument above gives $x_1,y_1\in V$ with
+$f(x_1,y_1)=1$. Let $W=\langle x_1,y_1\rangle$. Then $W$ is a hyperbolic
+plane, and the restriction of $f$ to $W\times W$ is non-degenerate. By
+Lemma~\ref{lem:8.32}(i), $V=W\oplus W^\perp$. By
+Lemma~\ref{lem:8.32}(ii), the restriction of $f$ to
+$W^\perp\times W^\perp$ is non-degenerate. The induction hypothesis now
+shows that $W^\perp$ is an orthogonal direct sum of hyperbolic planes.
+\end{proof}
+
+\begin{definition}
+\label{def:8.symplectic-basis}
+If $(V,f)$ is a non-degenerate space with alternating $f$, then a
+\emph{symplectic basis} of $V$ is an ordered basis
+$\{x_1,y_1,\dots,x_l,y_l\}$ with
+\[
+  f(x_i,x_j)=0=f(y_i,y_j)
+\]
+for all $i,j$, and $f(x_i,y_j)=\delta_{ij}=-f(y_j,x_i)$, where
+$\delta_{ij}=1$ if $i=j$ and $\delta_{ij}=0$ if $i\ne j$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:8.34}
+Let $(V,f)$ be a non-degenerate space with alternating $f$.
+\begin{enumerate}[label=(\roman*)]
+  \item $V$ has a symplectic basis $\{x_1,y_1,\dots,x_l,y_l\}$.
+  \item The inner product matrix $A$ of $f$ relative to this ordered basis
+        is the matrix $J$ which is the direct sum of $2\times2$ blocks
+        $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$.
+  \item If $u=\sum_i(\alpha_i x_i+\beta_i y_i)$ and
+        $v=\sum_i(\gamma_i x_i+\delta_i y_i)$, then
+        \[
+          f(u,v)=\sum_i(\alpha_i\delta_i-\beta_i\gamma_i).
+        \]
+  \item All non-degenerate alternating forms on $V$ are equivalent. Thus
+        the groups $\operatorname{Isom}(V,f)$, up to isomorphism, do not
+        depend on $f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $V$ is an orthogonal direct sum of hyperbolic planes $W_i$, then
+the union of bases of the $W_i$ has the required property.
+(ii) and (iii) follow by direct calculation from the definition.
+(iv) Let $g$ be a non-degenerate alternating form on $V$. By (i), there
+is a basis of $V$ of the type in (i) relative to $g$. Thus any inner
+product matrix of $g$ is congruent to $J$, and so it is congruent to any
+inner product matrix of $f$. Therefore the groups
+$\operatorname{Isom}(V,g)$ and $\operatorname{Isom}(V,f)$ are isomorphic,
+by Theorem~\ref{thm:8.29}.
+\end{proof}
+
+Thus an alternating bilinear form is a sum of $2\times2$ determinants.
+If one changes the order of the basis of Theorem~\ref{thm:8.34} so
+that all $x_i$ come before all $y_i$, then $J$ is congruent to
+\[
+  \begin{pmatrix} 0&E\\-E&0\end{pmatrix},
+\]
+where $E$ is the $l\times l$ identity matrix.
+
+\begin{definition}
+\label{def:8.adjoint}
+If $(V,f)$ is a non-degenerate space, then the \emph{adjoint} of a linear
+map $T\colon V\to V$, denoted $T^*$, is a linear map on $V$ with
+\[
+  f(Tx,y)=f(x,T^*y) \qquad\text{for all } x,y\in V.
+\]
+\end{definition}
+
+One can prove uniqueness in general. For a map $T$ that preserves $f$,
+uniqueness is easy: $T^*=T^{-1}$, and so $TT^*=1_V$. How can one
+recognize a matrix of a map that preserves $f$? The next theorem answers
+this question.
+
+\begin{lemma}
+\label{lem:8.35}
+Let $(V,f)$ be a non-degenerate space, and let $T$ be a linear map on $V$
+that has an adjoint $T^*$. Then $T$ preserves $f$ if and only if
+$T^*T=1_V$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $T^*T=1_V$. Then $f(Tx,Ty)=f(x,T^*Ty)=f(x,y)$ for all
+$x,y\in V$. Conversely, suppose that $T$ preserves $f$. For all $x,y\in
+V$,
+\[
+  f(x,T^*Ty-y)=f(x,T^*Ty)-f(x,y)=f(Tx,Ty)-f(x,y)=0.
+\]
+Since $f$ is non-degenerate, $T^*Ty=y$ for all $y\in V$. Thus
+$T^*T=1_V$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:8.36}
+Let $T\in\GL(V)$, and let $\{x_1,y_1,\dots,x_l,y_l\}$ be a symplectic
+basis of $V$. Suppose that the matrix $Q$ of $T$ relative to this basis is
+partitioned into $l\times l$ blocks
+\[
+  Q=\begin{pmatrix} A&\Gamma\\ B&\Delta\end{pmatrix}.
+\]
+Then $T^*$ exists and has matrix
+\[
+  Q^*=\begin{pmatrix} \Delta^t&-\Gamma^t\\ -B^t&A^t\end{pmatrix}.
+\]
+Moreover, $Q\in\operatorname{Sp}(2l,K)$ if and only if $Q^*Q=E$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $T^*$ exists. If
+$Tx_i=\sum_\nu(\alpha_{\nu i}x_\nu+\beta_{\nu i}y_\nu)$, then
+\[
+  f(x_i,T^*x_j)=f(Tx_i,x_j)=\sum_\nu\alpha_{\nu i}f(x_\nu,x_j)
+   +\sum_\nu\beta_{\nu i}f(y_\nu,x_j)=-\beta_{ji}.
+\]
+On the other hand, if
+$T^*x_j=\sum_r(\lambda_{rj}x_r+\mu_{rj}y_r)$, then
+\[
+  f(x_i,T^*x_j)=f\Bigl(x_i,\sum_r(\lambda_{rj}x_r+\mu_{rj}y_r)\Bigr)
+   =\mu_{ij}.
+\]
+It follows that if $T^*$ has matrix
+$\begin{pmatrix}\Lambda& X\\ M& Y\end{pmatrix}$, then $M=-B^t$. Similar
+calculations give the other three blocks. For existence of $T^*$, one
+checks that the matrix defined in the statement defines a linear map with
+the required property. The last statement follows from
+Lemma~\ref{lem:8.35}.
+\end{proof}
+
+By Lemma~\ref{lem:8.28}, the matrices in $\operatorname{Sp}(2l,K)$ have
+determinant $\pm1$. One can show that every such matrix has determinant
+$1$; that is, $\operatorname{Sp}(V)\le\SL(V)$.
+
+\begin{exercise}
+\label{exr:8.13}
+Show that $\operatorname{Sp}(2,K)=\SL(2,K)$ for all fields $K$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:8.14}
+Let $(V,f)$ be a non-degenerate space with $f$ alternating.
+\begin{enumerate}[label=(\roman*)]
+  \item Show that $T\in\GL(V)$ belongs to $\operatorname{Sp}(V)$ if and
+        only if $T$ carries symplectic bases to symplectic bases.
+  \item If $V$ is a vector space over a finite field $K$, show that
+        $|\operatorname{Sp}(V)|$ is the number of ordered symplectic
+        bases.
+\end{enumerate}
+\end{exercise}
+
+The group $\operatorname{Isom}(V,f)$ is called a Unitary group when $f$ is
+non-degenerate Hermitian. It is denoted $\operatorname{U}(V)$,
+$\operatorname{U}(n,K)$, or $\operatorname{U}(n,q^2)$. When $K$ is
+finite, a Hermitian form requires $|K|$ to be a square. We now state,
+without proof, similar results to Theorems~\ref{thm:8.34}
+and~\ref{lem:8.35} for Unitary groups.
+
+\begin{definition}
+\label{def:8.orthonormal}
+If $(V,f)$ is an inner product space, then an \emph{orthonormal basis} is
+an ordered basis $\{v_1,\dots,v_n\}$ with $f(v_i,v_j)=\delta_{ij}$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:8.unitary}
+Let $(V,f)$ be a non-degenerate space with Hermitian $f$.
+\begin{enumerate}[label=(\roman*)]
+  \item $V$ has an orthonormal basis $\{x_1,\dots,x_n\}$.
+  \item The inner product matrix of $f$ relative to this basis is the
+        identity matrix.
+  \item If $u=\sum_i\lambda_i x_i$ and $v=\sum_i\mu_i x_i$, then
+        $f(u,v)=\sum_i\lambda_i\mu_i^\sigma$.
+  \item All non-degenerate Hermitian forms on $V$ are equivalent, and so
+        Unitary groups $\operatorname{Isom}(V,f)$ do not depend on $f$.
+  \item If $M\in\GL(V)$, then $M^*=(M^t)^\sigma$, and so $M\in
+        \operatorname{U}(V)$ if and only if $M(M^t)^\sigma=E$.
+  \item A linear map $T\in\GL(V)$ is Unitary if and only if it takes
+        orthonormal bases to orthonormal bases.
+\end{enumerate}
+\end{theorem}
+
+The groups $\operatorname{Isom}(V,f)$ are called Orthogonal groups when
+$f$ is non-degenerate symmetric. We restrict the discussion to finite
+fields of scalars $K$. Suppose that $K=\operatorname{GF}(q)$ has odd
+characteristic and $\dim V=2l+1$ is odd. Then $V$ has a basis relative to
+which $f$ has inner product matrix
+\[
+  J=\begin{pmatrix} 1&0&0\\ 0&0&E\\ 0&E&0\end{pmatrix},
+\]
+where $E$ is the $l\times l$ identity matrix. All forms are then
+equivalent, because all inner product matrices are congruent to $J$. Thus
+there is, up to isomorphism, one group $\operatorname{Isom}(V,f)$. It is
+denoted $\operatorname{O}(V)$, $\operatorname{O}(2l+1,K)$, or
+$\operatorname{O}(2l+1,q)$. If $\dim V=2l$ is even and
+$K=\operatorname{GF}(q)$ has odd characteristic, then there are exactly
+two non-equivalent forms. Every inner product matrix is congruent to
+\[
+  J^\epsilon=\begin{pmatrix}
+    0&E&0&0\\ E&0&0&0\\ 0&0&1&0\\ 0&0&0&\epsilon
+  \end{pmatrix},
+\]
+where $E$ is the $(l-1)\times(l-1)$ identity matrix and $\epsilon=\pm1$.
+The corresponding groups $\operatorname{Isom}(V,f)$ are not isomorphic.
+They are denoted $\operatorname{O}^+(2l,K)$ and
+$\operatorname{O}^-(2l,K)$. When $K=\operatorname{GF}(q)$, one also
+writes $\operatorname{O}^+(2l,q)$ and $\operatorname{O}^-(2l,q)$.
+
+Before describing the Orthogonal groups in characteristic $2$, let us
+recall the definition of the real Orthogonal group
+$\operatorname{O}(n,\R)$ from Chapter~3. For $T\in\operatorname{O}(n,\R)$,
+we have $\|Tv\|=\|v\|$ for all $v\in\R^n$. Theorem~\ref{thm:3.29} showed
+that $T$ is Orthogonal in this sense if and only if $(u,v)=(Tu,Tv)$ for
+all $u,v\in\R^n$, where $(u,v)$ is the usual dot product. For a symmetric
+bilinear form $f$, define $Q(v)=f(v,v)$ as an analogue of $\|v\|^2$.
+If $u,v\in V$, then
+\[
+  f(u+v,u+v)=f(u,u)+2f(u,v)+f(v,v);
+\]
+that is, $Q(u+v)-Q(u)-Q(v)=2f(u,v)$.
+
+\begin{definition}[Quadratic form]
+\label{def:8.quadratic}
+A \emph{quadratic form} on a vector space $V$ over a field $K$ is a
+function $Q\colon V\to K$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $Q(\alpha u)=\alpha^2Q(u)$ for all $u\in V$ and $\alpha\in K$;
+  \item $Q(u+v)-Q(u)-Q(v)=g(u,v)$, where $g$ is a bilinear form on $V$.
+\end{enumerate}
+One calls $g$ a bilinear form \emph{associated} to $Q$.
+\end{definition}
+
+A quadratic form $Q$ is \emph{non-degenerate} if $(V,f)$ is
+non-degenerate, where $f$ is an associated bilinear form.
+
+If $K$ has characteristic different from $2$, then $f$ can be recovered
+from $Q$:
+\[
+  f(u,v)=\tfrac12\bigl(Q(u+v)-Q(u)-Q(v)\bigr),
+\]
+and there is just one bilinear form associated to $Q$. The same
+calculation as in the proof of Theorem~\ref{thm:3.29} shows that a linear
+map $T$ on $V$ belongs to $\operatorname{O}(V)$ (that is,
+$f(Tu,Tv)=f(u,v)$ for all $u,v\in V$) if and only if $Q(Tu)=Q(u)$ for
+all $u\in V$. Thus, in odd characteristic, Orthogonal groups could have
+been defined in terms of quadratic forms.
+
+Suppose now that $K=\operatorname{GF}(q)$ has characteristic $2$.
+Bilinear forms $g$ associated to a quadratic form $Q$ are no longer
+unique. However, $g$ has two extra properties. First, $g(u,u)=0$, because
+$u+u=0$. Second, $g$ is symmetric. Since $-\alpha=\alpha$ for all
+$\alpha\in K$, it follows that $g$ is alternating. Theorem~\ref{thm:8.33}
+shows that if $(V,g)$ is non-degenerate, then $V$ has even dimension.
+Write $\dim V=2l$. If $K=\operatorname{GF}(q)$ has characteristic $2$
+and $Q$ is a non-degenerate quadratic form on a $2l$-dimensional space
+$V$ over $K$, then the Orthogonal group $\operatorname{O}(V,Q)$ is
+\[
+  \operatorname{O}(V,Q)=\{T\in\GL(V): Q(Tu)=Q(u)
+  \text{ for all } u\in V\}.
+\]
+For a non-degenerate quadratic form $Q$, there is always a basis
+$\{x_1,y_1,\dots,x_l,y_l\}$ of the type in Theorem~\ref{thm:8.34} such
+that $Q(x_i)=Q(y_i)=0$ for all $i<l$. Moreover, exactly one of two cases
+holds: (i) $Q(x_l)=Q(y_l)=0$, or (ii) $Q(y_l)=1$ and
+$Q(x_l)=\gamma$, where $t^2+t+\gamma$ is irreducible in $K[t]$. One can
+show that, for a given $V$, there are only two non-isomorphic groups
+arising in this way, one from each case. They are denoted
+$\operatorname{O}^+(2l,K)$ and $\operatorname{O}^-(2l,K)$. As usual, one
+may replace $K$ by $q$ in the notation when $K=\operatorname{GF}(q)$.
+
+Each type of classical group gives rise to a family of simple groups. We
+describe the finite such groups. The center of $\operatorname{Sp}(2l,q)$
+consists of $\pm E$. Define
+\[
+  \operatorname{PSp}(2l,q)=\operatorname{Sp}(2l,q)/\{\pm E\}.
+\]
+These groups are simple unless $(2l,q)=(2,2)$, $(2,3)$, or $(4,2)$.
+Moreover,
+\[
+  |\operatorname{PSp}(2l,q)|=d^{-1}q^{l^2}(q^2-1)(q^4-1)\cdots(q^{2l}-1),
+\]
+where $d=(2,q-1)$.
+
+The center of $\operatorname{U}(n,q^2)$ consists of all scalar maps
+$\lambda E$ with $\lambda\lambda^\sigma=1$. Let
+$\operatorname{SU}(n,q^2)\le\operatorname{U}(n,q^2)$ be the subgroup of
+Unitary maps of determinant $1$, and define
+\[
+  \operatorname{PSU}(n,q^2)=\operatorname{SU}(n,q^2)/\text{center}.
+\]
+These groups are simple unless $(n,q^2)=(2,4)$, $(2,9)$, or $(3,4)$.
+Moreover,
+\[
+  |\operatorname{PSU}(n,q^2)|
+   =e^{-1}q^{n(n-1)/2}(q^2-1)(q^3+1)(q^4-1)\cdots(q^n-(-1)^n),
+\]
+where $e=(n,q+1)$.
+
+Suppose that $q$ is a power of an odd prime. Let $\Omega(n,q)$ be the
+commutator subgroup of $\operatorname{O}(n,q)$. It is usually a proper
+subgroup of $\operatorname{SO}(n,q)$, the subgroup of Orthogonal maps of
+determinant $1$. The center of $\Omega(n,q)$ consists of diagonal
+matrices with diagonal entries $\pm1$. Define
+\[
+  \operatorname{P\Omega}(n,q)=\Omega(n,q)/\text{center}.
+\]
+When $n\ge5$ is odd, these groups are simple, and
+\[
+  |\operatorname{P\Omega}(2l+1,q)|
+   =d^{-1}q^{l^2}(q^2-1)(q^4-1)\cdots(q^{2l}-1),\qquad q\text{ odd},
+\]
+where $d=(2,q-1)$. Notice that $|\operatorname{P\Omega}(2l+1,q)|
+=|\operatorname{PSp}(2l,q)|$. These two groups are not isomorphic if
+$l>2$. Theorem~\ref{thm:8.24}, proved in 1900, gave the first pair of
+non-isomorphic simple groups of the same order. Here is an infinite family
+of such examples.
+
+When $\dim V=2l$ is even, there are two Orthogonal groups. Let
+$\Omega^\epsilon$ be the commutator subgroup, where $\epsilon=\pm1$, and
+let $\operatorname{P\Omega}^\epsilon$ be the quotient
+$\Omega^\epsilon/\text{center}$. Then
+\[
+  |\operatorname{P\Omega}^\epsilon(2l,q)|
+   =g^{-1}q^{l(l-1)}(q^2-1)(q^4-1)\cdots(q^{2l-2}-1)(q^l-\epsilon),
+\]
+where $g=(4,q^l-\epsilon)$. When $q$ is a power of $2$, the groups
+$\operatorname{P\Omega}^\epsilon(2l,q)$ are simple for $l\ge3$, and
+their orders are given by the same formulas as when $q$ is odd. For
+proofs of these results, see Artin (1957), Carter (1972), and Dieudonn\'e
+(1958).
+
+Every complex Lie group $G$ determines a finite-dimensional Lie algebra
+$L(G)$ over $\C$. If $G$ is simple, then $L(G)$ is simple. E. Cartan
+and W. Killing classified these simple Lie algebras about 100 years ago.
+There are four infinite classes and five exceptional (``sporadic'')
+algebras. In 1955, Chevalley showed how to construct similar algebras
+over every finite field $\operatorname{GF}(q)$. He also showed
+how to construct simple finite groups from them. These families of simple
+groups are now called Chevalley groups. There are nine such families.
+They include all those that arise from the classical groups except the
+Unitary ones. Dickson already knew the finite simple groups from the
+Unitary groups in 1900.
+
+Simple Lie algebras over $\C$ are classified by certain graphs, called
+Dynkin diagrams. In 1959, Steinberg showed that automorphisms of these
+graphs can be used to construct new finite simple groups. There are four
+infinite classes of these groups, called Steinberg groups. Two of them
+are the families $\operatorname{P\Omega}^\epsilon(m,q)$ with
+$\epsilon=\pm1$ that arise from the Unitary groups. In 1960, Suzuki
+found a new class $\operatorname{Sz}(q)$ of simple groups, where $q$ is a
+power of $2$. These are the only simple groups whose orders are not
+divisible by $3$. In 1961, Ree found two more infinite classes, called
+the Suzuki groups and the Ree groups. For more details, see the books of
+Carter and of Gorenstein. Together, these 16 classes of simple groups
+are called the groups of Lie type.
+
+The classification theorem of finite simple groups says that there are
+exactly 18 infinite classes of finite simple groups. They are the cyclic
+groups of prime order, the alternating groups, and the groups of Lie
+type. There are also exactly 26 sporadic simple groups. Five of them are
+the Mathieu groups, which we study in the next chapter. This theorem is
+one of the highest achievements of mathematics. It is the result of the
+work of about 100 mathematicians between 1955 and 1985, and it fills
+thousands of journal pages.
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=\textbf{8.\arabic*},leftmargin=2.2em]
+\item[(8.2)] Compare entries of $AB$ and $BA$. Multiplication on the right
+      by $B_{ij}(1)$ adds column $i$ of $A$ to column $j$. Multiplication
+      on the left adds row $j$ of $A$ to row $i$. Equality of the two
+      products gives $a_{ii}=a_{jj}$ and forces every other entry in
+      column $i$ and row $j$ to be zero.
+\item[(8.3)] (i) If $A=[a_{ij}]$ commutes with every nonsingular diagonal
+      matrix $D$, then $a_{ij}d_j=a_{ij}d_i$ for all $i,j$. Choosing $D$
+      with $d_i\ne d_j$ gives $a_{ij}=0$, so $A$ is diagonal.
+      (ii) A scalar matrix commutes with all of $\GL(m,K)$. Conversely,
+      the center is contained in the centralizer of $\Delta$, which is
+      $\Delta$. A diagonal matrix commutes with every permutation matrix
+      only if all its diagonal entries are equal.
+\item[(8.5)] The group $\SL(2,3)$ has order $24$. Its Sylow $2$-subgroup
+      has order $8$, and it is the quaternion group $Q_8$. This subgroup
+      is normal in $\SL(2,3)$, so it is the unique Sylow $2$-subgroup.
+\item[(8.6)] (i) The group $\PSL(2,2)=\SL(2,2)=\GL(2,2)$ has order $6$.
+      It acts faithfully on the three nonzero vectors of $\mathbb F_2^2$,
+      so it is isomorphic to $S_3$. (ii) The group $\SL(2,3)$ has a normal
+      quaternion subgroup of order $8$. The group $S_4$ has no such normal
+      subgroup, so the two groups are not isomorphic. The quotient
+      $\PSL(2,3)$ has order $12$ and acts faithfully on the four lines of
+      $\mathbb F_3^2$; hence it is isomorphic to $A_4$.
+\item[(8.7)] The composition factors of $\GL(2,7)$ are $\PSL(2,7)$, $C_2$,
+      $C_2$, and $C_3$. Indeed, $\PSL(2,7)$ is simple of order $168$,
+      and $|\GL(2,7)|=2016=168\cdot2\cdot2\cdot3$. The determinant gives
+      a quotient $C_6$, and the center consists of the scalar matrices
+      and has order $6$.
+\item[(8.9)] (i) The group $\GL(2,2)\cong S_3$ has commutator subgroup
+      $A_3\cong C_3$. (ii) In $\GL(2,3)$, the commutator subgroup is
+      $\SL(2,3)$. (iii) If $q>3$, then $\PSL(2,q)$ is simple, so
+      $\SL(2,q)$ is perfect. Since $\GL(2,q)/\SL(2,q)\cong C_{q-1}$ is
+      abelian, we get $\GL(2,q)'=\SL(2,q)$.
+\item[(8.10)] A transvection in $\GL(2,K)$ has the form
+      $T(v)=v+\varphi(v)h$, where $\varphi(h)=0$. Choose $v$ with
+      $\varphi(v)=1$. Then $\{v,h\}$ is a basis, and $T(v)=v+h$,
+      $T(h)=h$. Thus every transvection has the same matrix $B_{21}(1)$
+      relative to a suitable basis, so all are conjugate in $\GL(2,K)$.
+\item[(8.13)] Let $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. A matrix
+      $Q\in\GL(2,K)$ belongs to $\operatorname{Sp}(2,K)$ exactly when
+      $Q^tJQ=J$. For every $2\times2$ matrix $Q$, one has
+      $Q^tJQ=(\det Q)J$. Hence $Q\in\operatorname{Sp}(2,K)$ if and only
+      if $\det Q=1$.
+\item[(8.14)] (i) The group $\operatorname{Sp}(V)$ consists of the maps
+      that preserve $f$. Such a map sends a basis of the type in
+      Theorem~\ref{thm:8.34} to another basis of the same type. The
+      converse follows because a basis determines $f$. (ii) By part (i),
+      $\operatorname{Sp}(V)$ acts on the ordered bases of the type in
+      Theorem~\ref{thm:8.34}. This action is transitive, and only the
+      identity map fixes such a basis. Thus $|\operatorname{Sp}(V)|$ is
+      the number of these bases.
+\end{enumerate}

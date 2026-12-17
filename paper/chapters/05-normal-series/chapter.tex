@@ -1,0 +1,2507 @@
+\chapter{Normal Series}
+\label{chap:5}
+
+This chapter studies ways to break a group into smaller pieces. It starts
+with the history of equations and Galois theory. It then introduces normal
+series, composition series, and solvable groups. The chapter ends with
+nilpotent groups, $p$-groups, and the Frattini subgroup. We follow Rotman
+\cite[Chapter 5]{group-theory}.
+
+\section{Some Galois Theory}
+
+Mathematicians of the Middle Ages knew a formula for the roots of every
+quadratic polynomial. Formulas for equations of degree three and four appeared in the
+sixteenth century. These formulas express every root with field operations
+and roots of elements. Abel and Galois later used groups to explain why no
+such formula exists for a general equation of degree five.
+
+\begin{example}
+\label{ex:5.1}
+Consider a quadratic polynomial $f(X)=X^2+bX+c$. Put $X=x-b/2$. Then $f$
+becomes $g(x)=x^2+c-b^2/4$. A number $a$ is a root of $g$ exactly when
+$a-b/2$ is a root of $f$. The roots of $g$ are $\pm\sqrt{b^2-4c}/2$. Thus
+the roots of $f$ are $(-b\pm\sqrt{b^2-4c})/2$.
+
+For a polynomial $f(X)=X^3+aX^2+bX+e$ of degree three, put $X=x-a/3$. This gives
+$g(x)=x^3+qx+r$. Write a root as $\alpha=\beta+\gamma$ and require
+$3\beta\gamma+q=0$. Then $\beta^3$ and $\gamma^3$ satisfy a quadratic
+equation. Taking cube roots gives the roots of $g$. For degree four, one factors it into two factors of degree two and solves a
+polynomial of degree three for one coefficient.
+\end{example}
+
+We need a precise meaning for the phrase ``solvable by radicals''. Let $F$
+be a field. We assume that every nonconstant polynomial over $F$ splits into linear factors in
+a larger field $C$.
+If $f(x)\in F[x]$ has degree $n\ge 1$, then $f(x)=a(x-\alpha_1)\cdots
+(x-\alpha_n)$ in $C[x]$ for some nonzero $a\in F$.
+
+\begin{definition}
+\label{def:5.1}
+Let $f(x)\in F[x]$ have splitting field $E$ over $F$. We say that $f(x)$
+is \emph{solvable by radicals} if there is a chain of subfields
+\[
+  F=K_0\subset K_1\subset\cdots\subset K_t
+\]
+such that $E\subset K_t$ and each $K_{i+1}$ is obtained from $K_i$ by
+adjoining a root of an element of $K_i$. That is, $K_{i+1}=K_i(\beta_{i+1})$
+for some $\beta_{i+1}\in K_{i+1}$ with a power of $\beta_{i+1}$ in $K_i$.
+\end{definition}
+
+The splitting field of $f(x)$ over $F$ is the smallest field that contains
+$F$ and all roots of $f(x)$. For example, the splitting field of $x^2+1$
+over $\mathbb{Q}$ is $\mathbb{Q}(i)$. Over $\mathbb{R}$ it is
+$\mathbb{C}$.
+
+\begin{definition}
+\label{def:5.2}
+If $E$ and $E'$ are fields, then a \emph{homomorphism} is a function
+$\sigma\colon E\to E'$ such that, for all $\alpha,\beta\in E$,
+\[
+  \sigma(1)=1,\qquad
+  \sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta),\qquad
+  \sigma(\alpha\beta)=\sigma(\alpha)\sigma(\beta).
+\]
+A bijective homomorphism is an \emph{isomorphism}. An isomorphism
+$\sigma\colon E\to E$ is an \emph{automorphism}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:5.1}
+Let $f(x)\in F[x]$, let $E$ be its splitting field over $F$, and let
+$\sigma\colon E\to E$ be an automorphism that fixes $F$. If $\alpha\in E$
+is a root of $f(x)$, then $\sigma(\alpha)$ is also a root of $f(x)$.
+\end{lemma}
+
+\begin{proof}
+Write $f(x)=\sum a_i x^i$. Since $\sigma$ fixes $F$, we have
+$\sigma(a_i)=a_i$ for every $i$. Also $\sigma(f(\alpha))=0$. Therefore
+\[
+  0=\sigma\Bigl(\sum_i a_i\alpha^i\Bigr)
+   =\sum_i a_i\sigma(\alpha)^i = f(\sigma(\alpha)).
+\]
+So $\sigma(\alpha)$ is a root of $f(x)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:5.2}
+Let $F$ be a subfield of $K$, let $\{\alpha_1,\dots,\alpha_n\}\subset K$,
+and let $E=F(\alpha_1,\dots,\alpha_n)$. Let $K'$ be a field that contains
+$F$ as a subfield. If $\sigma\colon E\to K'$ is a homomorphism fixing $F$
+and $\sigma(\alpha_i)=\alpha_i$ for all $i$, then $\sigma$ is the
+identity.
+\end{lemma}
+
+\begin{proof}
+We use induction on $n\ge 1$. For $n=1$, every element of $E$ has the form
+$g(\alpha_1)/h(\alpha_1)$ with $g,h\in F[x]$ and $h(\alpha_1)\ne 0$.
+Clearly $\sigma$ fixes each such element. For $n>1$, put
+$F^*=F(\alpha_1,\dots,\alpha_{n-1})$. Then
+$E=F^*(\alpha_n)$. The induction hypothesis shows that $\sigma$ fixes
+$F^*$. The case $n=1$ over $F^*$ shows that $\sigma$ fixes $E$.
+\end{proof}
+
+\begin{definition}
+\label{def:5.3}
+Let $F$ be a subfield of a field $E$. The \emph{Galois group} of $E$ over
+$F$, written $\operatorname{Gal}(E/F)$, is the group of all automorphisms
+of $E$ that fix $F$. If $E=F(\alpha_1,\dots,\alpha_n)$ is the splitting
+field of $f(x)\in F[x]$, then $\operatorname{Gal}(E/F)$ is the
+\emph{Galois group} of $f(x)$.
+\end{definition}
+
+It is easy to check that $\operatorname{Gal}(E/F)$ is a group under
+composition.
+
+\begin{theorem}
+\label{thm:5.3}
+Let $f(x)\in F[x]$ and let $X=\{\alpha_1,\dots,\alpha_n\}$ be the set of
+its distinct roots in its splitting field $E$ over $F$. Then the function
+$\varphi\colon\operatorname{Gal}(E/F)\to S_X\cong S_n$, given by
+$\varphi(\sigma)=\sigma|_X$, is an injection.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:5.1} shows that $\sigma(X)\subset X$. Since $\sigma$ is
+one-to-one and $X$ is finite, $\sigma|_X$ is a bijection of $X$. It is easy
+to check that $\varphi$ is a homomorphism. Lemma~\ref{lem:5.2} shows that
+$\sigma$ is determined by its action on $X$. Thus $\varphi$ is one-to-one.
+\end{proof}
+
+\begin{example}
+\label{ex:5.2}
+Not every permutation of the roots comes from an automorphism. Take
+$f(x)=(x^2-2)(x^2-3)\in\mathbb{Q}[x]$. Its splitting field is
+$E=\mathbb{Q}(\sqrt2,\sqrt3)$. There is no $\sigma\in
+\operatorname{Gal}(E/\mathbb{Q})$ with $\sigma(\sqrt2)=\sqrt3$. Indeed,
+$\sigma(\sqrt2)^2=\sigma(2)=2$, so $\sigma(\sqrt2)=\pm\sqrt2$.
+\end{example}
+
+\begin{definition}
+\label{def:5.4}
+Let $F$ be a subfield of a field $E$. Then $E$ is a vector space over $F$,
+with scalar multiplication given by the product in $E$. The \emph{degree}
+$[E:F]$ is the dimension of $E$ as a vector space over $F$.
+\end{definition}
+
+\begin{exercise}
+\label{exr:5.1}
+Show that every homomorphism of fields $\sigma\colon E\to K$ is one-to-one.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.2}
+Let $p(x)\in F[x]$ be irreducible of degree $n$, and let $\alpha$ be a
+root of $p(x)$ in a splitting field. Prove that
+$\{1,\alpha,\alpha^2,\dots,\alpha^{n-1}\}$ is a basis of $F(\alpha)$ over
+$F$. Deduce that $[F(\alpha):F]=n$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.3}
+Let $F\subset E\subset K$ be fields, with $[K:E]$ and $[E:F]$ finite.
+Prove that $[K:F]=[K:E][E:F]$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.4}
+Let $E$ be a splitting field over $F$ of some $f(x)\in F[x]$, and let $K$
+be a splitting field over $E$ of some $g(x)\in E[x]$. If
+$\sigma\in\operatorname{Gal}(K/F)$, then $\sigma|_E\in
+\operatorname{Gal}(E/F)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.5}
+Let $f(x)=x^n-a\in F[x]$, let $E$ be its splitting field over $F$, and
+let $\alpha\in E$ satisfy $\alpha^n=a$. Prove that there are subfields
+\[
+  F=K_0\subset K_1\subset\cdots\subset K_t=F(\alpha)
+\]
+with $K_{i+1}=K_i(\beta_{i+1})$, $\beta_{i+1}^{p(i)}\in K_i$, and $p(i)$
+prime for all $i$.
+\end{exercise}
+
+\begin{lemma}
+\label{lem:5.4}
+Let $p(x)\in F[x]$ be irreducible, and let $\alpha$ and $\beta$ be roots
+of $p(x)$ in a splitting field of $p(x)$ over $F$. Then there is an
+isomorphism $\lambda^*\colon F(\alpha)\to F(\beta)$ that fixes $F$ and
+sends $\alpha$ to $\beta$.
+\end{lemma}
+
+\begin{proof}
+By Exercise~\ref{exr:5.2}, every element of $F(\alpha)$ has a unique
+expression $a_0+a_1\alpha+\cdots+a_{n-1}\alpha^{n-1}$. Define
+\[
+  \lambda^*(a_0+a_1\alpha+\cdots+a_{n-1}\alpha^{n-1})
+   =a_0+a_1\beta+\cdots+a_{n-1}\beta^{n-1}.
+\]
+This is a field homomorphism. Its inverse is built in the same way.
+\end{proof}
+
+\begin{remark}
+\label{rem:5.1}
+There is a more general form of Lemma~\ref{lem:5.4}. Let
+$\lambda\colon F\to F'$ be an isomorphism of fields, and let
+$p(x)=a_0+a_1x+\cdots+a_nx^n\in F[x]$ be irreducible. Put
+$p'(x)=\lambda(a_0)+\lambda(a_1)x+\cdots+\lambda(a_n)x^n$. Let $\alpha$
+be a root of $p(x)$ and let $\beta$ be a root of $p'(x)$. Then there is an
+isomorphism $\lambda^*\colon F(\alpha)\to F'(\beta)$ that extends
+$\lambda$ and sends $\alpha$ to $\beta$.
+\end{remark}
+
+\begin{lemma}
+\label{lem:5.5}
+Let $f(x)\in F[x]$, and let $E$ be its splitting field over $F$. Let $K$
+be an intermediate field, so $F\subset K\subset E$. If
+$\lambda\colon K\to K$ is an automorphism fixing $F$, then there is an
+automorphism $\lambda^*\colon E\to E$ with
+$\lambda^*|_K=\lambda$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $d=[E:F]$. If $d=1$, then $E=K$ and
+$\lambda^*=\lambda$. Suppose $d>1$. Then $E\ne K$, so some root $\alpha$
+of $f(x)$ lies outside $K$. Let $p(x)$ be an irreducible factor of $f(x)$
+with root $\alpha$. Since $\alpha\notin K$, the degree $k$ of $p(x)$ is
+larger than $1$. By the general form of Lemma~\ref{lem:5.4}, there is
+$\beta\in E$ and an isomorphism $\lambda_1\colon K(\alpha)\to K(\beta)$
+that extends $\lambda$ and sends $\alpha$ to $\beta$. By
+Exercise~\ref{exr:5.3}, $[E:K(\alpha)]=d/k<d$. Also $E$ is the splitting
+field of $f(x)$ over $K(\alpha)$. The induction hypothesis extends
+$\lambda_1$ to an automorphism of $E$. This extends $\lambda$.
+\end{proof}
+
+\begin{remark}
+\label{rem:5.2}
+Lemma~\ref{lem:5.5} also shows that any two splitting fields of the same
+polynomial over $F$ are isomorphic. The proof is the same.
+\end{remark}
+
+\begin{theorem}
+\label{thm:5.6}
+Let $p$ be a prime. Let $F$ be a field that contains a primitive $p$th
+root of unity $\omega$. Let $f(x)=x^p-a\in F[x]$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\alpha$ is a root of $f(x)$, then $f(x)$ is irreducible if and
+        only if $\alpha\notin F$.
+  \item The splitting field $E$ of $f(x)$ over $F$ is $F(\alpha)$.
+  \item If $f(x)$ is irreducible, then
+        $\operatorname{Gal}(E/F)\cong\mathbb{Z}_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\alpha\in F$, then $x-\alpha$ divides $f(x)$, so $f(x)$ has a linear factor. Suppose $f(x)=g(x)h(x)$ with $\deg g=k<p$. The roots of $f(x)$
+are $\alpha,\omega\alpha,\dots,\omega^{p-1}\alpha$. Each root of $g(x)$
+has the form $\omega^i\alpha$. If $c$ is the constant term of $g(x)$,
+then $c=\pm\omega^r\alpha^k$ for some $r$. Both $c$ and $\omega$ lie in
+$F$, so $\alpha^k\in F$. Since $p$ is prime and $k<p$, we have $(k,p)=1$.
+Choose integers $s,t$ with $ks+tp=1$. Then
+\[
+  \alpha=\alpha^{ks+tp}=(\alpha^k)^s(\alpha^p)^t\in F.
+\]
+
+(ii) The roots of $f(x)$ are $\omega^i\alpha$, and all lie in
+$F(\alpha)$.
+
+(iii) If $\sigma\in\operatorname{Gal}(E/F)$, then
+$\sigma(\alpha)=\omega^i\alpha$ for some $i$, by Lemma~\ref{lem:5.1}.
+Define $\varphi\colon\operatorname{Gal}(E/F)\to\mathbb{Z}_p$ by
+$\varphi(\sigma)=[i]$. This is a homomorphism, and it is one-to-one by
+Lemma~\ref{lem:5.2}. Since $f(x)$ is irreducible, Lemma~\ref{lem:5.4}
+shows that $\operatorname{Gal}(E/F)\ne 1$. Thus $\varphi$ is onto,
+because $\mathbb{Z}_p$ has no proper subgroups.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.7}
+Let $f(x)\in F[x]$ have splitting field $E$ over $F$. Assume that $f(x)$
+has no repeated roots in $E$. Then $f(x)$ is irreducible if and only if
+$\operatorname{Gal}(E/F)$ acts transitively on the set $X$ of roots of
+$f(x)$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:5.1} shows that $\operatorname{Gal}(E/F)$ acts on $X$. If
+$f(x)$ is irreducible, then Lemma~\ref{lem:5.4} shows that the action is
+transitive. Conversely, suppose $f(x)=g(x)h(x)$ in $F[x]$ with both
+factors nonconstant. In $E[x]$ write
+$g(x)=\prod_i(x-\alpha_i)$ and $h(x)=\prod_j(x-\beta_j)$. Since $f(x)$
+has no repeated roots, $\alpha_i\ne\beta_j$ for all $i,j$. Transitivity
+gives $\sigma\in\operatorname{Gal}(E/F)$ with
+$\sigma(\alpha_1)=\beta_1$. This contradicts Lemma~\ref{lem:5.1}, since
+$\sigma(\alpha_1)$ must be a root of $g(x)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.8}
+Let $F\subset K\subset E$ be fields, where $K$ and $E$ are splitting
+fields of polynomials over $F$. Then
+$\operatorname{Gal}(E/K)\triangleleft\operatorname{Gal}(E/F)$ and
+\[
+  \operatorname{Gal}(E/F)/\operatorname{Gal}(E/K)\cong
+  \operatorname{Gal}(K/F).
+\]
+\end{theorem}
+
+\begin{proof}
+Define $\Phi\colon\operatorname{Gal}(E/F)\to\operatorname{Gal}(K/F)$ by
+$\Phi(\sigma)=\sigma|_K$. This is well defined by Exercise~\ref{exr:5.4},
+and it is a homomorphism. Its kernel is
+$\operatorname{Gal}(E/K)$, so this subgroup is normal. We show that
+$\Phi$ is onto. Let $\lambda\in\operatorname{Gal}(K/F)$. By
+Lemma~\ref{lem:5.5}, $\lambda$ extends to an automorphism $\lambda^*$ of
+$E$. Then $\lambda^*\in\operatorname{Gal}(E/F)$ and
+$\Phi(\lambda^*)=\lambda$. The first isomorphism theorem finishes the
+proof.
+\end{proof}
+
+\begin{theorem}[Galois, 1831]
+\label{thm:5.9}
+Let $f(x)\in F[x]$ have degree $n$. Let $F$ contain all $p$th roots of
+unity for every prime $p$ that divides $n!$, and let $E$ be the splitting
+field of $f(x)$ over $F$. If $f(x)$ is solvable by radicals, then there
+are subgroups $G_i\le G=\operatorname{Gal}(E/F)$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $G=G_0\ge G_1\ge\cdots\ge G_t=1$;
+  \item $G_{i+1}\triangleleft G_i$ for all $i$;
+  \item $G_i/G_{i+1}$ is cyclic of prime order for all $i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $f(x)$ is solvable by radicals, there are subfields
+$F=K_0\subset K_1\subset\cdots\subset K_t$ with $E\subset K_t$ and
+$K_{i+1}=K_i(\beta_{i+1})$, where a power of $\beta_{i+1}$ lies in $K_i$.
+By Exercise~\ref{exr:5.5}, we may assume that a prime power of
+$\beta_{i+1}$ lies in $K_i$. Put $H_i=\operatorname{Gal}(K_t/K_i)$. Then
+(i) is clear. Since $F$ contains the needed roots of unity,
+Theorem~\ref{thm:5.6} shows that $K_{i+1}$ is a splitting field over
+$K_i$. Theorem~\ref{thm:5.8} gives
+$H_{i+1}\triangleleft H_i$ and $H_i/H_{i+1}\cong
+\operatorname{Gal}(K_{i+1}/K_i)$. This last group is isomorphic to
+$\mathbb{Z}_p$ by Theorem~\ref{thm:5.6}.
+\end{proof}
+
+\begin{remark}
+\label{rem:5.3}
+The proof shows that $\operatorname{Gal}(K_t/F)$ has a normal series with
+cyclic factors of prime order. By Theorem~\ref{thm:5.8},
+$\operatorname{Gal}(E/F)$ is a quotient of this group. A later result
+shows that every quotient of such a group also has such a series.
+\end{remark}
+
+\begin{remark}
+\label{rem:5.4}
+If $F$ has characteristic $0$, then the converse of Theorem~\ref{thm:5.9}
+is also true. This converse is again due to Galois.
+\end{remark}
+
+\begin{definition}
+\label{def:5.5}
+A \emph{normal series} of a group $G$ is a sequence of subgroups
+\[
+  G=G_0\ge G_1\ge\cdots\ge G_n=1
+\]
+with $G_{i+1}\triangleleft G_i$ for all $i$. Its \emph{factor groups} are
+$G_i/G_{i+1}$ for $i=0,\dots,n-1$. Its \emph{length} is the number of
+strict inclusions, that is, the number of nontrivial factor groups.
+\end{definition}
+
+Normality is not transitive, so the factor groups are the natural quotient
+groups attached to a normal series.
+
+\begin{definition}
+\label{def:5.6}
+A finite group $G$ is \emph{solvable} if it has a normal series whose
+factor groups are cyclic of prime order.
+\end{definition}
+
+In this language, Theorem~\ref{thm:5.9} and its converse say that a
+polynomial is solvable by radicals exactly when its Galois group is
+solvable. Ruffini and Abel proved that no such formula exists for a
+general equation of degree five. The Galois group of a general equation of degree five is $S_5$. Since
+Theorem~\ref{thm:5.14} below shows that $S_5$ is not solvable, the general
+equation of degree five is not solvable by radicals.
+
+\section{The Jordan--H\"older Theorem}
+
+Galois theory gives a new idea to group theory: normal series. The first
+results on groups used one subgroup and Lagrange's theorem. The Sylow
+theorems studied a family of conjugate subgroups of the same order. Normal
+series let us study a family of subgroups of different orders. This opens
+the way to proofs by induction.
+
+\begin{definition}
+\label{def:5.7}
+A normal series
+\[
+  G=H_0\ge H_1\ge\cdots\ge H_m=1
+\]
+is a \emph{refinement} of a normal series
+\[
+  G=G_0\ge G_1\ge\cdots\ge G_n=1
+\]
+if $G_0,G_1,\dots,G_n$ is a subsequence of $H_0,H_1,\dots,H_m$.
+\end{definition}
+
+Thus a refinement is a normal series that contains every term of the
+original series.
+
+\begin{definition}
+\label{def:5.8}
+A \emph{composition series} is a normal series
+\[
+  G=G_0\ge G_1\ge\cdots\ge G_n=1
+\]
+such that, for every $i$, either $G_{i+1}$ is a maximal normal subgroup of
+$G_i$ or $G_{i+1}=G_i$.
+\end{definition}
+
+Every refinement of a composition series is again a composition series. It
+can only repeat some terms of the original series.
+
+\begin{exercise}
+\label{exr:5.6}
+A normal series is a composition series if and only if it has maximal
+length. That is, every refinement of it has the same length.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.7}
+A normal series is a composition series if and only if its factor groups
+are either simple or trivial.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.8}
+Every finite group has a composition series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.9}
+(i) An abelian group has a composition series if and only if it is finite.
+(ii) Give an example of an infinite group that has a composition series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.10}
+If $G$ is a finite group with a normal series with factor groups
+$H_0,H_1,\dots,H_n$, then $|G|=\prod |H_i|$.
+\end{exercise}
+
+Exercise~\ref{exr:5.10} shows that a normal series gives information about
+$G$. Now consider two composition series of the cyclic group
+$G=\langle x\rangle\cong\mathbb{Z}_{30}$. Normality is automatic because
+$G$ is abelian:
+\[
+  G\ge\langle x^5\rangle\ge\langle x^{10}\rangle\ge 1,
+  \qquad
+  G\ge\langle x^2\rangle\ge\langle x^6\rangle\ge 1.
+\]
+The factor groups of the first series are
+$G/\langle x^5\rangle\cong\mathbb{Z}_5$,
+$\langle x^5\rangle/\langle x^{10}\rangle\cong\mathbb{Z}_2$, and
+$\langle x^{10}\rangle\cong\mathbb{Z}_3$. The factor groups of the second
+series are $G/\langle x^2\rangle\cong\mathbb{Z}_2$,
+$\langle x^2\rangle/\langle x^6\rangle\cong\mathbb{Z}_3$, and
+$\langle x^6\rangle\cong\mathbb{Z}_5$. Both series have the same length.
+Their factor groups match after a suitable pairing.
+
+\begin{example}
+\label{ex:5.3}
+The two composition series of $\mathbb{Z}_{30}$ above are equivalent. The
+pairs are $\mathbb{Z}_5\leftrightarrow\mathbb{Z}_5$,
+$\mathbb{Z}_2\leftrightarrow\mathbb{Z}_2$, and
+$\mathbb{Z}_3\leftrightarrow\mathbb{Z}_3$. This is an example of the
+Jordan--H\"older theorem.
+\end{example}
+
+\begin{definition}
+\label{def:5.9}
+Two normal series of a group $G$ are \emph{equivalent} if there is a
+bijection between their factor groups such that paired factor groups are
+isomorphic.
+\end{definition}
+
+Equivalent normal series have the same length. The main fact is that all
+composition series of a group are equivalent. We first prove a technical
+lemma that extends the second isomorphism theorem.
+
+\begin{lemma}[Zassenhaus Lemma, 1934]
+\label{lem:5.10}
+Let $A\triangleleft A^*$ and $B\triangleleft B^*$ be four subgroups of a
+group $G$. Then
+\[
+  A(A^*\cap B)\triangleleft A(A^*\cap B^*),\qquad
+  B(B^*\cap A)\triangleleft B(B^*\cap A^*),
+\]
+and there is an isomorphism
+\[
+  \frac{A(A^*\cap B^*)}{A(A^*\cap B)}
+  \cong \frac{B(B^*\cap A^*)}{B(B^*\cap A)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both $A$ and $A^*\cap B^*$ are subgroups of $A^*$, and
+$A\triangleleft A^*$. By the second isomorphism theorem,
+$A\cap B^*=A\cap(A^*\cap B^*)\triangleleft A^*\cap B^*$. Similarly,
+$A^*\cap B\triangleleft A^*\cap B^*$. Hence
+$D=(A^*\cap B)(A\cap B^*)$ is normal in $A^*\cap B^*$.
+
+Let $x\in B(B^*\cap A^*)$. Write $x=bc$ with $b\in B$ and
+$c\in B^*\cap A^*$. Define
+\[
+  f\colon B(B^*\cap A)\to (A^*\cap B^*)/D,\qquad f(be)=cD.
+\]
+To check that $f$ is well defined, suppose $be=b'e'$ with $b'\in B$ and
+$e'\in B^*\cap A$. Then $e'e^{-1}=b'^{-1}b\in B\cap A^*\subset D$. It is
+routine to check that $f$ is an onto homomorphism with kernel
+$B(B^*\cap A)$. The first isomorphism theorem gives
+\[
+  \frac{B(B^*\cap A^*)}{B(B^*\cap A)}\cong\frac{B^*\cap A^*}{D}.
+\]
+Interchanging $A$ and $B$ gives the same quotient for the first pair.
+\end{proof}
+
+\begin{theorem}[Schreier Refinement Theorem, 1928]
+\label{thm:5.11}
+Every two normal series of a group $G$ have refinements that are
+equivalent.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  G=G_0\ge G_1\ge\cdots\ge G_n=1
+\]
+and
+\[
+  G=H_0\ge H_1\ge\cdots\ge H_m=1
+\]
+be normal series. Insert a copy of the second series between each $G_i$ and
+$G_{i+1}$. Define $G_{i,j}=G_{i+1}(G_i\cap H_j)$ for $0\le j\le m$. Then
+\[
+  G_{i,j}=G_{i+1}(G_i\cap H_j)\ge G_{i+1}(G_i\cap H_{j+1})=G_{i,j+1}.
+\]
+Also $G_{i,0}=G_i$ and $G_{i,m}=G_{i+1}$. Put $A=G_{i+1}$, $A^*=G_i$,
+$B=H_{j+1}$, and $B^*=H_j$. The Zassenhaus lemma gives
+$G_{i,j+1}\triangleleft G_{i,j}$. Hence
+\[
+  G_{0,0}\ge G_{0,1}\ge\cdots\ge G_{0,m}\ge G_{1,0}\ge\cdots
+  \ge G_{n-1,m}=1
+\]
+is a refinement of the first series with $mn$ terms. Define also
+$H_{j,i}=H_{j+1}(H_j\cap G_i)$. Then the analogous sequence
+$H_{j,i}$ is a refinement of the second series with $mn$ terms.
+
+Pair the factor group $G_{i,j}/G_{i,j+1}$ with
+$H_{j,i}/H_{j+1,i}$. The Zassenhaus lemma, with the same choices of $A$,
+$A^*$, $B$, and $B^*$, shows that paired factor groups are isomorphic.
+Thus the two refinements are equivalent.
+
+The inclusions form a grid. For each pair $i,j$ we have a diagram
+\[
+\begin{tikzcd}
+G_i & G_i\cap H_j \arrow[l, hook] & G_i\cap H_{j+1}\arrow[l, hook] \\
+G_{i+1}\arrow[u, hook] & G_{i+1}\cap H_j\arrow[u, hook]\arrow[l, hook] &
+  G_{i+1}\cap H_{j+1}\arrow[u, hook]\arrow[l, hook]
+\end{tikzcd}
+\]
+and the Zassenhaus lemma compares opposite intervals in this grid.
+\end{proof}
+
+\begin{theorem}[Jordan--H\"older]
+\label{thm:5.12}
+Every two composition series of a group $G$ are equivalent.
+\end{theorem}
+
+\begin{proof}
+Composition series are normal series. Thus any two composition series have
+equivalent refinements by Theorem~\ref{thm:5.11}. A composition series is a
+normal series of maximal length by Exercise~\ref{exr:5.6}. A refinement of
+it only repeats some terms, and its new factor groups are trivial.
+Therefore the two composition series are equivalent.
+\end{proof}
+
+\begin{remark}
+\label{rem:5.5}
+C. Jordan proved in 1868 that the orders of the composition factors of a
+finite group depend only on the group. O. H\"older proved in 1889 that the
+composition factors themselves depend only on the group, up to
+isomorphism.
+\end{remark}
+
+\begin{definition}
+\label{def:5.10}
+If $G$ has a composition series, then the factor groups of this series are
+called the \emph{composition factors} of $G$.
+\end{definition}
+
+One should read the Jordan--H\"older theorem as a unique decomposition
+theorem for groups.
+
+\begin{corollary}[Fundamental Theorem of Arithmetic]
+\label{cor:5.13}
+The primes and their multiplicities in the prime decomposition of an integer
+$n\ge 2$ are determined by $n$.
+\end{corollary}
+
+\begin{proof}
+Let $n=p_1p_2\cdots p_t$, where the $p_i$ are primes, not necessarily
+distinct. Let $G=\langle x\rangle$ be cyclic of order $n$. Then
+\[
+  G=\langle x\rangle\ge\langle x^{p_1}\rangle
+  \ge\langle x^{p_1p_2}\rangle\ge\cdots
+  \ge\langle x^{p_1\cdots p_{t-1}}\rangle\ge 1
+\]
+is a normal series. Its factor groups have prime orders $p_1,p_2,\dots,p_t$.
+Thus it is a composition series. The Jordan--H\"older theorem shows that
+these numbers depend on $n$ alone.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.14}
+If $n\ge 5$, then $S_n$ is not solvable.
+\end{theorem}
+
+\begin{proof}
+For $n\ge 5$, the group $A_n$ is simple. Thus
+$S_n\ge A_n\ge 1$ is a composition series. Its composition factors are
+$\mathbb{Z}_2$ and $A_n$. The group $A_n$ is not cyclic of prime order,
+so this series does not have all factors cyclic of prime order.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.perm_not_solvable}
+\leancaption{Lean proof: the symmetric group on at least five letters is not solvable}
+\begin{leancode}
+-- Lean proof: the symmetric group on at least five letters is not solvable.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem perm_not_solvable (n : ℕ) (hn : 5 ≤ n) :
+    ¬ Group.IsSolvable (Equiv.Perm (Fin n)) := by
+  apply Equiv.Perm.not_isSolvable
+  simpa using hn
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{exercise}
+\label{exr:5.11}
+Let $G$ and $H$ be finite groups. If there are normal series of $G$ and of
+$H$ with the same set of factor groups, then $G$ and $H$ have the same
+composition factors.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.12}
+(i) Exhibit a composition series for $S_4$.
+(ii) Show that $S_n$ is solvable for $n\le 4$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.13}
+Assume that $G=H_1\times\cdots\times H_n=K_1\times\cdots\times K_m$,
+where every $H_i$ and every $K_j$ is simple. Prove that $m=n$ and there is
+a permutation $\pi$ of $\{1,\dots,n\}$ with $K_{\pi(i)}\cong H_i$ for all
+$i$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.14}
+Prove that the groups $D_{2n}$ are solvable.
+\end{exercise}
+
+\section{Solvable Groups}
+
+Solvable groups first appeared in Galois theory. They also form a class of
+groups with purely group-theoretic interest. We now give a definition of
+solvable groups that is easier to use.
+
+\begin{definition}
+\label{def:5.11}
+A \emph{solvable series} of a group $G$ is a normal series whose factor
+groups are abelian. A group $G$ is \emph{solvable} if it has a solvable
+series.
+\end{definition}
+
+For finite groups this definition agrees with Definition~\ref{def:5.6}.
+We now build solvable groups.
+
+\begin{theorem}
+\label{thm:5.15}
+Every subgroup $H$ of a solvable group $G$ is solvable.
+\end{theorem}
+
+\begin{proof}
+Let $G=G_0\ge G_1\ge\cdots\ge G_n=1$ be a solvable series. Consider
+\[
+  H=H\cap G_0\ge H\cap G_1\ge\cdots\ge H\cap G_n=1.
+\]
+This is a normal series of $H$. Indeed, the second isomorphism theorem
+gives $H\cap G_{i+1}=(H\cap G_i)\cap G_{i+1}\triangleleft H\cap G_i$.
+Also
+\[
+  (H\cap G_i)/(H\cap G_{i+1})
+  \cong G_{i+1}(H\cap G_i)/G_{i+1}\le G_i/G_{i+1}.
+\]
+Since $G_i/G_{i+1}$ is abelian, every subgroup of it is abelian. Hence
+$H$ has a solvable series.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.subgroup_solvable}
+\leancaption{Lean proof: every subgroup of a solvable group is solvable}
+\begin{leancode}
+-- Lean proof: every subgroup of a solvable group is solvable.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem subgroup_solvable {G : Type*} [Group G] [Group.IsSolvable G]
+    (H : Subgroup G) : Group.IsSolvable H :=
+  inferInstance
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{theorem}
+\label{thm:5.16}
+Every quotient of a solvable group is solvable.
+\end{theorem}
+
+\begin{proof}
+It is enough to show that if $G$ is solvable and $f\colon G\to H$ is an
+onto map, then $H$ is solvable. Let
+$G=G_0\ge G_1\ge\cdots\ge G_t=1$ be a solvable series. Then
+\[
+  H=f(G_0)\ge f(G_1)\ge\cdots\ge f(G_t)=1
+\]
+is a normal series of $H$. Indeed, if $f(x_{i+1})\in f(G_{i+1})$ and
+$f(x_i)\in f(G_i)$, then
+\[
+  f(x_i)f(x_{i+1})f(x_i)^{-1}
+  =f(x_ix_{i+1}x_i^{-1})\in f(G_{i+1}).
+\]
+The map $\varphi\colon G_i\to f(G_i)/f(G_{i+1})$ given by
+\[
+  x_i\mapsto f(x_i)f(G_{i+1})
+\]
+is onto. Since $G_{i+1}\le\ker\varphi$, it induces an onto map
+$G_i/G_{i+1}\to f(G_i)/f(G_{i+1})$. The first group is abelian, so its
+quotient $f(G_i)/f(G_{i+1})$ is abelian. Thus $H$ has a solvable series.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.quotient_solvable}
+\leancaption{Lean proof: every quotient of a solvable group is solvable}
+\begin{leancode}
+-- Lean proof: every quotient of a solvable group is solvable.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem quotient_solvable {G : Type*} [Group G] [Group.IsSolvable G]
+    (H : Subgroup G) [H.Normal] : Group.IsSolvable (G ⧸ H) :=
+  inferInstance
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+Theorem~\ref{thm:5.16} finishes the proof of Theorem~\ref{thm:5.9}. That
+proof produced a solvable group $\operatorname{Gal}(K_t/F)$, and
+$\operatorname{Gal}(E/F)$ is a quotient of it.
+
+\begin{theorem}
+\label{thm:5.17}
+If $H\triangleleft G$, and if both $H$ and $G/H$ are solvable, then $G$
+is solvable.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  G/H=K_1\ge K_2\ge\cdots\ge K_n=1
+\]
+be a solvable series. By the correspondence theorem, there are subgroups
+$K_i'$ with $H\le K_i'\le G$ and $K_i'/H\cong K_i$, such that
+\[
+  G\ge K_1'\ge K_2'\ge\cdots\ge K_n'=H.
+\]
+Also $K_{i+1}'\triangleleft K_i'$, and
+$K_i'/K_{i+1}'\cong K_i/K_{i+1}$ is abelian. Since $H$ is solvable, it
+has a solvable series. Splicing the two series at $H$ gives a solvable
+series for $G$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.solvable_extension}
+\leancaption{Lean proof: a solvable normal subgroup with solvable quotient gives a solvable group}
+\begin{leancode}
+-- Lean proof: a solvable normal subgroup with solvable quotient gives a solvable group.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem solvable_extension {G : Type*} [Group G] (H : Subgroup G) [H.Normal]
+    [Group.IsSolvable H] [Group.IsSolvable (G ⧸ H)] :
+    Group.IsSolvable G :=
+  Group.isSolvable_of_subgroup_quotient H
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{corollary}
+\label{cor:5.18}
+If $H$ and $K$ are solvable groups, then $H\times K$ is solvable.
+\end{corollary}
+
+\begin{proof}
+Let $G=H\times K$. Then $H\triangleleft G$ and $G/H\cong K$. Apply
+Theorem~\ref{thm:5.17}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.19}
+Every finite $p$-group $G$ is solvable.
+\end{theorem}
+
+\begin{proof}
+We use induction on $|G|$. By the center theorem for $p$-groups,
+$Z(G)\ne 1$. Thus $G/Z(G)$ is a $p$-group of smaller order, so it is
+solvable by induction. The center $Z(G)$ is abelian, hence solvable.
+Theorem~\ref{thm:5.17} shows that $G$ is solvable.
+\end{proof}
+
+Here is another proof. Every composition factor of $G$ must be a simple
+$p$-group. The only finite simple $p$-group has order $p$. Thus every
+composition factor is cyclic of prime order, and $G$ is solvable.
+
+Another way to study solvable groups uses commutators.
+
+\begin{definition}
+\label{def:5.12}
+The \emph{higher commutator subgroups} of $G$ are defined by
+\[
+  G^{(0)}=G,\qquad G^{(i+1)}=[G^{(i)},G^{(i)}].
+\]
+The series
+\[
+  G=G^{(0)}\ge G^{(1)}\ge G^{(2)}\ge\cdots
+\]
+is the \emph{derived series} of $G$.
+\end{definition}
+
+We need a new kind of subgroup to see that the higher commutator
+subgroups are normal.
+
+\begin{definition}
+\label{def:5.13}
+An \emph{automorphism} of a group $G$ is an isomorphism $\varphi\colon
+G\to G$. A subgroup $H$ of $G$ is \emph{characteristic} in $G$, written
+$H\operatorname{char}G$, if $\varphi(H)=H$ for every automorphism
+$\varphi$ of $G$.
+\end{definition}
+
+If $\varphi(H)\le H$ for every automorphism $\varphi$, then
+$H\operatorname{char}G$. Indeed, both $\varphi$ and $\varphi^{-1}$ are
+automorphisms, so $\varphi^{-1}(H)\le H$ gives
+$H\le\varphi(H)$ and hence equality. Conjugation by an element is an
+automorphism. Therefore every characteristic subgroup is normal.
+
+\begin{lemma}
+\label{lem:5.20}
+(i) If $H\operatorname{char}K$ and $K\operatorname{char}G$, then
+$H\operatorname{char}G$.
+(ii) If $H\operatorname{char}K$ and $K\triangleleft G$, then
+$H\triangleleft G$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $\varphi$ be an automorphism of $G$. Then $\varphi(K)=K$, so
+$\varphi|_K$ is an automorphism of $K$. Since $H\operatorname{char}K$, we
+have $\varphi(H)=(\varphi|_K)(H)=H$.
+
+(ii) Let $a\in G$ and let $\varphi$ be conjugation by $a$. Since
+$K\triangleleft G$, the map $\varphi|_K$ is an automorphism of $K$. Since
+$H\operatorname{char}K$, we have $(\varphi|_K)(H)\le H$. Thus
+$aha^{-1}=\varphi(h)\in H$ for every $h\in H$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.21}
+For every group $G$, the higher commutator subgroups are characteristic,
+and hence normal, subgroups of $G$.
+\end{theorem}
+
+\begin{proof}
+We use induction on $i\ge 1$. The commutator subgroup $G'=G^{(1)}$ is
+generated by all commutators $aba^{-1}b^{-1}$. If $\varphi$ is an
+automorphism of $G$, then
+\[
+  \varphi(aba^{-1}b^{-1})
+  =\varphi(a)\varphi(b)\varphi(a)^{-1}\varphi(b)^{-1}
+\]
+is again a commutator. Hence $\varphi(G')\le G'$. For the induction step,
+we have shown that $G^{(i+1)}$ is characteristic in $G^{(i)}$. By
+induction, $G^{(i)}$ is characteristic in $G$. Lemma~\ref{lem:5.20}(i)
+shows that $G^{(i+1)}$ is characteristic in $G$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.derivedSeries_characteristic}
+\leancaption{Lean proof: every term of the derived series is characteristic}
+\begin{leancode}
+-- Lean proof: every term of the derived series is characteristic.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem derivedSeries_characteristic (G : Type*) [Group G] (n : ℕ) :
+    (Subgroup.derivedSeries G n).Characteristic :=
+  Subgroup.derivedSeries_characteristic G n
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+The derived series is a normal series when it reaches $1$. The next result
+shows that the derived series goes down at least as fast as any solvable
+series.
+
+\begin{lemma}
+\label{lem:5.22}
+If $G=G_0\ge G_1\ge\cdots\ge G_n=1$ is a solvable series, then
+$G_i\ge G^{(i)}$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $i\ge 0$. For $i=0$, we have $G_0=G=G^{(0)}$. For the
+induction step, note that $G_i/G_{i+1}$ is abelian, so
+$G_{i+1}\ge G_i'$. The induction hypothesis gives $G_i\ge G^{(i)}$.
+Hence
+\[
+  G_{i+1}\ge G_i'\ge (G^{(i)})'=G^{(i+1)}.
+\]
+This proves the claim.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.23}
+A group $G$ is solvable if and only if $G^{(n)}=1$ for some $n$.
+\end{theorem}
+
+\begin{proof}
+Let $G=G_0\ge G_1\ge\cdots\ge G_n=1$ be a solvable series. By
+Lemma~\ref{lem:5.22}, $G_i\ge G^{(i)}$ for all $i$. In particular,
+$1=G_n\ge G^{(n)}$, so $G^{(n)}=1$.
+
+Conversely, suppose $G^{(n)}=1$. Then the derived series is a normal
+series, since each term is characteristic by Theorem~\ref{thm:5.21}. Its
+factor groups $G^{(i)}/G^{(i+1)}$ are abelian. Thus it is a solvable
+series for $G$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.solvable_iff_derivedSeries_trivial}
+\leancaption{Lean proof: a group is solvable iff its derived series reaches the trivial subgroup}
+\begin{leancode}
+-- Lean proof: a group is solvable iff its derived series reaches the trivial subgroup.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem solvable_iff_derivedSeries_trivial (G : Type*) [Group G] :
+    Group.IsSolvable G ↔ ∃ n : ℕ, Subgroup.derivedSeries G n = ⊥ :=
+  Group.isSolvable_def G
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+The derived series gives new proofs of Theorems~\ref{thm:5.15},
+\ref{thm:5.16}, and \ref{thm:5.17}. If $H\le G$, then
+$H^{(i)}\le G^{(i)}$ for all $i$. Hence $G^{(n)}=1$ implies $H^{(n)}=1$.
+If $f\colon G\to K$ is onto, then $f(G^{(i)})=f(G)^{(i)}$ for all
+$i$. Hence $G^{(n)}=1$ implies $f(G)^{(n)}=1$. Finally, let
+$H\triangleleft G$ and $K=G/H$. If $K^{(n)}=1$, then
+$f(G^{(n)})=1$ for the natural map $f$, so $G^{(n)}\le H$. If
+$H^{(m)}=1$, then $(G^{(n)})^{(m)}\le H^{(m)}=1$. Also
+$G^{(m+n)}=(G^{(n)})^{(m)}$ by induction on $n$.
+
+\begin{definition}
+\label{def:5.14}
+A normal subgroup $H$ of a group $G$ is a \emph{minimal normal subgroup}
+if $H\ne 1$ and there is no normal subgroup $K$ of $G$ with $1<K<H$.
+\end{definition}
+
+Minimal normal subgroups always exist in nontrivial finite groups.
+
+\begin{theorem}
+\label{thm:5.24}
+If $G$ is a finite solvable group, then every minimal normal subgroup is
+elementary abelian.
+\end{theorem}
+
+\begin{proof}
+Let $V$ be a minimal normal subgroup of $G$. Lemma~\ref{lem:5.20}(ii)
+shows that if $H\operatorname{char}V$, then $H\triangleleft G$. Since $V$
+is minimal, either $H=1$ or $H=V$. In particular,
+$V'\operatorname{char}V$, so either $V'=1$ or $V'=V$. Since $G$ is
+solvable, its subgroup $V$ is solvable. Theorem~\ref{thm:5.23} rules out
+$V'=V$. Thus $V'=1$, so $V$ is abelian. For any prime $p$, a Sylow
+$p$-subgroup $P$ of $V$ is characteristic in $V$. Hence $V$ is an
+abelian $p$-group. Also $\{x\in V:x^p=1\}\operatorname{char}V$, so $V$ is
+elementary abelian.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.25}
+If $V$ is a minimal normal subgroup of a finite solvable group $G$, then
+$G$ acts on $V$ as a group of linear transformations.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:5.24}, $V$ is an elementary $p$-group. Thus $V$ is a
+vector space over $\mathbb{Z}_p$, and every group homomorphism on $V$ is
+linear. Define $\theta\colon G\to\operatorname{GL}(V)$ by
+$\theta(a)=\varphi_a$, where $\varphi_a(v)=ava^{-1}$. Normality of $V$
+shows that $\varphi_a(v)\in V$. Each $\varphi_a$ is one-to-one, because it
+is the restriction of an automorphism. A finite-dimensional space has no
+proper subspace of the same dimension, so each $\varphi_a$ is
+invertible.
+\end{proof}
+
+What are the groups whose only characteristic subgroups are $G$ and $1$?
+Such groups are sometimes called characteristically simple.
+
+\begin{theorem}
+\label{thm:5.26}
+A finite group $G$ with no characteristic subgroups other than $G$ and
+$1$ is either simple or a direct product of isomorphic simple groups.
+\end{theorem}
+
+\begin{proof}
+Choose a minimal normal subgroup $H$ of $G$ whose order is smallest among
+all nontrivial normal subgroups. Write $H=H_1$. Consider all subgroups of
+$G$ of the form $H_1\times\cdots\times H_n$, where $n\ge 1$, each
+$H_i\triangleleft G$, and each $H_i\cong H$. Let $M$ be such a subgroup
+of largest possible order. We show that $M=G$ by showing that
+$M\operatorname{char}G$.
+
+It is enough to show that $\varphi(H_i)\le M$ for every $i$ and every
+automorphism $\varphi$ of $G$. Clearly $\varphi(H_i)\cong H=H_1$. Also
+$\varphi(H_i)\triangleleft G$: if $a\in G$, write $a=\varphi(b)$; then
+$a\varphi(H_i)a^{-1}=\varphi(bH_ib^{-1})\le\varphi(H_i)$. If
+$\varphi(H_i)\not\le M$, then $\varphi(H_i)\cap M$ is a normal subgroup
+of $G$ with
+\[
+  1<\varphi(H_i)\cap M<\varphi(H_i).
+\]
+The minimal choice of $|H|$ shows that $\varphi(H_i)\cap M=1$. Then
+$\langle M,\varphi(H_i)\rangle=M\times\varphi(H_i)$ has the same form as
+$M$ but larger order, a contradiction. Thus $M\operatorname{char}G$, and
+so $M=G$.
+
+Finally, $H=H_1$ must be simple. If $N$ is a nontrivial normal subgroup
+of $H$, then $N$ is a normal subgroup of $M=G$. This contradicts the
+minimal choice of $H$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.27}
+A minimal normal subgroup $H$ of a finite group $G$ is either simple or a
+direct product of isomorphic simple subgroups.
+\end{corollary}
+
+\begin{proof}
+If $N\operatorname{char}H$, then $N\triangleleft G$ by
+Lemma~\ref{lem:5.20}(ii). Since $H$ is a minimal normal subgroup, either
+$N=1$ or $N=H$. Thus $H$ has no proper characteristic subgroups.
+Theorem~\ref{thm:5.26} gives the result.
+\end{proof}
+
+\begin{exercise}
+\label{exr:5.15}
+Every refinement of a solvable series is a solvable series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.16}
+A solvable group that has a composition series must be finite.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.17}
+If $G$ has a composition series and $H\triangleleft G$, then $G$ has a
+composition series with $H$ as one of its terms.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.18}
+(i) If $S$ and $T$ are solvable subgroups of $G$ with $S\triangleleft G$,
+then $ST$ is solvable.
+(ii) Every finite group $G$ has a unique maximal normal solvable subgroup
+$\mathcal{S}(G)$. Also $G/\mathcal{S}(G)$ has no nontrivial normal
+solvable subgroups.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.19}
+(i) If $p$ and $q$ are primes, then every group of order $p^2q$ is
+solvable.
+(ii) If $p$ and $q$ are primes with $p<q$, then every group of order
+$pq^n$ is solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.20}
+(i) Show that $S_4$ has no series
+\[
+  S_4=G_0\ge G_1\ge\cdots\ge G_n=1
+\]
+with all factor groups cyclic and every $G_i$ normal in $G$. Such groups
+have this property.
+(ii) Show that every finite $p$-group has such a series.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.21}
+If $G$ is a group with $|G|<60$, then $G$ is solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.22}
+Burnside proved that the number of elements in a class of conjugate elements of a
+finite simple group is never a prime power larger than $1$. Use this fact
+to prove Burnside's theorem: if $p$ and $q$ are primes, then every group of
+order $p^mq^n$ is solvable.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.23}
+Prove that the following statements are equivalent:
+(i) every group of odd order is solvable;
+(ii) every finite simple group has even order.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.24}
+Let $G$ be a finite group of order greater than $1$. If $G$ is solvable,
+then $G$ contains a nontrivial normal abelian subgroup. If $G$ is not
+solvable, then $G$ contains a nontrivial normal subgroup $H$ with
+$H=H'$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.25}
+For every group $G$, its center $Z(G)$ is characteristic in $G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.26}
+If $H\triangleleft G$ and $(|H|,[G:H])=1$, then $H\operatorname{char}G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.27}
+If $H\operatorname{char}G$ and $H\le K\le G$, then
+$K/H\operatorname{char}G/H$ implies $K\operatorname{char}G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.28}
+Give an example of a group $G$ with a normal subgroup that is not
+characteristic.
+\end{exercise}
+
+\begin{definition}
+\label{def:5.15}
+A subgroup $R$ of $G$ is \emph{fully invariant} if $\varphi(R)\le R$ for
+every homomorphism $\varphi\colon G\to G$.
+\end{definition}
+
+Every fully invariant subgroup is characteristic, and hence normal.
+
+\begin{exercise}
+\label{exr:5.29}
+Prove that the higher commutator subgroups are fully invariant.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.30}
+Show that $Z(G)$ need not be fully invariant.
+\end{exercise}
+
+\section{Two Theorems of P. Hall}
+
+The main results of this section extend the Sylow theorems. They hold for
+finite solvable groups, and they characterize them.
+
+\begin{theorem}[P. Hall, 1928]
+\label{thm:5.28}
+Let $G$ be a solvable group of order $ab$, where $(a,b)=1$. Then $G$
+contains a subgroup of order $a$. Moreover, any two subgroups of order $a$
+are conjugate.
+\end{theorem}
+
+\begin{proof}
+We use induction on $|G|$. The base step is trivial.
+
+\emph{Case 1.} Suppose $G$ has a normal subgroup $R$ of order $a'b'$,
+where $a'\mid a$, $b'\mid b$, and $b'<b$.
+
+For existence, $G/R$ is a solvable group of order
+$(a/a')(b/b')<ab$. By induction, $G/R$ has a subgroup $A/R$ of order
+$a/a'$. Then $A$ has order $(a/a')|R|=ab'<ab$. Since $A$ is solvable, it
+has a subgroup of order $a$ by induction.
+
+To prove that two subgroups of order $a$ are conjugate, let $A$ and $A'$ be subgroups of $G$ of order $a$. Put
+$k=|AR|$. Since $AR\le G$, Lagrange's theorem gives $k=a''b''$ with
+$a''\mid a$ and $b''\mid b$. Since $(a,b)=1$ and $A\le AR$, we get
+$a\mid a''$ and hence $a=a''$. Since $R\le AR$, we get $a'b'\mid k$ and
+hence $b'\mid b''$. The product formula gives
+$k\mid aa'b'=a^2b'$. Thus $|AR|=ab'$. A similar calculation gives
+$|A'R|=ab'$. Therefore $AR/R$ and $A'R/R$ are subgroups of $G/R$ of
+order $a/a'$. By induction, they are conjugate, say by $xR\in G/R$. Then
+$xARx^{-1}=A'R$. Now $xAx^{-1}$ and $A'$ are subgroups of $A'R$ of order
+$a$. By induction, they are conjugate. This proves Case 1.
+
+Now suppose every proper normal subgroup of $G$ has order divisible by
+$b$. Let $H$ be a minimal normal subgroup of $G$. By
+Theorem~\ref{thm:5.24}, $H$ is an abelian $p$-group for some prime $p$.
+Thus $b=p^m$, and $H$ is a Sylow $p$-subgroup of $G$. Normality of $H$
+makes it unique, because all Sylow $p$-subgroups are conjugate. This
+reduces the proof to Case 2.
+
+\emph{Case 2.} Suppose $|G|=ap^m$, where $p\nmid a$, $G$ has a normal
+abelian Sylow $p$-subgroup $H$, and $H$ is the unique minimal normal
+subgroup of $G$.
+
+For existence, $G/H$ is solvable of order $a$. Let $K/H$ be a minimal
+normal subgroup of $G/H$. Then $|K/H|=q^n$ for a prime $q\ne p$, and so
+$|K|=p^mq^n$. If $Q$ is a Sylow $q$-subgroup of $K$, then $K=HQ$. Put
+$N^*=N_G(Q)$ and $N=N^*\cap K=N_K(Q)$. We claim that $|N^*|=a$. The
+Frattini argument gives $G=KN^*$. Since
+$G/K=KN^*/K\cong N^*/(N^*\cap K)=N^*/N$, we have
+$|N^*|=|G||N|/|K|$. Since $K=HQ$ and $Q\le N\le K$, we have $K=HN$.
+Thus
+\[
+  |K|=|HN|=\frac{|H||N|}{|H\cap N|}
+  \quad\text{and}\quad
+  |N^*|=\frac{|G|}{|H|}|H\cap N|=a|H\cap N|.
+\]
+So $|N^*|=a$ once $H\cap N=1$. We prove this in two steps.
+
+First, $H\cap N\le Z(K)$. Let $x\in H\cap N$. Every $k\in K=HQ$ has
+the form $k=hs$ with $h\in H$ and $s\in Q$. Since $H$ is abelian, $x$
+commutes with $h$. To see that $x$ commutes with $s$, note that
+$(xsx^{-1})s^{-1}\in Q$, because $x$ maps $Q$ to itself. Also
+$x(sx^{-1}s^{-1})\in H$, because $H$ is normal. Thus
+$xsx^{-1}s^{-1}\in Q\cap H=1$.
+
+Second, $Z(K)=1$. By Lemma~\ref{lem:5.20}(ii), $Z(K)\triangleleft G$. If
+$Z(K)\ne 1$, then it contains a minimal normal subgroup of $G$. Hence
+$H\le Z(K)$, because $H$ is the unique minimal normal subgroup of $G$.
+Since $K=HQ$, it follows that $Q\operatorname{char}K$. Thus
+$Q\triangleleft G$ by Lemma~\ref{lem:5.20}(ii), and so $H\le Q$, a
+contradiction. Hence $Z(K)=1$ and $H\cap N=1$. Therefore $|N^*|=a$.
+
+To prove that the two subgroups are conjugate, keep the notation above. Let $A$ be another subgroup of
+$G$ of order $a$. Since $|AK|$ is divisible by $a$ and by $|K|=p^mq^n$,
+we have $|AK|=ab=|G|$ and $AK=G$. Thus
+$G/K=AK/K\cong A/(A\cap K)$, and $|A\cap K|=q^n$. By Sylow's theorem,
+$A\cap K$ is conjugate to $Q$. Conjugate subgroups have conjugate
+sets $N_G(\cdot)$, so $N^*=N_G(Q)$ is conjugate to $N_G(A\cap K)$, and
+$|N_G(A\cap K)|=a$. Since $A\cap K\triangleleft A$, we have
+$A\le N_G(A\cap K)$. Both groups have order $a$, so
+$A=N_G(A\cap K)$. Therefore $A$ is conjugate to $N^*$.
+\end{proof}
+
+\begin{definition}
+\label{def:5.16}
+If $G$ is a finite group, then a \emph{Hall subgroup} $H$ of $G$ is a
+subgroup whose order and index are relatively prime. That is,
+$(|H|,[G:H])=1$.
+\end{definition}
+
+It is often useful to name the prime factors of the order of a group.
+Let $\pi$ be a set of primes. A \emph{$\pi$-number} is an integer whose
+prime factors all lie in $\pi$. Its complement is written $\pi'$. Thus a
+$\pi'$-number has no prime factor in $\pi$.
+
+\begin{definition}
+\label{def:5.17}
+If $\pi$ is a set of primes, then a group $G$ is a \emph{$\pi$-group} if
+the order of every element of $G$ is a $\pi$-number. A group is a
+\emph{$\pi'$-group} if the order of every element is a $\pi'$-number.
+\end{definition}
+
+If $\pi=\{p\}$, then $\pi$-groups are $p$-groups. A $\pi'$-group has no
+elements of order a power of $p$. Every Sylow $p$-subgroup of a finite
+group is a Hall $p$-subgroup. Hall's theorem says that Hall
+$\pi$-subgroups always exist in finite solvable groups. For $|\pi|\ge 2$,
+they need not exist in general.
+
+\begin{example}
+\label{ex:5.4}
+Let $G=A_5$ and $\pi=\{3,5\}$. Since $|A_5|=60$, a Hall $\pi$-subgroup
+would have index $4$ and order $15$. No such subgroup exists.
+\end{example}
+
+\begin{definition}
+\label{def:5.18}
+Let $p$ be a prime, and let $G$ be a finite group of order $ap^n$, where
+$a$ is a $p'$-number. A \emph{$p$-complement} of $G$ is a subgroup of
+order $a$.
+\end{definition}
+
+Theorem~\ref{thm:5.28} implies that every finite solvable group has a
+$p$-complement for every prime $p$. If $|G|=p^mq^n$, then a Sylow
+$q$-subgroup is a $p$-complement, and a Sylow $p$-subgroup is a
+$q$-complement. The converse of Theorem~\ref{thm:5.28} uses Burnside's
+theorem: every group of order $p^mq^n$ is solvable.
+
+\begin{theorem}[P. Hall, 1937]
+\label{thm:5.29}
+If $G$ is a finite group having a $p$-complement for every prime $p$,
+then $G$ is solvable.
+\end{theorem}
+
+\begin{proof}
+We use induction on $|G|$. Suppose there is a group that is not solvable that
+satisfies the hypothesis. Choose one of smallest order, say $G$. If $G$
+has a nontrivial normal subgroup $N$, and if $H$ is a Hall
+$\pi$-subgroup of $G$, then $H\cap N$ is a Hall $\pi$-subgroup of $N$,
+and $HN/N$ is a Hall $\pi$-subgroup of $G/N$. Both $N$ and $G/N$ have
+order smaller than $|G|$, so both are solvable. Theorem~\ref{thm:5.17}
+then makes $G$ solvable, a contradiction. Thus $G$ is simple.
+
+Write $|G|=p_1^{e_1}\cdots p_n^{e_n}$ with distinct primes $p_i$.
+For each $i$, let $H_i$ be a Hall $p_i'$-subgroup of $G$. Then
+$[G:H_i]=p_i^{e_i}$, so $|H_i|=\prod_{j\ne i}p_j^{e_j}$. Put
+$D=H_3\cap\cdots\cap H_n$. Then
+$[G:D]=\prod_{i=3}^n p_i^{e_i}$, so $|D|=p_1^{e_1}p_2^{e_2}$. Now $D$
+is solvable by Burnside's theorem. Let $N$ be a minimal normal subgroup of
+$D$. By Theorem~\ref{thm:5.24}, $N$ is elementary abelian; assume it is
+a $p_1$-group. Since $[G:D\cap H_2]=\prod_{i=2}^n p_i^{e_i}$, we have
+$|D\cap H_2|=p_1^{e_1}$. Thus $D\cap H_2$ is a Sylow $p_1$-subgroup of
+$D$, and $N\le D\cap H_2\le H_2$. Also $|D\cap H_1|=p_2^{e_2}$, and
+comparison of orders gives $G=H_2(D\cap H_1)$.
+
+Let $g\in G$ and write $g=hd$ with $h\in H_2$ and $d\in D\cap H_1$. If
+$x\in N$, then
+\[
+  gxg^{-1}=hdxd^{-1}h^{-1}=hyh^{-1}
+\]
+for $y=dxd^{-1}\in N$, since $N\triangleleft D$. Also
+$hyh^{-1}\in H_2$, because $N\le H_2$. Therefore the normal subgroup
+$N^G$ generated by $N$ lies in $H_2$. Since $H_2<G$, $N^G\ne 1$ is a
+proper normal subgroup of $G$. This contradicts the simplicity of $G$.
+\end{proof}
+
+The proof illustrates a common method. Many theorems have the form ``if
+$G$ has property $P$, then $G$ has property $Q$''. One assumes that $G$
+has smallest possible order with $P$ but not $Q$, and one obtains a
+contradiction. R. Baer called such a group a ``least criminal''. The proof
+also reduces the problem to simple groups. This reduction explains why
+the classification of finite simple groups is so important.
+
+\begin{exercise}
+\label{exr:5.31}
+If $G$ is a finite group and $H$ is a normal Hall subgroup, then
+$H\operatorname{char}G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.32}
+(i) If $G$ is a finite solvable group, then for every set of primes $\pi$,
+a maximal $\pi$-subgroup is a Hall $\pi$-subgroup.
+(ii) Let $\pi=\{3,5\}$. Show that both $\mathbb{Z}_3$ and $\mathbb{Z}_5$
+are maximal $\pi$-subgroups of $S_5$. Conclude that maximal
+$\pi$-subgroups need not be isomorphic when $G$ is not solvable.
+(iii) If $\pi=\{2,5\}$, then a maximal $\pi$-subgroup of $S_5$ is not a
+Hall $\pi$-subgroup.
+\end{exercise}
+
+\begin{definition}
+\label{def:5.19}
+If $\pi$ is a set of primes, define $O^\pi(G)$ to be the subgroup of $G$
+generated by all normal $\pi$-subgroups of $G$.
+\end{definition}
+
+\begin{exercise}
+\label{exr:5.33}
+Show that $O^\pi(G)$ is a characteristic subgroup of $G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.34}
+Show that $O^\pi(G)$ is the intersection of all maximal $\pi$-subgroups
+of $G$.
+\end{exercise}
+
+\section{Central Series and Nilpotent Groups}
+
+The Sylow theorems show that $p$-groups give information about arbitrary
+finite groups. Also $p$-groups have many normal subgroups. This suggests
+that normal series may be a strong tool for their study. The same methods
+apply to a larger class, the nilpotent groups, which one may view as
+generalized $p$-groups.
+
+\begin{definition}
+\label{def:5.20}
+If $H,K\le G$, then
+\[
+  [H,K]=\langle[h,k]:h\in H,\ k\in K\rangle,
+\]
+where $[h,k]=hkh^{-1}k^{-1}$ is the commutator.
+\end{definition}
+
+The commutator subgroup $G'$ equals $[G,G]$, and
+$G^{(i+1)}=[G^{(i)},G^{(i)}]$. We say that a subgroup $K$ maps $H$ to itself
+if $K\le N_G(H)$.
+
+\begin{definition}
+\label{def:5.21}
+If $H\le G$, the \emph{centralizer} of $H$ in $G$ is
+\[
+  C_G(H)=\{x\in G:x\in G \text{ commutes with every } h\in H\}.
+\]
+That is, $C_G(H)=\{x\in G:[x,h]=1\text{ for all }h\in H\}$.
+\end{definition}
+
+A subgroup $K$ commutes with $H$ if $K\le C_G(H)$. If $K\triangleleft G$ and
+$[x,y]\in K$, then $x$ and $y$ commute modulo $K$.
+
+\begin{lemma}
+\label{lem:5.30}
+(i) If $K\triangleleft G$ and $K\le H\le G$, then $[H,G]\le K$ if and
+only if $H/K\le Z(G/K)$.
+(ii) If $H,K\le G$ and $f\colon G\to L$ is a homomorphism, then
+$f([H,K])=[f(H),f(K)]$.
+\end{lemma}
+
+\begin{proof}
+(i) If $h\in H$ and $g\in G$, then $hKgK=gKhK$ if and only if
+$[h,g]K=K$, which holds exactly when $[h,g]\in K$.
+
+(ii) Both sides are generated by all $f([h,k])=[f(h),f(k)]$.
+\end{proof}
+
+\begin{definition}
+\label{def:5.22}
+Define characteristic subgroups $\gamma_i(G)$ of $G$ by induction:
+\[
+  \gamma_1(G)=G,\qquad \gamma_{i+1}(G)=[\gamma_i(G),G].
+\]
+\end{definition}
+
+Notice that $\gamma_2(G)=[G,G]=G'=G^{(1)}$. Also
+$\gamma_{i+1}(G)\le\gamma_i(G)$. Lemma~\ref{lem:5.30}(i) shows that
+$[\gamma_i(G),G]=\gamma_{i+1}(G)$ gives
+$\gamma_i(G)/\gamma_{i+1}(G)\le Z(G/\gamma_{i+1}(G))$.
+
+\begin{definition}
+\label{def:5.23}
+The \emph{lower central series} of $G$ is the series
+\[
+  G=\gamma_1(G)\ge\gamma_2(G)\ge\cdots.
+\]
+It is a normal series when it reaches $1$.
+\end{definition}
+
+There is another series of interest.
+
+\begin{definition}
+\label{def:5.24}
+The \emph{higher centers} $\zeta_i(G)$ are the characteristic subgroups
+of $G$ defined by induction:
+\[
+  \zeta_0(G)=1,\qquad \zeta_{i+1}(G)/\zeta_i(G)=Z(G/\zeta_i(G)).
+\]
+That is, if $\nu_i\colon G\to G/\zeta_i(G)$ is the natural map, then
+$\zeta_{i+1}(G)$ is the preimage of the center.
+\end{definition}
+
+Of course, $\zeta_1(G)=Z(G)$.
+
+\begin{definition}
+\label{def:5.25}
+The \emph{upper central series} is
+\[
+  1=\zeta_0(G)\le\zeta_1(G)\le\zeta_2(G)\le\cdots.
+\]
+\end{definition}
+
+When no confusion can occur, we write $\zeta_i$ for $\zeta_i(G)$ and
+$\gamma_i$ for $\gamma_i(G)$.
+
+\begin{theorem}
+\label{thm:5.31}
+For a group $G$, there is an integer $c$ with $\zeta_c(G)=G$ if and only
+if $\gamma_{c+1}(G)=1$. In this case,
+\[
+  \gamma_{c+1-i}(G)\le\zeta_i(G)\qquad\text{for all }i.
+\]
+\end{theorem}
+
+\begin{proof}
+Assume $\zeta_c=G$. We prove the inclusion by induction on $i$. For
+$i=0$, we have $\gamma_1=G=\zeta_c$. If
+$\gamma_{i+1}\le\zeta_{c-i}$, then
+\[
+  \gamma_{i+2}=[\gamma_{i+1},G]\le[\zeta_{c-i},G]\le\zeta_{c-i-1},
+\]
+where the last inclusion follows from Lemma~\ref{lem:5.30}. Thus the
+inclusion always holds. For $i=c$, it gives $\gamma_{c+1}\le\zeta_0=1$.
+
+Now assume $\gamma_{c+1}=1$. We prove
+$\gamma_{c+1-j}\le\zeta_j$ by induction on $j$. For $j=0$, we have
+$\gamma_{c+1}=1=\zeta_0$. If $\gamma_{c+1-j}\le\zeta_j$, then the third
+isomorphism theorem gives an onto map
+$G/\gamma_{c+1-j}\to G/\zeta_j$. Since
+$[\gamma_{c-j},G]=\gamma_{c+1-j}$, Lemma~\ref{lem:5.30} gives
+\[
+  \gamma_{c-j}/\gamma_{c+1-j}\le Z(G/\gamma_{c+1-j}).
+\]
+A quotient of a center contains the image of the center, so
+\[
+  \gamma_{c-j}/\gamma_{c+1-j}\le Z(G/\zeta_j)=\zeta_{j+1}/\zeta_j.
+\]
+Thus $\gamma_{c-j}\le\zeta_{j+1}$. At $j=c$, this gives
+$G=\gamma_1\le\zeta_c$.
+\end{proof}
+
+\begin{theorem}[Schur]
+\label{thm:5.32}
+If $G$ is a group with $G/Z(G)$ finite, then $G'$ is finite.
+\end{theorem}
+
+\begin{proof}
+We use Ornstein's proof. Let $g_1,\dots,g_n$ be representatives of the
+sets $gZ(G)$ as $g$ runs through $G$. Every $x\in G$ has the form $x=g_iz$ for some
+$i$ and some $z\in Z(G)$. For all $x,y\in G$,
+\[
+  [x,y]=[g_iz,g_jz']=[g_i,g_j].
+\]
+Thus every commutator has the form $[g_i,g_j]$ for some $i,j$. Hence $G'$
+has at most $n^2$ generators.
+
+Every element $g'\in G'$ is a product $c_1\cdots c_t$ of commutators. No
+inverse elements are needed, because $[x,y]^{-1}=[y,x]$. Choose such a product
+with $t$ minimal. We will show that $t<n^3$ for every $g'\in G'$.
+
+First, we prove by induction on $r\ge 1$ that
+\[
+  [a,b]^r=(ab)^r(a^{-1}b^{-1})^ru,
+\]
+where $u$ is a product of $r-1$ commutators. The case $r=1$ is clear. For
+the induction step, note that $xy=yx[x^{-1},y^{-1}]$ for all $x,y\in G$.
+Thus, for $r>1$,
+\[
+  [a,b]^{r+1}=ab[a^{-1},b^{-1}](ab)^r(a^{-1}b^{-1})^ru\cdot c
+\]
+for some commutator $c$. This gives the formula.
+
+Since $yx=x^{-1}(xy)x$, we have $(yx)^n=x^{-1}(xy)^nx=(xy)^n$. This uses
+$(ab)^n\in Z(G)$, because $[G:Z(G)]=n$. Therefore
+$(a^{-1}b^{-1})^n=((ba)^{-1})^n=((ba)^n)^{-1}=((ab)^n)^{-1}$. It follows
+that $[a,b]^n$ is a product of $n-1$ commutators.
+
+Now take a minimal expression $g'=c_1\cdots c_t$ as a product of
+commutators. Suppose $t\ge n^3$. Then some commutator $c$ appears $m>n$
+times, because there are fewer than $n^2$ distinct commutators. Using
+$xyx=(xyx^{-1})x^2$, we can bring all $m$ copies together. This only
+replaces some commutators by conjugates, which are still commutators, and
+keeps the total number of factors unchanged. Then we use the identity
+above to shorten the expression. This contradicts the minimal choice of $t$.
+Hence $t<n^3$, and $G'$ is finite.
+\end{proof}
+
+\begin{definition}
+\label{def:5.26}
+A group $G$ is \emph{nilpotent} if there is an integer $c$ such that
+$\gamma_{c+1}(G)=1$. The least such $c$ is the \emph{class} of $G$.
+\end{definition}
+
+Theorem~\ref{thm:5.31} shows that for nilpotent groups, the upper and
+lower central series are normal series of the same length. A group is
+nilpotent of class $1$ exactly when it is abelian. A nilpotent group of
+class $2$ is described by $\gamma_2(G)=G'\le Z(G)=\zeta_1(G)$. Every
+group of order $p^3$ that is not abelian is nilpotent of class $2$.
+
+\begin{theorem}
+\label{thm:5.33}
+Every finite $p$-group is nilpotent.
+\end{theorem}
+
+\begin{proof}
+Every finite $p$-group has a nontrivial center. If $\zeta_i(G)<G$ for
+some $i$, then $Z(G/\zeta_i(G))\ne 1$, and so $\zeta_i(G)<\zeta_{i+1}(G)$.
+Since $G$ is finite, the series must stop. Thus $\zeta_i(G)=G$ for some
+$i$, and $G$ is nilpotent.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.pgroup_is_nilpotent}
+\leancaption{Lean proof: every finite $p$-group is nilpotent}
+\begin{leancode}
+-- Lean proof: every finite p-group is nilpotent.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem pgroup_is_nilpotent {G : Type*} [Group G] [Finite G] {p : ℕ}
+    [Fact (Nat.Prime p)] (h : IsPGroup p G) : Group.IsNilpotent G :=
+  h.isNilpotent
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+This theorem fails without the finiteness hypothesis. There exist infinite
+$p$-groups that are not nilpotent. McLain gave an infinite $p$-group $G$
+with $Z(G)=1$, with $G'=G$, and with no characteristic subgroup other
+than $G$ and $1$.
+
+\begin{theorem}
+\label{thm:5.34}
+(i) Every nilpotent group $G$ is solvable.
+(ii) If $G\ne 1$ is nilpotent, then $Z(G)\ne 1$.
+(iii) $S_3$ is a solvable group that is not nilpotent.
+\end{theorem}
+
+\begin{proof}
+(i) An easy induction gives $G^{(i)}\le\gamma_i(G)$. If
+$\gamma_{c+1}(G)=1$, then $G^{(c+1)}=1$, so $G$ is solvable.
+
+(ii) Suppose $G\ne 1$ is nilpotent of class $c$. Then
+$\gamma_{c+1}(G)=1$ and $\gamma_c(G)\ne 1$. By
+Theorem~\ref{thm:5.31}, $1\ne\gamma_c(G)\le\zeta_1(G)=Z(G)$.
+
+(iii) The group $S_3$ is solvable, and $Z(S_3)=1$. So $S_3$ is not
+nilpotent by (ii).
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.nilpotent_is_solvable}
+\leancaption{Lean proof: every nilpotent group is solvable}
+\begin{leancode}
+-- Lean proof: every nilpotent group is solvable.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem nilpotent_is_solvable (G : Type*) [Group G] [Group.IsNilpotent G] :
+    Group.IsSolvable G :=
+  inferInstance
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter5.pgroup_is_solvable}
+\leancaption{Lean proof: every finite $p$-group is solvable}
+\begin{leancode}
+-- Lean proof: every finite p-group is solvable.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem pgroup_is_solvable {G : Type*} [Group G] [Finite G] {p : ℕ}
+    [Fact (Nat.Prime p)] (h : IsPGroup p G) : Group.IsSolvable G :=
+  haveI := h.isNilpotent
+  inferInstance
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{theorem}
+\label{thm:5.35}
+Every subgroup $H$ of a nilpotent group $G$ is nilpotent. Moreover, if
+$G$ is nilpotent of class $c$, then $H$ is nilpotent of class at most
+$c$.
+\end{theorem}
+
+\begin{proof}
+An easy induction gives $H\le G\Rightarrow\gamma_i(H)\le\gamma_i(G)$
+for all $i$. Therefore $\gamma_{c+1}(G)=1$ forces $\gamma_{c+1}(H)=1$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.36}
+If $G$ is nilpotent of class $c$ and $H\triangleleft G$, then $G/H$ is
+nilpotent of class at most $c$.
+\end{theorem}
+
+\begin{proof}
+If $f\colon G\to L$ is an onto homomorphism, then
+Lemma~\ref{lem:5.30} gives
+$\gamma_i(L)\le f(\gamma_i(G))$ for all $i$. Thus
+$\gamma_{c+1}(G)=1$ forces $\gamma_{c+1}(L)=1$. Take $f$ to be the
+natural map.
+\end{proof}
+
+The analogue of Theorem~\ref{thm:5.17} for nilpotent groups is false.
+Indeed, $A_3\cong\mathbb{Z}_3$ and $S_3/A_3\cong\mathbb{Z}_2$ are
+abelian, and hence nilpotent. But $S_3$ is not nilpotent. A positive
+result of this type is due to P. Hall: if $H\triangleleft G$ and both $H$
+and $G/H'$ are nilpotent, then $G$ is nilpotent. The analogue of
+Corollary~\ref{cor:5.18} is true.
+
+\begin{theorem}
+\label{thm:5.37}
+If $H$ and $K$ are nilpotent, then their direct product $H\times K$ is
+nilpotent.
+\end{theorem}
+
+\begin{proof}
+An easy induction gives
+$\gamma_i(H\times K)\le\gamma_i(H)\times\gamma_i(K)$ for all $i$. If
+$M=\max\{c,d\}$, where $\gamma_{c+1}(H)=1=\gamma_{d+1}(K)$, then
+$\gamma_{M+1}(H\times K)=1$. Hence $H\times K$ is nilpotent.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.38}
+If $G$ is nilpotent, then it satisfies the condition $H<N_G(H)$: if
+$H<G$, then $H<N_G(H)$.
+\end{theorem}
+
+\begin{proof}
+There is an integer $i$ with $\gamma_{i+1}(G)\le H$ and
+$\gamma_i(G)\not\le H$. This holds for any descending series from $G$ to
+$1$. Now $[\gamma_i(G),H]\le[\gamma_i(G),G]=\gamma_{i+1}(G)\le H$, so
+$\gamma_i(G)$ maps $H$ to itself. Thus $\gamma_i(G)\le N_G(H)$, and $H$ is
+a proper subgroup of $N_G(H)$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.normalizer_condition_of_nilpotent}
+\leancaption{Lean proof: every nilpotent group satisfies the normalizer condition}
+\begin{leancode}
+-- Lean proof: every nilpotent group satisfies the normalizer condition.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem normalizer_condition_of_nilpotent {G : Type*} [Group G]
+    [Group.IsNilpotent G] : NormalizerCondition G :=
+  Group.normalizerCondition_of_isNilpotent
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+The converse of Theorem~\ref{thm:5.38} is also true for finite groups.
+
+\begin{theorem}
+\label{thm:5.39}
+A finite group $G$ is nilpotent if and only if it is the direct product
+of its Sylow subgroups.
+\end{theorem}
+
+\begin{proof}
+If $G$ is the direct product of its Sylow subgroups, then it is nilpotent
+by Theorems~\ref{thm:5.33} and \ref{thm:5.37}.
+
+Conversely, let $P$ be a Sylow $p$-subgroup of $G$. Then $N_G(N_G(P))=N_G(P)$. On the other hand, if $N_G(P)<G$, then
+Theorem~\ref{thm:5.38} shows that $N_G(P)<N_G(N_G(P))$, a contradiction. Hence $N_G(P)=G$ and $P\triangleleft G$. The
+result follows.
+\end{proof}
+
+Every subgroup of prime index is maximal. The converse is false in
+general, since $S_4$ has a maximal subgroup of index $4$. It is true for
+nilpotent groups.
+
+\begin{theorem}
+\label{thm:5.40}
+If $G$ is a nilpotent group, then every maximal subgroup $H$ is normal
+and has prime index.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:5.38}, $H<N_G(H)$. Since $H$ is maximal,
+$N_G(H)=G$, and so $H\triangleleft G$. Thus $G/H$ has prime order.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.41}
+Let $G$ be a nilpotent group.
+\begin{enumerate}[label=(\roman*)]
+  \item If $H$ is a nontrivial normal subgroup, then $H\cap Z(G)\ne 1$.
+  \item If $A$ is a maximal abelian normal subgroup, then
+        $A=C_G(A)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\zeta_0(G)=1$ and $G=\zeta_c(G)$ for some $c$, there is an
+integer $i$ with $H\cap\zeta_i(G)\ne 1$. Let $m$ be the smallest such $i$.
+Now
+\[
+  [H\cap\zeta_m(G),G]\le H\cap[\zeta_m(G),G]\le H\cap\zeta_{m-1}(G)=1,
+\]
+because $H\triangleleft G$. Thus
+$1\ne H\cap\zeta_m(G)\le H\cap Z(G)$.
+
+(ii) Since $A$ is abelian, $A\le C_G(A)$. For the reverse inclusion,
+suppose $g\in C_G(A)$ and $g\notin A$. For any subgroup $H$ of any group
+$G$ and any $g\in G$, we have $gC_G(H)g^{-1}=C_G(g^{-1}Hg)$. Since
+$A\triangleleft G$, it follows that $gC_G(A)g^{-1}=C_G(A)$ for every $g$,
+and so $C_G(A)\triangleleft G$. Thus $C_G(A)/A$ is a nontrivial normal
+subgroup of the nilpotent group $G/A$. By (i), there is $x\notin A$ with
+$Ax\in(C_G(A)/A)\cap Z(G/A)$. The correspondence theorem gives
+$\langle A,x\rangle$ a normal abelian subgroup of $G$ strictly containing
+$A$. This contradicts the choice of $A$ as maximal.
+\end{proof}
+
+\begin{exercise}
+\label{exr:5.35}
+If $G$ is nilpotent of class $2$ and $a\in G$, then the function
+$G\to G$, $x\mapsto[a,x]$, is a homomorphism. Conclude that $C_G(a)$ is
+normal in $G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.36}
+If $G$ is nilpotent of class $c$, then $G/Z(G)$ is nilpotent of class
+$c-1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.37}
+Show that the following conditions on a finite group $G$ are equivalent:
+(i) $G$ is nilpotent;
+(ii) $H<N_G(H)$ for every proper subgroup $H$ of $G$;
+(iii) every maximal subgroup of $G$ is normal.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.38}
+If $H\le Z(G)$ and $G/H$ is nilpotent, then $G$ is nilpotent.
+\end{exercise}
+
+\begin{definition}
+\label{def:5.27}
+A normal series $G=G_1\ge G_2\ge\cdots\ge G_n=1$ with each
+$G_i\triangleleft G$ and $G_i/G_{i+1}\le Z(G/G_{i+1})$ is called a
+\emph{central series}.
+\end{definition}
+
+\begin{exercise}
+\label{exr:5.39}
+(i) If $G$ is nilpotent, then both the upper and lower central series of
+$G$ are central series.
+(ii) Prove that $G$ is nilpotent if and only if it has a central series.
+Moreover, if $G$ is nilpotent of class $c$, then
+$\gamma_{i+1}(G)\le G_{i+1}\le\zeta_{c-i}(G)$ for all $i$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.40}
+If $G$ is nilpotent and $H$ is a minimal normal subgroup of $G$, then
+$H\le Z(G)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.41}
+The group $D_{2n}$ is nilpotent if and only if $n$ is a power
+of $2$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.42}
+Let $G$ be a finite nilpotent group of order $n$. If $m\mid n$, then $G$
+has a subgroup of order $m$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.43}
+(i) If $H$ and $K$ are normal nilpotent subgroups of a finite group $G$,
+then $HK$ is a normal nilpotent subgroup.
+(ii) Every finite group $G$ has a unique maximal normal nilpotent
+subgroup $\mathcal{F}(G)$, called the Fitting subgroup of $G$.
+(iii) Show that $\mathcal{F}(G)\operatorname{char}G$ when $G$ is finite.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.44}
+(i) Show that $\gamma_i(\mathrm{UT}(n,\mathbb{Z}_p))$ consists of all
+upper triangular matrices with $1$'s on the main diagonal and $0$'s on
+the first $i-1$ lines above the main diagonal.
+(ii) The group $\mathrm{UT}(n,\mathbb{Z}_p)$ of all $n\times n$
+upper triangular matrices over $\mathbb{Z}_p$ with $1$'s on the main diagonal is a $p$-group that is
+nilpotent of class $n-1$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.45}
+For each $n\ge 1$, let $G_n$ be a finite $p$-group of class $n$. Define
+$H$ to be the group of sequences $(g_1,g_2,\dots)$ with $g_n\in G_n$ for
+all $n$ and with $g_n=1$ for all large $n$. Show that $H$ is an infinite
+$p$-group that is not nilpotent.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.46}
+If $x,y\in G$, write $x^y=yxy^{-1}$. For $x,y,z\in G$, prove
+\[
+  [x,yz]=[x,y][x,z]^y,\qquad [xy,z]=[y,z]^x[x,z].
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.47}
+If $x,y,z\in G$, write $[x,y,z]=[x,[y,z]]$. Prove the Jacobi identity
+\[
+  [x,y^{-1},z]^y[y,z^{-1},x]^z[z,x^{-1},y]^x=1.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.48}
+Let $[H,K,L]$ be the subgroup generated by all $[h,k,l]$ with
+$h\in H$, $k\in K$, $l\in L$.
+(i) Show that if $[H,K,L]=1=[K,L,H]$, then $[L,H,K]=1$.
+(ii) (Three subgroups lemma) If $N\triangleleft G$ and
+$[H,K,L][K,L,H]\le N$, then $[L,H,K]\le N$.
+(iii) If $H,K,L$ are normal subgroups of $G$, then
+$[L,H,K]\le[H,K,L][K,L,H]$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.49}
+If $G$ is a group with $G=G'$, then $G/Z(G)$ has trivial center.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.50}
+Prove that $[\gamma_i(G),\gamma_j(G)]\le\gamma_{i+j}(G)$ for all $i,j$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.51}
+If $H\triangleleft G$ and $H\cap G'=1$, then $H\le Z(G)$.
+\end{exercise}
+
+\section{$p$-Groups}
+
+Many commutator identities are elementary and useful.
+
+\begin{lemma}
+\label{lem:5.42}
+Let $x,y\in G$, and assume that both $x$ and $y$ commute with $[x,y]$.
+Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $[x,y]^n=[x^n,y]=[x,y^n]$ for all $n\in\mathbb{Z}$;
+  \item $(xy)^n=[y,x]^{n(n-1)/2}x^ny^n$ for all $n\ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We first prove the identity for $n\ge 0$ by induction on $n$. It is
+clear for $n=0$. For the induction step, use the hypothesis to move
+$[x,y]$ through $x$:
+\[
+  [x,y]^{n+1}=x[x,y]^nyx^{-1}y^{-1}
+  =x[x^n,y]yx^{-1}y^{-1}
+  =x(x^nyx^{-n}y^{-1})yx^{-1}y^{-1}
+  =[x^{n+1},y].
+\]
+Also $x[x,y]=[x,y]x$ by hypothesis, so $[x,y]^{-1}=[x^{-1},y]$. Thus for
+$n\le 0$, we get
+$[x,y]^n=[x^{-1},y]^{-n}=[x^n,y]$.
+
+(ii) We again use induction on $n\ge 0$. The case $n=0$ is clear. For
+the step, use the hypothesis and (i):
+\[
+  (xy)^{n+1}=[y,x]^{n(n-1)/2}x^ny^nxy
+  =[y,x]^{n(n-1)/2}x^{n+1}[x^{-1},y^n]y^{n+1}
+  =[y,x]^{n(n+1)/2}x^{n+1}y^{n+1}.
+\]
+This completes the proof.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.43}
+If $G$ is a $p$-group with a unique subgroup of order $p$ and more than
+one cyclic subgroup of index $p$, then $G\cong Q$, the quaternion group
+of order $8$.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be a subgroup of $G$ of index $p$. Then $A\triangleleft G$ by
+Theorem~\ref{thm:5.40}. If $x\in G$, then $Ax$ has order $p$ in $G/A$,
+so $x^p\in A$. Let $A=\langle a\rangle$ and $B=\langle b\rangle$ be
+distinct subgroups of index $p$, and put $D=A\cap B$. Then
+$D\triangleleft G$. The set $G^p=\{x^p:x\in G\}$ lies in $D$. Since $A$
+and $B$ are distinct maximal subgroups, $AB=G$, and the product formula
+gives $[G:D]=p^2$. Thus $G/D$ is abelian and $G'\le D$.
+
+Every $x\in G$ is a product of a power of $a$ and a power of $b$. Every
+element of $D$ is both a power of $a$ and a power of $b$, so it commutes
+with every $x\in G$. Hence $D\le Z(G)$. We have
+$G'\le D\le Z(G)$, so Lemma~\ref{lem:5.42} applies. For all $x,y\in G$,
+\[
+  [y,x]^p=[y^p,x].
+\]
+But $y^p\in D\le Z(G)$, so $[y,x]^p=1$. Lemma~\ref{lem:5.42}(ii) gives
+\[
+  (xy)^p=[y,x]^{p(p-1)/2}x^py^p.
+\]
+If $p$ is odd, then $p\mid p(p-1)/2$, so $(xy)^p=x^py^p$. The subsets
+$G[p]=\{x\in G:x^p=1\}$ and $G^p$ are subgroups, and
+$[G:G[p]]=|G^p|$. Thus
+\[
+  |G[p]|=[G:G^p]=[G:D][D:G^p]\ge p^2.
+\]
+So $G[p]$, and hence $G$, contains more than one subgroup of order $p$.
+This contradicts the hypothesis. Therefore $p=2$.
+
+When $p=2$, the commutator identity gives $(xy)^4=[y,x]^6x^4y^4$ for all
+$x,y\in G$. Since $[y,x]^2=1$, the map $\varphi\colon x\mapsto x^4$ is a
+homomorphism. Hence $G[4]=\{x\in G:x^4=1\}=\ker\varphi$ and
+$G^4=\{x^4:x\in G\}=\operatorname{im}\varphi$ are subgroups. The first
+isomorphism theorem gives
+\[
+  |G[4]|=[G:G^4]=[G:D][D:G^4]=4[D:G^4].
+\]
+Now $A/D=A/(A\cap B)\cong AB/B=G/B$, so $[A:D]=2$ and
+$D=\langle a^2\rangle$. Also $G^2\le\langle a\rangle\cap\langle b\rangle
+=D=\langle a^2\rangle$, so $G^4\le\langle a^4\rangle$. The reverse
+inclusion is clear, so $G^4=\langle a^4\rangle$. Hence
+$[D:G^4]=[\langle a^2\rangle:\langle a^4\rangle]=2$ and $|G[4]|=8$.
+Thus $G[4]\cong Q$, because it has order $8$, exponent $4$, and a unique
+subgroup of order $2$. If $a^4\ne 1$, then $D=\langle a^2\rangle$ has
+order at least $4$, so it contains a cyclic subgroup $\langle u\rangle$
+of order $4$. There is a second cyclic subgroup $\langle v\rangle$ of
+$G[4]\cong Q$. Since $\langle u\rangle\le D\le Z(G)$, the subgroup
+$H=\langle u\rangle\langle v\rangle$ is abelian. But $H$ contains more
+than one involution: either $u^2\ne v^2$ or $u^2\ne (uv^{-1})^2$. Thus
+$a^4=1$, $|D|=2$, and $|G|=8$. Therefore $G=G[4]\cong Q$.
+\end{proof}
+
+We do a short exercise in modular arithmetic before the next theorem.
+
+\begin{theorem}
+\label{thm:5.44}
+Let $U(\mathbb{Z}_{2^m})$ be the multiplicative group
+\[
+  U(\mathbb{Z}_{2^m})=\{[a]\in\mathbb{Z}_{2^m}:a\text{ is odd}\}.
+\]
+If $m\ge 3$, then
+\[
+  U(\mathbb{Z}_{2^m})\cong\mathbb{Z}_2\times
+  \mathbb{Z}_{2^{m-2}}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Exercise~2.23 of Rotman, $|U(\mathbb{Z}_{2^m})|=\varphi(2^m)=2^{m-1}$.
+Induction and the binomial theorem show that
+\[
+  5^{2^{m-3}}=(1+4)^{2^{m-3}}\equiv 1+2^{m-1}\pmod{2^m}.
+\]
+Since $U(\mathbb{Z}_{2^m})$ is a $2$-group, $[5]$ has order $2^s$ for
+some $s\le m-2$. Also $[-1]$ has order $2$. We claim that
+$\langle[5]\rangle\cap\langle[-1]\rangle=1$. If not, then
+$[5]^t=[-1]$ for some $t$. That is, $5^t\equiv-1\pmod{2^m}$. Since
+$m\ge 3$, this gives $5^t\equiv-1\pmod4$. But $5\equiv1\pmod4$ implies
+$5^t\equiv1\pmod4$, a contradiction.
+
+Thus these two cyclic subgroups generate their direct product. This
+product has order at least $2\cdot2^{m-2}=2^{m-1}=\varphi(2^m)$. It is
+therefore all of $U(\mathbb{Z}_{2^m})$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:5.45}
+Let $G$ be a group with elements $x$ and $y$ such that $x$ has order
+$2^m$ with $m\ge 3$, $y^2=x^{2^r}$, and $yxy^{-1}=x^t$. Then
+\[
+  t=\pm 1\qquad\text{or}\qquad t=\pm1+2^{m-1}.
+\]
+In the last two cases, $G$ contains at least two involutions.
+\end{corollary}
+
+\begin{proof}
+Since $y^2=x^{2^r}$ commutes with $x$, we have
+\[
+  x=y^2xy^{-2}=yx^ty^{-1}=x^{t^2}.
+\]
+Thus $t^2\equiv1\pmod{2^m}$, and $[t]$ is an element of order $2$ in
+$U(\mathbb{Z}_{2^m})$. For $m\ge 3$, Theorem~\ref{thm:5.44} gives the
+four elements above. This proves the first statement.
+
+One involution in $G$ is $x^{2^{m-1}}$. Suppose $t=1+2^{m-1}$. For any
+integer $k$,
+\[
+  (x^ky)^2=x^k(yx^ky^{-1})y^2=x^{k+kt+2^r}=x^s,
+\]
+where $s=k(1+2^{m-2})+2^{r-1}$. Since $m\ge 3$, the number
+$1+2^{m-2}$ is odd. We can choose $k$ with $s\equiv0\pmod{2^{m-1}}$. For
+this $k$, we get $(x^ky)^2=x^{2^r}=x^{2^m}=1$. So $x^ky$ is a second
+involution, unless $y\in\langle x\rangle$.
+
+Suppose $t=-1+2^{m-1}$. As above,
+\[
+  (x^ky)^2=x^{2^r+k(t+1)}.
+\]
+Now
+\[
+  yx^{2^r}y^{-1}=(yxy^{-1})^{2^r}=x^{(-1+2^{m-1})2^r}
+  =x^{-2^r+2^{m+r-1}}=x^{-2^r},
+\]
+because $r\ge1$ gives $m+r-1\ge m$. Hence
+\[
+  1=(yx^{2^r}y^{-1})x^{2^r}=y^2y^{-1}y^2=y^4=(x^{2^r})^2=x^{2^{r+1}}.
+\]
+Thus $r+1=m$ and $y^4=1$. So $y^2$ is an involution. Put $k=1$ in the
+formula above. Then $(xy)^2=1$, so $xy$ is an involution. Since
+$xy\ne y^2$, we have two distinct involutions.
+\end{proof}
+
+\begin{theorem}
+\label{thm:5.46}
+A finite $p$-group $G$ having a unique subgroup of order $p$ is either
+cyclic or generalized quaternion.
+\end{theorem}
+
+\begin{proof}
+We use induction on $n$, where $|G|=p^n$. The theorem is clear for
+$n=0$.
+
+Suppose first that $p$ is odd. If $n>0$, then $G$ has a subgroup $H$ of
+index $p$, and $H$ is cyclic by induction. There cannot be another
+subgroup of index $p$, because Theorem~\ref{thm:5.43} would make $G$ the
+group $Q$ of order $8$, a $2$-group. Thus $H$ is the unique maximal subgroup
+of $G$, so every proper subgroup of $G$ lies in $H$. If $G$ is not
+cyclic, then $\langle x\rangle<G$ for every $x\in G$. Hence $G\le H$,
+a contradiction.
+
+Assume now that $p=2$. If $G$ is abelian, then $G$ is cyclic. So assume
+$G$ is not abelian. Let $A$ be a maximal normal abelian subgroup of $G$.
+Since $A$ has a unique involution, $A$ is cyclic, say $A=\langle a\rangle$.
+We claim that $A$ has index $2$. Suppose $[G:A]\ge4$. If $G/A$ does not
+have exponent $2$, then there is $Ab\in G/A$ with $b^2\notin A$. Put
+$H=\langle a,b^2\rangle<\langle a,b\rangle\le G$. If $H$ is abelian,
+then $b^2$ commutes with every element of $A$, contradicting Theorem~\ref{thm:5.41}(ii).
+So $H$ is not abelian, and thus $H$ is of type $Q_n$ by
+induction. We may assume that $b^2ab^{-2}=a^{-1}$. Since
+$\langle a\rangle\triangleleft G$, we have $bab^{-1}=a^i$ for some $i$.
+Then
+\[
+  a^{-1}=b^2ab^{-2}=b(bab^{-1})b^{-1}=ba^ib^{-1}=a^{i^2},
+\]
+so $i^2\equiv-1\pmod{2^e}$, where $2^e$ is the order of $a$. Note that
+$e\ge2$, because $A$ properly contains $Z(G)$. But no such modular equality
+holds: for $e\ge3$, Theorem~\ref{thm:5.44} rules it out; for $e=2$,
+$-1$ is not a square modulo $4$. It follows that $G/A$ has exponent $2$.
+Since $[G:A]\ge4$, the group $G/A$ contains a copy of $V$. Thus there are
+elements $c,d$ with $c,d,c^{-1}d\notin A$, and with
+$\langle a,c\rangle$, $\langle a,d\rangle$, $\langle a,c^{-1}d\rangle$
+proper subgroups of $G$. None of these is abelian, because then $c$, $d$,
+or $c^{-1}d$ would commute with $A$. Thus all three are
+group of type $Q_n$. But $cac^{-1}=a^{-1}=dad^{-1}$, so $c^{-1}d\in C_G(A)$, a
+contradiction. Therefore $A=\langle a\rangle$ has index $2$ in $G$.
+
+Choose $b\in G$ with $b^2\in\langle a\rangle$. Replacing $a$ by another
+generator of $A$ if needed, we may assume that $b^2=a^{2^r}$ for some
+$r\le n-2$. Now $bab^{-1}=a^t$ for some $t$, because
+$\langle a\rangle\triangleleft G$. Since $G$ has only one involution,
+Corollary~\ref{cor:5.45} gives $t=\pm1$. If $t=1$, then $a$ and $b$
+commute, so $G$ is abelian and cyclic. Thus $t=-1$, and
+$G=\langle a,b\rangle$ with
+\[
+  a^{2^{n-1}}=1,\qquad bab^{-1}=a^{-1},\qquad b^2=a^{2^r}.
+\]
+Theorem~\ref{thm:5.44} gives $2^r\equiv-2^r\pmod{2^{n-1}}$, so
+$2^{r+1}\equiv0\pmod{2^{n-1}}$. Hence $r=n-2$. This is the group $Q_n$.
+\end{proof}
+
+It is common for the prime $2$ to behave differently from odd primes.
+
+\begin{definition}
+\label{def:5.28}
+If $G$ is a group, then its \emph{Frattini subgroup} $\Phi(G)$ is the
+intersection of all maximal subgroups of $G$. Here a subgroup $M\le G$ is
+maximal if $M<G$ and there is no subgroup $H$ with $M<H<G$.
+\end{definition}
+
+Every finite group has maximal subgroups. An infinite group may have
+none. For example, let $G=\mathbb{Q}$ be the additive group of rational numbers.
+Since $G$ is abelian, a maximal subgroup $H$ would be normal, and $G/H$
+would be a simple abelian group. Hence $G/H$ would be finite of prime
+order. But $\mathbb{Q}$ has no subgroup of finite index. If a group $G$
+has no maximal subgroups, one defines $\Phi(G)=G$. Clearly
+$\Phi(G)\operatorname{char}G$, and so $\Phi(G)\triangleleft G$.
+
+\begin{definition}
+\label{def:5.29}
+An element $x\in G$ is a \emph{nongenerator} if it can be omitted from
+every generating set: if $G=\langle x,Y\rangle$, then $G=\langle Y\rangle$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:5.47}
+For every group $G$, the Frattini subgroup $\Phi(G)$ is the set of all
+nongenerators.
+\end{theorem}
+
+\begin{proof}
+Let $x$ be an element that can be omitted from every generating set, and let $M$ be a maximal subgroup of
+$G$. If $x\notin M$, then $G=\langle x,M\rangle=M$, a contradiction.
+Thus $x\in M$ for every maximal $M$, so $x\in\Phi(G)$.
+
+Conversely, let $z\in\Phi(G)$ and assume $G=\langle z,Y\rangle$. If
+$\langle Y\rangle\ne G$, then there is a maximal subgroup $M$ with
+$\langle Y\rangle\le M$. But $z\in M$, so $G=\langle z,Y\rangle\le M$,
+a contradiction. Therefore $z$ has the same property.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.frattini_nongenerating_theorem}
+\leancaption{Lean proof: the Frattini subgroup consists of the nongenerators}
+\begin{leancode}
+-- Lean proof: the Frattini subgroup consists of the nongenerators.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem frattini_nongenerating_theorem {G : Type*} [Group G]
+    [IsCoatomic (Subgroup G)] (K : Subgroup G)
+    (h : K ⊔ frattini G = ⊤) : K = ⊤ :=
+  frattini_nongenerating h
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{theorem}
+\label{thm:5.48}
+Let $G$ be a finite group.
+\begin{enumerate}[label=(\roman*)]
+  \item (Frattini, 1885) $\Phi(G)$ is nilpotent.
+  \item If $G$ is a finite $p$-group, then $\Phi(G)=G'G^p$, where $G^p$
+        is the subgroup of $G$ generated by all $p$th powers.
+  \item If $G$ is a finite $p$-group, then $G/\Phi(G)$ is a vector space
+        over $\mathbb{Z}_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $P$ be a Sylow $p$-subgroup of $\Phi(G)$ for some $p$. Since
+$\Phi(G)\triangleleft G$, the Frattini argument gives
+$G=\Phi(G)N_G(P)$. But every element of $\Phi(G)$ can be omitted from every generating set, so
+$G=N_G(P)$. Thus $P\triangleleft G$, and hence $P\triangleleft\Phi(G)$.
+Therefore $\Phi(G)$ is the direct product of its Sylow subgroups.
+Theorem~\ref{thm:5.39} shows that $\Phi(G)$ is nilpotent.
+
+(ii) If $M$ is a maximal subgroup of the $p$-group $G$, then
+Theorem~\ref{thm:5.40} gives $M\triangleleft G$ and $[G:M]=p$. Thus
+$G/M$ is abelian, so $G'\le M$. Also $G/M$ has exponent $p$, so
+$x^p\in M$ for all $x\in G$. Hence $G'G^p\le\Phi(G)$.
+
+For the reverse inclusion, note that $G/G'G^p$ is an abelian group of
+exponent $p$, hence a vector space over $\mathbb{Z}_p$. Clearly
+$\Phi(G/G'G^p)=1$. If $H\triangleleft G$ and $H\le\Phi(G)$, then maximal
+subgroups correspond under the natural map, so $\Phi(G)$ is the inverse
+image of $\Phi(G/H)$. It follows that $\Phi(G)=G'G^p$.
+
+(iii) Since $G'G^p=\Phi(G)$, the quotient $G/\Phi(G)$ is an abelian
+group of exponent $p$. Thus it is a vector space over $\mathbb{Z}_p$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter5.frattini_is_nilpotent}
+\leancaption{Lean proof: the Frattini subgroup of a finite group is nilpotent}
+\begin{leancode}
+-- Lean proof: the Frattini subgroup of a finite group is nilpotent.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem frattini_is_nilpotent {G : Type*} [Group G] [Finite G] :
+    Group.IsNilpotent ↥(frattini G) :=
+  frattini_nilpotent
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\begin{theorem}[Gasch\"utz, 1953]
+\label{thm:5.49}
+For every group $G$, one has $G'\cap Z(G)\le\Phi(G)$.
+\end{theorem}
+
+\begin{proof}
+Write $D=G'\cap Z(G)$. If $D\not\le\Phi(G)$, then there is a maximal
+subgroup $M$ of $G$ with $D\not\le M$. Thus $G=MD$. Every $g\in G$ has
+the form $g=md$ with $m\in M$ and $d\in D$. Since $d\in Z(G)$,
+\[
+  gMg^{-1}=mdMd^{-1}m^{-1}=mMm^{-1}=M.
+\]
+So $M\triangleleft G$. Thus $G/M$ has prime order and is abelian.
+Hence $G'\le M$. But $D\le G'\le M$, contradicting $D\not\le M$.
+\end{proof}
+
+\begin{definition}
+\label{def:5.30}
+A \emph{minimal generating set} of a group $G$ is a generating set $X$
+such that no proper subset of $X$ generates $G$.
+\end{definition}
+
+There is another notion for a finite group: a generating set of smallest
+size. These notions can differ. For example, let
+$G=\langle a\rangle\times\langle b\rangle$, where $a$ has order $2$ and
+$b$ has order $3$. Then $\{a,b\}$ is a minimal generating set, because it
+generates $G$ and no proper subset generates. But $G$ is cyclic of order
+$6$ with generator $ab$, so $\{ab\}$ is a minimal generating set of
+smaller size. In a finite $p$-group there is no such problem.
+
+\begin{theorem}[Burnside Basis Theorem, 1912]
+\label{thm:5.50}
+If $G$ is a finite $p$-group, then any two minimal generating sets have
+the same size, namely $\dim G/\Phi(G)$. Moreover, every
+$x\notin\Phi(G)$ belongs to some minimal generating set of $G$.
+\end{theorem}
+
+\begin{proof}
+Let $\{x_1,\dots,x_n\}$ be a minimal generating set. Write
+$\bar x_i=x_i\Phi(G)$. Then $\{\bar x_1,\dots,\bar x_n\}$ spans
+$G/\Phi(G)$. If this family is dependent, then some $\bar x_1$ lies in
+$\langle\bar x_2,\dots,\bar x_n\rangle$. Thus there is
+$y\in\langle x_2,\dots,x_n\rangle$ with $x_1y^{-1}\in\Phi(G)$. Then
+$\{x_1y^{-1},x_2,\dots,x_n\}$ generates $G$. Theorem~\ref{thm:5.47} gives
+$G=\langle x_2,\dots,x_n\rangle$, contradicting the minimal choice of the generating set. Therefore
+$n=\dim G/\Phi(G)$, and all minimal generating sets have the same
+size.
+
+If $x\notin\Phi(G)$, then $\bar x\ne0$ in the vector space
+$G/\Phi(G)$. Hence $\bar x$ is part of a basis
+$\{\bar x,\bar x_2,\dots,\bar x_n\}$. Choose representatives
+$x_2,\dots,x_n$. Then
+$G=\langle\Phi(G),x,x_2,\dots,x_n\rangle=\langle x,x_2,\dots,x_n\rangle$.
+Moreover, $\{x,x_2,\dots,x_n\}$ is minimal: the image of a proper
+subset does not generate $G/\Phi(G)$.
+\end{proof}
+
+\begin{exercise}
+\label{exr:5.52}
+Every subgroup of $Q_n$ is either cyclic or isomorphic to some $Q_m$.
+\end{exercise}
+
+\begin{exercise}[Wielandt]
+\label{exr:5.53}
+A finite group $G$ is nilpotent if and only if $G'\le\Phi(G)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.54}
+If $G$ is a finite $p$-group, then $G$ is cyclic if and only if
+$G/\Phi(G)$ is cyclic.
+\end{exercise}
+
+\begin{definition}
+\label{def:5.31}
+A finite $p$-group $G$ is \emph{extra-special} if $Z(G)$ is cyclic and
+$\Phi(G)=Z(G)=G'$.
+\end{definition}
+
+\begin{exercise}
+\label{exr:5.55}
+If $G$ is extra-special, then $G/Z(G)$ is an elementary abelian group.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.56}
+Every group of order $p^3$ that is not abelian is extra-special.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:5.57}
+(i) If $m$ is a power of $2$, what is the nilpotent class of $D_{2^m}$?
+(ii) What is the nilpotent class of $Q_n$?
+\end{exercise}
+
+\lean{GroupTheoryBook.Chapter5.simple_solvable_iff_comm}
+\leancaption{Lean proof: a simple group is solvable if and only if it is abelian}
+\begin{leancode}
+-- Lean proof: a simple group is solvable if and only if it is abelian.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem simple_solvable_iff_comm (G : Type*) [Group G] [IsSimpleGroup G] :
+    (∀ a b : G, a * b = b * a) ↔ Group.IsSolvable G :=
+  IsSimpleGroup.comm_iff_isSolvable
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter5.derivedSeries_le_lowerCentralSeries}
+\leancaption{Lean proof: the derived series lies below the lower central series}
+\begin{leancode}
+-- Lean proof: the derived series lies below the lower central series.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter5
+
+theorem derivedSeries_le_lowerCentralSeries (G : Type*) [Group G] (n : ℕ) :
+    Subgroup.derivedSeries G n ≤ (⊤ : Subgroup G).lowerCentralSeries n :=
+  Subgroup.derivedSeries_le_lowerCentralSeries_top (G := G) n
+
+end GroupTheoryBook.Chapter5
+\end{leancode}
+
+\section{Selected Answers}
+
+\paragraph{5.1.}
+If $\sigma(\alpha)=0$ for some $\alpha\ne0$, then
+$\sigma(1)=\sigma(\alpha\alpha^{-1})=\sigma(\alpha)\sigma(\alpha^{-1})=0$,
+a contradiction.
+
+\paragraph{5.3.}
+Let $\{\alpha_1,\dots,\alpha_n\}$ be a basis of $E$ over $F$, and let
+$\{\beta_1,\dots,\beta_m\}$ be a basis of $K$ over $E$. Every element of
+$K$ is an $E$-linear combination of the $\beta_j$, and every coefficient
+is an $F$-linear combination of the $\alpha_i$. Thus the $mn$ products
+$\alpha_i\beta_j$ span $K$ over $F$. They are independent: if
+$\sum c_{ij}\alpha_i\beta_j=0$ with $c_{ij}\in F$, then for each $j$,
+$\sum_i c_{ij}\alpha_i=0$, so every $c_{ij}=0$. Hence $[K:F]=mn$.
+
+\paragraph{5.6.}
+A refinement that repeats terms has the same length as the original
+series. A strict refinement of a composition series inserts a term
+between some $G_i$ and $G_{i+1}$ with $G_{i+1}$ not maximal in $G_i$,
+which contradicts the definition.
+
+\paragraph{5.7.}
+The factor group $G_i/G_{i+1}$ is simple exactly when $G_{i+1}$ is a
+maximal normal subgroup of $G_i$ and $G_{i+1}\ne G_i$.
+
+\paragraph{5.8.}
+Induct on $|G|$. If $G=1$, stop. Otherwise choose a maximal proper
+normal subgroup $M$ of $G$ and apply induction to $M$.
+
+\paragraph{5.12.}
+(i) $S_4\ge A_4\ge V\ge 1$, where $V=\{1,(12)(34),(13)(24),(14)(23)\}$.
+The factors are $\mathbb{Z}_2$, $\mathbb{Z}_3$, and $\mathbb{Z}_2^2$.
+(ii) For $n\le4$, $S_n$ has a normal series with abelian factors. For
+$n=3$, use $S_3\ge A_3\ge1$.
+
+\paragraph{5.14.}
+The subgroup $\langle r\rangle$ of rotations is cyclic and normal in
+$D_{2n}$, and $D_{2n}/\langle r\rangle\cong\mathbb{Z}_2$. Both are
+solvable, so Theorem~\ref{thm:5.17} applies.
+
+\paragraph{5.20.}
+(i) A normal series of $S_4$ with cyclic factors must start with
+$S_4\ge A_4$, since $A_4$ is the only proper nontrivial normal subgroup
+whose quotient is cyclic. The next term must be a normal subgroup of $G$
+inside $A_4$. But $A_4$ has no normal subgroup of order $2$ in $S_4$, so
+no such series exists.
+(ii) Every maximal subgroup of a finite $p$-group is normal of index $p$.
+Use induction and a central subgroup of order $p$.
+
+\paragraph{5.25.}
+An automorphism sends $Z(G)$ to itself, because $z\in Z(G)$ exactly when
+$zg=gz$ for every $g\in G$.
+
+\paragraph{5.28.}
+Take $G=\mathbb{Z}_2\times\mathbb{Z}_2$. Its subgroup
+$\langle(1,0)\rangle$ is normal, since $G$ is abelian. The automorphism
+$(x,y)\mapsto(y,x)$ maps it to a different subgroup, so it is not
+characteristic.
+
+\paragraph{5.32.}
+(ii) In $S_5$, a subgroup of order $9$ is not possible, and no element
+has order $15$. So $\mathbb{Z}_3$ and $\mathbb{Z}_5$ are maximal
+$\pi$-subgroups, and they are not isomorphic.
+(iii) A maximal $\{2,5\}$-subgroup has order $20$ or $10$, not $20$ with
+index $3$. Hence it is not a Hall $\{2,5\}$-subgroup.
+
+\paragraph{5.35.}
+For a group of nilpotent class $2$, $[a,xy]=[a,x][a,y]$ because commutators lie in
+the center. Thus $x\mapsto[a,x]$ is a homomorphism. Its kernel is
+$C_G(a)$, and every kernel is normal.
+
+\paragraph{5.37.}
+The equivalence of (i) and (ii) is Theorem~\ref{thm:5.38} and its
+converse. The equivalence of (ii) and (iii) follows from the definition
+of the condition $H<N_G(H)$.
+
+\paragraph{5.41.}
+If $n=2^k$, then $D_{2n}$ is a $2$-group, hence nilpotent. If $n$ has an
+odd prime factor $p$, then the subgroup of order $p$ is not normal in
+$D_{2n}$ unless it lies in the rotation subgroup. Also a Sylow $2$-subgroup
+is not normal when $n$ is not a power of $2$. Hence $D_{2n}$ is not the
+direct product of its Sylow subgroups.
+
+\paragraph{5.52.}
+Every subgroup of $Q_n$ is cyclic or is generated by two elements whose
+relation is again of the same kind.
+
+\paragraph{5.54.}
+If $G/\Phi(G)$ is cyclic, then $G$ has a cyclic generating set of one
+element by Theorem~\ref{thm:5.50}, so $G$ is cyclic. The converse is
+clear.
+
+\paragraph{5.55.}
+If $G$ is extra-special, then $Z(G)$ has order $p$ by
+Theorem~\ref{thm:5.48}, and $G/Z(G)$ is an elementary abelian $p$-group
+by part (iii) of that theorem.
+
+\paragraph{5.57.}
+(i) The class of $D_{2^m}$ is $m-1$ for $m\ge3$.
+(ii) The class of $Q_n$ is $n-1$.
+

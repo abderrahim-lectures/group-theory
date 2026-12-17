@@ -1,0 +1,2186 @@
+\chapter{Symmetric Groups and G-Sets}
+\label{chap:3}
+
+The first groups in mathematics were groups of permutations. This chapter
+studies the symmetric groups $S_n$ and the alternating groups $A_n$. It then
+introduces $G$-sets, which are the abstract version of a group acting on a
+set. The chapter follows Rotman \cite[Chapter 3]{group-theory}.
+
+\section{Conjugates}
+\label{sec:3.1}
+
+Start with a concrete example. Take the symmetric group $S_3$. The elements
+$(1\,2)$, $(1\,3)$, and $(2\,3)$ are related in a simple way. For instance,
+\[
+  (1\,3)(1\,2)(1\,3)^{-1}=(2\,3).
+\]
+In general, for an element $x$ of a group $G$ and $g\in G$, the element
+$gxg^{-1}$ is obtained from $x$ by moving the labels with $g$.
+
+\begin{lemma}\label{lem:3.1}
+If $G$ is a group, then the relation ``$y$ is a conjugate of $x$ in $G$'',
+that is, $y=gxg^{-1}$ for some $g\in G$, is an equivalence relation.
+\end{lemma}
+
+\begin{proof}
+Reflexivity follows from $x=1x1^{-1}$. Symmetry follows from
+$g^{-1}(gxg^{-1})g=x$. For transitivity, suppose that $y=gxg^{-1}$ and
+$z=hyh^{-1}$. Then $z=(hg)x(hg)^{-1}$.
+\end{proof}
+
+\begin{definition}\label{def:3.1-conjugacy-class}
+If $G$ is a group, then the equivalence class of $a\in G$ under the relation
+``$y$ is a conjugate of $x$ in $G$'' is called the
+\emph{conjugacy class} of $a$; it is denoted by $a^G$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter3.conjugacyClass}
+\leancaption{Lean definition: the conjugacy class of an element}
+\begin{leancode}
+-- Lean definition: the conjugacy class of an element.
+import Mathlib.Algebra.Group.Conj
+
+namespace GroupTheoryBook.Chapter3
+
+/-- The conjugacy class of an element `a` in a group `G`. -/
+def conjugacyClass {G : Type*} [Group G] (a : G) : Set G :=
+  { y : G | ∃ g : G, g * a * g⁻¹ = y }
+
+@[simp]
+theorem mem_conjugacyClass {G : Type*} [Group G] {a y : G} :
+    y ∈ conjugacyClass a ↔ ∃ g : G, g * a * g⁻¹ = y :=
+  Iff.rfl
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+Thus $a^G$ is the set of all conjugates of $a$ in $G$. If $a$ and $b$ are
+conjugate, say $b=gag^{-1}$, then conjugation by $g$ is an isomorphism
+$\gamma\colon G\to G$ with $\gamma(a)=b$. Hence all elements of one
+conjugacy class have the same order. In particular, $xy$ and $yx$ have the
+same order for all $x,y\in G$.
+
+If $a\in G$ is the only element in its conjugacy class, then
+$a=gag^{-1}$ for all $g\in G$. This means that $a$ commutes with every
+element of $G$.
+
+\begin{definition}\label{def:3.2-center}
+The \emph{center} of a group $G$, denoted by $Z(G)$, is the set of all
+$a\in G$ that commute with every element of $G$.
+\end{definition}
+
+It is easy to check that $Z(G)$ is a normal abelian subgroup of $G$.
+
+\lean{GroupTheoryBook.Chapter3.conjugacyClass_eq_singleton_iff_mem_center}
+\leancaption{Lean proof: an element is alone in its conjugacy class exactly when it lies in the center}
+\begin{leancode}
+-- Lean proof: an element is alone in its conjugacy class exactly when it lies
+-- in the center.
+import Mathlib.Algebra.Group.Conj
+import Mathlib.GroupTheory.Subgroup.Center
+
+namespace GroupTheoryBook.Chapter3
+
+def conjugacyClass {G : Type*} [Group G] (a : G) : Set G :=
+  { y : G | ∃ g : G, g * a * g⁻¹ = y }
+
+theorem conjugacyClass_eq_singleton_iff_mem_center {G : Type*} [Group G] (a : G) :
+    conjugacyClass a = {a} ↔ a ∈ Subgroup.center G := by
+  constructor
+  · intro h
+    rw [Subgroup.mem_center_iff]
+    intro g
+    have hmem : g * a * g⁻¹ ∈ conjugacyClass a := ⟨g, rfl⟩
+    rw [h, Set.mem_singleton_iff] at hmem
+    calc
+      g * a = (g * a * g⁻¹) * g := by rw [mul_assoc, inv_mul_cancel, mul_one]
+      _ = a * g := by rw [hmem]
+  · intro h
+    ext y
+    constructor
+    · rintro ⟨g, rfl⟩
+      rw [Set.mem_singleton_iff]
+      have hg : g * a = a * g := (Subgroup.mem_center_iff.mp h g)
+      rw [hg, mul_assoc, mul_inv_cancel, mul_one]
+    · intro hy
+      rw [Set.mem_singleton_iff] at hy
+      subst hy
+      exact ⟨1, by simp⟩
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+The following subgroup is introduced to count the elements in a conjugacy
+class.
+
+\begin{definition}\label{def:3.3-centralizer}
+If $a\in G$, then the \emph{centralizer} of $a$ in $G$, denoted by $C_G(a)$,
+is the set of all $x\in G$ that commute with $a$.
+\end{definition}
+
+It follows at once that $C_G(a)$ is a subgroup of $G$.
+
+\begin{theorem}\label{thm:3.2}
+If $a\in G$, then the number of conjugates of $a$ equals the index of its
+centralizer:
+\[
+  |a^G|=[G:C_G(a)].
+\]
+When $G$ is finite, this number divides $|G|$.
+\end{theorem}
+
+\begin{proof}
+Let $C=C_G(a)$, and let $G/C$ denote the family of all left cosets of $C$ in
+$G$. Define $f\colon a^G\to G/C$ by $f(gag^{-1})=gC$.
+
+The map $f$ is well defined. Suppose that $gag^{-1}=hah^{-1}$ for some
+$h\in G$. Then $h^{-1}gag^{-1}h=a$, so $h^{-1}g$ commutes with $a$. Hence
+$h^{-1}g\in C$, and therefore $hC=gC$.
+
+The map $f$ is injective. Suppose that $gC=f(gag^{-1})=f(kak^{-1})=kC$ for
+some $k\in G$. Then $k^{-1}g\in C$, so $k^{-1}g$ commutes with $a$. Hence
+$k^{-1}gag^{-1}k=a$, and therefore $gag^{-1}=kak^{-1}$.
+
+The map $f$ is surjective: for $g\in G$ we have $gC=f(gag^{-1})$.
+Therefore $f$ is a bijection, and
+$|a^G|=|G/C|=[G:C_G(a)]$. When $G$ is finite, Lagrange's theorem gives the
+last statement.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter3.card_conjugacyClass_eq_index_centralizer}
+\leancaption{Lean proof: the number of conjugates of an element equals the index of its centralizer}
+\begin{leancode}
+-- Lean proof: the number of conjugates of an element equals the index of its
+-- centralizer.
+import Mathlib.Algebra.Group.Conj
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter3
+
+def conjugacyClass {G : Type*} [Group G] (a : G) : Set G :=
+  { y : G | ∃ g : G, g * a * g⁻¹ = y }
+
+@[simp]
+theorem mem_conjugacyClass {G : Type*} [Group G] {a y : G} :
+    y ∈ conjugacyClass a ↔ ∃ g : G, g * a * g⁻¹ = y :=
+  Iff.rfl
+
+theorem card_conjugacyClass_eq_index_centralizer {G : Type*} [Group G] [Finite G]
+    (a : G) :
+    (conjugacyClass a).ncard = (Subgroup.centralizer {a}).index := by
+  have h : conjugacyClass a = conjugatesOf a := by
+    ext y
+    rw [mem_conjugacyClass, conjugatesOf, Set.mem_ofPred_eq, isConj_iff]
+  rw [h]
+  exact (Subgroup.index_centralizer_eq_ncard a).symm
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+One may conjugate subgroups as well as elements.
+
+\begin{definition}\label{def:3.4-conjugate-subgroup}
+If $H\le G$ and $g\in G$, then the \emph{conjugate} $gHg^{-1}$ is the set
+$\{ghg^{-1}:h\in H\}$. The conjugate $gHg^{-1}$ is often denoted by $H^g$.
+\end{definition}
+
+The conjugate $gHg^{-1}$ is a subgroup of $G$ isomorphic to $H$. Indeed, if
+$\gamma_g\colon G\to G$ is conjugation by $g$, then
+$\gamma_g|_H\colon H\to gHg^{-1}$ is an isomorphism. A subgroup $H$ is
+normal if and only if it has only one conjugate.
+
+\begin{definition}\label{def:3.5-normalizer}
+If $H\le G$, then the \emph{normalizer} of $H$ in $G$, denoted by $N_G(H)$,
+is
+\[
+  N_G(H)=\{a\in G:aHa^{-1}=H\}.
+\]
+\end{definition}
+
+It is immediate that $N_G(H)$ is a subgroup of $G$. Also $H\triangleleft
+N_G(H)$; in fact, $N_G(H)$ is the largest subgroup of $G$ in which $H$ is
+normal.
+
+\begin{theorem}\label{thm:3.3}
+If $H\le G$, then the number $c$ of conjugates of $H$ in $G$ equals the index
+of its normalizer:
+\[
+  c=[G:N_G(H)].
+\]
+When $G$ is finite, $c$ divides $|G|$. Moreover,
+$aHa^{-1}=bHb^{-1}$ if and only if $b^{-1}a\in N_G(H)$.
+\end{theorem}
+
+\begin{proof}
+Let $[H]$ denote the family of all conjugates of $H$, and let $G/N$ denote
+the family of all left cosets of $N=N_G(H)$ in $G$. Define
+$f\colon [H]\to G/N$ by $f(aHa^{-1})=aN$.
+
+The map $f$ is well defined. If $aHa^{-1}=bHb^{-1}$ for some $b\in G$, then
+$b^{-1}aHa^{-1}b=H$. Thus $b^{-1}a$ normalizes $H$, that is,
+$b^{-1}a\in N$, and so $bN=aN$.
+
+The map $f$ is injective. If $aN=f(aHa^{-1})=f(cHc^{-1})=cN$ for some
+$c\in G$, then $c^{-1}a\in N$. Thus $c^{-1}a$ normalizes $H$, and
+$c^{-1}aHa^{-1}c=H$. Hence $aHa^{-1}=cHc^{-1}$.
+
+The map $f$ is surjective, because $aN=f(aHa^{-1})$ for every $a\in G$.
+Therefore $f$ is a bijection and $|[H]|=|G/N|=[G:N_G(H)]$. When $G$ is
+finite, Lagrange's theorem applies. The last claim is exactly the condition
+$f(aHa^{-1})=f(bHb^{-1})$.
+\end{proof}
+
+The close similarity between Theorems~\ref{thm:3.2} and~\ref{thm:3.3} will
+become clear when we introduce $G$-sets in Section~\ref{sec:3.5}.
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.1}
+(i) A group $G$ is \emph{centerless} if $Z(G)=1$. Prove that $S_n$ is
+centerless for $n\ge 3$.
+(ii) Prove that $A_4$ is centerless.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.2}
+If $\alpha\in S_n$ is an $n$-cycle, then its centralizer is
+$\langle\alpha\rangle$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.3}
+Prove that if $G$ is not abelian, then $G/Z(G)$ is not cyclic.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.4}
+(i) A finite group $G$ with exactly two conjugacy classes has order $2$.
+(ii) Let $G$ be a group with an element of finite order $n>1$ and exactly
+two conjugacy classes. Prove that $|G|=2$. (Hint: there is a prime $p$ with
+$a^p=1$ for all $a\in G$. If $p$ is odd and $a\in G$, then $a^2$ is
+conjugate to $a$, say $a^2=xax^{-1}$. Then $a^{2^p}=a$, so
+$2^p\equiv1\pmod p$, contradicting Fermat's theorem.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.5}
+Prove that $Z(G_1\times\cdots\times G_n)=Z(G_1)\times\cdots\times Z(G_n)$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.6}
+(i) Prove that $C_G(axa^{-1})=aC_G(x)a^{-1}$ for all $a,x\in G$.
+(ii) Prove that if $H\le G$ and $h\in H$, then
+$C_H(h)=C_G(h)\cap H$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.7}
+Let $G$ be a finite group, let $H$ be a normal subgroup of prime index, and
+let $x\in H$ satisfy $C_H(x)<C_G(x)$. If $y\in H$ is conjugate to $x$ in
+$G$, then $y$ is conjugate to $x$ in $H$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.8}
+If $a_1,\dots,a_n$ is a list of elements of a group $G$, then for every
+$i$ the product $a_i\cdots a_na_1\cdots a_{i-1}$ is conjugate to
+$a_1\cdots a_n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.9}
+(i) Prove that $N_G(aHa^{-1})=aN_G(H)a^{-1}$.
+(ii) If $H\le K\le G$, then $N_K(H)=N_G(H)\cap K$.
+(iii) If $H,K\le G$, prove that
+$N_G(H)\cap N_G(K)\le N_G(H\cap K)$. Give an example where the inclusion
+is strict.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.10}
+If $f\colon G\to H$ is surjective and $A\le Z(G)$, then $f(A)\le Z(H)$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.11}
+If $H\le G$, then
+$N_G(H)\le\{a\in G:aHa^{-1}\le H\}$. When $H$ is finite, equality holds.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.12}
+An $n\times n$ matrix $M=[m_{ij}]$ over a field $K$ is \emph{monomial} if
+there is $\alpha\in S_n$ and nonzero elements $x_1,\dots,x_n\in K$ such that
+$m_{i,\alpha(i)}=x_i$ and $m_{ij}=0$ for $j\ne\alpha(i)$.
+(i) Let $k$ be a field with more than two elements. If $G=\mathrm{GL}(n,k)$
+and $T$ is the subgroup of all diagonal matrices, then $N_G(T)$ consists of
+all monomial matrices over $k$.
+(ii) Prove that $N_G(T)/T\cong S_n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.13}
+(i) If $H$ is a proper subgroup of a finite group $G$, then $G$ is not the
+union of all conjugates of $H$.
+(ii) If $G$ is a finite group with conjugacy classes $C_1,\dots,C_m$ and
+$g_i\in C_i$, then $G=\langle g_1,\dots,g_m\rangle$.
+\end{exercise}
+\end{enumerate}
+
+\section{Symmetric Groups}
+\label{sec:3.2}
+
+In $S_5$, the permutations $(1\,2\,3)(4\,5)$ and $(2\,4\,1)(3\,5)$ have the
+same shape: one 3-cycle and one 2-cycle. They are conjugate. This section
+turns this observation into a complete description of conjugacy in $S_n$.
+
+\begin{definition}\label{def:3.6-cycle-structure}
+Two permutations $\alpha,\beta\in S_n$ have the \emph{same cycle structure}
+if their complete factorizations into disjoint cycles have the same number
+of $r$-cycles for every $r$.
+\end{definition}
+
+\begin{lemma}\label{lem:3.4}
+If $\alpha,\beta\in S_n$, then $\alpha\beta\alpha^{-1}$ is the permutation
+with the same cycle structure as $\beta$ obtained by applying $\alpha$ to the
+symbols in $\beta$.
+\end{lemma}
+
+\begin{example}\label{exam:3.1}
+If $\beta=(1\,3)(2\,4\,7)$ and $\alpha=(2\,5\,6)(1\,4\,3)$, then
+\[
+  \alpha\beta\alpha^{-1}
+  =(\alpha(1)\,\alpha(3))(\alpha(2)\,\alpha(4)\,\alpha(7))
+  =(4\,1)(5\,3\,7).
+\]
+\end{example}
+
+\lean{GroupTheoryBook.Chapter3.cycleType_conj_eq}
+\leancaption{Lean proof: conjugation preserves the cycle type of a permutation}
+\begin{leancode}
+-- Lean proof: conjugation preserves the cycle type of a permutation.
+import Mathlib.GroupTheory.Perm.Cycle.Type
+
+namespace GroupTheoryBook.Chapter3
+
+theorem cycleType_conj_eq {α : Type*} [Fintype α] [DecidableEq α]
+    {σ τ : Equiv.Perm α} : (τ * σ * τ⁻¹).cycleType = σ.cycleType :=
+  Equiv.Perm.cycleType_conj
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+Let $\pi$ be the permutation defined in the lemma. If $\beta$ fixes a
+symbol $i$, then $\pi$ fixes $\alpha(i)$, since $\alpha(i)$ lies in a
+1-cycle. Also $\alpha\beta\alpha^{-1}(\alpha(i))=\alpha\beta(i)=\alpha(i)$,
+so $\alpha\beta\alpha^{-1}$ fixes $\alpha(i)$ as well. Suppose that $\beta$
+moves $i$, say $\beta(i)=j$. Let the complete factorization of $\beta$ be
+\[
+  \beta=\gamma_1\gamma_2\cdots(\cdots i\ j\ \cdots)\cdots\gamma_t.
+\]
+If $\alpha(i)=k$ and $\alpha(j)=l$, then $\pi$ sends $k$ to $l$. But
+$\alpha\beta\alpha^{-1}$ sends $k$ to $i$, then to $j$, then to $l$. Hence
+$\alpha\beta\alpha^{-1}(k)=\pi(k)$. Therefore $\pi$ and
+$\alpha\beta\alpha^{-1}$ agree on every symbol of the form $k=\alpha(i)$.
+Since $\alpha$ is surjective, $\pi=\alpha\beta\alpha^{-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:3.5}
+Permutations $\alpha,\beta\in S_n$ are conjugate if and only if they have
+the same cycle structure.
+\end{theorem}
+
+\begin{proof}
+The lemma shows that conjugate permutations have the same cycle structure.
+
+For the converse, put the complete factorization of $\alpha$ over that of
+$\beta$ so that cycles of the same length correspond. If
+\[
+  \alpha=\gamma_1\gamma_2\cdots(\cdots i\ j\cdots)\cdots\gamma_t,
+  \qquad
+  \beta=\delta_1\delta_2\cdots(\cdots k\ l\cdots)\cdots\delta_t,
+\]
+define $\gamma(i)=k$, $\gamma(j)=l$, and similarly on the other cycles.
+Every symbol from $1$ to $n$ occurs exactly once in a complete factorization,
+so $\gamma$ is a permutation. The lemma gives $\gamma\alpha\gamma^{-1}=\beta$.
+Thus $\alpha$ and $\beta$ are conjugate.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter3.isConj_iff_cycleType_eq}
+\leancaption{Lean proof: two permutations are conjugate exactly when they have the same cycle type}
+\begin{leancode}
+-- Lean proof: two permutations are conjugate exactly when they have the same
+-- cycle type.
+import Mathlib.GroupTheory.Perm.Cycle.Type
+
+namespace GroupTheoryBook.Chapter3
+
+theorem isConj_iff_cycleType_eq {α : Type*} [Fintype α] [DecidableEq α]
+    {σ τ : Equiv.Perm α} : IsConj σ τ ↔ σ.cycleType = τ.cycleType :=
+  Equiv.Perm.isConj_iff_cycleType_eq
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{example}\label{exam:3.2}
+Let
+\[
+  \alpha=(2\,3\,1)(4\,5)(6),
+  \qquad
+  \beta=(5\,6\,2)(3\,1)(4).
+\]
+Then $\gamma=(1\,2\,5)(3\,6\,4)$ satisfies
+$\gamma\alpha\gamma^{-1}=\beta$. The element $\gamma$ is not unique. For
+example, the 3-cycle in $\alpha$ could be written $(1\,2\,3)$, and the
+corresponding map is $\gamma'=(1\,5)(2\,6\,4\,3)$. Theorem~\ref{thm:3.2}
+explains the number of choices for $\gamma$.
+\end{example}
+
+\begin{corollary}\label{cor:3.6}
+A subgroup $H\le S_n$ is normal if and only if, whenever $\alpha\in H$, every
+$\beta$ having the same cycle structure as $\alpha$ also lies in $H$.
+\end{corollary}
+
+\begin{proof}
+By Exercise~\ref{exc:2.34}, $H\triangleleft S_n$ if and only if $H$ contains every
+conjugate of each of its elements. Theorem~\ref{thm:3.5} identifies these
+conjugates with all permutations of the same cycle structure.
+\end{proof}
+
+The fact that $V\triangleleft S_4$ follows because $V$ contains all
+products of disjoint transpositions.
+
+For $1\le r\le n$, there are exactly
+\[
+  \frac{1}{r}\,n(n-1)\cdots(n-r+1)
+\]
+distinct $r$-cycles in $S_n$. This formula counts permutations with a given
+cycle structure if we are careful with equal cycle lengths. For example, the
+number of permutations in $S_4$ of the form $(a\,b)(c\,d)$ is
+\[
+  \frac12\left(\frac{4\cdot3}{2}\right)\left(\frac{2\cdot1}{2}\right)=3.
+\]
+The factor $1/2$ prevents counting $(a\,b)(c\,d)=(c\,d)(a\,b)$ twice.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\hline
+Cycle structure & Number & Order & Parity \\
+\hline
+$(1)$ & $1$ & $1$ & even \\
+$(1\,2)$ & $6=(4\cdot3)/2$ & $2$ & odd \\
+$(1\,2\,3)$ & $8=(4\cdot3\cdot2)/3$ & $3$ & even \\
+$(1\,2\,3\,4)$ & $6=4!/4$ & $4$ & odd \\
+$(1\,2)(3\,4)$ & $3=\tfrac12(\tfrac{4\cdot3}{2})(\tfrac{2\cdot1}{2})$ & $2$ & even \\
+\hline
+ & $24=4!$ & & \\
+\hline
+\end{tabular}
+\end{center}
+
+We now examine $S_4$ using this table. The 12 elements of $A_4$ are the eight
+3-cycles, the three products of disjoint transpositions, and the identity.
+These elements form the group $V$ together with
+\[
+  (1\,2\,3),\ (1\,3\,2),\ (2\,3\,4),\ (2\,4\,3),\
+  (3\,4\,1),\ (3\,1\,4),\ (4\,1\,2),\ (4\,2\,1).
+\]
+
+We can now see that the converse of Lagrange's theorem is false.
+
+\begin{theorem}\label{thm:3.7}
+$A_4$ is a group of order $12$ having no subgroup of order $6$.
+\end{theorem}
+
+\begin{proof}[Proof of T.-L. Sheu]
+Suppose that $H\le A_4$ has order $6$. Then $H$ has index $2$, so
+Exercise~\ref{exc:2.16} gives $\alpha^2\in H$ for every $\alpha\in A_4$. If $\alpha$
+is a 3-cycle, however, then $\alpha=\alpha^4=(\alpha^2)^2$. The eight
+3-cycles therefore all lie in $H$, which is impossible.
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.14}
+(i) If the conjugacy class of $x\in G$ is $\{a_1,\dots,a_k\}$, then the
+conjugacy class of $x^{-1}$ is $\{a_1^{-1},\dots,a_k^{-1}\}$.
+(ii) If $\alpha\in S_n$, then $\alpha$ is conjugate to $\alpha^{-1}$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.15}
+$A_4$ is the only subgroup of $S_4$ of order $12$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.16}
+A partition of a positive integer $n$ is a sequence of integers
+$1\le i_1\le i_2\le\cdots\le i_r$ with $\sum i_j=n$. Show that the number
+of conjugacy classes in $S_n$ is the number of partitions of $n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.17}
+If $n<m$, then $A_n$ sits inside $A_m$ as the even permutations fixing
+$\{n+1,\dots,m\}$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.18}
+Verify the entries in Tables~\ref{tab:3.1} and~\ref{tab:3.2} for $S_5$ and $A_5$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.19}
+Verify the entries in Tables~\ref{tab:3.3} and~\ref{tab:3.4} for $S_6$ and $A_6$.
+\end{exercise}
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\hline
+Cycle structure & Number & Order & Parity \\
+\hline
+$(1)$ & $1$ & $1$ & even \\
+$(1\,2)$ & $10=(5\cdot4)/2$ & $2$ & odd \\
+$(1\,2\,3)$ & $20=(5\cdot4\cdot3)/3$ & $3$ & even \\
+$(1\,2\,3\,4)$ & $30=(5\cdot4\cdot3\cdot2)/4$ & $4$ & odd \\
+$(1\,2\,3\,4\,5)$ & $24=5!/5$ & $5$ & even \\
+$(1\,2)(3\,4)$ & $15=\tfrac12(\tfrac{5\cdot4}{2})(\tfrac{3\cdot2}{2})$ & $2$ & even \\
+$(1\,2\,3)(4\,5)$ & $20=\tfrac{5\cdot4\cdot3}{3}\cdot\tfrac{2}{2}$ & $6$ & odd \\
+\hline
+ & $120=5!$ & & \\
+\hline
+\end{tabular}
+\caption{Cycle structures in $S_5$.}\label{tab:3.1}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\hline
+Cycle structure & Number & Order & Parity \\
+\hline
+$(1)$ & $1$ & $1$ & even \\
+$(1\,2\,3)$ & $20$ & $3$ & even \\
+$(1\,2\,3\,4\,5)$ & $24$ & $5$ & even \\
+$(1\,2)(3\,4)$ & $15$ & $2$ & even \\
+\hline
+ & $60$ & & \\
+\hline
+\end{tabular}
+\caption{Cycle structures in $A_5$.}\label{tab:3.2}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\hline
+Cycle structure & Number & Order & Parity \\
+\hline
+$(1)$ & $1$ & $1$ & even \\
+$(1\,2)$ & $15$ & $2$ & odd \\
+$(1\,2\,3)$ & $40$ & $3$ & even \\
+$(1\,2\,3\,4)$ & $90$ & $4$ & odd \\
+$(1\,2\,3\,4\,5)$ & $144$ & $5$ & even \\
+$(1\,2\,3\,4\,5\,6)$ & $120$ & $6$ & odd \\
+$(1\,2)(3\,4)$ & $45$ & $2$ & even \\
+$(1\,2)(3\,4\,5)$ & $120$ & $6$ & odd \\
+$(1\,2)(3\,4\,5\,6)$ & $90$ & $4$ & even \\
+$(1\,2)(3\,4)(5\,6)$ & $15$ & $2$ & odd \\
+$(1\,2\,3)(4\,5\,6)$ & $40$ & $3$ & even \\
+\hline
+ & $720=6!$ & & \\
+\hline
+\end{tabular}
+\caption{Cycle structures in $S_6$.}\label{tab:3.3}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\hline
+Cycle structure & Number & Order & Parity \\
+\hline
+$(1)$ & $1$ & $1$ & even \\
+$(1\,2\,3)$ & $40$ & $3$ & even \\
+$(1\,2\,3\,4\,5)$ & $144$ & $5$ & even \\
+$(1\,2)(3\,4)$ & $45$ & $2$ & even \\
+$(1\,2)(3\,4\,5\,6)$ & $90$ & $4$ & even \\
+$(1\,2\,3)(4\,5\,6)$ & $40$ & $3$ & even \\
+\hline
+ & $360$ & & \\
+\hline
+\end{tabular}
+\caption{Cycle structures in $A_6$.}\label{tab:3.4}
+\end{table}
+
+\section{The Simplicity of $A_n$}
+\label{sec:3.3}
+
+We prove that $A_n$ is simple for every $n\ge5$. The group $A_4$ is not
+simple, because it contains the normal subgroup $V$.
+
+\begin{lemma}\label{lem:3.8}
+$A_5$ is simple.
+\end{lemma}
+
+\lean{GroupTheoryBook.Chapter3.alternatingGroup_five_isSimple}
+\leancaption{Lean proof: the alternating group on five letters is simple}
+\begin{leancode}
+-- Lean proof: the alternating group on five letters is simple.
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+
+namespace GroupTheoryBook.Chapter3
+
+theorem alternatingGroup_five_isSimple :
+    IsSimpleGroup (alternatingGroup (Fin 5)) :=
+  alternatingGroup.isSimpleGroup (by simp)
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+(i) All 3-cycles are conjugate in $A_5$. We know this in $S_5$, but now we
+may conjugate only by even permutations. Let $\alpha=(1\,2\,3)$. The odd
+permutation $(4\,5)$ commutes with $\alpha$. Since $A_5$ has index $2$ in
+$S_5$, it is normal of prime index. Exercise~\ref{exc:3.7} then says that $\alpha$ has
+the same number of conjugates in $A_5$ as in $S_5$, because
+$C_{A_5}(\alpha)<C_{S_5}(\alpha)$.
+
+(ii) All products of disjoint transpositions are conjugate in $A_5$. Let
+$\alpha=(1\,2)(3\,4)$. The odd permutation $(1\,2)$ commutes with $\alpha$.
+Exercise~\ref{exc:3.7} again shows that $\alpha$ has the same number of conjugates in
+$A_5$ as in $S_5$.
+
+(iii) There are two conjugacy classes of 5-cycles in $A_5$, each of size
+$12$. In $S_5$, the element $\alpha=(1\,2\,3\,4\,5)$ has $24$ conjugates, so
+$|C_{S_5}(\alpha)|=5$; these elements are the powers of $\alpha$. By
+Exercise~\ref{exc:3.2}, $|C_{A_5}(\alpha)|=5$, so its index is $60/5=12$.
+
+We have now listed all conjugacy classes of $A_5$. Every normal subgroup $H$
+is a union of conjugacy classes, so $|H|$ is a sum of $1$ and some of the
+numbers $12,12,15,20$. No such sum is a proper divisor of $60$. Thus
+$|H|=60$, and $A_5$ is simple.
+\end{proof}
+
+\begin{lemma}\label{lem:3.9}
+Let $H\triangleleft A_n$, where $n\ge5$. If $H$ contains a 3-cycle, then
+$H=A_n$.
+\end{lemma}
+
+\begin{proof}
+We show that $(1\,2\,3)$ and $(i\,j\,k)$ are conjugate in $A_n$; then all
+3-cycles are conjugate in $A_n$. If the cycles are not disjoint, they fix
+all symbols outside $\{1,2,3,i,j\}$. They lie in $A^*$, the group of even
+permutations on these five symbols. Since $A^*\cong A_5$, part (i) of the
+previous proof shows that $(1\,2\,3)$ and $(i\,j\,k)$ are conjugate in
+$A^*$, and hence in $A_n$. If the cycles are disjoint, then $(1\,2\,3)$ is
+conjugate to $(3\,j\,k)$, and $(3\,j\,k)$ is conjugate to $(i\,j\,k)$. Thus
+$(1\,2\,3)$ is conjugate to $(i\,j\,k)$ in this case too.
+
+A normal subgroup $H$ containing a 3-cycle $\alpha$ contains every conjugate
+of $\alpha$. Since all 3-cycles are conjugate, $H$ contains every 3-cycle.
+Exercise~\ref{exc:2.7} says that $A_n$ is generated by the 3-cycles, so $H=A_n$.
+\end{proof}
+
+\begin{lemma}\label{lem:3.10}
+$A_6$ is simple.
+\end{lemma}
+
+\begin{proof}
+Let $H\ne1$ be a normal subgroup of $A_6$, and let $a\in H$ be different from
+$1$. Suppose first that $a$ fixes some $i$. Define
+\[
+  F=\{\beta\in A_6:\beta(i)=i\}.
+\]
+Now $F\cong A_5$ and $a\in H\cap F$. By the second isomorphism theorem,
+$H\cap F\triangleleft F$. Since $F$ is simple and $H\cap F\ne1$, we get
+$H\cap F=F$, so $F\le H$. Therefore $H$ contains a 3-cycle, and
+Lemma~\ref{lem:3.9} gives $H=A_6$.
+
+We may now assume that no $a\in H$ with $a\ne1$ fixes any $i$ for
+$1\le i\le6$. Table~\ref{tab:3.3} shows that the cycle structure of $a$ is
+either $(1\,2)(3\,4\,5\,6)$ or $(1\,2\,3)(4\,5\,6)$. In the first case,
+$a^2\in H$, $a^2\ne1$, and $a^2$ fixes $1$ and $2$, a contradiction. In the
+second case, $H$ contains $a(\beta a^{-1}\beta^{-1})$, where
+$\beta=(2\,3\,4)$. This element is not the identity and fixes $1$, again a
+contradiction. No such normal subgroup $H$ exists.
+\end{proof}
+
+\begin{theorem}\label{thm:3.11}
+$A_n$ is simple for all $n\ge5$.
+\end{theorem}
+
+\lean{GroupTheoryBook.Chapter3.alternatingGroup_isSimple}
+\leancaption{Lean proof: the alternating group on $n$ letters is simple for $n$ at least five}
+\begin{leancode}
+-- Lean proof: the alternating group on n letters is simple for n at least five.
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
+
+namespace GroupTheoryBook.Chapter3
+
+theorem alternatingGroup_isSimple {n : ℕ} (hn : 5 ≤ n) :
+    IsSimpleGroup (alternatingGroup (Fin n)) :=
+  alternatingGroup.isSimpleGroup (by simpa using hn)
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+Let $n\ge5$ and let $H\ne1$ be a normal subgroup of $A_n$. Take
+$\beta\in H$ with $\beta\ne1$. Then there is an $i$ with
+$\beta(i)=j\ne i$. Choose a 3-cycle $\alpha$ that fixes $i$ and moves $j$.
+Then $\alpha$ and $\beta$ do not commute: $\beta\alpha(i)=\beta(i)=j$, while
+$\alpha\beta(i)=\alpha(j)\ne j$. Hence their commutator is not the identity.
+Moreover, $\alpha(\beta\alpha^{-1}\beta^{-1})$ lies in the normal subgroup
+$H$. By Lemma~\ref{lem:3.4}, it is a product of two 3-cycles,
+$(\alpha\beta\alpha^{-1})\beta^{-1}$, so it moves at most six symbols, say
+$i_1,\dots,i_6$.
+
+Let $F$ be the subgroup of even permutations fixing all other symbols. Then
+$F\cong A_6$ and
+$\alpha\beta\alpha^{-1}\beta^{-1}\in H\cap F\triangleleft F$. Since $A_6$
+is simple, $H\cap F=F$, so $F\le H$. Thus $H$ contains a 3-cycle. By
+Lemma~\ref{lem:3.9}, $H=A_n$.
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.20}
+Show that $A_5$, a group of order $60$, has no subgroup of order $30$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.21}
+If $n\ne4$, prove that $A_n$ is the only proper nontrivial normal subgroup
+of $S_n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.22}
+If $G\le S_n$ contains an odd permutation, then $|G|$ is even and exactly
+half of the elements of $G$ are odd permutations.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.23}
+Let $X=\{1,2,\dots\}$. The infinite alternating group $A_\infty$ is the
+subgroup of $S_X$ generated by all 3-cycles. Prove that $A_\infty$ is an
+infinite simple group. (Hint: adapt the proof of Theorem~\ref{thm:3.11}.)
+\end{exercise}
+\end{enumerate}
+
+\section{Some Representation Theorems}
+\label{sec:3.4}
+
+A useful way to study a group is to represent it inside a familiar group.
+After all, an abstract group is only a symbol $G$. If the elements of $G$
+are permutations or matrices, then we can use this extra information. In
+this section we give some basic theorems on homomorphisms into familiar
+groups.
+
+The first such theorem is due to Cayley. It shows that the study of
+subgroups of symmetric groups is as general as the study of all groups.
+
+\begin{theorem}[Cayley, 1878]\label{thm:3.12}
+Every group $G$ can be embedded as a subgroup of $S_G$. In particular, if
+$|G|=n$, then $G$ embeds in $S_n$.
+\end{theorem}
+
+\begin{proof}
+For each $a\in G$, left translation $L_a\colon G\to G$, defined by
+$x\mapsto ax$, is a bijection. Thus $L_a\in S_G$. Consider the map
+$L\colon G\to S_G$ given by $a\mapsto L_a$. If $a\ne b$, then
+$L_a(1)=a\ne b=L_b(1)$, so $L$ is injective. Also $L_{ab}=L_a\circ L_b$:
+for $x\in G$,
+\[
+  L_{ab}(x)=(ab)x=a(bx)=L_a(L_b(x)).
+\]
+Thus $L$ is an injective homomorphism, and $G\cong\operatorname{im}L\le S_G$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter3.leftRegularHom}
+\leancaption{Lean definition: the left regular representation of a group}
+\begin{leancode}
+-- Lean definition: the left regular representation of a group.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+namespace GroupTheoryBook.Chapter3
+
+/-- The left regular representation of a group `G`. -/
+def leftRegularHom (G : Type*) [Group G] : G →* Equiv.Perm G :=
+  MulAction.toPermHom G G
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{definition}\label{def:3.8-left-regular}
+The homomorphism $L\colon G\to S_G$, given by $a\mapsto L_a$, is called the
+\emph{left regular representation} of $G$.
+\end{definition}
+
+The name comes from the fact that each $L_a$ is a regular permutation; see
+Exercise~\ref{exc:3.29}.
+
+\lean{GroupTheoryBook.Chapter3.leftRegularHom_injective}
+\leancaption{Lean proof: the left regular representation is injective}
+\begin{leancode}
+-- Lean proof: the left regular representation is injective.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+namespace GroupTheoryBook.Chapter3
+
+def leftRegularHom (G : Type*) [Group G] : G →* Equiv.Perm G :=
+  MulAction.toPermHom G G
+
+theorem leftRegularHom_injective (G : Type*) [Group G] :
+    Function.Injective (leftRegularHom G) := by
+  intro a b h
+  have h1 : leftRegularHom G a (1 : G) = leftRegularHom G b 1 := by rw [h]
+  simpa [leftRegularHom] using h1
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{corollary}\label{cor:3.13}
+If $k$ is a field and $G$ is a finite group of order $n$, then $G$ embeds
+in $\mathrm{GL}(n,k)$.
+\end{corollary}
+
+\begin{proof}
+The group $P(n,k)$ of all $n\times n$ permutation matrices is a subgroup of
+$\mathrm{GL}(n,k)$ isomorphic to $S_n$. Now apply Cayley's theorem to embed
+$G$ into $P(n,k)$.
+\end{proof}
+
+The left regular representation gives another view of associativity. Let
+$G$ be a set with an operation $*$ such that there is an identity $e$ and
+every element has a two-sided inverse. For each $a\in G$, the map
+$L_a(x)=a*x$ is a permutation of $G$. If $*$ is associative, then $G$ is a
+group, and Cayley's theorem shows that $a\mapsto L_a$ is a homomorphism, so
+$\operatorname{im}L\le S_G$. Conversely, if $\operatorname{im}L\le S_G$,
+then $L_a\circ L_b=L_c$ for some $c\in G$. Evaluating at $e$ gives $a*b=c$,
+so $a*(b*x)=(a*b)*x$ for all $x\in G$. Thus $*$ is associative.
+
+This observation also shows that a multiplication table that is a Latin
+square defines a group exactly when the composite of any two rows is again
+a row. This test is roughly as complicated as a direct check of
+associativity.
+
+We now generalize Cayley's theorem.
+
+\begin{theorem}\label{thm:3.14}
+If $H\le G$ and $[G:H]=n$, then there is a homomorphism
+$\rho\colon G\to S_n$ with $\ker\rho\le H$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be the family of all left cosets of $H$ in $G$. For $a\in G$,
+define $\rho_a\colon X\to X$ by $gH\mapsto agH$. Each $\rho_a$ is a
+permutation of $X$, with inverse $\rho_{a^{-1}}$. Also
+$\rho_a\circ\rho_b=\rho_{ab}$, so $a\mapsto\rho_a$ is a homomorphism
+$\rho\colon G\to S_X\cong S_n$.
+
+If $a\in\ker\rho$, then $agH=gH$ for every $g\in G$. Taking $g=1$ gives
+$aH=H$, so $a\in H$. Therefore $\ker\rho\le H$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter3.cosetActionHom}
+\leancaption{Lean definition: the action of a group on the cosets of a subgroup}
+\begin{leancode}
+-- Lean definition: the action of a group on the cosets of a subgroup.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter3
+
+/-- The homomorphism of `G` into the permutations of the left cosets of `H`. -/
+def cosetActionHom (G : Type*) [Group G] (H : Subgroup G) : G →* Equiv.Perm (G ⧸ H) :=
+  MulAction.toPermHom G (G ⧸ H)
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{definition}\label{def:3.9-coset-representation}
+The homomorphism $\rho$ in Theorem~\ref{thm:3.14} is called the
+\emph{representation of $G$ on the cosets of $H$}.
+\end{definition}
+
+When $H=1$, Theorem~\ref{thm:3.14} specializes to Cayley's theorem.
+
+\lean{GroupTheoryBook.Chapter3.cosetActionHom_ker_le}
+\leancaption{Lean proof: the kernel of the action on the cosets of a subgroup lies in the subgroup}
+\begin{leancode}
+-- Lean proof: the kernel of the action on the cosets of a subgroup lies in the
+-- subgroup.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter3
+
+def cosetActionHom (G : Type*) [Group G] (H : Subgroup G) : G →* Equiv.Perm (G ⧸ H) :=
+  MulAction.toPermHom G (G ⧸ H)
+
+theorem cosetActionHom_ker_le (G : Type*) [Group G] (H : Subgroup G) :
+    (cosetActionHom G H).ker ≤ H := by
+  rw [cosetActionHom, ← Subgroup.normalCore_eq_ker]
+  exact Subgroup.normalCore_le H
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{corollary}\label{cor:3.15}
+A simple group $G$ that contains a subgroup $H$ of index $n$ embeds in
+$S_n$.
+\end{corollary}
+
+\begin{proof}
+There is a homomorphism $\rho\colon G\to S_n$ with $\ker\rho\le H<G$.
+Since $G$ is simple, $\ker\rho=1$, so $\rho$ is injective.
+\end{proof}
+
+\begin{corollary}\label{cor:3.16}
+An infinite simple group $G$ has no proper subgroup of finite index.
+\end{corollary}
+
+\begin{proof}
+If $H<G$ had finite index $n$, then Corollary~\ref{cor:3.15} would embed
+$G$ into the finite group $S_n$, a contradiction.
+\end{proof}
+
+Corollary~\ref{cor:3.15} improves Cayley's theorem for simple groups. For
+example, if $G\cong A_5$, then Cayley's theorem embeds $G$ in $S_{60}$.
+But $G$ has a subgroup $H\cong A_4$ of order $12$ and index $60/12=5$, so
+Corollary~\ref{cor:3.15} embeds $G$ in $S_5$.
+
+\lean{GroupTheoryBook.Chapter3.cosetActionHom_injective}
+\leancaption{Lean proof: a simple group acts faithfully on the cosets of any proper subgroup}
+\begin{leancode}
+-- Lean proof: a simple group acts faithfully on the cosets of any proper
+-- subgroup.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.GroupTheory.Index
+
+namespace GroupTheoryBook.Chapter3
+
+theorem cosetActionHom_injective {G : Type*} [Group G] [IsSimpleGroup G]
+    (H : Subgroup G) (hH : H ≠ ⊤) :
+    Function.Injective (MulAction.toPermHom G (G ⧸ H)) := by
+  rw [← MonoidHom.ker_eq_bot_iff]
+  refine (IsSimpleGroup.eq_bot_or_eq_top_of_normal
+    (MulAction.toPermHom G (G ⧸ H)).ker).resolve_right ?_
+  intro htop
+  apply hH
+  rw [eq_top_iff]
+  intro g _
+  have hmem : g ∈ (MulAction.toPermHom G (G ⧸ H)).ker := by rw [htop]; trivial
+  rw [← Subgroup.normalCore_eq_ker] at hmem
+  exact Subgroup.normalCore_le H hmem
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{theorem}\label{thm:3.17}
+Let $H\le G$ and let $X$ be the family of all conjugates of $H$ in $G$.
+There is a homomorphism $\psi\colon G\to S_X$ with
+$\ker\psi\le N_G(H)$.
+\end{theorem}
+
+\begin{proof}
+For $a\in G$, define $\psi_a\colon X\to X$ by
+$\psi_a(gHg^{-1})=agHg^{-1}a^{-1}$. If $b\in G$, then
+\[
+  \psi_a\psi_b(gHg^{-1})
+  =\psi_a(bgHg^{-1}b^{-1})
+  =abgHg^{-1}b^{-1}a^{-1}
+  =\psi_{ab}(gHg^{-1}).
+\]
+Thus $\psi_a$ has inverse $\psi_{a^{-1}}$, so $\psi_a\in S_X$ and
+$\psi\colon G\to S_X$ is a homomorphism.
+
+If $a\in\ker\psi$, then $agHg^{-1}a^{-1}=gHg^{-1}$ for all $g\in G$. Taking
+$g=1$ gives $aHa^{-1}=H$, so $a\in N_G(H)$. Hence
+$\ker\psi\le N_G(H)$.
+\end{proof}
+
+\begin{definition}\label{def:3.10-conjugates-representation}
+The homomorphism $\psi$ of Theorem~\ref{thm:3.17} is called the
+\emph{representation of $G$ on the conjugates of $H$}.
+\end{definition}
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.24}
+Let $a\in G$, where $G$ is finite. If $a^n$ has $m$ conjugates and $a$ has
+$k$ conjugates, then $m\mid k$. (Hint: $C_G(a)\le C_G(a^n)$.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.25}
+Show that if $n\ge5$, then $S_n$ has no subgroup of index $t$ for
+$2<t<n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.26}
+(i) If $\rho$ is the representation of $G$ on the cosets of a subgroup $H$,
+then $\ker\rho=\bigcap_{x\in G}xHx^{-1}$. Conclude that if $H\triangleleft G$,
+then $\ker\rho=H$.
+(ii) If $\psi$ is the representation of $G$ on the conjugates of a subgroup
+$H$, then $\ker\psi=\bigcap_{x\in G}xN_G(H)x^{-1}$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.27}
+The right regular representation of a group $G$ is the function
+$R\colon G\to S_G$ defined by $a\mapsto R_a$, where $R_a(x)=xa^{-1}$.
+(i) Show that $R$ is an injective homomorphism.
+(ii) If $L$ and $R$ are the left and right regular representations of $S_3$,
+prove that $\operatorname{im}L$ and $\operatorname{im}R$ are conjugate
+subgroups of $S_6$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.28}
+If $p$ is prime and $\tau,\alpha\in S_p$ are a transposition and a
+$p$-cycle, respectively, show that $S_p=\langle\tau,\alpha\rangle$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.29}
+If $G$ is a finite group and $a\in G$, then $L_a$ is a regular permutation
+of $G$. (Hint: if $L_a=\beta_1\cdots\beta_t$ is the complete factorization
+and $g$ occurs in some $\beta_i$, then the symbols of $\beta_i$ form the
+right coset $\langle a\rangle g$.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.30}
+(i) Let $G$ be a group of order $2^mk$, where $k$ is odd. Prove that if $G$
+contains an element of order $2^m$, then the set of all elements of odd
+order in $G$ is a normal subgroup. (Hint: use Cayley's theorem and show
+that $G$ contains an odd permutation.)
+(ii) Show that a finite simple group of even order has order divisible by
+$4$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.31}
+(i) (Poincar\'e) If $H$ and $K$ are subgroups of $G$ of finite index, then
+$H\cap K$ has finite index in $G$.
+(ii) If $H$ has finite index in $G$, then the intersection of all conjugates
+of $H$ is a normal subgroup of finite index.
+(iii) If $([G:H],[G:K])=1$, then $[G:H\cap K]=[G:H][G:K]$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.32}
+Prove that $A_6$ has no subgroup of prime index.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.33}
+Let $G$ be a finite group with a subgroup $H$ of index $p$, where $p$ is the
+smallest prime divisor of $|G|$. Prove that $H$ is normal in $G$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.34}
+Let $G$ be an infinite simple group.
+(i) Every $x\in G$ with $x\ne1$ has infinitely many conjugates.
+(ii) Every proper subgroup $H\ne1$ has infinitely many conjugates.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.35}
+(Eilenberg--Moore)
+(i) If $H<G$, then there is a group $L$ and distinct homomorphisms
+$f,g\colon G\to L$ with $f|_H\ne g|_H$.
+(ii) If $A$ and $G$ are groups, then a homomorphism $h\colon A\to G$ is
+surjective if and only if it is right cancellable: for every group $L$ and
+all homomorphisms $f,g\colon G\to L$, the equation $f\circ h=g\circ h$
+implies $f=g$.
+\end{exercise}
+\end{enumerate}
+
+\section{$G$-Sets}
+\label{sec:3.5}
+
+Recall that elements of symmetric groups are functions on a set. The
+following definition is the abstract form of this property.
+
+\begin{definition}\label{def:3.11-g-set}
+Let $X$ be a set and $G$ a group. Then $X$ is a \emph{$G$-set} if there is a
+function $\alpha\colon G\times X\to X$, called an \emph{action}, denoted by
+$(g,x)\mapsto gx$, such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $1x=x$ for all $x\in X$; and
+  \item $g(hx)=(gh)x$ for all $g,h\in G$ and $x\in X$.
+\end{enumerate}
+One also says that $G$ acts on $X$. If $|X|=n$, then $n$ is called the
+\emph{degree} of the $G$-set $X$.
+\end{definition}
+
+If $G\le S_X$, then $\alpha(g,x)=g(x)$ is an action. With the notation of
+the definition, one writes $gx$ for $g(x)$.
+
+\begin{theorem}\label{thm:3.18}
+If $X$ is a $G$-set with action $\alpha$, then there is a homomorphism
+$\sigma\colon G\to S_X$ given by $\sigma(g)\colon x\mapsto gx=\alpha(g,x)$.
+Conversely, every homomorphism $\varphi\colon G\to S_X$ defines an action
+$gx=\varphi(g)(x)$ that makes $X$ into a $G$-set.
+\end{theorem}
+
+\begin{proof}
+If $X$ is a $G$-set, $g\in G$, and $x\in X$, then
+\[
+  \alpha(g^{-1})\alpha(g)(x)=\alpha(g^{-1})(gx)=g^{-1}(gx)=(g^{-1}g)x=1x=x.
+\]
+Thus each $\alpha(g)$ is a permutation of $X$ with inverse
+$\alpha(g^{-1})$. The map $\sigma$ is a homomorphism because the action
+satisfies $g(hx)=(gh)x$. The converse is routine: $1x=1(x)=x$, and
+$g(hx)=\varphi(g)(\varphi(h)(x))=\varphi(gh)(x)=(gh)x$.
+\end{proof}
+
+The first group theorists asked what happens to a polynomial
+$g(x_1,\dots,x_n)$ when the variables are rearranged. For $a\in S_n$, define
+\[
+  g^\sigma(x_1,\dots,x_n)=g(x_{\sigma 1},\dots,x_{\sigma n}).
+\]
+Given $g$, how many distinct polynomials $g^\sigma$ are there? If
+$g^\sigma=g$ for all $\sigma\in S_n$, then $g$ is a symmetric function. If
+$f(x)=\sum a_ix^i$ has roots $r_1,\dots,r_n$, then each coefficient $a_i$
+of $f(x)=a_n\prod(x-r_i)$ is a symmetric function of the roots.
+
+The discriminant of $f$ is $d^2$, where $d=\prod_{i<j}(r_i-r_j)$. Let
+$D(x_1,\dots,x_n)=\prod_{i<j}(x_i-x_j)$. For every $\sigma\in S_n$, one has
+$D^\sigma=\pm D$. Indeed, $D^\sigma=D$ if and only if $\sigma\in A_n$.
+Given $g(x_1,\dots,x_n)$, Lagrange studied
+\[
+  \mathcal{Y}(g)=\{\sigma\in S_n:g^\sigma=g\}.
+\]
+It is easy to see that $\mathcal{Y}(g)\le S_n$; also $g$ is symmetric if
+and only if $\mathcal{Y}(g)=S_n$, while $\mathcal{Y}(D)=A_n$. In modern
+language, if $X$ is a $G$-set, we study the functions $f\colon X\to X$ such
+that $f(\sigma x)=f(x)$ for all $x\in X$ and $\sigma\in G$.
+
+\begin{example}\label{exam:3.3}
+If $k$ is a field, then $S_n$ acts on $k[x_1,\dots,x_n]$ by
+$\sigma g=g^\sigma$.
+\end{example}
+
+\begin{example}\label{exam:3.4}
+Every group $G$ acts on itself by conjugation: $gx=gxg^{-1}$.
+\end{example}
+
+\begin{example}\label{exam:3.5}
+Every group $G$ acts on the family of all its subgroups by conjugation.
+\end{example}
+
+There are two basic objects attached to a $G$-set.
+
+\begin{definition}\label{def:3.12-orbit}
+If $X$ is a $G$-set and $x\in X$, then the \emph{$G$-orbit} of $x$ is
+\[
+  \mathcal{O}(x)=\{gx:g\in G\}\subseteq X.
+\]
+\end{definition}
+
+One often writes $Gx$ for $\mathcal{O}(x)$. Usually we say orbit instead of
+$G$-orbit. The orbits of $X$ form a partition: the relation $x\sim y$
+defined by ``$y=gx$ for some $g\in G$'' is an equivalence relation whose
+classes are the orbits.
+
+\begin{definition}\label{def:3.13-stabilizer}
+If $X$ is a $G$-set and $x\in X$, then the \emph{stabilizer} of $x$,
+denoted by $G_x$, is the subgroup
+\[
+  G_x=\{g\in G:gx=x\}\le G.
+\]
+\end{definition}
+
+Let us see orbits and stabilizers in the examples above.
+
+\begin{example}\label{exam:3.3prime}
+Let $X=k[x_1,\dots,x_n]$ and $G=S_n$. If $g\in k[x_1,\dots,x_n]$, then
+$\mathcal{O}(g)$ is the set of distinct polynomials of the form
+$g^\sigma$, and $G_g=\mathcal{Y}(g)=\{\sigma\in S_n:g^\sigma=g\}$.
+
+Given $g$, Lagrange defined
+\[
+  g^*(x_1,\dots,x_n)=\prod_{\sigma\in S_n}(x-g^\sigma(x_1,\dots,x_n)).
+\]
+He then defined the resolvent $\Lambda(g)$ of $g$ as the polynomial obtained
+from $g^*$ by removing repeated factors. If $r$ is the degree of
+$\Lambda(g)$, then Lagrange claimed that $r=n!/|\mathcal{Y}(g)|$. Abbati
+(1803) proved this claim. This formula is the reason that Lagrange's
+theorem has its name. The general version for arbitrary finite groups was
+probably first proved by Galois.
+\end{example}
+
+\begin{example}\label{exam:3.4prime}
+If $G$ acts on itself by conjugation and $x\in G$, then $\mathcal{O}(x)$ is
+the conjugacy class of $x$ and $G_x=C_G(x)$.
+\end{example}
+
+\begin{example}\label{exam:3.5prime}
+If $G$ acts by conjugation on the family of all its subgroups and
+$H\le G$, then $\mathcal{O}(H)$ is the set of all conjugates of $H$ and
+$G_H=N_G(H)$.
+\end{example}
+
+\begin{theorem}\label{thm:3.19}
+If $X$ is a $G$-set and $x\in X$, then
+\[
+  |\mathcal{O}(x)|=[G:G_x].
+\]
+\end{theorem}
+
+\lean{GroupTheoryBook.Chapter3.orbit_ncard_eq_index_stabilizer}
+\leancaption{Lean proof: the size of an orbit equals the index of the stabilizer}
+\begin{leancode}
+-- Lean proof: the size of an orbit equals the index of the stabilizer.
+import Mathlib.GroupTheory.Index
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+namespace GroupTheoryBook.Chapter3
+
+theorem orbit_ncard_eq_index_stabilizer {G X : Type*} [Group G] [MulAction G X]
+    (x : X) : (MulAction.orbit G x).ncard = (MulAction.stabilizer G x).index :=
+  (MulAction.index_stabilizer G x).symm
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+Let $G/G_x$ denote the family of all left cosets of $G_x$ in $G$. Define
+$f\colon\mathcal{O}(x)\to G/G_x$ by $f(ax)=aG_x$.
+
+The map $f$ is well defined. If $ax=bx$ for some $b\in G$, then
+$b^{-1}ax=x$, so $b^{-1}a\in G_x$, and therefore $aG_x=bG_x$.
+
+The map $f$ is injective. If $aG_x=f(ax)=f(cx)=cG_x$ for some $c\in G$,
+then $c^{-1}a\in G_x$. Hence $c^{-1}ax=x$, and $ax=cx$.
+
+The map $f$ is surjective, since $aG_x=f(ax)$ for every $a\in G$.
+Therefore $f$ is a bijection, and $|\mathcal{O}(x)|=|G/G_x|=[G:G_x]$.
+\end{proof}
+
+\begin{corollary}\label{cor:3.20}
+If a finite group $G$ acts on a set $X$, then the number of elements in any
+orbit divides $|G|$.
+\end{corollary}
+
+\begin{corollary}\label{cor:3.21}
+(i) If $G$ is a finite group and $x\in G$, then the number of conjugates of
+$x$ in $G$ is $[G:C_G(x)]$.
+(ii) If $G$ is a finite group and $H\le G$, then the number of conjugates of
+$H$ in $G$ is $[G:N_G(H)]$.
+\end{corollary}
+
+\begin{proof}
+Use Examples~\ref{exam:3.4prime} and~\ref{exam:3.5prime}.
+\end{proof}
+
+We have now explained the similarity between the proofs of
+Theorems~\ref{thm:3.2} and~\ref{thm:3.3}.
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.36}
+If $D(x_1,\dots,x_n)=\prod_{i<j}(x_i-x_j)$, prove that
+$\{\sigma\in S_n:D^\sigma=D\}=A_n$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.37}
+Let $X$ be a $G$-set, let $x,y\in X$, and let $y=gx$ for some $g\in G$.
+Prove that $G_y=gG_xg^{-1}$; conclude that $|G_y|=|G_x|$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.38}
+(Abbati) If $k$ is a field, $g\in k[x_1,\dots,x_n]$, and $\sigma\in S_n$,
+write $g^\sigma(x_1,\dots,x_n)=g(x_{\sigma 1},\dots,x_{\sigma n})$. Show
+that the number of distinct polynomials of the form $g^\sigma$ divides
+$n!$. (Hint: Theorem~\ref{thm:3.19}.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.39}
+If $G\le S_n$, then $G$ acts on $X=\{1,\dots,n\}$. In particular,
+$\langle\alpha\rangle$ acts on $X$ for every $\alpha\in S_n$. If the
+complete factorization of $\alpha$ into disjoint cycles is
+$\alpha=\beta_1\cdots\beta_t$ and $i$ appears in $\beta_j$, then
+$\mathcal{O}(i)=\{\alpha^k(i):k\in\mathbb{Z}\}$ consists of all symbols
+appearing in $\beta_j$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.40}
+Cayley's theorem shows that every group $G$ acts on itself by left
+translations. Show that there is just one orbit and that $G_x=1$ for every
+$x\in G$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.41}
+If $X$ is a $G$-set, then each of its orbits is a transitive $G$-set.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.42}
+If $H\le G$, then $G$ acts in one orbit on the set of all left cosets of
+$H$ (Theorem~\ref{thm:3.14}) and on the set of all conjugates of $H$
+(Theorem~\ref{thm:3.17}).
+\end{exercise}
+\item \begin{exercise}\label{exc:3.43}
+(i) If $X=\{x_1,\dots,x_n\}$ is a transitive $G$-set and $H=G_{x_1}$, then
+there are elements $g_1,\dots,g_n\in G$ with $g_ix_1=x_i$ such that
+$g_1H,\dots,g_nH$ are the distinct left cosets of $H$ in $G$.
+(ii) The stabilizer $H$ acts on $X$, and the number of $H$-orbits of $X$ is
+the number of double cosets $HgH$ in $G$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.44}
+Let $X$ be a $G$-set with action $\alpha\colon G\times X\to X$, and let
+$\sigma\colon G\to S_X$ send $g$ to the permutation $x\mapsto gx$.
+(i) If $K=\ker\sigma$, then $X$ is a $(G/K)$-set with action
+$(gK)x=gx$.
+(ii) If $X$ is a transitive $G$-set, then $X$ is a transitive $(G/K)$-set.
+(iii) If $X$ is a transitive $G$-set, then
+$|\ker\sigma|\le|G|/|X|$.
+\end{exercise}
+\end{enumerate}
+
+\begin{definition}\label{def:3.14-transitive}
+A $G$-set $X$ is \emph{transitive} if it has only one orbit; that is, for
+every $x,y\in X$ there exists $a\in G$ with $y=ax$.
+\end{definition}
+
+\section{Counting Orbits}
+\label{sec:3.6}
+
+Call a $G$-set $X$ finite if both $X$ and $G$ are finite.
+
+\begin{theorem}[Burnside's lemma]\label{thm:3.22}
+If $X$ is a finite $G$-set and $N$ is the number of $G$-orbits of $X$, then
+\[
+  N=\frac{1}{|G|}\sum_{\tau\in G}F(\tau),
+\]
+where $F(\tau)$ is the number of $x\in X$ fixed by $\tau$.
+\end{theorem}
+
+\lean{GroupTheoryBook.Chapter3.burnside_lemma}
+\leancaption{Lean proof: Burnside's lemma for a finite group action}
+\begin{leancode}
+-- Lean proof: Burnside's lemma for a finite group action.
+import Mathlib.GroupTheory.GroupAction.Basic
+import Mathlib.GroupTheory.GroupAction.Quotient
+
+namespace GroupTheoryBook.Chapter3
+
+theorem burnside_lemma {G X : Type*} [Group G] [MulAction G X] [Fintype G] [Fintype X]
+    [Fintype (MulAction.orbitRel.Quotient G X)]
+    [∀ g : G, Fintype (MulAction.fixedBy X g)] :
+    (∑ g : G, Fintype.card (MulAction.fixedBy X g)) =
+      Fintype.card (MulAction.orbitRel.Quotient G X) * Fintype.card G :=
+  MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group G X
+
+end GroupTheoryBook.Chapter3
+\end{leancode}
+
+\begin{proof}
+In the sum $\sum_{\tau\in G}F(\tau)$, each $x\in X$ is counted $|G_x|$
+times, because $G_x$ consists of all $\tau\in G$ that fix $x$. If $x$ and
+$y$ lie in the same orbit, then Exercise~\ref{exc:3.37} gives $|G_y|=|G_x|$. Hence the
+$[G:G_x]$ elements of the orbit of $x$ are together counted
+$[G:G_x]|G_x|=|G|$ times. Each orbit contributes $|G|$ to the sum, so
+$\sum_{\tau\in G}F(\tau)=N|G|$.
+\end{proof}
+
+\begin{corollary}\label{cor:3.23}
+If $X$ is a finite transitive $G$-set with $|X|>1$, then some $\tau\in G$
+has no fixed points.
+\end{corollary}
+
+\begin{proof}
+Since $X$ is transitive, its number of orbits is $N=1$. Burnside's lemma
+gives
+\[
+  1=\frac{1}{|G|}\sum_{\tau\in G}F(\tau).
+\]
+Now $F(1)=|X|>1$. If $F(\tau)>0$ for every $\tau\in G$, then the sum on the
+right is too large.
+\end{proof}
+
+Burnside's lemma is useful in combinatorial problems. Suppose that we have
+$q$ distinct colors and want striped flags with $n$ stripes of equal width.
+Turning over the top flag and putting its right end at the left gives the
+same flag.
+
+Let $\tau\in S_n$ be the permutation
+\[
+  \tau=
+  \begin{pmatrix}
+    1 & 2 & \cdots & n-1 & n\\
+    n & n-1 & \cdots & 2 & 1
+  \end{pmatrix}.
+\]
+Let $\mathcal{C}_n$ be the set of all $n$-lists $C=(c_1,\dots,c_n)$ with
+each $c_i$ one of the $q$ colors. The cyclic group $G=\langle\tau\rangle$
+acts on $\mathcal{C}_n$ by $\tau C=\tau(c_1,\dots,c_n)=(c_n,\dots,c_1)$.
+Both $C$ and $\tau C$ give the same flag, so a flag is a $G$-orbit. By
+Burnside's lemma, only $F(1)$ and $F(\tau)$ are needed. Now
+$F(1)=|\mathcal{C}_n|=q^n$. An $n$-list is fixed by $\tau$ exactly when it
+is a sequence that reads the same in both directions: $c_1=c_n$, $c_2=c_{n-1}$, and so on. If $n=2k$, then
+$\tau=(1\,n)(2\,n-1)\cdots(k\,k+1)$; if $n=2k+1$, then
+$\tau=(1\,n)(2\,n-1)\cdots(k\,k+2)$. Hence
+$F(\tau)=q^{\lfloor(n+1)/2\rfloor}$. The number of flags is therefore
+\[
+  N=\frac12\left(q^n+q^{\lfloor(n+1)/2\rfloor}\right).
+\]
+
+Let us make the idea of a coloring precise.
+
+\begin{definition}\label{def:3.15-coloring}
+If $G\le S_X$ with $X=\{1,\dots,n\}$, and if $\mathcal{C}$ is a set of
+colors, then $\mathcal{C}^n$ is a $G$-set with action
+$\tau(c_1,\dots,c_n)=(c_{\tau 1},\dots,c_{\tau n})$ for all $\tau\in G$.
+If $|\mathcal{C}|=q$, then an orbit of $\mathcal{C}^n$ is called a
+\emph{$(q,G)$-coloring} of $X$.
+\end{definition}
+
+\begin{lemma}\label{lem:3.24}
+Let $\mathcal{C}$ be a set of $q$ colors, and let $G\le S_X$ with
+$X=\{1,\dots,n\}$. If $\tau\in G$, then $F(\tau)=q^{t(\tau)}$, where
+$t(\tau)$ is the number of cycles in the complete factorization of $\tau$.
+\end{lemma}
+
+\begin{proof}
+Since $\tau(c_1,\dots,c_n)=(c_{\tau 1},\dots,c_{\tau n})=(c_1,\dots,c_n)$,
+we have $c_{\tau i}=c_i$ for all $i$. Thus $\tau i$ has the same color as
+$i$, and so does $\tau^ki$ for every $k$. Hence all symbols in the
+$\langle\tau\rangle$-orbit of $i$ have the same color. By Exercise~\ref{exc:3.39}, if
+$\tau=\beta_1\cdots\beta_{t(\tau)}$ and $i$ occurs in $\beta_j$, then the
+symbols of $\beta_j$ form the orbit containing $i$. There are $t(\tau)$
+orbits and $q$ colors, so there are $q^{t(\tau)}$ fixed lists.
+\end{proof}
+
+\begin{definition}\label{def:3.16-index-cycle}
+If the complete factorization of $\tau\in S_n$ has $e_r(\tau)\ge0$
+$r$-cycles, then the \emph{index} of $\tau$ is
+\[
+  \operatorname{ind}(\tau)=x_1^{e_1(\tau)}x_2^{e_2(\tau)}\cdots
+  x_n^{e_n(\tau)}.
+\]
+If $G\le S_n$, then the \emph{cycle index} of $G$ is the polynomial
+\[
+  P_G(x_1,\dots,x_n)=\frac{1}{|G|}\sum_{\tau\in G}\operatorname{ind}(\tau)
+  \in\mathbb{Q}[x_1,\dots,x_n].
+\]
+\end{definition}
+
+For example, consider blue and white flags with nine stripes. Here $n=9$
+and $G=\langle\tau\rangle\le S_9$, where
+$\tau=(1\,9)(2\,8)(3\,7)(4\,6)(5)$. Now $\operatorname{ind}(1)=x_1^9$ and
+$\operatorname{ind}(\tau)=x_1x_2^4$, so
+\[
+  P_G(x_1,\dots,x_9)=\frac12(x_1^9+x_1x_2^4).
+\]
+
+\begin{corollary}\label{cor:3.25}
+If $|X|=n$ and $G\le S_n$, then the number of $(q,G)$-colorings of $X$ is
+$P_G(q,\dots,q)$.
+\end{corollary}
+
+\begin{proof}
+By Burnside's lemma for the $G$-set $\mathcal{C}^n$, the number of
+$(q,G)$-colorings of $X$ is
+\[
+  \frac{1}{|G|}\sum_{\tau\in G}F(\tau)
+  =\frac{1}{|G|}\sum_{\tau\in G}q^{t(\tau)},
+\]
+using Lemma~\ref{lem:3.24}. On the other hand,
+\[
+  P_G(x_1,\dots,x_n)=\frac{1}{|G|}\sum_{\tau\in G}
+  x_1^{e_1(\tau)}\cdots x_n^{e_n(\tau)},
+\]
+so
+\[
+  P_G(q,\dots,q)=\frac{1}{|G|}\sum_{\tau\in G}
+  q^{e_1(\tau)+\cdots+e_n(\tau)}
+  =\frac{1}{|G|}\sum_{\tau\in G}q^{t(\tau)}.
+\]
+\end{proof}
+
+In 1937, Pólya extended this technique. Burnside's lemma counts blue and
+white flags with nine stripes: there are $264$ of them. How many have four
+blue stripes and five white stripes?
+
+\begin{theorem}[Pólya, 1937]\label{thm:polya}
+Let $G\le S_X$ with $|X|=n$, let $|\mathcal{C}|=q$, and for each $i\ge1$
+define $u_i=c_1^i+\cdots+c_q^i$. Then the number of $(q,G)$-colorings of
+$X$ with $f_r$ elements of color $c_r$ for every $r$ is the coefficient of
+$c_1^{f_1}c_2^{f_2}\cdots c_q^{f_q}$ in $P_G(u_1,\dots,u_n)$.
+\end{theorem}
+
+The proof of Pólya's theorem can be found in counting methods books; for
+example, see Biggs (1989), \emph{Discrete Mathematics}. For the flag problem
+above, we seek the coefficient of $b^4w^5$ in
+\[
+  P_G(u_1,\dots,u_9)=\frac12\left((b+w)^9+(b+w)(b^2+w^2)^4\right).
+\]
+A short use of the binomial theorem shows that the coefficient of $b^4w^5$
+is $66$.
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.45}
+If $G$ is a finite group and $c$ is the number of conjugacy classes in $G$,
+then
+\[
+  c=\frac{1}{|G|}\sum_{\tau\in G}|C_G(\tau)|.
+\]
+\end{exercise}
+\item \begin{exercise}\label{exc:3.46}
+(i) Let $p$ be a prime and let $X$ be a finite $G$-set with $|G|=p^n$ and
+$p\nmid|X|$. Prove that there exists $x\in X$ with $\tau x=x$ for all
+$\tau\in G$.
+(ii) Let $V$ be a $d$-dimensional vector space over $\mathbb{F}_p$ and let
+$G\le\mathrm{GL}(d,p)$ have order $p^a$. Prove that there is a nonzero
+vector $v\in V$ with $\tau v=v$ for all $\tau\in G$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.47}
+If there are $q$ colors available, prove that there are
+\[
+  \frac14\left(q^{n^2}+2q^{\lfloor(n^2+3)/4\rfloor}
+  +q^{\lfloor(n^2+1)/2\rfloor}\right)
+\]
+distinct $n\times n$ colored chessboards. (Hint: take the cyclic group
+generated by a rotation by $90^\circ$; show that this rotation is a product
+of disjoint 4-cycles.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.48}
+If there are $q$ colors available, prove that there are
+\[
+  \frac1n\sum_{d\mid n}\varphi(n/d)q^d
+\]
+colored roulette wheels with $n$ congruent compartments, each a circular
+sector. Here $\varphi$ is Euler's function. (Hint: let $G=\langle r\rangle$
+act on $n$-lists by $r(c_1,c_2,\dots,c_n)=(c_n,c_1,\dots,c_{n-1})$; use
+Corollary~\ref{cor:3.25} and Exercise~\ref{exc:2.20}.)
+\end{exercise}
+\end{enumerate}
+
+\section{Some Geometry}
+\label{sec:3.7}
+
+Euclidean $n$-space is the vector space $\mathbb{R}^n$ of all $n$-lists of
+real numbers with an inner product $(x,y)=\sum_i x_iy_i$. Let
+$e_1,\dots,e_n$ be the standard basis. A subset $\{u_1,\dots,u_n\}\subseteq
+\mathbb{R}^n$ is an orthonormal basis if $(u_i,u_j)=\delta_{ij}$; that is,
+$(u_i,u_i)=1$ for all $i$ and $(u_i,u_j)=0$ for $i\ne j$. An orthonormal
+basis is a basis because it is linearly independent and has $n$ elements.
+For $x=\sum_i x_iu_i$ in an orthonormal basis, we have
+$(x,x)=\sum_i x_i^2$. For $x=(x_1,\dots,x_n)\in\mathbb{R}^n$, define
+$\|x\|=\sqrt{\sum_i x_i^2}$ and the distance from $x$ to $y$ as
+$\|x-y\|$.
+
+\begin{definition}\label{def:3.18-motion}
+A \emph{motion} is a distance-preserving function $T\colon\mathbb{R}^n\to
+\mathbb{R}^n$; that is, $\|Tx-Ty\|=\|x-y\|$ for all $x,y\in\mathbb{R}^n$.
+\end{definition}
+
+If $w\in\mathbb{R}^n$, then $T_w(x)=x+w$ is a motion, called translation by
+$w$. Since $T_w(0)=w$, $T_w$ is not linear when $w\ne0$.
+
+\begin{definition}\label{def:3.19-orthogonal-transformation}
+A linear transformation $S\colon\mathbb{R}^n\to\mathbb{R}^n$ is
+\emph{orthogonal} if $\|Sx\|=\|x\|$ for all $x\in\mathbb{R}^n$.
+\end{definition}
+
+\begin{lemma}\label{lem:3.26}
+(i) A linear transformation $S\colon\mathbb{R}^n\to\mathbb{R}^n$ is
+orthogonal if and only if $\{Se_1,\dots,Se_n\}$ is an orthonormal basis,
+where $\{e_1,\dots,e_n\}$ is the standard basis.
+(ii) Every orthogonal transformation $S$ is a motion.
+\end{lemma}
+
+\begin{proof}
+(i) Assume that $S$ is orthogonal. If $x=\sum_i x_ie_i$ and
+$y=\sum_i y_ie_i$, then
+\[
+  \|x+y\|^2-\|x\|^2-\|y\|^2=2\sum_i x_iy_i=2(x,y).
+\]
+In particular,
+\[
+  \|Sx+Sy\|^2-\|Sx\|^2-\|Sy\|^2=2(Sx,Sy).
+\]
+Since $\|x+y\|^2=\|S(x+y)\|^2=\|Sx+Sy\|^2$, we get $(Sx,Sy)=(x,y)$ for all
+$x,y$. In particular, $\delta_{ij}=(e_i,e_j)=(Se_i,Se_j)$, so
+$\{Se_1,\dots,Se_n\}$ is an orthonormal basis.
+
+Conversely, if $\{Se_1,\dots,Se_n\}$ is an orthonormal basis and
+$x=\sum_i x_ie_i$, then $Sx=\sum_i x_iSe_i$, and
+\[
+  \|Sx\|^2=(Sx,Sx)=\sum_{i,j}x_ix_j(Se_i,Se_j)=\sum_i x_i^2=\|x\|^2.
+\]
+Thus $S$ is orthogonal.
+
+(ii) If $x=\sum_i x_ie_i$ and $y=\sum_i y_ie_i$, then
+\[
+  \|Sx-Sy\|^2=\|S(x-y)\|^2=\left\|\sum_i(x_i-y_i)Se_i\right\|^2
+  =\sum_i(x_i-y_i)^2=\|x-y\|^2.
+\]
+Hence $S$ is a motion.
+\end{proof}
+
+Every orthogonal transformation is injective: if $x\ne y$, then
+$0<\|x-y\|=\|Sx-Sy\|$, so $Sx\ne Sy$. A linear transformation of
+$\mathbb{R}^n$ with trivial kernel is invertible. Also, if $S$ is
+orthogonal, then so is $S^{-1}$.
+
+\begin{lemma}\label{lem:3.27}
+Every motion $S\colon\mathbb{R}^n\to\mathbb{R}^n$ fixing the origin is a
+linear transformation, and hence is orthogonal.
+\end{lemma}
+
+\begin{proof}
+We first show that a motion $T$ fixing $0$ and each standard basis vector
+must be the identity. Write $x=(x_1,\dots,x_n)$ and $Tx=(y_1,\dots,y_n)$.
+Since $T0=0$, we have $\|Tx\|=\|Tx-T0\|=\|x-0\|=\|x\|$, so
+\[
+  y_1^2+\cdots+y_n^2=x_1^2+\cdots+x_n^2.
+\]
+Also $\|Tx-e_1\|=\|Tx-Te_1\|=\|x-e_1\|$ gives
+\[
+  (y_1-1)^2+y_2^2+\cdots+y_n^2=(x_1-1)^2+x_2^2+\cdots+x_n^2.
+\]
+Subtracting gives $2y_1-1=2x_1-1$, so $y_1=x_1$. The same argument gives
+$y_i=x_i$ for every $i$, so $Tx=x$.
+
+Now assume that $Te_i=u_i$ for $i=1,\dots,n$. Let
+$S\colon\mathbb{R}^n\to\mathbb{R}^n$ be the linear transformation with
+$Se_i=u_i$ for all $i$. Then $TS^{-1}$ is a motion that fixes $0$ and every
+$e_i$. By the first part, $TS^{-1}$ is the identity, so $T=S$.
+\end{proof}
+
+\begin{theorem}\label{thm:3.28}
+(i) The set $O(n,\mathbb{R})$ of all motions $S\colon\mathbb{R}^n\to
+\mathbb{R}^n$ fixing the origin is a subgroup of $\mathrm{GL}(n,\mathbb{R})$,
+called the real orthogonal group.
+(ii) Every motion $T\colon\mathbb{R}^n\to\mathbb{R}^n$ is the composite of a
+translation and an orthogonal transformation, and the set $M(n,\mathbb{R})$
+of all motions is a group, called the real group of motions.
+\end{theorem}
+
+\begin{proof}
+(i) This follows from the lemma and the stability of linear orthogonal maps
+under composition and inversion.
+
+(ii) Let $T$ be a motion and let $T(0)=w$. Let $S$ be translation by $-w$,
+so $Sx=x-w$ for all $x$. Then $ST$ is a motion fixing $0$, hence is
+orthogonal and bijective. Therefore $T=S^{-1}(ST)$ is a bijection. The
+reader may now check that the inverse of a motion is a motion and that the
+composite of two motions is a motion.
+\end{proof}
+
+\begin{theorem}\label{thm:3.29}
+A function $T\colon\mathbb{R}^n\to\mathbb{R}^n$ fixing the origin is a
+motion if and only if it preserves inner products:
+\[
+  (Tx,Ty)=(x,y)\quad\text{for all }x,y\in\mathbb{R}^n.
+\]
+\end{theorem}
+
+\begin{proof}
+If $x,y\in\mathbb{R}^n$, then
+\[
+  \|x+y\|^2=(x+y,x+y)=\|x\|^2+2(x,y)+\|y\|^2.
+\]
+Since $T$ is linear by Lemma~\ref{lem:3.27},
+\[
+  \|T(x+y)\|^2=(Tx+Ty,Tx+Ty)=\|Tx\|^2+2(Tx,Ty)+\|Ty\|^2.
+\]
+By hypothesis, $\|x+y\|^2=\|T(x+y)\|^2$, $\|x\|^2=\|Tx\|^2$, and
+$\|y\|^2=\|Ty\|^2$. Hence $2(x,y)=2(Tx,Ty)$ and $(x,y)=(Tx,Ty)$.
+
+Conversely, if $T$ preserves inner products, then
+\[
+  \|x-y\|^2=(x-y,x-y)=(Tx-Ty,Tx-Ty)=\|Tx-Ty\|^2
+\]
+for all $x,y\in\mathbb{R}^n$. Thus $T$ preserves distance and is a motion.
+\end{proof}
+
+Geometrically, every motion fixing the origin preserves angles, since
+$(x,y)=\|x\|\|y\|\cos\theta$. All motions preserve lines and planes. For
+example, a line $\ell=\{y+rx:r\in\mathbb{R}\}$ is sent by a motion
+$T_wS$ to
+\[
+  T_wS(\ell)=\{(w+Sy)+rSx:r\in\mathbb{R}\},
+\]
+which is again a line.
+
+\begin{definition}\label{def:3.20-orthogonal-matrix}
+A matrix $A\in\mathrm{GL}(n,\mathbb{R})$ is \emph{orthogonal} if
+$AA^t=E$, where $A^t$ is the transpose of $A$.
+\end{definition}
+
+Let $a_i$ be the $i$-th row of $A$. Since the $(i,j)$ entry of $AA^t$ is
+$(a_i,a_j)$, the rows $\{a_1,\dots,a_n\}$ form an orthonormal basis of
+$\mathbb{R}^n$. If $T$ is an orthogonal transformation with $Te_i=a_i$ for
+all $i$, then the matrix of $T$ in the standard basis is an orthogonal
+matrix. Thus $O(n,\mathbb{R})$ is isomorphic to the multiplicative group of
+all $n\times n$ orthogonal matrices. Since $\det A^t=\det A$, an orthogonal
+matrix satisfies $(\det A)^2=1$, so $\det A=\pm1$.
+
+\begin{definition}\label{def:3.21-rotation}
+A motion $T$ fixing the origin is called a \emph{rotation} (or
+\emph{orientation-preserving}) if $\det T=1$. The set of all rotations is a
+subgroup $SO(n,\mathbb{R})\le O(n,\mathbb{R})$, called the rotation group.
+A motion fixing the origin is \emph{orientation-reversing} if $\det T=-1$.
+\end{definition}
+
+Of course, $[O(n,\mathbb{R}):SO(n,\mathbb{R})]=2$.
+
+Here are examples of orientation-reversing motions. A standard result of
+linear algebra says that if $W$ is a subspace of $\mathbb{R}^n$ and
+$W^\perp=\{v\in\mathbb{R}^n:(v,w)=0\text{ for all }w\in W\}$, then
+$\dim W^\perp=n-\dim W$. A hyperplane $H$ in $\mathbb{R}^n$ is a translate
+of a subspace $W$ of dimension $n-1$: $H=W+v_0$ for some vector $v_0$. If
+$H$ passes through the origin, then $H=W$, so $\dim H^\perp=1$ and there is
+a nonzero vector $a$ with $(a,h)=0$ for all $h\in H$. Multiplying by a
+scalar if needed, we may assume that $a$ has unit length.
+
+If $\ell$ is a line in the plane, then reflection in $\ell$ is the motion
+$\rho\colon\mathbb{R}^2\to\mathbb{R}^2$ that fixes every point of $\ell$
+and interchanges every point $x$ with the point $x'$ at the same distance
+from $\ell$. More generally, reflection in a hyperplane $H$ fixes every
+point of $H$ and interchanges points at equal distance from $H$. For
+$\rho$ to be linear, $H$ must pass through the origin.
+
+\begin{theorem}\label{thm:3.30}
+Every reflection $\rho$ in a hyperplane $H$ through the origin is
+orientation-reversing.
+\end{theorem}
+
+\begin{proof}
+Choose a unit vector $a\in\mathbb{R}^n$ with $(h,a)=0$ for all $h\in H$.
+Define $\rho'\colon\mathbb{R}^n\to\mathbb{R}^n$ by
+$\rho'(x)=x-2(x,a)a$. If $x\in H$, then $(x,a)=0$, so
+$x-2(x,a)a=x$ and $\rho'$ fixes $x$. If $x\notin H$, then $x=h+ra$ with
+$h\in H$ and $r\in\mathbb{R}$. Now $(x,a)=(h+ra,a)=r$ and
+$x-2(x,a)a=h-ra$. Thus $\rho'(h+ra)=h-ra$, so $\rho'$ interchanges pairs of
+vectors at equal distance from $H$ and fixes $H$ pointwise. Hence
+$\rho'=\rho$.
+
+If $\{h_1,\dots,h_{n-1}\}$ is a basis of $H$, then
+$\{h_1,\dots,h_{n-1},a\}$ is a basis of $\mathbb{R}^n$. In this basis the
+matrix of $\rho$ is diagonal with entries $1,\dots,1,-1$. Therefore
+$\det\rho=-1$ and $\rho$ is orientation-reversing.
+\end{proof}
+
+Now take $n=2$. Identify $\mathbb{R}^2$ with $\mathbb{C}$. Perpendicular
+unit vectors $u_1,u_2$ have the form $u_1=e^{i\theta}$ and
+$u_2=e^{i\varphi}$, where $\varphi=\theta\pm\pi/2$. If
+$A=\begin{pmatrix}a&c\\b&d\end{pmatrix}$ is an orthogonal matrix, then its
+columns are the real and imaginary parts of $Ae_1$ and $Ae_2$. Therefore
+either
+\[
+  A=
+  \begin{pmatrix}
+    \cos\theta & \cos(\theta+\frac\pi2)\\
+    \sin\theta & \sin(\theta+\frac\pi2)
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta\\
+    \sin\theta & \cos\theta
+  \end{pmatrix}
+\]
+and $\det A=1$, corresponding to rotation about the origin by $\theta$, or
+\[
+  A=
+  \begin{pmatrix}
+    \cos\theta & \cos(\theta-\frac\pi2)\\
+    \sin\theta & \sin(\theta-\frac\pi2)
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \cos\theta & \sin\theta\\
+    \sin\theta & -\cos\theta
+  \end{pmatrix}
+\]
+and $\det A=-1$, corresponding to reflection in the line through the origin
+of slope $\tan\theta$. In particular,
+\[
+  B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+corresponds to $(x,y)\mapsto(x,-y)$, reflection in the $x$-axis.
+
+With this background, consider a figure $\Delta$ in the plane whose center
+of gravity is the origin. Define
+\[
+  \mathcal{Y}(\Delta)=\{S\in O(2,\mathbb{R}):S(\Delta)=\Delta\}.
+\]
+Here $S(\Delta)=\{x\in\mathbb{R}^2:x=S(y)\text{ for some }y\in\Delta\}$.
+If $\Delta$ is a triangle with vertices $a,b,c$ and $S$ is a motion, then
+$S(\Delta)$ is the triangle with vertices $Sa,Sb,Sc$. If
+$S\in\mathcal{Y}(\Delta)$, then $S$ rearranges $X=\{a,b,c\}$. Thus
+$\mathcal{Y}(\Delta)$ acts on $X$: there is a homomorphism
+$\psi\colon\mathcal{Y}(\Delta)\to S_X$ given by restriction $S\mapsto
+S|_X$. This map is injective, because a linear transformation of
+$\mathbb{R}^2$ is determined by its values on two independent vectors.
+Therefore $\mathcal{Y}(\Delta)$ is a finite group, isomorphic to a subgroup
+of $S_3$. If $\Delta$ is a regular triangle, then
+$\mathcal{Y}(\Delta)\cong S_3$; if $\Delta$ has exactly two equal sides,
+then $\mathcal{Y}(\Delta)\cong\mathbb{Z}_2$; otherwise
+$\mathcal{Y}(\Delta)=1$. Thus $\mathcal{Y}(\Delta)$ measures the amount of
+symmetry in $\Delta$. A circle centered at the origin is very symmetric:
+its group $\mathcal{Y}(\Delta)$ is infinite, since it contains rotation by
+every angle. The group $\mathcal{Y}(\Delta)$ is called the symmetry group
+of the figure $\Delta$.
+
+\begin{theorem}\label{thm:3.31}
+If $\Delta$ is a regular polygon with $n$ vertices, then
+$\mathcal{Y}(\Delta)$ is a group of order $2n$ generated by two elements
+$S$ and $T$ such that
+\[
+  S^n=1,\qquad T^2=1,\qquad TST=S^{-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+We may assume that the origin is the center of gravity of $\Delta$ and that
+one vertex lies on the $x$-axis. Observe that $\mathcal{Y}(\Delta)$ is
+finite: as in the triangle case, it embeds in the group of all permutations
+of the vertices. Each $S\in\mathcal{Y}(\Delta)$ also rearranges the edges of
+$\Delta$. Since $\Delta$ is regular, all edges have the same length, and
+$\mathcal{Y}(\Delta)$ acts in one orbit on the $n$ edges. The stabilizer of
+an edge has order $2$, because its endpoints can be swapped. By
+Theorem~\ref{thm:3.19}, $|\mathcal{Y}(\Delta)|=2n$. Let $S$ be rotation by
+$360^\circ/n$ and let $T$ be reflection in the $x$-axis. It is easy to
+check that $\mathcal{Y}(\Delta)=\langle S,T\rangle$ and that $S$ and $T$
+satisfy the displayed relations.
+\end{proof}
+
+\begin{definition}\label{def:3.22-dihedral}
+The \emph{dihedral group} $D_{2n}$, for $2n\ge4$, is a group of order $2n$
+generated by two elements $s$ and $t$ such that
+\[
+  s^n=1,\qquad t^2=1,\qquad tst=s^{-1}.
+\]
+\end{definition}
+
+Note that $D_{2n}$ is not abelian for $n\ge3$, while $D_4$ is the 4-group
+$V$. The next result explains why dihedral groups appear so often.
+
+\begin{theorem}\label{thm:3.32}
+If $G$ is a finite group and $a,b\in G$ have order $2$, then
+$\langle a,b\rangle\cong D_{2n}$ for some $n$.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is finite, the element $ab$ has finite order $n$. Let $s=ab$.
+Then $asa=a(ab)a=ba=(ab)^{-1}=s^{-1}$, because $a$ and $b$ both have
+order $2$.
+
+It remains to show that $|\langle a,b\rangle|=2n$. We claim that
+$as^i\ne1$ for all $i\ge0$. Otherwise, choose $i\ge0$ minimal with
+$as^i=1$. Then $i\ne0$ because $a\ne1$, and $i\ne1$ because otherwise
+$1=as=aab=b$. Thus $i\ge2$. But $1=as^i=aabs^{i-1}=bs^{i-1}$.
+Conjugating by $b$ gives $1=s^{i-1}b=s^{i-2}abb=s^{i-2}a$, and multiplying on both sides
+by $a$ gives $as^{i-2}=1$, contradicting the minimal choice of $i$. It
+follows that $as^i\ne s^j$ for all $i,j$, so $\langle a,b\rangle$ contains
+the disjoint union $\langle s\rangle\cup a\langle s\rangle$. Hence
+$|\langle a,b\rangle|=|\langle a,s\rangle|\ge2n$.
+
+For the reverse inequality, it is enough to show that
+\[
+  H=\{a^js^i:0\le j<2,\ 0\le i<n\}
+\]
+is a subgroup. By Corollary~\ref{cor:2.4}, one checks only four cases:
+\[
+  as^ias^k=s^{-i}s^k=s^{k-i}\in H,\qquad
+  as^is^k=as^{i+k}\in H,
+\]
+\[
+  s^is^k=s^{i+k}\in H,\qquad
+  s^ias^k=a(as^ia)s^k=as^{-1}s^k=as^{k-1}\in H.
+\]
+Thus $|\langle a,b\rangle|=2n$, and the map $s\mapsto ab$, $t\mapsto a$
+defines an isomorphism with $D_{2n}$.
+\end{proof}
+
+Elements of order $2$ arise often enough to merit a name; they are called
+\emph{involutions}.
+
+Let $\Omega$ be a figure in $\mathbb{R}^3$ with its center of gravity at
+the origin, and define
+\[
+  \mathcal{Y}(\Omega)=\{S\in O(3,\mathbb{R}):S(\Omega)=\Omega\}.
+\]
+Let $\Omega=\Sigma_n$ be a regular solid with $n$ congruent faces, each of
+which has $k$ edges. Then $\mathcal{Y}(\Sigma_n)$ acts in one orbit on the
+$n$ faces. The stabilizer of a face is the rotation group of a regular
+$k$-gon. By Theorem~\ref{thm:3.19}, $|\mathcal{Y}(\Sigma_n)|=nk$.
+
+It is a classical result that there are only five regular solids. They are
+the tetrahedron $\Sigma_4$ with $4$ triangular faces, the cube $\Sigma_6$
+with $6$ square faces, the octahedron $\Sigma_8$ with $8$ triangular faces,
+the dodecahedron $\Sigma_{12}$ with $12$ pentagonal faces, and the
+icosahedron $\Sigma_{20}$ with $20$ triangular faces. The rotation groups
+of these solids have orders $12,24,24,60,60$, respectively.
+
+These considerations raise the question of the finite subgroups of
+$O(n,\mathbb{R})$. One can show that the finite subgroups of
+$O(2,\mathbb{R})$ are isomorphic to $D_{2n}$ or $\mathbb{Z}_n$, and that
+the finite subgroups of $O(3,\mathbb{R})$ are isomorphic to $D_{2n}$,
+$\mathbb{Z}_n$, $A_4$, $S_4$, or $A_5$.
+
+\subsection*{Exercises}
+\begin{enumerate}[label={},leftmargin=0pt]
+\item \begin{exercise}\label{exc:3.49}
+Prove that $D_4\cong V$ and $D_6\cong S_3$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.50}
+Prove that $D_{12}\cong S_3\times\mathbb{Z}_2$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.51}
+Let $G$ be a transitive subgroup of $S_4$.
+(i) If $m=[G:G\cap V]$, then $m\mid6$.
+(ii) If $m=6$, then $G=S_4$; if $m=3$, then $G=A_4$; if $m=1$, then $G=V$;
+if $m=2$, then either $G\cong\mathbb{Z}_4$ or $G\cong D_8$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.52}
+(i) (von Dyck, 1882) Prove that $\mathcal{Y}(\Sigma_4)\cong A_4$ and that
+$\mathcal{Y}(\Sigma_6)\cong S_4\cong\mathcal{Y}(\Sigma_8)$.
+(Hint: $A_4=\langle s,t\rangle$ with $s^2=t^3=(st)^3=1$, and
+$S_4=\langle s,t\rangle$ with $s^2=t^3=(st)^4=1$.)
+(ii) (Hamilton, 1856) Prove that $\mathcal{Y}(\Sigma_{12})\cong A_5\cong
+\mathcal{Y}(\Sigma_{20})$. (Hint: $A_5=\langle s,t\rangle$ with
+$s^2=t^3=(st)^5=1$.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.53}
+Let $\mathrm{Tr}(n,\mathbb{R})$ be the set of all translations of
+$\mathbb{R}^n$. Show that $\mathrm{Tr}(n,\mathbb{R})$ is an abelian normal
+subgroup of $M(n,\mathbb{R})$ and that
+$M(n,\mathbb{R})/\mathrm{Tr}(n,\mathbb{R})\cong O(n,\mathbb{R})$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.54}
+Every $S\in SO(3,\mathbb{R})$ has $1$ as an eigenvalue, so there is a
+nonzero vector $v$ with $Sv=v$. Use this to show that the matrix of $S$ in
+a suitable basis of $\mathbb{R}^3$ is
+\[
+  \begin{pmatrix}
+    1&0&0\\
+    0&\cos\theta&-\sin\theta\\
+    0&\sin\theta&\cos\theta
+  \end{pmatrix}.
+\]
+\end{exercise}
+\item \begin{exercise}\label{exc:3.55}
+Prove that the circle group $T$ is isomorphic to $SO(2,\mathbb{R})$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.56}
+Let $\omega=e^{2\pi i/n}$ be a primitive $n$-th root of unity. Show that
+the matrices
+\[
+  A=\begin{pmatrix}\omega&0\\0&\omega^{-1}\end{pmatrix},
+  \qquad
+  B=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+generate a subgroup of $\mathrm{GL}(2,\mathbb{C})$ isomorphic to $D_{2n}$.
+\end{exercise}
+\item \begin{exercise}\label{exc:3.57}
+What is the center $Z(D_{2n})$? (Hint: every element of $D_{2n}$ has a
+factorization $s^it^j$.)
+\end{exercise}
+\item \begin{exercise}\label{exc:3.58}
+If $\Delta$ is a regular triangle in $\mathbb{R}^2$ with its center
+of gravity at the origin, show that $\mathcal{Y}(\Delta)$ is generated by
+\[
+  A=\begin{pmatrix}-\frac12&\frac{\sqrt3}{2}\\
+  \frac{\sqrt3}{2}&\frac12\end{pmatrix},
+  \qquad
+  B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+\end{exercise}
+\item \begin{exercise}\label{exc:3.59}
+How many bracelets are there with $n$ beads, each of which can be painted
+one of $q$ colors? (Hint: use Corollary~\ref{cor:3.25}; the group acting is
+$D_{2n}$.)
+\end{exercise}
+\end{enumerate}
+
+We now show how groups can prove geometric theorems. Recall that if
+$u,v\in\mathbb{R}^2$, then the line segment with endpoints $u$ and $v$,
+denoted by $[u,v]$, consists of all vectors $tu+(1-t)v$ with
+$0\le t\le1$. If $u,v,w$ are the vertices of a triangle $\Delta$, then we
+write $\Delta=[u,v,w]$.
+
+\begin{definition}\label{def:3.23-convex-combination}
+If $v_1,\dots,v_n\in\mathbb{R}^2$, then a \emph{convex combination} of
+$v_1,\dots,v_n$ is a linear combination $\sum_i t_iv_i$ with all $t_i\ge0$
+and $\sum_i t_i=1$.
+\end{definition}
+
+\begin{lemma}\label{lem:3.33}
+If $\Delta=[v_1,v_2,v_3]$ is a triangle, then $\Delta$ consists of all
+convex combinations of $v_1,v_2,v_3$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the set of all convex combinations of $v_1,v_2,v_3$. We first
+show that $C\subseteq\Delta$. Let $c=t_1v_1+t_2v_2+t_3v_3\in C$. If
+$t_3=1$, then $c=v_3\in\Delta$. If $t_3\ne1$, then
+$q=t_1/(1-t_3)v_1+t_2/(1-t_3)v_2$ is a convex combination of $v_1$ and
+$v_2$, so it lies on the line segment $[v_1,v_2]\subseteq\Delta$. Finally,
+$c=(1-t_3)q+t_3v_3$ lies on the line segment joining $q$ and $v_3$, which
+is wholly inside $\Delta$.
+
+For the reverse inclusion, take $o\in\Delta$. The set $C$ contains the
+perimeter of $\Delta$, because points on the perimeter lie on segments that
+are convex combinations of two vertices. If $o$ is an interior point, then
+$o$ lies on a line segment $[u,w]$ with $u,w$ on the perimeter. Thus
+$o=tu+(1-t)w$ for some $0\le t\le1$. Write
+$u=t_1v_1+t_2v_2+t_3v_3$ and $w=s_1v_1+s_2v_2+s_3v_3$, where $t_i,s_i\ge0$
+and $\sum t_i=1=\sum s_i$. Then
+\[
+  o=t\left(\sum_i t_iv_i\right)+(1-t)\left(\sum_i s_iv_i\right)
+  =\sum_i\,[tt_i+(1-t)s_i]\,v_i
+\]
+is a convex combination of $v_1,v_2,v_3$, because each coefficient
+$tt_i+(1-t)s_i$ is non-negative and their sum is $t+(1-t)=1$.
+\end{proof}
+
+\begin{definition}\label{def:3.24-affine-map}
+A function $\varphi\colon\mathbb{R}^2\to\mathbb{R}^2$ is an \emph{affine
+map} if there is a non-singular linear transformation
+$A\colon\mathbb{R}^2\to\mathbb{R}^2$ and a vector $z\in\mathbb{R}^2$ such
+that
+\[
+  \varphi(v)=A(v)+z
+\]
+for all $v\in\mathbb{R}^2$. The set of all affine maps under composition,
+denoted by $\operatorname{Aff}(2,\mathbb{R})$, is called the affine group
+of the plane.
+\end{definition}
+
+\begin{lemma}\label{lem:3.34}
+Let $\varphi$ be an affine map.
+(i) $\varphi$ preserves all convex combinations.
+(ii) $\varphi$ preserves line segments: for all $u,v$,
+$\varphi([u,v])=[\varphi u,\varphi v]$.
+(iii) If $z$ is the $t$-point $tu+(1-t)v$ of $[u,v]$, with $0\le t\le1$,
+then $\varphi z$ is the $t$-point of $[\varphi u,\varphi v]$. In particular,
+$\varphi$ preserves midpoints of line segments.
+(iv) $\varphi$ preserves triangles: if $\Delta=[u,v,w]$ is a triangle, then
+$\varphi(\Delta)$ is the triangle $[\varphi u,\varphi v,\varphi w]$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $\varphi x=Ax+z$, where $A$ is a non-singular linear map and
+$z\in\mathbb{R}^2$. If $\sum_i t_iv_i$ is a convex combination, then
+\[
+  \varphi\left(\sum_i t_iv_i\right)
+  =A\sum_i t_iv_i+z
+  =A\sum_i t_iv_i+\left(\sum_i t_i\right)z
+  =\sum_i t_i(Av_i+z)
+  =\sum_i t_i\varphi(v_i).
+\]
+(ii) This is immediate from (i), because $[u,v]$ is the set of all convex
+combinations of $u$ and $v$.
+(iii) This is immediate from (i).
+(iv) This follows from (i) and Lemma~\ref{lem:3.33}.
+\end{proof}
+
+\begin{lemma}\label{lem:3.35}
+Points $u,v,w\in\mathbb{R}^2$ lie on one line if and only if
+$\{u-w,v-w\}$ is linearly dependent.
+\end{lemma}
+
+\begin{proof}
+Suppose that $u,v,w$ lie on a line $\ell$ of the form
+$\{ry+z:r\in\mathbb{R}\}$ with $y,z\in\mathbb{R}^2$. Then there are numbers
+$r_i$ with $u=r_1y+z$, $v=r_2y+z$, and $w=r_3y+z$. Therefore
+$u-w=(r_1-r_3)y$ and $v-w=(r_2-r_3)y$ are linearly dependent.
+
+Conversely, suppose that $u-w=r(v-w)$ for some $r\in\mathbb{R}$. Then
+$u,v,w$ all lie on the line $\{t(v-w)+w:t\in\mathbb{R}\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:3.36}
+If $\Delta=[u,v,w]$ and $\Delta'=[u',v',w']$ are triangles, then there is an
+affine map $\varphi$ with $\varphi u=u'$, $\varphi v=v'$, and
+$\varphi w=w'$. Thus $\operatorname{Aff}(2,\mathbb{R})$ acts in one orbit
+on the family of all triangles in $\mathbb{R}^2$.
+\end{lemma}
+
+\begin{proof}
+The vertices $u,v,w$ of a triangle are not on one line, so by
+Lemma~\ref{lem:3.35} the vectors $u-w$ and $v-w$ are linearly independent
+and form a basis of $\mathbb{R}^2$. Similarly, $\{u'-w',v'-w'\}$ is a
+basis. There is a non-singular linear map $A$ with $A(u-w)=u'-w'$ and
+$A(v-w)=v'-w'$. Let $z=w'-A(w)$ and define $\varphi$ by
+\[
+  \varphi(x)=A(x)+w'-A(w)=A(x-w)+w'.
+\]
+Then $\varphi$ is an affine map with $\varphi u=u'$, $\varphi v=v'$, and
+$\varphi w=w'$. Lemma~\ref{lem:3.33} gives
+$\varphi(\Delta)=\Delta'$.
+\end{proof}
+
+\begin{theorem}\label{thm:3.37}
+For every triangle $\Delta$, the three lines from each vertex to the midpoint of the opposite side meet in one point. This
+point is the $2/3$-point on each median.
+\end{theorem}
+
+\begin{proof}
+The statement is easy for a regular triangle $E$. By
+Lemma~\ref{lem:3.36}, there is an affine map $\varphi$ with
+$\varphi(E)=\Delta$. Lemma~\ref{lem:3.34} shows that $\varphi$ preserves
+lines, lines from each vertex to the midpoint of the opposite side, and $2/3$-points. Hence the result holds for $\Delta$.
+\end{proof}
+
+The reader may prove other geometric theorems in this spirit, using the
+fact that affine maps preserve parallel lines and conic sections. In
+particular, every ellipse has the form $\varphi(A)$, where $A$ is the unit
+circle.
+
+F. Klein's Erlangen Program (1872) uses groups to classify geometries on
+the plane or on more general spaces. If $G\le S_{\mathbb{R}^2}$, then a
+property $P$ of a figure $\Delta$ in $\mathbb{R}^2$ is a $G$-invariant if
+$\varphi(\Delta)$ has property $P$ for all $\varphi\in G$. For example,
+preserved properties of the group $M(2,\mathbb{R})$ of all motions include
+collinearity, length, angle, and area; the corresponding geometry is
+Euclidean geometry. Invariants of $\operatorname{Aff}(2,\mathbb{R})$ include
+collinearity, triangles, line segments, $t$-points of line segments,
+parallelism, and conic sections; the corresponding geometry is affine
+geometry. Other groups give other geometries. For example, if $G$ is the
+group of all homeomorphisms of the plane, then preserved properties include
+connectedness, compactness, and dimension; the corresponding geometry
+is topology.
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\textbf{Exercise 3.2.} Any permutation commuting with the $n$-cycle
+$\alpha=(1\,2\,\dots\,n)$ is determined by the image of $1$. This image can
+be any power $\alpha^k(1)$, so the centralizer is $\langle\alpha\rangle$.
+
+\textbf{Exercise 3.3.} If $G/Z(G)$ is cyclic with generator $gZ(G)$, then
+every element of $G$ has the form $g^iz$ with $z\in Z(G)$. Two such elements
+commute, so $G$ is abelian.
+
+\textbf{Exercise 3.5.} An element $(a_1,\dots,a_n)$ lies in the center of
+$G_1\times\cdots\times G_n$ exactly when each $a_i$ commutes with every
+element of $G_i$.
+
+\textbf{Exercise 3.9(ii).} An element $k\in K$ normalizes $H$ in $G$
+exactly when it normalizes $H$ in $K$, so the two sets agree.
+
+\textbf{Exercise 3.14(ii).} Write the disjoint cycle factorization of
+$\alpha$ and reverse every cycle. The result is a permutation with the same
+cycle structure as $\alpha^{-1}$, so Theorem~\ref{thm:3.5} applies.
+
+\textbf{Exercise 3.16.} The cycle structure records the lengths of the
+disjoint cycles, and these lengths form a partition of $n$. Conversely, each
+partition of $n$ determines a cycle structure. Theorem~\ref{thm:3.5}
+finishes the argument.
+
+\textbf{Exercise 3.17.} Extend an even permutation on $\{1,\dots,n\}$ by
+fixing $n+1,\dots,m$. The parity is unchanged, and the map is injective.
+
+\textbf{Exercise 3.20.} If $H\le A_5$ has order $30$, then
+$[A_5:H]=2$, so $H$ is normal. Since $A_5$ is simple by
+Lemma~\ref{lem:3.8}, this is impossible.
+
+\textbf{Exercise 3.22.} If $G$ contains an odd permutation $\tau$, then
+multiplication by $\tau$ gives a bijection between the even and the odd
+elements of $G$.
+
+\textbf{Exercise 3.25.} A subgroup of index $t$ gives a homomorphism
+$S_n\to S_t$ with nontrivial kernel. For $2<t<n$, the kernel would be a
+proper nontrivial normal subgroup other than $A_n$, contradicting
+Exercise 3.21.
+
+\textbf{Exercise 3.26(i).} An element $x$ lies in the kernel exactly when
+$x(gH)=gH$ for every $g\in G$. This means $g^{-1}xg\in H$ for every $g\in G$,
+that is $x\in gHg^{-1}$ for every $g\in G$.
+
+\textbf{Exercise 3.27(ii).} Conjugation by the permutation that reverses
+each coordinate sends left translation by $a$ to right translation by
+$a^{-1}$.
+
+\textbf{Exercise 3.29.} The orbit of $g$ under the cyclic group generated by
+$L_a$ is the right coset $\langle a\rangle g$, and the stabilizer is
+trivial, so every cycle has length $|\langle a\rangle|$.
+
+\textbf{Exercise 3.33.} The action of $G$ on the left cosets of $H$ gives a
+homomorphism $G\to S_p$. Its kernel lies in $H$. The image has order
+dividing $p!$ and also dividing $|G|$. Since $p$ is the smallest prime
+divisor of $|G|$, the image has order $1$, so $H$ is normal.
+
+\textbf{Exercise 3.37.} If $y=gx$, then $h\in G_y$ exactly when
+$h(gx)=gx$, that is $g^{-1}hg\in G_x$. Thus $G_y=gG_xg^{-1}$.
+
+\textbf{Exercise 3.40.} For $x,y\in G$ the element $yx^{-1}$ sends $x$ to
+$y$, so the action is transitive. Also $gx=x$ implies $g=1$.
+
+\textbf{Exercise 3.45.} Apply Burnside's lemma to the action of $G$ on
+itself by conjugation. For each $\tau$, the number of fixed points is
+$|C_G(\tau)|$, and the number of orbits is the number of conjugacy classes.
+
+\textbf{Exercise 3.49.} The group $D_4$ has order $4$ and is the product of
+two commuting involutions, so it is $V$. For $D_6$, the relations are those
+of $S_3$.
+
+\textbf{Exercise 3.57.} If $n$ is odd, then $Z(D_{2n})=1$. If $n$ is even,
+then $Z(D_{2n})=\langle s^{n/2}\rangle$.
+
+\section*{Notes on Lean proof}
+\addcontentsline{toc}{section}{Notes on Lean proof}
+
+The Lean companion proves the conjugacy class count and the cycle-type
+classification. It also proves the simplicity of $A_n$ for $n\ge5$,
+Cayley's theorem, the coset action and its kernel, the orbit-stabilizer
+theorem, and Burnside's lemma. The lemmas on geometry and the detailed
+counting tables are stated in the text. Their Lean proofs are recorded as
+Lean proof debt.

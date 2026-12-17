@@ -1,0 +1,2833 @@
+\chapter{Free Groups and Free Products}
+\label{chap:11}
+
+In this chapter we build groups from presentations. A free group has no
+relations except those forced by the group laws. Every group is a quotient of
+a free group, so every group has a presentation by generators and relations.
+We then study the Schur multiplier, the fundamental group of a complex, free
+products, amalgams, and HNN extensions. We follow Rotman
+\cite[Chapter 11]{group-theory}.
+
+\section{Generators and Relations}
+\label{sec:11.1}
+
+We extend the idea of generators and relations from abelian groups to all
+groups. The right starting point is the universal property of free abelian
+groups from Theorem 10.11. A free group on a set $X$ has the same property
+for all groups. A basis in a free group plays the same role as a basis of a
+vector space. If $V$ is a vector space with basis $v_1,\dots,v_m$, then any
+choice of vectors $w_i\in W$ gives one linear map $T\colon V\to W$ with
+$T(v_i)=w_i$. We ask for the same property in the category of groups.
+
+\begin{definition}[Free group with basis]
+\label{def:11.1}
+Let $X$ be a subset of a group $F$. Then $F$ is a \emph{free group with basis}
+$X$ if, for every group $G$ and every function $f\colon X\to G$, there exists
+a unique homomorphism $\varphi\colon F\to G$ extending $f$; that is,
+$\varphi(x)=f(x)$ for every $x\in X$.
+\end{definition}
+
+We will show that $X$ generates $F$. To prove that free groups exist, we build
+them from words.
+
+\begin{definition}[Word on $X$]
+\label{def:11.2}
+Let $X$ be a set. Let $X^{-1}$ be a set disjoint from $X$ together with a
+bijection $X\to X^{-1}$, written $x\mapsto x^{-1}$. Let $X'$ be a singleton
+set disjoint from $X\cup X^{-1}$ whose only element is denoted by $1$. A
+\emph{word on $X$} is a sequence $w=(a_1,a_2,\dots)$ with
+$a_i\in X\cup X^{-1}\cup\{1\}$ for all $i$, such that $a_i=1$ from some
+point on. There is an integer $n\ge 0$ with $a_i=1$ for all $i>n$. The
+constant sequence $(1,1,1,\dots)$ is the \emph{empty word}, also denoted by
+$1$. A nonempty word is written
+\[
+  w=x_1^{\varepsilon_1}x_2^{\varepsilon_2}\cdots x_n^{\varepsilon_n},
+\]
+where $x_i\in X$, $\varepsilon_i\in\{+1,-1,0\}$, and $\varepsilon_n=\pm 1$.
+This spelling is unique. The \emph{length} of the empty word is $0$. The
+length of $x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ is $n$.
+\end{definition}
+
+\begin{definition}[Inverse word]
+\label{def:11.3}
+If $w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ is a word, then its
+inverse is the word
+\[
+  w^{-1}=x_n^{-\varepsilon_n}\cdots x_1^{-\varepsilon_1}.
+\]
+\end{definition}
+
+\begin{definition}[Reduced word]
+\label{def:11.4}
+A word $w$ on $X$ is \emph{reduced} if either $w$ is empty or
+$w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ with all $x_i\in X$, all
+$\varepsilon_i=\pm 1$, and no adjacent letters $x$ and $x^{-1}$.
+\end{definition}
+
+The empty word is reduced, and the inverse of a reduced word is reduced. A
+subword is a contiguous piece of a word.
+
+\begin{definition}[Subword]
+\label{def:11.5}
+A \emph{subword} of $w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ is
+either the empty word or a word of the form
+$v=x_i^{\varepsilon_i}\cdots x_j^{\varepsilon_j}$, where $1\le i\le j\le n$.
+Thus $v$ is a subword of $w$ if there are possibly empty words $w'$ and $w''$
+with $w=w'vw''$. A nonempty word $w$ is reduced if and only if it contains
+no subword of the form $xx^{-1}$ or $x^{-1}x$.
+\end{definition}
+
+There is a multiplication of words. If
+$w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ and
+$u=y_1^{\delta_1}\cdots y_m^{\delta_m}$, then $wu$ is the concatenation
+$x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}y_1^{\delta_1}\cdots
+y_m^{\delta_m}$. This product need not be reduced even when $w$ and $u$ are
+reduced. To define multiplication of reduced words, cancel adjacent inverse
+pairs until none remain. More precisely, there is a possibly empty subword
+$v$ of $w$ with $w=w'v$, and $v^{-1}$ is a subword of $u$ with
+$u=v^{-1}u'$, such that $w'u'$ is reduced. The product, called
+\emph{juxtaposition}, is $wu=w'u'$.
+
+\begin{theorem}[Existence of free groups]
+\label{thm:11.1}
+Given a set $X$, there exists a free group $F$ with basis $X$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{F}$ be the set of all reduced words on $X$. We could check that
+$\mathcal{F}$ is a group under juxtaposition. Associativity would need a long
+case analysis. Instead we use the van der Waerden trick.
+
+For each $x\in X$ and $\varepsilon=\pm 1$, define a function
+$|x^\varepsilon|\colon\mathcal{F}\to\mathcal{F}$ as follows. On a reduced
+word $w$, let $|x^\varepsilon|(w)$ be the reduced word obtained from
+$x^\varepsilon w$ by cancellation. Then $|x|\circ|x^{-1}|$ and
+$|x^{-1}|\circ|x|$ are the identity map on $\mathcal{F}$. Hence
+$|x^\varepsilon|$ is a permutation of $\mathcal{F}$ with inverse
+$|x^{-\varepsilon}|$. Let $S_{\mathcal{F}}$ be the symmetric group on
+$\mathcal{F}$, and let $\mathcal{H}$ be the subgroup of $S_{\mathcal{F}}$
+generated by $[X]=\{|x|:x\in X\}$. We claim that $\mathcal{H}$ is free with
+basis $[X]$. There is a bijection $\zeta\colon[X]\to X$, given by
+$|x|\mapsto x$.
+
+Every element $g\in\mathcal{H}$ other than the identity has a factorization
+\[
+  g=|x_1^{\varepsilon_1}|\circ|x_2^{\varepsilon_2}|\circ\cdots
+  \circ|x_n^{\varepsilon_n}|,
+\]
+where $\varepsilon_i=\pm 1$ and no two adjacent factors are inverses. Such a
+factorization is unique. Indeed, $g(1)=x_1^{\varepsilon_1}\cdots
+x_n^{\varepsilon_n}$, and reduced words have unique spelling. Let $G$ be a
+group and let $f\colon[X]\to G$ be a function. Define
+$\varphi\colon\mathcal{H}\to G$ by
+\[
+  \varphi(|x_1^{\varepsilon_1}|\circ\cdots\circ|x_n^{\varepsilon_n}|)
+  =f(|x_1^{\varepsilon_1}|)\cdots f(|x_n^{\varepsilon_n}|).
+\]
+This is well defined because the factorization is unique, and it extends $f$.
+Since $[X]$ generates $\mathcal{H}$, a homomorphism $\varphi$ extending $f$
+is unique if it exists.
+
+We check that $\varphi$ is a homomorphism. Take reduced words $w$ and $u$ on
+$[X]$. If the product $wu$ is reduced, then $\varphi(w\circ u)=\varphi(w)
+\varphi(u)$ by definition. In general, write $w=w'v$ and $u=v^{-1}u'$ as in
+the definition of juxtaposition. Then $w'v$, $v^{-1}u'$, and $w'u'$ are
+reduced. It follows that
+\[
+  \varphi(w)\varphi(u)
+  =\varphi(w')\varphi(v)\varphi(v)^{-1}\varphi(u')
+  =\varphi(w')\varphi(u')
+  =\varphi(w'\circ u')
+  =\varphi(w\circ u).
+\]
+Thus $\mathcal{H}$ is free with basis $[X]$. The bijection $\zeta$ gives a
+bijection from $\mathcal{H}$ to $\mathcal{F}$ sending $[X]$ to $X$, so
+$\mathcal{F}$ is a free group with basis $X$.
+\end{proof}
+
+The next result gives the unique reduced word of each group element. It is
+the normal form theorem for free groups.
+
+\begin{corollary}[Normal form in a free group]
+\label{cor:11.1}
+Let $F$ be a free group with basis $X$, and let $u,v$ be reduced words on $X$.
+If $u$ and $v$ represent the same element of $F$, then $u=v$. In particular,
+the reduced words form a basis of $F$ as a set, and the identity is the empty
+word.
+\end{corollary}
+
+\begin{proof}
+Use the construction of Theorem~\ref{thm:11.1}. The map $w\mapsto w(1)$ is a
+bijection from the reduced words to the elements of the free group. Therefore
+equal elements have equal reduced words. The last claim follows from the
+length of the empty word.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.reduced_word_unique}
+\leancaption{Lean proof of Corollary~\ref{cor:11.1} (uniqueness of reduced words)}
+\begin{leancode}
+-- Lean proof of Corollary 11.1 (uniqueness of reduced words).
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+universe u
+
+/-- Theorem 11.1: a reduced word is unique in its class. -/
+theorem reduced_word_unique {X : Type u} {L₁ L₂ : List (X × Bool)}
+    (h₁ : FreeGroup.IsReduced L₁) (h₂ : FreeGroup.IsReduced L₂)
+    (h : FreeGroup.mk L₁ = FreeGroup.mk L₂) : L₁ = L₂ := by
+  rcases FreeGroup.Red.exact.mp h with ⟨M, hM₁, hM₂⟩
+  have e₁ : M = L₁ := (FreeGroup.IsReduced.red_iff_eq h₁).mp hM₁
+  have e₂ : M = L₂ := (FreeGroup.IsReduced.red_iff_eq h₂).mp hM₂
+  exact e₁.symm.trans e₂
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter11.freeGroup_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:11.1} (universal property)}
+\begin{leancode}
+-- Lean proof of Theorem 11.1 (universal property).
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+universe u v
+
+/-- Theorem 11.1: the universal property of a free group. -/
+theorem freeGroup_universal {X : Type u} {G : Type v} [Group G] (f : X → G) :
+    ∃! φ : FreeGroup X →* G, ∀ x : X, φ (FreeGroup.of x) = f x := by
+  refine ⟨FreeGroup.lift f, ?_, ?_⟩
+  · intro x
+    exact FreeGroup.lift_apply_of
+  · intro φ hφ
+    refine FreeGroup.ext_hom φ (FreeGroup.lift f) fun a => ?_
+    rw [hφ a, FreeGroup.lift_apply_of]
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{corollary}
+\label{cor:11.2}
+Every group $G$ is a quotient of a free group.
+\end{corollary}
+
+\begin{proof}
+Let $X=\{x_g:g\in G\}$, and let $f\colon X\to G$ be the bijection
+$x_g\mapsto g$. Let $F$ be a free group with basis $X$. By
+Definition~\ref{def:11.1}, there is a homomorphism $\varphi\colon F\to G$
+extending $f$. Since $f$ is onto, $\varphi$ is onto. Hence the first
+isomorphism theorem gives $G\cong F/\ker\varphi$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.group_quotient_free}
+\leancaption{Lean proof of Corollary~\ref{cor:11.2} (every group is a quotient of a free group)}
+\begin{leancode}
+-- Lean proof of Corollary 11.2 (every group is a quotient of a free group).
+import Mathlib.GroupTheory.FreeGroup.Basic
+import Mathlib.GroupTheory.QuotientGroup.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+universe u
+
+/-- Corollary 11.2: every group is a quotient of a free group. -/
+theorem group_quotient_free (G : Type u) [Group G] :
+    ∃ (R : Subgroup (FreeGroup G)) (_ : R.Normal),
+      Nonempty (G ≃* FreeGroup G ⧸ R) := by
+  let φ : FreeGroup G →* G := FreeGroup.lift id
+  have hφ : Function.Surjective φ := by
+    intro g
+    exact ⟨FreeGroup.of g, by exact FreeGroup.lift_apply_of⟩
+  refine ⟨MonoidHom.ker φ, inferInstance, ?_⟩
+  exact ⟨(QuotientGroup.quotientKerEquivOfSurjective (φ := φ) hφ).symm⟩
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{definition}[Presentation]
+\label{def:11.6}
+Let $X$ be a set and let $\Delta$ be a family of words on $X$. A group $G$
+has \emph{generators} $X$ and \emph{relations} $\Delta$ if $G\cong F/R$,
+where $F$ is the free group with basis $X$ and $R$ is the normal subgroup of
+$F$ generated by $\Delta$. The ordered pair $(X\mid\Delta)$ is a
+\emph{presentation} of $G$.
+\end{definition}
+
+A relation $r\in\Delta$ is often written as $r=1$. We define $R$ as the
+normal subgroup generated by $\Delta$ for two reasons. First, if $r=1$ in $G$
+and $w\in F$, then $wrw^{-1}=1$ in $G$. Second, we want to form a quotient
+group.
+
+\begin{example}
+\label{ex:11.1}
+The cyclic group $\Z_6$ has generator $x$ and relation $x^6=1$. A free group
+$F=\langle x\rangle$ on one generator is infinite cyclic, and
+$\langle x\rangle/\langle x^6\rangle\cong\Z_6$. So a presentation is
+$\langle x\mid x^6\rangle$.
+\end{example}
+
+\lean{GroupTheoryBook.Chapter11.freeGroupUnitEquivInt}
+\leancaption{Lean definition: the free group on one generator is infinite cyclic (Example~\ref{ex:11.1})}
+\begin{leancode}
+-- Lean definition: the free group on one generator is infinite cyclic.
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+/-- Example 11.1: the free group on one generator is infinite cyclic. -/
+def freeGroupUnitEquivInt : FreeGroup Unit ≃* Multiplicative ℤ :=
+  FreeGroup.mulEquivIntOfUnique
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{example}
+\label{ex:11.2}
+Another presentation of $\Z_6$ is
+\[
+  \Z_6=\langle x,y\mid x^3=1,\ y^2=1,\ xyx^{-1}y^{-1}=1\rangle.
+\]
+Compare this with the presentation of $\Z_6$ as an abelian group in Example
+10.2. There only $x^3$ and $y^2$ were relations. Now we need the commutator
+$xyx^{-1}y^{-1}$ as a relation as well. This relation forces the images of
+$x$ and $y$ to commute in $F/R$.
+\end{example}
+
+\begin{example}
+\label{ex:11.3}
+The dihedral group $D_{2n}$ has the presentation
+\[
+  D_{2n}=\langle x,y\mid x^n=1,\ y^2=1,\ yxy=x^{-1}\rangle.
+\]
+It is allowed to write the relation as $yxy=x^{-1}$ instead of
+$xyxy=1$. Compare Example~\ref{ex:11.2} for $D_6$ and $\Z_6$.
+\end{example}
+
+We should check that the presented group in Example~\ref{ex:11.3} really has
+order $2n$. Let $G=F/R$, where $F$ is free with basis $\{x,y\}$ and $R$ is
+the normal subgroup generated by $\{x^n,y^2,xyxy\}$. The definition of a free
+group gives a map $\varphi\colon F\to D_{2n}$ with $\varphi(x)=S$ and
+$\varphi(y)=T$, where $S$ and $T$ are the usual symmetry generators of the
+regular $n$-gon. Since $S$ and $T$ satisfy the three relations, $R\le\ker
+\varphi$. The first isomorphism theorem gives a surjection $G=F/R\to
+F/\ker\varphi\cong D_{2n}$. Hence $|G|\ge 2n$. On the other hand, every
+element of $G$ is $x^iy^jR$ with $0\le i<n$ and $0\le j<2$, so $|G|\le 2n$.
+Therefore $|G|=2n$ and $G\cong D_{2n}$. This argument uses the third isomorphism theorem in the form that is often called von Dyck's theorem \cite[Chapter 11]{group-theory}.
+
+\begin{example}
+\label{ex:11.4}
+The quaternion group $Q$ has presentations
+\[
+  Q=\langle a,b\mid a^4=1,\ b^2=a^2,\ bab^{-1}=a^{-1}\rangle
+\]
+and
+\[
+  Q=\langle x,y\mid xyx=y,\ x^2=y^2\rangle.
+\]
+In each case, a short argument is needed to show that the presented group has
+order $8$.
+\end{example}
+
+\begin{example}
+\label{ex:11.5}
+For positive integers $l,m,n$, define
+\[
+  P(l,m,n)=\langle s,t\mid s^l=t^m=(st)^n=1\rangle.
+\]
+Example~\ref{ex:11.3} gives $P(n,2,2)=D_{2n}$. One can show that
+$P(2,3,3)\cong A_4$, $P(2,3,4)\cong S_4$, and $P(2,3,5)\cong A_5$.
+These are the \emph{polyhedral groups}. They are finite only in these cases.
+\end{example}
+
+\begin{example}
+\label{ex:11.6}
+The braid group $B_n$ has the presentation with generators
+$\sigma_1,\dots,\sigma_{n-1}$ and relations
+\[
+  \sigma_i\sigma_j=\sigma_j\sigma_i \quad (|i-j|\ge 2),\qquad
+  \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}
+  \quad (1\le i\le n-2).
+\]
+E. Artin introduced braid groups in 1925. They are related to knot theory.
+\end{example}
+
+\begin{example}
+\label{ex:11.7}
+A free abelian group $G$ with basis $X$ has the presentation
+\[
+  G=\langle X\mid xyx^{-1}y^{-1}=1\text{ for all }x,y\in X\rangle.
+\]
+A free group $F$ with basis $X$ has the presentation $F=\langle X\mid\emptyset
+\rangle$.
+\end{example}
+
+We now show that the rank of a free group is well defined. We first prove that
+the quotient by the commutator subgroup is free abelian.
+
+\begin{lemma}
+\label{lem:11.3}
+If $F$ is a free group with basis $X$, then $F/F'$ is a free abelian group
+with basis $X^\#=\{xF':x\in X\}$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be an abelian group and let $f\colon X^\#\to A$ be a function.
+Define $f^\#\colon X\to A$ by $x\mapsto f(xF')$. Since $F$ is free with basis
+$X$, there is a homomorphism $\varphi\colon F\to A$ extending $f^\#$. Because
+$A$ is abelian, $F'\le\ker\varphi$. So there is a homomorphism
+$\widehat{\varphi}\colon F/F'\to A$, given by $wF'\mapsto\varphi(w)$, which
+extends $f$.
+
+The extension $\widehat{\varphi}$ is unique. Suppose that
+$\theta\colon F/F'\to A$ is another extension of $f$, and let $\nu\colon F\to
+F/F'$ be the natural map. Then $\theta\nu\colon F\to A$ is a homomorphism
+with $\theta\nu(x)=\theta(xF')=f(xF')=\varphi(x)$ for all $x\in X$. Since $X$
+is a basis of $F$, the uniqueness in Definition~\ref{def:11.1} gives
+$\theta\nu=\varphi=\widehat{\varphi}\nu$. Since $\nu$ is onto, $\theta=
+\widehat{\varphi}$. Thus $F/F'$ is free abelian with basis $X^\#$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.4}
+Let $F$ and $G$ be free groups with bases $X$ and $Y$, respectively. Then
+$F\cong G$ if and only if $|X|=|Y|$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi\colon F\to G$ be an isomorphism. Then $F/F'\cong G/G'$. By
+Lemma~\ref{lem:11.3}, $F/F'$ is free abelian with basis $X^\#$ of size
+$|X|$. Hence $|X|$ is the rank of $F/F'$. Similarly $|Y|$ is the rank of
+$G/G'$. Theorem 10.14, on the rank of a free abelian group, gives $|X|=|Y|$.
+
+Conversely, suppose that $|X|=|Y|$, and choose a bijection $f\colon X\to Y$.
+Compose $f$ with the inclusion $Y\hookrightarrow G$ to get a function
+$X\to G$. Since $F$ is free with basis $X$, there is a unique homomorphism
+$\varphi\colon F\to G$ extending $f$. Similarly there is a unique
+homomorphism $\psi\colon G\to F$ extending $f^{-1}\colon Y\to X$. The
+composite $\psi\varphi\colon F\to F$ fixes $X$ point by point. It extends the
+inclusion $X\hookrightarrow F$. The identity map $1_F$ also extends this
+inclusion, so uniqueness gives $\psi\varphi=1_F$. Similarly
+$\varphi\psi=1_G$. Thus $\varphi$ is an isomorphism.
+\end{proof}
+
+\begin{definition}[Rank of a free group]
+\label{def:11.8}
+The \emph{rank} of a free group $F$ is the number of elements in a basis of
+$F$.
+\end{definition}
+
+Theorem~\ref{thm:11.4} shows that the rank does not depend on the choice of
+basis. We also need that a basis generates the group.
+
+\begin{corollary}
+\label{cor:11.5}
+If $F$ is free with basis $X$, then $F$ is generated by $X$.
+\end{corollary}
+
+\begin{proof}
+Choose a set $Y$ with $|Y|=|X|$ and a bijection $f\colon Y\to X$. Let $G$ be
+the free group with basis $Y$ built in Theorem~\ref{thm:11.1} as the set of
+reduced words on $Y$. Then $G$ is generated by $Y$. As in the proof of
+Theorem~\ref{thm:11.4}, the homomorphism $\psi\colon G\to F$ extending $f$ is
+an isomorphism. Since $G=\langle Y\rangle$, we get $F=\psi(G)=\langle
+\psi(Y)\rangle=\langle f(Y)\rangle=\langle X\rangle$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.freeGroup_generated_by_basis}
+\leancaption{Lean proof of Corollary~\ref{cor:11.5} (a basis generates the free group)}
+\begin{leancode}
+-- Lean proof of Corollary 11.5 (a basis generates the free group).
+import Mathlib.GroupTheory.FreeGroup.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+universe u
+
+/-- Corollary 11.5: a basis of a free group generates the group. -/
+theorem freeGroup_generated_by_basis {X : Type u} :
+    Subgroup.closure (Set.range (FreeGroup.of : X → FreeGroup X)) = ⊤ := by
+  rw [eq_top_iff]
+  intro x _
+  refine FreeGroup.induction_on x ?_ ?_ ?_ ?_
+  · exact Subgroup.one_mem _
+  · intro a
+    exact Subgroup.subset_closure ⟨a, rfl⟩
+  · intro a _
+    exact Subgroup.inv_mem _ (Subgroup.subset_closure ⟨a, rfl⟩)
+  · intro a b ha hb
+    exact Subgroup.mul_mem _ ha hb
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{theorem}[Projective property]
+\label{thm:11.6}
+Let $\beta\colon B\to C$ be a surjective homomorphism. If $F$ is free and
+$\alpha\colon F\to C$ is a homomorphism, then there is a homomorphism
+$\gamma\colon F\to B$ with $\beta\gamma=\alpha$.
+\end{theorem}
+
+\begin{proof}
+The proof is the same as for free abelian groups in Theorem 10.15. Let $X$ be
+a basis of $F$. For each $x\in X$, choose $b_x\in B$ with
+$\beta(b_x)=\alpha(x)$; this is possible because $\beta$ is onto. The map
+$x\mapsto b_x$ extends to a homomorphism $\gamma\colon F\to B$ by
+Definition~\ref{def:11.1}. The composite $\beta\gamma$ and $\alpha$ agree on
+$X$, so they are equal.
+\end{proof}
+
+Exercise 11.46 below shows the converse: a group is free if and only if it
+has the projective property.
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:11.1}
+Use presentations to prove the existence of the nonabelian groups of order
+$p^3$, where $p$ is prime.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.2}
+Prove that a free group of rank at least $2$ has trivial center and no
+torsion.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.3}
+Prove that the group $G=\langle x,y\mid x^m,\ y^n\rangle$ is infinite when
+$m,n\ge 2$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.5}
+Let $X=Y\cup Z$ be a disjoint union. If $F$ is free with basis $X$ and $N$
+is the normal subgroup generated by $Y$, then $F/N$ is free with basis
+$\{zN:z\in Z\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.7}
+If $H\trianglelefteq G$ and $G/H$ is free, then $G$ is a semidirect product
+of $H$ by $G/H$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.8}
+Let $G$ be a group, let $\{t_i:i\in I\}\subseteq G$, and let
+$S=\langle t_i:i\in I\rangle\le G$. If there is a homomorphism
+$\varphi\colon G\to F$, where $F$ is free with basis $\{x_i:i\in I\}$, with
+$\varphi(t_i)=x_i$ for all $i$, then $S$ is free with basis
+$\{t_i:i\in I\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.12}
+(i) Show that a free semigroup with a basis of at least two elements is not
+commutative. (ii) Show that a subsemigroup of a free semigroup need not be
+free.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=11.\arabic*.]
+  \item[11.2.] If $w$ is a reduced word that is not empty, then its first
+  letter is not its inverse. Hence $w^n$ has no cancellation for $n\ge 1$,
+  so $w$ has infinite order. The center of $F$ is trivial: an element
+  commuting with all basis elements must be a power of each, which is
+  impossible when the rank is at least $2$ and the element is not $1$.
+  \item[11.5.] Let $F(X)\to F(Z)$ send $x\mapsto 1$ for $x\in Y$ and
+  $z\mapsto z$ for $z\in Z$. Its kernel is the normal subgroup generated by
+  $Y$, and the induced map is an isomorphism by the universal property.
+  \item[11.7.] Use the projective property (Theorem~\ref{thm:11.6}) to lift
+  the identity map of $G/H$ to a homomorphism $G/H\to G$. Its image is a
+  complement to $H$.
+  \item[11.12.] (i) Take $a\ne b$ in a basis; then $ab\ne ba$ by unique
+  reduced forms. (ii) The positive integers under multiplication form a
+  subsemigroup of the free semigroup on the primes. This subsemigroup is not
+  free on any basis.
+\end{enumerate}
+
+\section{Semigroup Interlude}
+\label{sec:11.2}
+
+We now construct free semigroups. The definition is close to the definition
+of a free group.
+
+\begin{definition}[Free semigroup with basis]
+\label{def:11.9}
+Let $X$ be a subset of a semigroup $\Sigma$. Then $\Sigma$ is a \emph{free
+semigroup with basis} $X$ if, for every semigroup $S$ and every function
+$f\colon X\to S$, there exists a unique semigroup homomorphism
+$\varphi\colon\Sigma\to S$ extending $f$.
+\end{definition}
+
+\begin{definition}[Positive word]
+\label{def:11.10}
+A word $w$ on $X$ is \emph{positive} if either $w=1$ or
+$w=x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}$ with all
+$\varepsilon_i>0$.
+\end{definition}
+
+Let $\Sigma$ be the set of all positive words on $X$. Then $\Sigma$ is a free
+semigroup with basis $X$. The product of positive words is positive, no
+cancellation is possible, and associativity follows from associativity of
+concatenation. Every semigroup is a homomorphic image of a free semigroup. To
+give presentations of semigroups, we need quotients by congruences.
+
+\begin{definition}[Congruence]
+\label{def:11.11}
+A \emph{congruence} on a semigroup $S$ is an equivalence relation $\equiv$ on
+$S$ such that $a\equiv a'$ and $b\equiv b'$ imply $ab\equiv a'b'$.
+\end{definition}
+
+If $\equiv$ is a congruence on a semigroup $S$, then the \emph{quotient
+semigroup} $S/{\equiv}$ is the set of all equivalence classes, with operation
+$[a][b]=[ab]$, where $[a]$ is the equivalence class of $a$. This operation is
+well defined because $\equiv$ is a congruence.
+
+There are two general constructions of congruences. Let
+$\varphi\colon S\to T$ be a semigroup homomorphism. Define $a\equiv b$ if
+$\varphi(a)=\varphi(b)$. This congruence is called $\ker\varphi$, and the
+first isomorphism theorem gives $S/\ker\varphi\cong\operatorname{im}\varphi$.
+Here is the second construction. A congruence on $S$ is a subset of
+$S\times S$. Any intersection of congruences is again a congruence. Since
+$S\times S$ is a congruence, the congruence generated by a subset
+$E\subseteq S\times S$ is the intersection of all congruences containing
+$E$. Let $L$ be the free semigroup with basis $X$, and let
+$\{w_i=u_i:i\in I\}$ be a family of equations with $w_i,u_i\in L$. Define
+$\equiv$ to be the congruence generated by $\{(w_i,u_i):i\in I\}\subseteq
+L\times L$. Then $L/{\equiv}$ has the presentation
+$\langle X\mid w_i=u_i\text{ for all }i\in I\rangle$.
+
+\section{Coset Enumeration}
+\label{sec:11.3}
+
+Coset enumeration is a method that Todd and Coxeter made systematic in 1936.
+It computes the order of a group from a presentation. It does not always
+stop, because no algorithm can always decide the answer (see
+Chapter~\ref{chap:12}). It does stop when the presented group is finite. The
+method rests on a simple lemma.
+
+\begin{lemma}
+\label{lem:11.7}
+Let $G$ be a finite group, $X$ a set of generators of $G$, $H\le G$ a
+subgroup, and $Hw_1,\dots,Hw_n$ distinct cosets of $H$. If
+$\bigcup_{i=1}^n Hw_i$ is closed under right multiplication by every
+$a\in X\cup X^{-1}$, then $G=\bigcup_{i=1}^n Hw_i$, $[G:H]=n$, and
+$|G|=n|H|$.
+\end{lemma}
+
+\begin{proof}
+Let $Y$ be a nonempty subset of $G$ with $Ya\subseteq Y$ for all
+$a\in X\cup X^{-1}$. Then $Y=G$. Indeed, $X$ generates $G$, so every element
+of $G$ is a word in $X\cup X^{-1}$, and $Y$ contains each $w$ for
+$w\in Y$. More directly, a nonempty subset closed under multiplication by
+$X^{\pm1}$ is closed under multiplication by every element of $G$. Thus
+$G=\bigcup_{i=1}^n Hw_i$. Every coset of $H$ must then appear as $Hw_i$ for
+some $i$, so $[G:H]=n$. Lagrange's theorem gives $|G|=n|H|$.
+\end{proof}
+
+We now describe the algorithm. Let $G$ have the presentation
+$\langle s,t\mid s^3=t^2=1,\ tst=s^2\rangle$. Write each relation as a word
+with exponents $\pm1$:
+\[
+  sss;\qquad tt;\qquad tsts^{-1}s^{-1}.
+\]
+For each relation word, draw a table with one column for each letter and one
+more column at the end. Put $1$ at the start and at the end of the first row.
+Draw row $2$, starting and ending with $2$, and put $2$ next to $1$ in the
+first table. Build an auxiliary table of pairs such as $1\overset{s}{\mid}2$
+and $2\overset{s}{\mid}1$. When an empty square in a table is next to an
+entry already in the auxiliary table, fill it with the matching number. Add
+new rows as needed. A clash between two different numbers in one square is a
+\emph{coset collapse}: delete the larger number and replace all its
+occurrences by the smaller number. For the presentation of $S_3$ above, the
+procedure ends with six rows. Then $|G|=6$, and $G\cong S_3$.
+
+\begin{theorem}[Coset enumeration]
+\label{thm:11.8}
+Let $G$ have a presentation with finitely many generators and relations.
+Set up one table for each relation as above. Add new integer entries and
+enlarge the auxiliary table whenever possible, and delete any larger numbers
+involved in a coset collapse. If the procedure ends with all relation tables
+complete and having $n$ rows, then the presented group $G$ has order $n$.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Let $1$ denote the identity of $G$, and let the other integers $i$ with
+$1<i\le n$ denote other elements of $G$. An entry $i\overset{a}{\mid}j$ in a
+relation table is read as the equation $ia=j$ in $G$. The twin entries in the
+auxiliary table record that $ia=j$ implies $ja^{-1}=i$. The construction
+names elements of $G$. If there is a blank square to the right of $i$ with
+line label $a$ between, then $j$ is $ia$; if the square is to the left, then
+$j$ is $ia^{-1}$. A coset collapse happens when $ia=j$ and $ia=k$, so $j=k$.
+
+Let $Y$ be the set of elements of $G$ that are denoted by some $i$ with
+$1\le i\le n$. If all tables are complete, then right multiplication by any
+$a\in X\cup X^{-1}$ maps $Y$ into $Y$. To apply Lemma~\ref{lem:11.7} with
+$H=1$, one checks that the cosets are distinct: any two distinct numbers
+represent distinct elements of $G$. Thus $|G|=n$.
+\end{proof}
+
+Notice the hypothesis ``if the procedure ends''. We do not know in advance
+whether it will end. A variant of the algorithm enumerates the cosets of a
+chosen subgroup $H\le G$. Add a one-row table for each generator of $H$;
+these tables are complete when all their squares are filled without new
+rows. Then the rows denote right cosets $Hw$, and the conclusion is
+$[G:H]=n$.
+
+Completed tables give a representation of $G$ on the cosets of $H$. When
+$H=1$, they give the right regular representation. Completed tables also
+give a directed graph.
+
+\begin{definition}[Directed graph]
+\label{def:11.13}
+A \emph{directed graph} $\Gamma$ is a set $V$ of vertices together with a
+subset $E\subseteq V\times V$. Ordered pairs $(u,v)\in E$ are \emph{directed
+edges}. The associated graph $\Gamma'$ has the same vertices, and $u$ and
+$v$ are adjacent in $\Gamma'$ if $u\ne v$ and either $(u,v)$ or $(v,u)$ is a
+directed edge in $\Gamma$.
+\end{definition}
+
+\begin{definition}[Cayley graph]
+\label{def:11.14}
+Let $G$ be a group and let $X$ be a set of generators of $G$. The
+\emph{Cayley graph} $\Gamma=\Gamma(G,X)$ is the directed graph with vertex
+set $G$ and with a directed edge from $g$ to $h$ if $h=gx$ for some
+$x\in X$.
+\end{definition}
+
+If coset enumeration of a presentation $\langle X\mid\Delta\rangle$ of $G$
+yields complete tables, then the tables record $\Gamma(G,X)$. The Cayley
+graph is defined for every group and generating set. It depends on $X$. A
+loop is an edge of the form $(v,v)$. If $X=G$, then $\Gamma(G,G)$ has the
+loop $(1,1)$. If $1\notin X$, then $\Gamma(G,X)$ has no loops.
+
+\begin{definition}[Degree and regular graph]
+\label{def:11.15}
+The \emph{degree} of a vertex $v$ in a graph $\Gamma$ is the number of
+vertices adjacent to it. The degree of a vertex in a directed graph is its
+degree in the associated graph. A graph or directed graph is \emph{regular
+of degree} $k$ if every vertex has degree $k$.
+\end{definition}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:11.13}
+Consider the binary tetrahedral group
+$B=\langle r,s,t\mid r^2=s^3=t^3=rst\rangle$. (i) Show that $s$ has order
+$6$ in $B$. (ii) Use coset enumeration for $H=\langle s\rangle$ to compute
+$|B|$. (iii) Find the action of $B$ on the right cosets of $H$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.15}
+Let $\langle X\mid\Delta\rangle$ be a presentation of a group $G$. Show
+that the Cayley graph $\Gamma(G,X)$ has no loops if and only if $1\notin X$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.16}
+If $X$ is a finite generating set of a group $G$ with $1\notin X$, then the
+Cayley graph $\Gamma(G,X)$ is regular of degree $2|X|$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.17}
+Draw the Cayley graph $\Gamma(G,X)$ when $G$ is a free abelian group of rank
+$2$ and $X$ is a basis.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=11.\arabic*.]
+  \item[11.15.] A loop at $v$ is an edge $(v,v)$, which means $v=vx$ for some
+  $x\in X$, so $x=1$. Thus loops exist exactly when $1\in X$.
+  \item[11.16.] For $g\in G$ and $x\in X$, the edges $(gx^{-1},g)$ and
+  $(g,gx)$ show that $g$ is adjacent to $2|X|$ vertices. The vertices
+  $gx$ and $gx^{-1}$ are distinct because $1\notin X$.
+\end{enumerate}
+
+\section{Presentations and the Schur Multiplier}
+\label{sec:11.4}
+
+Chapter 7 defines the Schur multiplier $M(Q)$ of a group $Q$. It is related
+to presentations by Hopf's formula. If $Q\cong F/R$ is a finite group and $F$
+is free, then
+\[
+  M(Q)\cong(R\cap F')/[F,R].
+\]
+We prove this formula for all finite groups.
+
+\begin{definition}[Perfect group]
+\label{def:11.16}
+A group $Q$ is \emph{perfect} if $Q=Q'$.
+\end{definition}
+
+Every simple nonabelian group is perfect. The proofs of Theorems 8.13 and
+8.23 show that $\SL(n,q)$ is perfect unless $(n,q)=(2,2)$ or $(2,3)$.
+
+A sequence of homomorphisms is exact when the image of each map equals the
+kernel of the next. This definition makes sense for nonabelian groups too.
+Every image is a normal subgroup because it is a kernel.
+
+\begin{lemma}
+\label{lem:11.9}
+Let $\nu\colon V\to Q$ be a central extension with kernel
+$K=\ker\nu$, where $Q$ is perfect. Then $V'$ is perfect and
+$\nu|_{V'}\colon V'\to Q$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Since $\nu$ is onto, $\nu(V')=Q'$. Since $Q$ is perfect, $\nu(V')=Q$, so
+$\nu|_{V'}$ is onto. Let $u\in V$. Choose $u'\in V'$ with $\nu(u')=\nu(u)$.
+Then there is $z\in K\le Z(V)$ with $u=u'z$. To show that $V'$ is perfect,
+it is enough to show that $V'\le V''$. Let $[u,v]$ be a generator of $V'$.
+Write $u=u'z_1$ and $v=v'z_2$ with $u',v'\in V'$ and $z_1,z_2\in Z(V)$.
+Then $[u,v]=[u',v']\in V''$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.10}
+Let $Q$ be a finite perfect group and let $Q\cong F/R$, where $F$ is free.
+Then $M(Q)\cong(R\cap F')/[F,R]$. Moreover, $F'/[F,R]$ is a cover of $Q$.
+\end{theorem}
+
+\begin{proof}
+Since $R\trianglelefteq F$, we have $[F,R]\le R$ and $[F,R]\trianglelefteq
+F$. There is an exact sequence
+\[
+  1\longrightarrow R/[F,R]\longrightarrow F/[F,R]\xrightarrow{\ \nu\ } Q
+  \longrightarrow 1.
+\]
+This is a central extension because $R/[F,R]\le Z(F/[F,R])$. Also
+$(F/[F,R])'=F'/[F,R]$. Since $Q$ is perfect, Lemma~\ref{lem:11.9} gives an
+exact sequence
+\[
+  1\longrightarrow (R\cap F')/[F,R]\longrightarrow F'/[F,R]
+  \xrightarrow{\ \nu'\ } Q\longrightarrow 1.
+\]
+Put $K=(R\cap F')/[F,R]$. Since $F'/[F,R]$ is perfect, Lemma~\ref{lem:11.9}
+gives $K\cong(F'/[F,R])'$. In the language of Chapter 7, the transgression
+$\delta\colon K^*\to M(Q)$ is injective. Since $Q$ is finite, $M(Q)$ is
+finite, and so $K$ is finite and $K\cong K^*$. To see that $\delta$ is onto,
+it is enough to show that the central extension above has the projective
+lifting property. Consider the diagram with exact rows
+\[
+\begin{tikzcd}
+  1 \arrow[r] & R \arrow[r] \arrow[d] & F \arrow[r] \arrow[d, "\sigma'", dashed] & Q
+    \arrow[r] \arrow[d, "\tau"] & 1 \arrow[d] \\
+  1 \arrow[r] & \mathbb{C}^\times \arrow[r] & \mathrm{GL}(V) \arrow[r] &
+    \mathrm{PGL}(V) \arrow[r] & 1 .
+\end{tikzcd}
+\]
+Since $F$ is free, it has the projective property (Theorem~\ref{thm:11.6}).
+Thus there is a homomorphism $\sigma\colon F\to\mathrm{GL}(V)$ lifting
+$\tau\nu$. Since the bottom extension is central, $[F,R]\le\ker\sigma$. So
+$\sigma$ factors through $F/[F,R]$. Since $Q$ is perfect, we may replace the
+top row by the sequence through $F'/[F,R]$. Hence $\tau$ lifts, the extension
+$F'/[F,R]$ has the projective lifting property, and $\delta$ is onto. Thus
+$M(Q)\cong K$. Finally, $F'/[F,R]$ is a cover of $Q$ by Lemmas 7.63 and
+7.64.
+\end{proof}
+
+A central extension $U$ of $Q$ has the projective lifting property if every
+map $Q\to\mathrm{PGL}$ lifts to $U\to\mathrm{GL}$.
+
+\begin{definition}[Universal central extension]
+\label{def:11.17}
+A central extension $U$ of $Q$ is a \emph{universal central extension} if,
+for every central extension $V$ of $Q$, there is a unique homomorphism
+$\alpha\colon U\to V$ that makes the diagram commute, where both rows are
+exact and the outer vertical maps are identities.
+\end{definition}
+
+Uniqueness of $\alpha$ shows that a universal central extension is unique up
+to isomorphism. Also, commutativity of the diagram implies $\alpha(K)\le L$
+for the kernels $K$ and $L$.
+
+\begin{theorem}
+\label{thm:11.11}
+If $Q$ is a finite perfect group, then its cover $V=F'/[F,R]$ is a
+universal central extension of $Q$.
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{thm:11.10} shows that $F'/[F,R]\to\mathrm{GL}$
+lifts every map to $\mathrm{PGL}$ making a diagram with any central extension
+of $Q$ commute. Replacing $1\to\mathbb{C}^\times\to\mathrm{GL}\to
+\mathrm{PGL}\to1$ by a given central extension $1\to L\to V\to Q\to1$ and
+replacing $\tau$ by $1_Q$ gives the needed homomorphism. It remains to prove
+uniqueness.
+
+Let $\nu\colon V\to Q$ and $\widehat{\nu}\colon\widehat{V}\to Q$ be the two
+surjections. Suppose that $\alpha,\beta\colon V\to\widehat{V}$ satisfy
+$\widehat{\nu}\alpha=\nu=\widehat{\nu}\beta$. For each $u\in V$, we have
+$\widehat{\nu}\alpha(u)=\widehat{\nu}\beta(u)$, so
+$\alpha(u)\beta(u)^{-1}\in\ker\widehat{\nu}\le Z(\widehat{V})$. Thus
+$\alpha(u)=\beta(u)z$ for some $z\in Z(\widehat{V})$. Similarly, for each
+$u'\in V'$, there is $z'\in Z(\widehat{V})$ with $\alpha(u')=\beta(u')z'$.
+Then
+\[
+  \alpha([u,u'])=[\alpha(u),\alpha(u')]=[\beta(u)z,\beta(u')z']
+  =[\beta(u),\beta(u')]=\beta([u,u']).
+\]
+Since $V$ is perfect, Lemma~\ref{lem:11.9} shows that $V$ is generated by
+commutators. Therefore $\alpha=\beta$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.12}
+Every finite perfect group $Q$ has a unique cover $V$ that is itself a finite
+perfect group.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:11.11}, the cover $V=F'/[F,R]$ is a universal central
+extension of $Q$. Let $\widehat{V}$ be a cover of $Q$ that is central over
+its kernel $L$. There is a commutative diagram between the two extensions.
+The transgression maps satisfy $\delta^V=\delta^{\widehat V}\circ\beta^*$.
+Because both are covers, both transgressions are isomorphisms. Hence
+$\beta^*$ is an isomorphism, so $\beta$ and $\alpha$ are isomorphisms. Also
+$V$ is perfect by Lemma~\ref{lem:11.9}.
+\end{proof}
+
+We now prove Hopf's formula for every finite group. We start with bounds on
+kernel intersections.
+
+\begin{lemma}
+\label{lem:11.13}
+If $Q$ is a finite group and $1\to K\to E\to Q\to1$ is a central extension,
+then $K\cap E'$ is finite.
+\end{lemma}
+
+\begin{proof}
+Since $K\le Z(E)$, we have $[E:Z(E)]\le[E:K]=|Q|<\infty$. Thus $Z(E)$ has
+finite index in $E$. Schur's theorem (Theorem 7.57 of \cite{group-theory})
+gives that $E'$ is finite. Therefore $K\cap E'\le E'$ is finite.
+\end{proof}
+
+\begin{lemma}
+\label{lem:11.14}
+If $Q=F/R$ is finite and $F$ is free, then there is a central extension
+\[
+  1\longrightarrow R/[F,R]\longrightarrow F/[F,R]\longrightarrow Q
+  \longrightarrow 1.
+\]
+If $F$ is finitely generated, then $R/[F,R]$ is also finitely generated.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:11.10} shows that the sequence is a central extension. If
+$F$ is finitely generated, then $F/[F,R]$ is finitely generated. Since $Q$ is
+finite, $R/[F,R]$ has finite index in $F/[F,R]$. Lemma 7.56 of
+\cite{group-theory} gives that $R/[F,R]$ is finitely generated.
+\end{proof}
+
+\begin{lemma}
+\label{lem:11.15}
+Let $Q=F/R$ be a finite group, where $F$ is a finitely generated free group.
+Then the torsion subgroup of $R/[F,R]$ is $(R\cap F')/[F,R]$. There is a
+subgroup $S$ with $[F,R]\le S\le R$, with $S\trianglelefteq F$, and with
+\[
+  R/[F,R]=(R\cap F')/[F,R]\oplus S/[F,R].
+\]
+\end{lemma}
+
+\begin{proof}
+Let $T=(R\cap F')/[F,R]$. Since $T=(R/[F,R])\cap(F'/[F,R])$,
+Lemma~\ref{lem:11.13} shows that $T$ is finite. So $T$ is contained in the
+torsion subgroup $t(R/[F,R])$. For the reverse inclusion, note that
+\[
+  (R/[F,R])/T\cong R/(R\cap F')\cong RF'/F'\le F/F',
+\]
+which is free abelian. By Corollary 10.16 of \cite{group-theory}, there is a
+subgroup $S$ with $[F,R]\le S\le R$ such that
+$R/[F,R]=T\oplus S/[F,R]$. Therefore $t(R/[F,R])=(R\cap F')/[F,R]$.
+Finally, $R/[F,R]\le Z(F/[F,R])$, so every subgroup of $R/[F,R]$ is normal
+in $F/[F,R]$. In particular, $S/[F,R]\trianglelefteq F/[F,R]$ and
+$S\trianglelefteq F$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:11.16}
+Let $Q$ be a finite group and let $Q=F/R$, where $F$ is a finitely generated
+free group. (i) There is a central extension $1\to K\to E\to Q\to1$ with
+$K\le E'$ and $K\cong(R\cap F')/[F,R]$. (ii) If $K$ is as in (i), then
+$|(R\cap F')/[F,R]|\le|M(Q)|$.
+\end{lemma}
+
+\begin{proof}
+(i) Choose $S$ as in Lemma~\ref{lem:11.15}. Consider the exact sequence
+$1\to R/S\to F/S\to Q\to1$. Since $R/[F,R]$ is central in $F/[F,R]$, the
+quotient $R/S$ is central in $F/S$. Moreover, the choice of $S$ gives
+$R/S\cong(R/[F,R])/(S/[F,R])\cong(R\cap F')/[F,R]$. Finally,
+$R/S=(R\cap F')S/S\cong F'S/S=(F/S)'$.
+
+(ii) Lemma~\ref{lem:11.13} shows that $R/S$ is finite. By Lemma 7.64 of
+\cite{group-theory}, the transgression $\delta\colon(R/S)^*\to M(Q)$ is
+injective. So
+$|(R\cap F')/[F,R]|=|R/S|=|(R/S)^*|\le|M(Q)|$.
+\end{proof}
+
+\begin{theorem}[Schur, 1907]
+\label{thm:11.17}
+If $Q$ is a finite group with $Q=F/R$, where $F$ is a finitely generated free
+group, then
+\[
+  M(Q)\cong(R\cap F')/[F,R].
+\]
+\end{theorem}
+
+\begin{proof}
+Let $1\to L\to U\to Q\to1$ be a central extension with $L\cong U'$. Let
+$\{y_1,\dots,y_n\}$ be a basis of $F$, and let $\nu\colon F\to Q$ be a
+surjective homomorphism. For each $i$, choose $u_i\in U$ with
+$\pi(u_i)=\nu(y_i)$. Since $F$ is free with basis $\{y_1,\dots,y_n\}$, there
+is a homomorphism $\sigma\colon F\to U$ with $\pi\sigma=\nu$.
+
+Now $L=L\cap U'\le Z(U)\cap U'\le\Phi(U)$ by Theorem 5.49 of
+\cite{group-theory}. So by Theorem 5.47 of \cite{group-theory},
+\[
+  U=\langle u_1,\dots,u_n,L\rangle
+   =\langle u_1,\dots,u_n,\Phi(U)\rangle
+   =\langle u_1,\dots,u_n\rangle .
+\]
+Thus $\sigma$ is surjective. If $a\in L$, then $a=\sigma(w)$ for some
+$w\in F$. Then $1=\pi(a)=\pi\sigma(w)=\nu(w)$, so $w\in\ker\nu=R$. Hence
+$L\le\sigma(R)$. Conversely, if $r\in R$, then $\pi\sigma(r)=\nu(r)=1$, so
+$\sigma(r)\in\ker\pi=L$. Thus $L=\sigma(R)$. Since
+$\sigma([F,R])=[\sigma(F),\sigma(R)]=[U,L]=1$, the map $\sigma$ induces a
+homomorphism $\theta\colon F/[F,R]\to U$. Moreover
+$\theta((R\cap F')/[F,R])=\sigma(R)\cap\sigma(F')=L\cap U'=L$. Hence
+$|(R\cap F')/[F,R]|\ge|L|$.
+
+By Theorem 7.66 of \cite{group-theory}, there is a central extension
+$1\to L\to U\to Q\to1$ with $L\cong M(Q)$ and $L\cong U'$. Then
+Lemma~\ref{lem:11.16}(ii) gives
+\[
+  |M(Q)|=|L|\le|(R\cap F')/[F,R]|\le|M(Q)|.
+\]
+Returning to Lemma~\ref{lem:11.16} with $K\cong(R\cap F')/[F,R]$, the
+injection $\delta\colon K^*\to M(Q)$ is onto. Therefore
+$M(Q)\cong(R\cap F')/[F,R]$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.18}
+For every finite group $Q$ with $Q=F/R$, where $F$ is a finitely generated
+free group, the group $(R\cap F')/[F,R]$ does not depend on the finite
+presentation $F/R$ of $Q$.
+\end{corollary}
+
+\begin{proof}
+We have $(R\cap F')/[F,R]\cong M(Q)$, and the Schur multiplier $M(Q)$ is
+defined without a choice of presentation.
+\end{proof}
+
+\begin{definition}[Minimal number of generators]
+\label{def:11.18}
+If $A$ is a finitely generated abelian group, let $d(A)$ denote the number of
+elements in a smallest generating set of $A$. Thus $A$ can be generated by
+$d(A)$ elements, but not by fewer.
+\end{definition}
+
+Let $\rho(A)$ be the rank of a finitely generated abelian group $A$; that
+is, the rank of the free abelian group $A/tA$. Then $\rho(A)\le d(A)$, with
+equality exactly when $A$ is free abelian. Also $\rho(A)=0$ exactly when $A$
+is finite. For two groups $A$ and $B$,
+$\rho(A\oplus B)=\rho(A)+\rho(B)$. This equality does not hold for $d$: for
+example, $\Z_6\cong\Z_2\oplus\Z_3$, and $1=d(\Z_6)\ne d(\Z_2)+d(\Z_3)=2$.
+But if $F$ is finitely generated free abelian, then
+$d(A\oplus F)=d(A)+d(F)$.
+
+\begin{lemma}
+\label{lem:11.19}
+Assume that $Q$ has the finite presentation
+$Q=\langle x_1,\dots,x_n\mid y_1,\dots,y_r\rangle$. If $F$ is the free group
+with basis $\{x_1,\dots,x_n\}$ and $R$ is the normal subgroup generated by
+$\{y_1,\dots,y_r\}$, then $R/[F,R]$ is a finitely generated abelian group
+and $d(R/[F,R])\le r$.
+\end{lemma}
+
+\begin{proof}
+We have $R'=[R,R]\le[F,R]\le R$, since $R\trianglelefteq F$, so
+$R/[F,R]$ is abelian. It remains to show that it is generated by the cosets
+of the $y_i$. The group $R$ is generated by $\{fy_if^{-1}:f\in F,\
+1\le i\le r\}$. But $fy_if^{-1}y_i^{-1}\in[F,R]$, so
+$fy_if^{-1}[F,R]=y_i[F,R]$. Hence the cosets of the $y_i$ generate
+$R/[F,R]$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.20}
+If $Q$ has the finite presentation
+$Q=\langle x_1,\dots,x_n\mid y_1,\dots,y_r\rangle$, then $M(Q)$ is finitely
+generated, $d(M(Q))\le r$, and
+\[
+  n-r\le\rho(Q/Q')-d(M(Q)).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $F$ be free with basis $\{x_1,\dots,x_n\}$, and let $R$ be the normal
+subgroup generated by $\{y_1,\dots,y_r\}$. By Lemma~\ref{lem:11.19}, there is
+an exact sequence of finitely generated abelian groups
+\[
+  0\longrightarrow (R\cap F')/[F,R]\longrightarrow R/[F,R]
+  \longrightarrow R/(R\cap F')\longrightarrow 0.
+\]
+Therefore $d(M(Q))=d((R\cap F')/[F,R])\le r$. Also
+$R/(R\cap F')\cong RF'/F'\le F/F'$. By Lemma~\ref{lem:11.3}, $F/F'$ is free
+abelian of rank $n$. Its subgroup $R/(R\cap F')$ is free abelian by Theorem
+10.17 of \cite{group-theory}. Corollary 10.16 of \cite{group-theory} then
+shows that the sequence splits. So
+\[
+  R/[F,R]\cong M(Q)\oplus RF'/F'.
+\]
+Since $RF'/F'$ is free abelian, $d(M(Q))+d(RF'/F')=d(R/[F,R])\le r$. Hence
+$d(RF'/F')\le r-d(M(Q))$. Since $RF'/F'$ is free abelian,
+$d(RF'/F')=\rho(RF'/F')$. Now $Q'=(F/R)'=RF'/R$, so
+$Q/Q'=F/RF'$ and $\rho(Q/Q')=\rho(F/RF')$. The exact sequence
+\[
+  0\longrightarrow RF'/F'\longrightarrow F/F'\longrightarrow F/RF'
+  \longrightarrow 0
+\]
+gives $n=\rho(F/F')=\rho(RF'/F')+\rho(F/RF')$. Combining these equations
+gives $n-\rho(Q/Q')=\rho(RF'/F')\ge r-d(M(Q))$. This is the stated
+inequality.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.21}
+If $Q$ is a finite group having a presentation with $n$ generators and $r$
+relations, then $d(M(Q))\le r-n$.
+\end{corollary}
+
+\begin{proof}
+Since $Q$ is finite, $Q/Q'$ is finite and $\rho(Q/Q')=0$. Apply
+Theorem~\ref{thm:11.20}.
+\end{proof}
+
+Since $d(M(Q))\ge0$, it follows that $r\ge n$ for every finite presentation
+of a finite group $Q$. There are always at least as many relations as
+generators. The extreme case has a name.
+
+\begin{definition}[Balanced group]
+\label{def:11.19}
+A group is \emph{balanced} if it has a finite presentation with the same
+number of generators as relations.
+\end{definition}
+
+\begin{corollary}
+\label{cor:11.22}
+If $Q$ is a finite balanced group, then $M(Q)=1$.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:11.21} with $r=n$. Then $d(M(Q))\le0$, so $M(Q)$ is
+trivial.
+\end{proof}
+
+The converse of Corollary~\ref{cor:11.22} is false.
+
+\begin{corollary}
+\label{cor:11.23}
+If $V$ is the four-group, then $M(V)\cong\Z_2$.
+\end{corollary}
+
+\begin{proof}
+Example 7.17 of \cite{group-theory} shows that $M(V)\ne1$, and Theorem 7.68
+of \cite{group-theory} shows that $\exp(M(V))=2$. The four-group has the
+presentation
+\[
+  V=\langle a,b\mid a^2=1,\ b^2=1,\ [a,b]=1\rangle.
+\]
+Corollary~\ref{cor:11.21} gives $d(M(V))\le3-2=1$. Hence $M(V)$ is cyclic.
+Since it is nontrivial of exponent $2$, it is $\Z_2$.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:11.19}
+Prove that $M(Q_n)=1$, where $Q_n$ is the group of generalized quaternions.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.20}
+Prove that $M(D_{2n})=1$ if $n$ is odd, and that $M(D_{2n})$ has order at
+most $2$ if $n$ is even.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.21}
+Prove that $|M(A_6)|\le2$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.22}
+(i) Show that $A_4$ has the presentation
+$\langle s,t\mid s^2=t^3=(st)^3=1\rangle$. (ii) Show that the binary
+tetrahedral group is a cover of $A_4$. (iii) Prove that $M(A_4)\cong\Z_2$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=11.\arabic*.]
+  \item[11.19.] Use the presentation
+  $Q_n=\langle x,y\mid x^{2^{n-1}}=1,\ y^2=x^{2^{n-2}},\ yxy^{-1}=x^{-1}
+  \rangle$. It is balanced, so Corollary~\ref{cor:11.22} applies.
+  \item[11.20.] The dihedral group has the presentation
+  $\langle x,y\mid x^n=y^2=1,\ yxy=x^{-1}\rangle$ with two generators and
+  three relations. Corollary~\ref{cor:11.21} gives
+  $d(M(D_{2n}))\le1$. When $n$ is odd, the Schur multiplier is trivial by a
+  direct computation of the commutator relation.
+\end{enumerate}
+
+\section{Fundamental Groups of Complexes}
+\label{sec:11.5}
+
+Algebraic topology contains an analogue of Galois theory. Covering spaces of
+a space $X$ correspond to subgroups of $\pi_1(X)$. Baer and Levi used this
+idea to prove the Nielsen-Schreier theorem: every subgroup of a free group is
+free. We prove the topological theorems in a purely algebraic setting, using
+abstract simplicial complexes.
+
+\begin{definition}[Complex]
+\label{def:11.20}
+A \emph{complex} $K$ (or \emph{abstract simplicial complex}) is a family of
+nonempty finite subsets, called \emph{simplexes}, of a set
+$V=\operatorname{Vert}(K)$, called \emph{vertices}, such that:
+\begin{enumerate}[label=(\roman*)]
+  \item if $v\in V$, then $\{v\}$ is a simplex;
+  \item if $s$ is a simplex, then so is every nonempty subset of $s$.
+\end{enumerate}
+A simplex $s=\{v_0,v_1,\dots,v_q\}$ with $q+1$ vertices has dimension $q$,
+written $\dim(s)=q$. If $n$ is the largest dimension of a simplex in $K$,
+then $K$ is an $n$-complex and $\dim(K)=n$. If there is no largest dimension,
+then $\dim(K)=\infty$.
+\end{definition}
+
+A $0$-complex is a set of points. A $1$-complex is a graph: two vertices $u$
+and $v$ are adjacent if and only if $\{u,v\}$ is a $1$-simplex. A
+$2$-simplex is a triangle, and a $3$-simplex is a solid tetrahedron. We often
+picture a complex as these shapes glued along faces.
+
+\begin{definition}[Subcomplex]
+\label{def:11.21}
+A complex $L$ is a \emph{subcomplex} of $K$ if $\operatorname{Vert}(L)\subseteq
+\operatorname{Vert}(K)$ and every simplex of $L$ is a simplex of $K$. We
+regard the empty set as a subcomplex. A subcomplex $L$ of $K$ is \emph{full}
+if every simplex of $K$ whose vertices lie in $L$ already belongs to $L$.
+\end{definition}
+
+For example, if $s$ is a simplex, then the subcomplex $|s|$ consisting of $s$
+and all its nonempty subsets is full. For each $q\ge0$, the
+\emph{$q$-skeleton} $K^q=\{s\in K:\dim(s)\le q\}$ is a subcomplex. Thus
+$\operatorname{Vert}(K)=K^0\subseteq K^1\subseteq K^2\subseteq\cdots$. If
+$\dim(K)=n$ and $q<n$, then $K^q$ is not full.
+
+\begin{definition}[Edge and path]
+\label{def:11.22}
+An \emph{edge} in a complex $K$ is an ordered pair $\theta=(u,v)$ of (not
+necessarily distinct) vertices that lie in a simplex. If $u$ and $v$ are
+vertices of $K$, then a \emph{path} $\alpha$ of length $n$ from $u$ to $v$ is
+a sequence of $n$ edges
+\[
+  \alpha=(u,v_1)(v_1,v_2)\cdots(v_{n-1},v).
+\]
+We call $u$ the \emph{origin} of $\alpha$, written $o(\alpha)$, and $v$ the
+\emph{end} of $\alpha$, written $e(\alpha)$. A \emph{closed path at} $v$ is a
+path $\alpha$ with $o(\alpha)=e(\alpha)=v$.
+\end{definition}
+
+\begin{definition}[Connected complex]
+\label{def:11.23}
+A complex $K$ is \emph{connected} if there is a path between any pair of its
+vertices.
+\end{definition}
+
+\begin{definition}[Union and intersection of subcomplexes]
+\label{def:11.24}
+Let $\{L_i:i\in I\}$ be a family of subcomplexes of a complex $K$. The union
+$\bigcup L_i$ is the subcomplex consisting of all simplexes $s$ that lie in
+at least one $L_i$. The intersection $\bigcap L_i$ is the subcomplex
+consisting of all simplexes $s$ that lie in every $L_i$. Two subcomplexes
+$L$ and $L'$ are \emph{disjoint} if $L\cap L'=\emptyset$.
+\end{definition}
+
+It is easy to see that $\operatorname{Vert}(\bigcup L_i)=\bigcup
+\operatorname{Vert}(L_i)$ and $\operatorname{Vert}(\bigcap L_i)=\bigcap
+\operatorname{Vert}(L_i)$. In particular, $L$ and $L'$ are disjoint exactly
+when their vertex sets are disjoint.
+
+\begin{theorem}
+\label{thm:11.24}
+Every complex $K$ is the disjoint union $K=\bigcup K_i$ of connected
+subcomplexes. The subcomplexes $K_i$ are uniquely determined by $K$, and each
+$K_i$ is a full maximal connected subcomplex.
+\end{theorem}
+
+\begin{proof}
+Define $u\equiv v$ on $V=\operatorname{Vert}(K)$ if there is a path in $K$
+from $u$ to $v$. This is an equivalence relation. Let $\{V_i:i\in I\}$ be its
+equivalence classes, and let $K_i$ be the full subcomplex of $K$ with vertex
+set $V_i$. Clearly $K=\bigcup K_i$. If a simplex $s\in K$ has a vertex $u\in
+K_i$, then there is a path from $u$ to each vertex of $s$. So $s\subseteq
+V_i$, and $s\in K_i$ because $K_i$ is full. Hence the union is disjoint: if
+$s\in K_i\cap K_j$ with $i\ne j$, then $s\subseteq V_i\cap V_j=\emptyset$, a
+contradiction. To see that $K_i$ is connected, take an edge $(u,v)$ in $K$
+with $u\in V_i$. Then $s=\{u,v\}$ is a simplex, so $v\in V_i$ by the same
+argument. If $u,w\in V_i$, then a path from $u$ to $w$ in $K$ lies entirely
+in $K_i$, by induction on its length.
+
+For uniqueness, let $K=\bigcup L_j$ be a disjoint union of connected
+subcomplexes. Each $L_j$ is full. For each simplex of $K$, there is a unique
+$L_j$ containing all its vertices; in particular, no simplex $\{u,v\}$ has
+one vertex in $L_j$ and one outside. So each $L_j$ is maximal connected. For
+a simplex $s\in L_j$, there is a unique $K_i$ containing $s$. If $t\in L_j$
+lies in $K_{i'}$, then a path between a vertex of $s$ and a vertex of $t$
+shows $i=i'$. Hence $L_j\subseteq K_i$. Maximality gives $L_j=K_i$.
+\end{proof}
+
+\begin{definition}[Components]
+\label{def:11.25}
+The connected subcomplexes $K_i$ in the decomposition $K=\bigcup K_i$ are the
+\emph{components} of $K$.
+\end{definition}
+
+We now define a multiplication of paths, similar to juxtaposition of words.
+
+\begin{definition}[Product of paths]
+\label{def:11.26}
+Let $\alpha=\theta_1\cdots\theta_n$ and $\beta=\eta_1\cdots\eta_m$ be paths
+in $K$ with $e(\alpha)=o(\beta)$. Their product is the path
+\[
+  \alpha\beta=\theta_1\cdots\theta_n\eta_1\cdots\eta_m.
+\]
+\end{definition}
+
+The path $\alpha\beta$ goes from $o(\alpha)$ to $e(\beta)$. This multiplication
+is associative when defined, but most group axioms fail for paths themselves.
+
+\begin{definition}[Elementary moves and homotopy]
+\label{def:11.27}
+There are two kinds of \emph{elementary moves} on a path $\alpha$ in $K$. The
+first replaces two adjacent edges $(u,v)(v,w)$ by $(u,w)$ when
+$\{u,v,w\}$ is a simplex of $K$. The second does the reverse: it replaces
+$(u,w)$ by $(u,v)(v,w)$ in the same case. Two paths $\alpha$ and $\beta$ in
+$K$ are \emph{homotopic}, written $\alpha\simeq\beta$, if one can be obtained
+from the other by finitely many elementary moves.
+\end{definition}
+
+For example, let $K$ be a complex with vertices $u,v,w,x,y$ and the triangle
+$\{u,v,w\}$. Then the paths $(x,u)(u,w)(w,y)$ and $(x,u)(u,v)(v,w)(w,y)$
+are homotopic. If $K$ does not contain the simplex $\{u,v,w\}$, they are not
+homotopic. It is easy to check that homotopy is an equivalence relation on
+the paths of $K$.
+
+\begin{definition}[Path class]
+\label{def:11.28}
+If $\alpha$ is a path in a complex $K$, then its equivalence class $[\alpha]$
+is called a \emph{path class}. The origin and end of $[\alpha]$ are
+$o[\alpha]=o(\alpha)$ and $e[\alpha]=e(\alpha)$.
+\end{definition}
+
+Elementary moves change only interior vertices, so homotopic paths have the
+same origin and end. If $\alpha\simeq\beta$ and $\alpha'\simeq\beta'$ with
+$e(\alpha)=o(\alpha')$, then $\alpha\alpha'\simeq\beta\beta'$. So
+multiplication of path classes, $[\alpha][\alpha']=[\alpha\alpha']$, is well
+defined when $e(\alpha)=o(\alpha')$.
+
+Let $v$ be a vertex. The \emph{trivial path} at $v$ is $(v,v)$. For an edge
+$\theta=(u,v)$, put $\theta^{-1}=(v,u)$. For a path
+$\alpha=\theta_1\cdots\theta_n$, put
+$\alpha^{-1}=\theta_n^{-1}\cdots\theta_1^{-1}$.
+
+\begin{lemma}
+\label{lem:11.25}
+The set of all path classes of a complex $K$ has the following properties.
+\begin{enumerate}[label=(\roman*)]
+  \item If $o[\alpha]=u$ and $e[\alpha]=v$, then
+  \[
+    [(u,u)][\alpha]=[\alpha]=[\alpha][(v,v)],\qquad
+    [\alpha][\alpha^{-1}]=[(u,u)],\qquad
+    [\alpha^{-1}][\alpha]=[(v,v)].
+  \]
+  \item If $e[\alpha]=o[\beta]$ and $e[\beta]=o[\gamma]$, then
+  $([\alpha][\beta])[\gamma]=[\alpha]([\beta][\gamma])$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) follows because $\alpha\alpha^{-1}$ reduces by canceling adjacent
+edges $\theta\theta^{-1}$, and each such cancellation can be made by two
+elementary moves using the simplex containing the edge. Part (ii) follows
+from associativity of concatenation of paths.
+\end{proof}
+
+\begin{definition}[Fundamental group]
+\label{def:11.29}
+A \emph{basepoint} of a complex $K$ is a chosen vertex $v$. The
+\emph{fundamental group} of $K$ at $v$ is
+\[
+  \pi(K,v)=\{[\alpha]:\alpha\text{ is a closed path at }v\}.
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.26}
+For every vertex $v$ in a complex $K$, $\pi(K,v)$ is a group with identity
+the path class of the trivial path at $v$.
+\end{theorem}
+
+\begin{proof}
+This follows from Lemma~\ref{lem:11.25}: multiplication is always defined for
+closed paths at $v$, the trivial class is a unit, every class has an inverse
+$[\alpha^{-1}]$, and multiplication is associative.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.27}
+(i) If $(K,v)$ is a complex with basepoint and $L$ is the component of $K$
+containing $v$, then $\pi(K,v)=\pi(L,v)$. (ii) If $K$ is connected with
+basepoints $v$ and $v'$, then $\pi(K,v)\cong\pi(K,v')$.
+\end{theorem}
+
+\begin{proof}
+(i) Every closed path at $v$ lies in the component $L$. (ii) Choose a path
+$\beta$ from $v$ to $v'$. The map $[\alpha]\mapsto[\beta^{-1}\alpha\beta]$
+is an isomorphism $\pi(K,v)\to\pi(K,v')$ with inverse
+$[\gamma]\mapsto[\beta\gamma\beta^{-1}]$.
+\end{proof}
+
+\begin{definition}[Simplicial map]
+\label{def:11.30}
+If $K$ and $L$ are complexes, a \emph{simplicial map} $\varphi\colon K\to L$
+is a function $\varphi\colon\operatorname{Vert}(K)\to\operatorname{Vert}(L)$
+such that $\{\varphi v_0,\dots,\varphi v_q\}$ is a simplex of $L$ whenever
+$\{v_0,\dots,v_q\}$ is a simplex of $K$. A simplicial map $\varphi$ is an
+\emph{isomorphism} if it is a bijection whose inverse is also a simplicial
+map.
+\end{definition}
+
+A simplicial map sends paths to paths and homotopic paths to homotopic
+paths.
+
+\begin{theorem}
+\label{thm:11.28}
+If $\varphi\colon K\to L$ is a simplicial map, then
+$\varphi_\#\colon\pi(K,v)\to\pi(L,\varphi v)$, given by
+$[\alpha]\mapsto[\varphi\alpha]$, is a homomorphism. Moreover, $\pi$ is a
+covariant functor: $(1_K)_\#$ is the identity, and if $\psi\colon L\to M$ is
+a simplicial map, then $(\psi\varphi)_\#=\psi_\#\varphi_\#$.
+\end{theorem}
+
+\begin{proof}
+The map respects concatenation, so it is a homomorphism. The functorial
+identities hold because composition of simplicial maps is associative and the
+identity acts trivially on paths.
+\end{proof}
+
+\begin{definition}[Reduced path and circuit]
+\label{def:11.31}
+A path $\alpha=\theta_1\cdots\theta_n$ is \emph{reduced} if either $\alpha$
+is trivial, or no $\theta_i=(u,v)$ is adjacent to its inverse $(v,u)$, and
+no $\theta_i$ is a trivial path. A \emph{circuit} is a reduced closed path.
+\end{definition}
+
+\begin{definition}[Tree]
+\label{def:11.32}
+A \emph{tree} is a connected complex of dimension at most $1$ that has no
+circuits. The only zero-dimensional tree is a single vertex.
+\end{definition}
+
+If $u$ and $v$ are distinct vertices of a tree $T$, then there is a unique
+reduced path from $u$ to $v$. Connectivity gives a path, and reducing it gives
+a reduced path. If two reduced paths were different, their concatenation with
+one inverse would contain a circuit.
+
+\begin{definition}[Simply connected]
+\label{def:11.33}
+A complex $K$ is \emph{simply connected} if it is connected and
+$\pi(K,v)=1$ for some vertex $v$ of $K$. By Theorem~\ref{thm:11.27}(ii), this
+condition does not depend on $v$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.29}
+Let $L$ be a simply connected subcomplex of a complex $K$. If $\alpha$ is a
+closed path in $K$ at $v$ all of whose edges lie in $L$, then $[\alpha]=1$ in
+$\pi(K,v)$. In particular, this holds when $L$ is a tree.
+\end{theorem}
+
+\begin{proof}
+The inclusion $\iota\colon\operatorname{Vert}(L)\to\operatorname{Vert}(K)$
+is a simplicial map $L\to K$, so it induces
+$\iota_\#\colon\pi(L,v)\to\pi(K,v)$. Since $L$ is simply connected,
+$\pi(L,v)=1$. Hence $[\alpha]=\iota_\#([\alpha])=1$. A tree is simply
+connected because it is contractible by removing leaves.
+\end{proof}
+
+\begin{definition}[Maximal tree]
+\label{def:11.34}
+A subcomplex $T$ of a complex $K$ is a \emph{maximal tree} if $T$ is a tree
+that is contained in no larger tree in $K$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:11.30}
+If $K$ is a connected complex, then a tree $T$ in $K$ is maximal if and only
+if $\operatorname{Vert}(T)=\operatorname{Vert}(K)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $T$ is maximal and choose a vertex $v\notin
+\operatorname{Vert}(T)$. Take a vertex $v_0\in T$. Since $K$ is connected,
+there is a path from $v_0$ to $v$. Take a shortest such path. Then the path
+meets $T$ only at $v_0$, and its first edge leaves $T$. Adding that edge to
+$T$ gives a larger tree, a contradiction. Conversely, if $T$ contains all
+vertices of $K$, then no edge can be added without creating a circuit.
+\end{proof}
+
+\begin{definition}[Quotient complex]
+\label{def:11.35}
+Let $K$ be a complex and let $\mathcal{P}=\{X_i:i\in I\}$ be a partition of
+$\operatorname{Vert}(K)$. The quotient complex $K/\mathcal{P}$ has vertices
+the sets $X_i$, and a set $\{X_{i_0},\dots,X_{i_q}\}$ is a simplex when
+there are vertices $v_{i_j}\in X_{i_j}$ such that
+$\{v_{i_0},\dots,v_{i_q}\}$ is a simplex of $K$.
+\end{definition}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:11.25}
+Prove that a complex $K$ is connected if and only if its $1$-skeleton $K^1$
+is connected.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.26}
+If $s$ is a simplex, show that the complex $|s|$ is simply connected.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.29}
+Let $T$ be a maximal tree in a connected complex $K$. Let $\Theta$ be the set
+of ordered pairs $(u,v)$ with $\{u,v\}$ an edge not in $T$. Show that the
+number of vertices minus the number of edges of $T$ is $1$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=11.\arabic*.]
+  \item[11.25.] Every path in $K$ can be replaced by a path in $K^1$ with the
+  same endpoints, because each elementary move uses only edges. The converse
+  is clear.
+  \item[11.26.] Any path in $|s|$ can be reduced by moving across the
+  simplex. Every closed path is homotopic to the trivial path.
+\end{enumerate}
+
+\section{Tietze's Theorem}
+\label{sec:11.6}
+
+We now give a presentation of the fundamental group of a complex. Let $K$ be
+a connected complex and $T$ a maximal tree in $K$.
+
+\begin{definition}
+\label{def:11.36}
+If $T$ is a maximal tree in a connected complex $K$, then $\mathcal{F}(K,T)$
+is the group with the following presentation. Its generators are all edges
+$(u,v)$ in $K$. Its relations are of two types:
+\begin{enumerate}[label=(\alph*)]
+  \item $(u,v)=1$ if $(u,v)$ is an edge in $T$;
+  \item $(u,v)(v,x)=(u,x)$ if $\{u,v,x\}$ is a simplex in $K$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[H. Tietze, 1908]
+\label{thm:11.31}
+If $K$ is a connected complex and $T$ is a maximal tree in $K$, then
+$\pi(K,w)\cong\mathcal{F}(K,T)$.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+For each vertex $u$ of $K$, let $\lambda_u$ be the unique reduced path in $T$
+from $w$ to $u$. For each edge $\theta=(u,v)$ in $K$, define
+$\rho_\theta=\lambda_u\theta\lambda_v^{-1}$. This is a loop at $w$. If
+$\theta$ lies in $T$, then $\rho_\theta=1$ in $\pi(K,w)$ because $T$ is
+simply connected. If $\{u,v,x\}$ is a simplex, then
+$\rho_{(u,v)}\rho_{(v,x)}=\rho_{(u,x)}$ by an elementary move. Hence the
+assignment $\theta\mapsto[\rho_\theta]$ defines a homomorphism
+$\mathcal{F}(K,T)\to\pi(K,w)$.
+
+Conversely, any path $\alpha$ at $w$ gives a word in the generators. Reduce
+the path by elementary moves and by replacing each edge in $T$ by the path
+through $w$ in $T$. This gives a well-defined map
+$\pi(K,w)\to\mathcal{F}(K,T)$. The composition of the two maps is the
+identity in both orders. This proves the claim.
+\end{proof}
+
+Different choices of basepoint $w$ give isomorphic fundamental groups by
+Theorem~\ref{thm:11.27}(ii).
+
+\begin{corollary}
+\label{cor:11.32}
+If $K$ is a connected $1$-complex, then $\pi(K,w)$ is a free group. Moreover,
+if $T$ is a maximal tree, then
+\[
+  \operatorname{rank}\pi(K,w)
+  =\bigl|\{1\text{-simplexes in }K\text{ not in }T\}\bigr|.
+\]
+Indeed, a basis consists of all classes $[\lambda_u(u,v)\lambda_v^{-1}]$
+where one edge $(u,v)$ is chosen in each direction outside $T$.
+\end{corollary}
+
+\begin{proof}
+In a $1$-complex there are no $2$-simplexes, so the relations of type (b) do
+not occur. The relations of type (a) kill the edges in $T$. The remaining
+edges form a free basis. Their count is the number of edges outside $T$.
+\end{proof}
+
+\begin{definition}[Bouquet of circles]
+\label{def:11.37}
+If $I$ is a set, a \emph{bouquet of $|I|$ circles} is the $1$-complex $B_I$
+with vertices $\{u_i,v_i:i\in I\}\cup\{w\}$ and $1$-simplexes
+$\{w,u_i\}$, $\{w,v_i\}$, and $\{v_i,u_i\}$ for all $i\in I$.
+\end{definition}
+
+\begin{corollary}
+\label{cor:11.33}
+If $I$ is a set and $B_I$ is a bouquet of $|I|$ circles, then
+$\pi(B_I,w)$ is a free group of rank $|I|$.
+\end{corollary}
+
+\begin{proof}
+The complex $B_I$ is connected and is a $1$-complex. All $1$-simplexes that
+contain $w$ form a maximal tree. By Corollary~\ref{cor:11.32}, the remaining
+$|I|$ edges form a free basis.
+\end{proof}
+
+\section{Covering Complexes}
+\label{sec:11.7}
+
+Covering complexes give the link between subgroups of a fundamental group and
+covering spaces.
+
+\begin{definition}[Inverse image of a subcomplex]
+\label{def:11.38}
+Let $p\colon \widehat{K}\to K$ be a simplicial map. If $L$ is a subcomplex
+of $K$, then its inverse image is
+$p^{-1}(L)=\{s\in\widehat{K}:p(s)\in L\}$.
+\end{definition}
+
+It is easy to check that $p^{-1}(L)$ is a subcomplex of $\widehat{K}$. It is
+full if $L$ is full.
+
+\begin{definition}[Covering complex]
+\label{def:11.39}
+A connected complex $\widehat{K}$ is a \emph{covering complex} of a complex
+$K$ if there is a simplicial map $p\colon\widehat{K}\to K$ such that, for
+every simplex $s$ of $K$, the inverse image $p^{-1}(s)$ is a disjoint union
+of simplexes $p^{-1}(s)=\bigcup_{i\in I} s_i$, and $p|_{s_i}\colon s_i\to s$
+is an isomorphism for each $i$.
+\end{definition}
+
+\begin{example}
+\label{ex:11.8}
+Let $K$ be the circle with vertices $\{v_0,v_1,v_2\}$ and three $1$-simplexes.
+Its universal cover is a line, built from copies of $K$ indexed by $\Z$. The
+map $p$ sends each copy isomorphically to $K$.
+\end{example}
+
+\begin{theorem}
+\label{thm:11.34}
+Let $p\colon\widehat{K}\to K$ be a covering complex, and let $w=p(\widehat{w})$
+be a basepoint in $K$, where $\widehat{w}$ is a vertex of $\widehat{K}$.
+Given a path $\alpha$ in $K$ with origin $w$, there is a unique path
+$\widehat{\alpha}$ in $\widehat{K}$ with origin $\widehat{w}$ and
+$p\widehat{\alpha}=\alpha$.
+\end{theorem}
+
+\begin{proof}
+Use induction on the length of $\alpha$. For an edge $(u,v)$, choose the
+unique lift of the simplex containing it that starts at the current lift of
+$u$. The covering condition gives exactly one such simplex.
+\end{proof}
+
+The path $\widehat{\alpha}$ is called the lifting of $\alpha$.
+
+\begin{lemma}
+\label{lem:11.35}
+Let $p\colon\widehat{K}\to K$ be a covering complex, and let
+$p(\widehat{w})=w$. If $\alpha$ and $\beta$ are homotopic paths in $K$ with
+origin $w$, then their liftings $\widehat{\alpha}$ and $\widehat{\beta}$ from
+$\widehat{w}$ are homotopic. In particular, $e(\widehat{\alpha})=
+e(\widehat{\beta})$.
+\end{lemma}
+
+\begin{proof}
+It is enough to check the claim for one elementary move. Suppose the move
+replaces $(u,v)(v,x)$ by $(u,x)$ because $\{u,v,x\}$ is a simplex. A lift of
+$\{u,v,x\}$ is a simplex of $\widehat{K}$, so the lifted paths differ by one
+elementary move as well.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.36}
+Let $p\colon\widehat{K}\to K$ be a covering complex with
+$p(\widehat{w})=w$. Then $p_\#\colon\pi(\widehat{K},\widehat{w})
+\to\pi(K,w)$ is injective.
+\end{theorem}
+
+\begin{proof}
+Suppose that $[\widehat{A}],[\widehat{B}]\in\pi(\widehat{K},\widehat{w})$
+and $p_\#[\widehat{A}]=p_\#[\widehat{B}]$. Put $\alpha=p\widehat{A}$ and
+$\beta=p\widehat{B}$. Then $\alpha$ and $\beta$ are homotopic by a path of
+elementary moves. Lemma~\ref{lem:11.35} shows that their lifts
+$\widehat{A}$ and $\widehat{B}$ are homotopic. Hence
+$[\widehat{A}]=[\widehat{B}]$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.37}
+Let $p\colon\widehat{K}\to K$ be a covering complex with
+$p(\widehat{w})=w$. If $p(\widehat{u})=w$, then
+$p_\#\pi(\widehat{K},\widehat{w})$ and
+$p_\#\pi(\widehat{K},\widehat{u})$ are conjugate subgroups of $\pi(K,w)$.
+Conversely, every subgroup of $\pi(K,w)$ conjugate to
+$p_\#\pi(\widehat{K},\widehat{w})$ has the form
+$p_\#\pi(\widehat{K},\widehat{u})$ for some $\widehat{u}$ with
+$p(\widehat{u})=w$.
+\end{theorem}
+
+\begin{proof}
+Since $\widehat{K}$ is connected, there is a path $\widehat{\beta}$ from
+$\widehat{w}$ to $\widehat{u}$. Put $\beta=p\widehat{\beta}$. Then
+$[\beta]p_\#\pi(\widehat{K},\widehat{u})[\beta]^{-1}
+=p_\#\pi(\widehat{K},\widehat{w})$. For the converse, lift a closed loop
+representing the conjugating element to a path starting at $\widehat{w}$. Its
+end is a point $\widehat{u}$ in the fiber over $w$ with the required
+property.
+\end{proof}
+
+\begin{definition}[Fiber]
+\label{def:11.40}
+If $p\colon\widehat{K}\to K$ is a simplicial map and $w$ is a vertex of $K$,
+then $p^{-1}(w)$ is the \emph{fiber} over $w$.
+\end{definition}
+
+The fundamental group $G=\pi(K,w)$ acts on the fiber $p^{-1}(w)$ on the
+right. For $x\in p^{-1}(w)$ and $[\alpha]\in\pi(K,w)$, define
+$x[\alpha]=e[\widehat{\alpha}]$, where $\widehat{\alpha}$ is the lift of
+$\alpha$ from $x$. This action is well defined by Lemma~\ref{lem:11.35}.
+
+\begin{theorem}
+\label{thm:11.38}
+Let $p\colon\widehat{K}\to K$ be a covering complex and let $w$ be a vertex
+of $K$. Then the fiber $p^{-1}(w)$ is a transitive right $\pi(K,w)$-set, and
+the stabilizer of a point $\widehat{w}$ is
+$p_\#\pi(\widehat{K},\widehat{w})$.
+\end{theorem}
+
+\begin{proof}
+Let $x,y\in p^{-1}(w)$. Since $\widehat{K}$ is connected, choose a path
+$\gamma$ from $x$ to $y$. Then $p\gamma$ is a closed loop at $w$, and its
+lift from $x$ is $\gamma$, so $x[p\gamma]=y$. Thus the action is transitive.
+A class $[\alpha]$ fixes $\widehat{w}$ exactly when the lift of $\alpha$
+from $\widehat{w}$ ends at $\widehat{w}$; this means that $\alpha$ lifts to
+a closed loop at $\widehat{w}$, so $[\alpha]\in
+p_\#\pi(\widehat{K},\widehat{w})$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.39}
+Let $p\colon\widehat{K}\to K$ be a covering complex.
+\begin{enumerate}[label=(\roman*)]
+  \item If $w$ is a basepoint in $K$ and $\widehat{w}\in p^{-1}(w)$, then
+  $[\pi(K,w):p_\#\pi(\widehat{K},\widehat{w})]=|p^{-1}(w)|$.
+  \item If $w$ and $u$ are basepoints in $K$, then
+  $|p^{-1}(w)|=|p^{-1}(u)|$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (i) follows from Theorem~\ref{thm:11.38} and the orbit-stabilizer
+theorem. Part (ii) follows because a path between $w$ and $u$ lifts to a
+bijection between the fibers.
+\end{proof}
+
+We now construct a covering complex for every subgroup of a fundamental
+group.
+
+\begin{definition}
+\label{def:11.41}
+Let $K$ be a complex with basepoint $w$, and let $\Pi\le\pi(K,w)$ be a
+subgroup. Define a relation on all paths in $K$ with origin $w$ by
+$\alpha\sim\beta$ if $e(\alpha)=e(\beta)$ and
+$[\alpha\beta^{-1}]\in\Pi$.
+\end{definition}
+
+This relation is an equivalence relation. Denote the class of a path
+$\alpha$ by $\widetilde{\alpha}$. Let $K_\Pi$ be the complex whose vertices
+are the classes $\widetilde{\alpha}$ and whose simplexes are the images of
+simplexes under lifts.
+
+\begin{lemma}
+\label{lem:11.40}
+Let $K$ be a connected complex, let $w$ be a basepoint, and let
+$\Pi\le\pi(K,w)$. Then $K_\Pi$ is a complex, and the function
+$p\colon K_\Pi\to K$, given by $\widetilde{\alpha}\mapsto e(\alpha)$, is a
+simplicial map.
+\end{lemma}
+
+\begin{proof}
+This is a direct check of the definitions. The vertex classes and the lifted
+simplexes satisfy the axioms of a complex.
+\end{proof}
+
+\begin{lemma}
+\label{lem:11.41}
+If $K$ is a connected complex, then every path $\alpha$ in $K$ with origin
+$w$ lifts to a path $\widetilde{\alpha}$ in $K_\Pi$ from $w$ to
+$\widetilde{\alpha}$.
+\end{lemma}
+
+\begin{proof}
+Write $\alpha=(w,v_1)(v_1,v_2)\cdots(v_{n-1},v)$ and let
+$\alpha_i=(w,v_1)\cdots(v_{i-1},v_i)$ be the initial segments. The vertices
+$\widetilde{\alpha}_i$ give the required path. Each edge is a lift of the
+corresponding edge of $\alpha$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.42}
+If $K$ is a connected complex, then $K_\Pi$ is a connected complex.
+\end{corollary}
+
+\begin{proof}
+There is a path in $K_\Pi$ from $w$ to every class $\widetilde{\alpha}$, by
+Lemma~\ref{lem:11.41}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.43}
+If $K$ is a connected complex with basepoint $w$, and if
+$\Pi\le\pi(K,w)$, then $p\colon K_\Pi\to K$ is a covering complex with
+$p_\#\pi(K_\Pi,w)=\Pi$.
+\end{theorem}
+
+\begin{proof}
+Let $s$ be a simplex of $K$. By definition, the inverse image $p^{-1}(s)$ is
+a disjoint union of copies of $s$, and $p$ maps each copy isomorphically onto
+$s$. Hence $p$ is a covering complex. To compute the image under $p_\#$, take
+a class $[\alpha]\in\pi(K,w)$. By Lemma~\ref{lem:11.41}, it lifts to a closed
+path in $K_\Pi$ at $w$ exactly when $\widetilde{\alpha}=\widetilde{1}$, that
+is, when $[\alpha]\in\Pi$. Thus $p_\#\pi(K_\Pi,w)=\Pi$.
+\end{proof}
+
+The correspondence between covering complexes and subgroups resembles Galois
+theory. Under it, the fundamental group corresponds to the basepoint, and the
+number of sheets equals the index of the subgroup.
+
+\section{The Nielsen-Schreier Theorem}
+\label{sec:11.8}
+
+We can now prove that every subgroup of a free group is free.
+
+\begin{theorem}[Nielsen-Schreier]
+\label{thm:11.44}
+Every subgroup $H$ of a free group $F$ is itself free.
+\end{theorem}
+
+\begin{proof}
+Let $F$ have basis $X$, and let $K$ be a bouquet of $|X|$ circles. Then
+$\pi(K,w)\cong F$ by Corollary~\ref{cor:11.33}. By
+Theorem~\ref{thm:11.43}, there is a covering complex
+$p\colon K_H\to K$ with $p_\#\pi(K_H,w)=H$. The complex $K_H$ has dimension
+$1$ because $K$ does. By Corollary~\ref{cor:11.32}, $\pi(K_H,w)$ is free.
+Thus $H$ is free.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.nielsen_schreier}
+\leancaption{Lean proof of Theorem~\ref{thm:11.44} (Nielsen-Schreier)}
+\begin{leancode}
+-- Lean proof of Theorem 11.44 (Nielsen-Schreier).
+import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+
+namespace GroupTheoryBook.Chapter11
+
+universe u
+
+/-- Theorem 11.44: every subgroup of a free group is free. -/
+theorem nielsen_schreier {X : Type u} (H : Subgroup (FreeGroup X)) :
+    IsFreeGroup H :=
+  Subgroup.isFreeGroupOfIsFreeGroup H
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{theorem}
+\label{thm:11.45}
+If $F$ is a free group of finite rank $n$ and $H\le F$ has finite index $j$,
+then $\operatorname{rank}(H)=jn-j+1$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ be a maximal tree in the finite cover $K_H$ from the proof of
+Theorem~\ref{thm:11.44}. Let $v(T)$ be the number of vertices of $T$ and
+$e(T)$ the number of its edges. Since $T$ is a tree, $v(T)-e(T)=1$. The
+number of edges of $K_H$ outside $T$ is the number of edges of $K_H$ minus
+$e(T)$. The number of vertices of $K_H$ is $j$, and the number of edges is
+$jn$ because each of the $n$ basis edges of the bouquet has $j$ lifts. Thus
+\[
+  \operatorname{rank}(H)=jn-e(T)=jn-(j-1)=jn-j+1.
+\]
+\end{proof}
+
+\begin{remark}
+If $K$ is a finite complex and $b_i$ is the number of its $i$-simplexes, then
+its Euler characteristic is $\chi(K)=\sum_i(-1)^ib_i$. Thus
+$\operatorname{rank}(H)=1-\chi(K_H)$.
+\end{remark}
+
+We now give an explicit basis of $H$. Let $F$ be free with basis $X$.
+
+\begin{definition}[Schreier transversal]
+\label{def:11.42}
+Let $F$ be a free group with basis $X$, and let $H\le F$. A
+\emph{Schreier transversal} of $H$ in $F$ is a right transversal $S$ of $H$
+with this property: if $x_1^{\varepsilon_1}\cdots x_n^{\varepsilon_n}\in S$,
+then every initial segment $x_1^{\varepsilon_1}\cdots x_k^{\varepsilon_k}$
+with $k\le n$ also lies in $S$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:11.46}
+Let $p\colon\widehat{K}\to K$ be a covering complex and let $T$ be a maximal
+tree in $K$. If $w$ is a basepoint in $K$, then each component of
+$p^{-1}(T)$ meets the fiber $p^{-1}(w)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that a component $C$ of $p^{-1}(T)$ is disjoint from the fiber. Then
+$w\notin p(C)$. Choose an edge $(u,v)$ with $u\in p(C)$ and $v\notin p(C)$.
+Lift this edge from a vertex of $C$. The lift lies in $p^{-1}(T)$ and is
+connected to $C$, a contradiction.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.47}
+Let $F$ be a free group with basis $X$ and let $H\le F$. Then Schreier
+transversals of $H$ in $F$ exist. Given such a transversal $S=\{t_a:a\in F\}$
+with $t_a\in Ha$, the set of all $t_a x t_{ax}^{-1}\ne1$ with $a\in F$ and
+$x\in X$ forms a basis of $H$.
+\end{theorem}
+
+\begin{proof}
+Use the covering complex $K_H\to K$ from Theorem~\ref{thm:11.43}. Choose a
+maximal tree $T_0$ in $K_H$. Let $S$ be the set of labels on paths from the
+basepoint to the vertices of $K_H$. Then $S$ is a Schreier transversal. The
+edges of $K_H$ outside $T_0$ correspond to the elements $t_axt_{ax}^{-1}$ as
+in Corollary~\ref{cor:11.32}. Those elements form a free basis of $H$ by
+Corollary~\ref{cor:11.32}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.48}
+If $F$ is a free group of rank $2$, then its commutator subgroup $F'$ is free
+of infinite rank.
+\end{theorem}
+
+\begin{proof}
+Let $\{x,y\}$ be a basis of $F$. By Lemma~\ref{lem:11.3}, $F/F'$ is free
+abelian with basis $\{xF',yF'\}$. So every right coset of $F'$ has a unique
+representative of the form $x^iy^j$ with $i,j\in\Z$. Order these
+representatives and form a Schreier transversal. The number of basis
+elements from Theorem~\ref{thm:11.47} is infinite because there are
+infinitely many cosets. Hence $F'$ has infinite rank.
+\end{proof}
+
+\section{Free Products}
+\label{sec:11.9}
+
+Free products play the role of free groups for families of groups.
+
+\begin{definition}[Free product]
+\label{def:11.43}
+Let $\{A_i:i\in I\}$ be a family of groups. A \emph{free product} of the
+$A_i$ is a group $P$ and a family of homomorphisms $j_i\colon A_i\to P$ such
+that, for every group $G$ and every family of homomorphisms
+$f_i\colon A_i\to G$, there is a unique homomorphism $\varphi\colon P\to G$
+with $\varphi j_i=f_i$ for all $i$. We write $P=\ast_{i\in I}A_i$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:11.49}
+If $P$ is a free product of $\{A_i:i\in I\}$, then each $j_i$ is injective.
+\end{lemma}
+
+\begin{proof}
+Fix $i\in I$. Let $G=A_i$, let $f_i=1_{A_i}$, and let $f_k\colon A_k\to A_i$
+be the trivial map for $k\ne i$. The universal property gives a homomorphism
+$\varphi\colon P\to A_i$ with $\varphi j_i=1_{A_i}$ and $\varphi j_k=1$
+for $k\ne i$. Since $\varphi j_i=1_{A_i}$ is injective, $j_i$ is injective.
+\end{proof}
+
+\begin{example}
+\label{ex:11.9}
+A free group $F$ is a free product of infinite cyclic groups. Indeed, if $X$
+is a basis of $F$, then $\langle x\rangle$ is infinite cyclic for each
+$x\in X$. The inclusions $j_x\colon\langle x\rangle\to F$ have the universal
+property because a function $f\colon X\to G$ extends uniquely to a
+homomorphism $F\to G$.
+\end{example}
+
+\begin{theorem}
+\label{thm:11.50}
+Let $\{A_i:i\in I\}$ be a family of groups. If $P$ and $Q$ are each a free
+product of the $A_i$, then $P\cong Q$.
+\end{theorem}
+
+\begin{proof}
+Let $j_i\colon A_i\to P$ and $k_i\colon A_i\to Q$ be the embeddings. Since
+$P$ is a free product, there is a homomorphism $\varphi\colon P\to Q$ with
+$\varphi j_i=k_i$ for all $i$. Similarly, there is a homomorphism
+$\psi\colon Q\to P$ with $\psi k_i=j_i$. Then $\psi\varphi j_i=j_i$ and
+$\psi\varphi$ is the identity on $P$ by uniqueness. Similarly
+$\varphi\psi=1_Q$. Hence $\varphi$ is an isomorphism.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.freeProduct_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:11.50} (universal property of the free product)}
+\begin{leancode}
+-- Lean proof of Theorem 11.50 (universal property of the free product).
+import Mathlib.GroupTheory.Coprod.Basic
+
+namespace GroupTheoryBook.Chapter11
+
+/-- Theorem 11.50: the free product of two groups has the universal property. -/
+theorem freeProduct_universal {A B P : Type*} [Group A] [Group B] [Group P]
+    (f : A →* P) (g : B →* P) :
+    ∃! φ : Monoid.Coprod A B →* P,
+      φ.comp Monoid.Coprod.inl = f ∧ φ.comp Monoid.Coprod.inr = g := by
+  refine ⟨Monoid.Coprod.lift f g, ⟨?_, ?_⟩, ?_⟩
+  · exact Monoid.Coprod.lift_comp_inl f g
+  · exact Monoid.Coprod.lift_comp_inr f g
+  · intro φ hφ
+    exact Monoid.Coprod.hom_ext hφ.1 hφ.2
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{theorem}
+\label{thm:11.51}
+Given a family $\{A_i:i\in I\}$ of groups, a free product exists.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Assume that the sets $A_i^\ast=A_i-\{1\}$ are pairwise disjoint. A word is a
+finite sequence $a_1a_2\cdots a_n$ with each $a_j$ in some $A_i^\ast$ and
+with adjacent terms in different factors. Include the empty word $1$.
+Multiplication is given by joining words and canceling adjacent terms from the
+same factor when possible. The set of all words is a group under this
+product, and the maps $j_i\colon A_i\to P$ are the inclusions. The universal
+property follows by sending a word to the product of its images under the maps
+$f_i$.
+\end{proof}
+
+\begin{theorem}[Normal form]
+\label{thm:11.52}
+If $g\in\ast_{i\in I}A_i$ and $g\ne1$, then $g$ has a unique factorization
+$g=a_1a_2\cdots a_n$, where $a_j\in A_{i_j}^\ast$ and $i_j\ne i_{j+1}$ for
+all $j$.
+\end{theorem}
+
+\begin{proof}
+The free product constructed in Theorem~\ref{thm:11.51} consists of all such
+words. Uniqueness of the spelling follows by induction on the number of
+factors, using the normal form in the free group case.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.53}
+Let $\{A_i:i\in I\}$ be a family of groups, and let
+$\langle X_i\mid\Delta_i\rangle$ be a presentation of $A_i$, where the sets
+$X_i$ are pairwise disjoint. Then
+$\langle\bigcup X_i\mid\bigcup\Delta_i\rangle$ is a presentation of
+$\ast_{i\in I}A_i$.
+\end{theorem}
+
+\begin{proof}
+Let $F_i$ be the free group with basis $X_i$. Exercise 11.54 shows that
+$\ast_{i\in I}F_i$ is the free group with basis $\bigcup X_i$. Quotienting
+by the normal subgroups generated by the $\Delta_i$ gives the free product of
+the quotients. The universal properties on both sides agree.
+\end{proof}
+
+\section{The Kurosh Theorem}
+\label{sec:11.10}
+
+We first record two standard examples.
+
+\begin{example}
+\label{ex:11.13}
+The infinite dihedral group is
+$D_\infty=\langle s,t\mid t^2=1,\ tst=s^{-1}\rangle\cong\Z_2\ast\Z_2$.
+The modular group is $\PSL(2,\Z)=\SL(2,\Z)/\{\pm I\}$. One can show that
+$\PSL(2,\Z)\cong\Z_2\ast\Z_3$.
+\end{example}
+
+\begin{theorem}
+\label{thm:11.54}
+Let $K$ be a connected complex having connected subcomplexes $K_i$ for
+$i\in I$ such that $K=\bigcup_iK_i$. Suppose there is a tree $T$ in $K$ with
+$T=K_i\cap K_j$ for all $i\ne j$. Then $\pi(K,w)\cong
+\ast_{i\in I}\pi(K_i,w_i)$ for vertices $w$ of $K$ and $w_i$ of $K_i$.
+\end{theorem}
+
+\begin{proof}
+Let $P=\ast_i\pi(K_i,w_i)$. The inclusions $K_i\to K$ and paths in $T$ from
+$w$ to $w_i$ induce maps $\pi(K_i,w_i)\to\pi(K,w)$. By the universal property
+of the free product, they give a homomorphism $P\to\pi(K,w)$. Choose a
+maximal tree $T_i$ in $K_i$ containing $T$. Then $\bigcup_iT_i$ is a maximal
+tree in $K$ by the same argument as in Lemma~\ref{lem:11.30}. Tietze's
+theorem (Theorem~\ref{thm:11.31}) gives presentations of the groups on both
+sides, and the presentation of the free product (Theorem~\ref{thm:11.53})
+has the same generators and relations. Hence the map is an isomorphism.
+\end{proof}
+
+\begin{theorem}[Kurosh, 1934]
+\label{thm:11.55}
+If $H\le\ast_{i\in I}A_i$, then
+$H=F\ast\bigl(\ast_{\lambda\in\Lambda}H_\lambda\bigr)$ for some possibly
+empty index set $\Lambda$, where $F$ is a free group and each $H_\lambda$ is
+a conjugate of a subgroup of some $A_i$.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Choose connected complexes $K_i$ with $\pi(K_i,w_i)\cong A_i$. Form their
+wedge $K=\bigvee_iK_i$ and use a covering complex $K_H\to K$ corresponding to
+$H$. The preimage of each $K_i$ splits into components $K_{ij}$. Each
+component maps onto $K_i$, and its fundamental group is a conjugate of a
+subgroup of $A_i$. Removing a maximal tree leaves a free group $F$. The
+result follows from Theorem~\ref{thm:11.54} applied to the remaining pieces.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.56}
+If $G=\ast_{i\in I}A_i$, where each $A_i$ is torsion, then every torsion-free
+subgroup of $G$ is a free group.
+\end{corollary}
+
+\begin{proof}
+Every nontrivial subgroup of any $A_i$ contains an element of finite order.
+Thus, in the decomposition of Theorem~\ref{thm:11.55}, no $H_\lambda$ can be
+nontrivial. Hence $H=F$ is free.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.57}
+If $G=\ast_{i\in I}A_i$, then every finite subgroup of $G$ is conjugate to
+a subgroup of some $A_i$. In particular, every element of finite order in $G$
+is conjugate to an element of finite order in some $A_i$.
+\end{corollary}
+
+\begin{proof}
+Every nontrivial free product contains an element of infinite order. Apply
+Theorem~\ref{thm:11.55} to a finite subgroup $H$. Its free product
+decomposition has no free factor and no infinite factors, so $H$ lies in a
+conjugate of some $A_i$.
+\end{proof}
+
+\section{The van Kampen Theorem}
+\label{sec:11.11}
+
+We first define pushouts of groups.
+
+\begin{definition}[Pushout]
+\label{def:11.44}
+Let $A,B,C$ be groups, and let $i\colon A\to B$ and $j\colon A\to C$ be
+homomorphisms, not necessarily injective. A solution $(G,f,g)$ of these data
+is a group $G$ with homomorphisms $f\colon B\to G$ and $g\colon C\to G$ such
+that $fi=gj$. A \emph{pushout} is a solution $(P,j',i')$ with the following
+universal property: for every solution $(G,f,g)$, there is a unique
+homomorphism $\varphi\colon P\to G$ with $\varphi j'=f$ and $\varphi i'=g$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.58}
+(i) A pushout $(P,j',i')$ exists for the data $i\colon A\to B$ and
+$j\colon A\to C$. (ii) The pushout $P$ is isomorphic to $(B\ast C)/N$, where
+$N$ is the normal subgroup of $B\ast C$ generated by
+$\{i(a)j(a^{-1}):a\in A\}$. Indeed, if $B$ has presentation
+$\langle X\mid\Delta\rangle$ and $C$ has presentation
+$\langle Y\mid\Gamma\rangle$, then $P$ has presentation
+\[
+  \langle X,Y\mid\Delta,\Gamma,i(a)=j(a)\text{ for all }a\in A\rangle .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\iota_B\colon B\to B\ast C$ and $\iota_C\colon C\to B\ast C$ be the
+inclusions, and let $N\trianglelefteq B\ast C$ be as in the statement. Let
+$j'$ and $i'$ be the composites of $\iota_B$ and $\iota_C$ with the quotient
+map. For $a\in A$, the element $i(a)j(a)^{-1}$ lies in $N$, so
+$j'i=i'j$. Given a solution $(G,f,g)$, the universal property of the free
+product gives a unique homomorphism $\psi\colon B\ast C\to G$ with
+$\psi\iota_B=f$ and $\psi\iota_C=g$. Since $f i=g j$, the map $\psi$ kills
+every generator $i(a)j(a)^{-1}$ of $N$, so it factors through $P$. The
+factorization is unique by the surjectivity of the quotient map. The
+presentation follows by Theorem~\ref{thm:11.53}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.59}
+(i) If $i\colon A\to B$, $j\colon A\to C$, and $C=1$, then the pushout is
+$P=B/N$, where $N$ is the normal subgroup of $B$ generated by $\operatorname{im}
+i$. (ii) If $A=1$, then $P\cong B\ast C$.
+\end{corollary}
+
+\begin{proof}
+Both statements follow directly from the formula in Theorem~\ref{thm:11.58}.
+\end{proof}
+
+\begin{theorem}[van Kampen]
+\label{thm:11.60}
+Let $K$ be a connected complex having connected subcomplexes $L_1$ and $L_2$
+with $K=L_1\cup L_2$. If $L_1\cap L_2$ is connected and
+$w\in\operatorname{Vert}(L_1\cap L_2)$, then $\pi(K,w)$ is the pushout of the
+data
+\[
+  \pi(L_1\cap L_2,w)\xrightarrow{\ (i_1)_\#\ }\pi(L_1,w),
+  \qquad
+  \pi(L_1\cap L_2,w)\xrightarrow{\ (i_2)_\#\ }\pi(L_2,w),
+\]
+where $i_1,i_2$ are the inclusions.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:11.58}, a presentation of the pushout is obtained from
+presentations of $\pi(L_1,w)$ and $\pi(L_2,w)$ by identifying the images of
+the loops in $L_1\cap L_2$. Tietze's theorem
+(Theorem~\ref{thm:11.31}) gives presentations of both groups from maximal
+trees. The union of the two generating sets is a generating set of
+$\pi(K,w)$, and the relations are exactly those from the two pieces together
+with the identifications. Hence $\pi(K,w)$ has the same presentation as the
+pushout.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.61}
+If $K$ is a connected complex with connected subcomplexes $L_1,L_2$ such that
+$L_1\cup L_2=K$ and $L_1\cap L_2$ is simply connected, then
+$\pi(K,w)\cong\pi(L_1,w)\ast\pi(L_2,w)$.
+\end{corollary}
+
+\begin{proof}
+By the van Kampen theorem and Corollary~\ref{cor:11.59}(ii), the intersection
+has trivial fundamental group.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.62}
+Let $K$ be a connected complex with connected subcomplexes $L_1,L_2$ such
+that $L_1\cup L_2=K$ and $L_1\cap L_2$ is connected. If
+$w\in\operatorname{Vert}(L_1\cap L_2)$ and $L_2$ is simply connected, then
+$\pi(K,w)\cong\pi(L_1,w)/N$, where $N$ is the normal subgroup generated by
+the image of $\pi(L_1\cap L_2,w)$.
+\end{corollary}
+
+\begin{proof}
+This follows from the van Kampen theorem and Corollary~\ref{cor:11.59}(i).
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.63}
+Let $\alpha$ be a closed path at $w$ in a complex $K$, and let $K_\alpha$ be
+obtained from $K$ by attaching a $2$-cell along $\alpha$. Then
+$\pi(K_\alpha,w)\cong\pi(K,w)/N$, where $N$ is the normal subgroup generated
+by $[\alpha]$.
+\end{theorem}
+
+\begin{proof}
+Write $K_\alpha=K\cup s$, where $s$ is a $2$-simplex with boundary $\alpha$.
+The intersection $K\cap s$ is the circle $\alpha$. Corollary~\ref{cor:11.62}
+with $L_1=K$ and $L_2=s$ gives the result, because $s$ is simply connected
+(Exercise 11.26) and the image of $\pi(\alpha,w)$ is generated by $[\alpha]$.
+\end{proof}
+
+\begin{definition}[Wedge]
+\label{def:11.45}
+Let $\{K_i:i\in I\}$ be a family of complexes, and let $w_i$ be a basepoint
+in $K_i$. The \emph{wedge} $\bigvee_{i\in I}K_i$ is the disjoint union of
+the $K_i$ in which all the basepoints $w_i$ are identified to a common point
+$b$. A bouquet of circles is a wedge of $1$-complexes.
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.64}
+Given a group $G$, there exists a connected $2$-complex $K$ with
+$G\cong\pi(K,w)$.
+\end{theorem}
+
+\begin{proof}
+Let $\langle X\mid\Delta\rangle$ be a presentation of $G$, and let $B$ be a
+bouquet of $|X|$ circles with vertices $\{w,u_x,v_x:x\in X\}$. Identify each
+generator $x\in X$ with the loop $u_x v_x$ in $B$. Then $\pi(B,w)$ is free
+with basis $X$ by Corollary~\ref{cor:11.33}. Attach one $2$-cell along each
+loop representing a relation $r\in\Delta$. By Theorem~\ref{thm:11.63}, the
+fundamental group of the resulting complex is
+$F(X)/N\cong G$, where $N$ is the normal subgroup generated by $\Delta$.
+\end{proof}
+
+\begin{definition}[Finitely presented group]
+\label{def:11.46}
+A group $G$ is \emph{finitely presented} if it has a presentation with
+finitely many generators and finitely many relations.
+\end{definition}
+
+\begin{corollary}
+\label{cor:11.65}
+A group $G$ is finitely presented if and only if there is a finite connected
+$2$-complex $K$ with $G\cong\pi(K,w)$.
+\end{corollary}
+
+\begin{proof}
+If $K$ is finite, then Tietze's theorem gives a presentation of $\pi(K,w)$
+with finitely many generators and relations. Conversely, the construction in
+Theorem~\ref{thm:11.64} uses finitely many generators and relations.
+\end{proof}
+
+\begin{definition}[Pullback]
+\label{def:11.47}
+Let $i\colon A\to B$ and $j\colon A\to C$ be homomorphisms. A solution
+$(D,\alpha',\beta')$ of the dual diagram consists of a group $D$ and
+homomorphisms $\alpha'\colon D\to B$, $\beta'\colon D\to C$ with
+$i\alpha'=j\beta'$. A \emph{pullback} is a solution that is universal: every
+other solution factors through it uniquely.
+\end{definition}
+
+\section{Amalgams}
+\label{sec:11.12}
+
+Amalgams arise from the special case of the van Kampen theorem where two
+complexes meet in a connected subcomplex.
+
+\begin{definition}[Amalgam]
+\label{def:11.48}
+Let $A_1$ and $A_2$ be groups having isomorphic subgroups $B_1$ and $B_2$,
+respectively, with an isomorphism $\theta\colon B_1\to B_2$. The
+\emph{amalgam} $A_1\ast_\theta A_2$ of $A_1$ and $A_2$ is the pushout
+\[
+  B_1\xrightarrow{\ \theta\ } B_2,\qquad
+  A_1\leftarrow B_1\xrightarrow{\ \theta\ }B_2\to A_2 .
+\]
+By Theorem~\ref{thm:11.58}, it is $(A_1\ast A_2)/N$, where $N$ is the normal
+subgroup generated by $\{b\theta(b)^{-1}:b\in B_1\}$.
+\end{definition}
+
+\begin{definition}[Normal form]
+\label{def:11.49}
+A \emph{normal form} is an element of $A_1\ast A_2$ of the form
+$a_1a_2\cdots a_nb$, where $b\in B_1$, $n\ge0$, each $a_j$ lies in a chosen
+transversal of $B_i$ in $A_i$, and adjacent $a_j$ lie in distinct factors.
+\end{definition}
+
+\begin{theorem}[Normal form]
+\label{thm:11.66}
+Let $A_1,A_2$ be groups, let $B_i\le A_i$ for $i=1,2$, and let
+$\theta\colon B_1\to B_2$ be an isomorphism. Then every element $wN$ of
+$A_1\ast_\theta A_2$ has a unique normal form $F(w)$ with $wN=F(w)N$.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Use the presentation $(A_1\ast A_2)/N$ and a rewriting process. Take a word
+$w\in A_1\ast A_2$. Whenever two adjacent letters lie in the same factor,
+multiply them. Whenever a letter lies in $B_i$, move it to the right using
+the relation $b=\theta(b)$ and multiply it into the final letter $b\in B_1$.
+The reduced word is unique by the normal form theorem for free products
+(Theorem~\ref{thm:11.52}). Hence $F(w)N=wN$ and $F(w)$ is unique.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.67}
+Let $A_1,A_2$ be groups, let $B_1\le A_1$ and $B_2\le A_2$ be isomorphic
+subgroups, and let $\theta\colon B_1\to B_2$ be an isomorphism.
+\begin{enumerate}[label=(\roman*)]
+  \item The pushout homomorphisms $\lambda_i\colon A_i\to A_1\ast_\theta A_2$
+  are injective for $i=1,2$.
+  \item If $A_i'=\lambda_i(A_i)$, then $\langle A_1',A_2'\rangle
+  =A_1\ast_\theta A_2$ and $A_1'\cap A_2'=\lambda_1(B_1)=\lambda_2(B_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write each element in a normal form as in Theorem~\ref{thm:11.66}. An element
+of $A_1$ has a normal form of length at most one, and such a form is unique.
+Hence $\lambda_1$ is injective; similarly $\lambda_2$ is injective. The
+normal forms also show that $A_1'$ and $A_2'$ generate the amalgam and that
+their intersection is the image of $B_1=B_2$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.68}
+Let $E\cong A_1\ast_\theta A_2$ with amalgamated subgroup $B$. If
+$y_1,\dots,y_r\in E$ with $y_j\in A_{i_j}$, where $i_j\ne i_{j+1}$, and if
+$y_j\notin B$ for all $j$, then $y_1\cdots y_r\ne1$.
+\end{corollary}
+
+\begin{proof}
+This is immediate from the normal form theorem.
+\end{proof}
+
+\begin{theorem}[Torsion theorem]
+\label{thm:11.69}
+An element of $A_1\ast_\theta A_2$ has finite order if and only if it is
+conjugate to an element of finite order in $A_1$ or in $A_2$.
+\end{theorem}
+
+\begin{proof}
+Use the normal form theorem. If an element $g$ has a normal form with $n\ge1$
+or with nonidentity final letter, then its powers have normal forms of growing
+length. So $g$ has infinite order. Thus an element of finite order is
+conjugate to a letter in some $A_i$, and that letter has finite order.
+\end{proof}
+
+\begin{theorem}[Higman, Neumann, and Neumann, 1949]
+\label{thm:11.70}
+Let $G$ be a group and let $\varphi\colon A\to B$ be an isomorphism between
+subgroups $A$ and $B$ of $G$. Then there is a group $H$ containing $G$ and an
+element $t\in H$ with $t^{-1}at=\varphi(a)$ for all $a\in A$.
+\end{theorem}
+
+\begin{proof}
+Let $K_1$ and $K_2$ be two copies of $G$, and let $B_1=B\le K_1$,
+$A_2=A\le K_2$. The isomorphism $B_1\to A_2$ is $\varphi^{-1}$. Form the
+amalgam $H=K_1\ast K_2$ with this identification. Let $t=uv^{-1}$, where
+$u$ and $v$ are the elements of $K_1$ and $K_2$ corresponding to a common
+element in the identification. Then a direct computation gives
+$t^{-1}at=\varphi(a)$ for $a\in A$. Theorem~\ref{thm:11.67}(i) embeds $G$
+into $H$.
+\end{proof}
+
+\begin{theorem}[Higman, Neumann, and Neumann, 1949]
+\label{thm:11.71}
+Every countable group $G$ can be embedded in a group $H$ generated by two
+elements.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+Write $G$ as a quotient of a free group $F$ of countable rank. Theorem
+11.48 shows that $F$ embeds in a free group with two generators. Applying
+Theorem~\ref{thm:11.70} several times produces a group generated by two
+elements that contains $G$. At each step, an isomorphism between subgroups
+is realized by conjugation with a new generator.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.72}
+If $G$ is a countable group, then there is a two-generator group $E$
+containing $G$ such that, for all $n\ge1$, $E$ contains an element of order
+$n$ if and only if $G$ contains an element of order $n$.
+\end{corollary}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:11.71}, the two-generator group is
+$G\ast F$ modulo some identifications, where $F$ is free. By the torsion
+theorem, the elements of finite order in the extension come from $G$ or from
+the free group, and the free group has no torsion.
+\end{proof}
+
+\begin{theorem}[B. H. Neumann, 1937]
+\label{thm:11.73}
+There are uncountably many nonisomorphic finitely generated groups.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+For each set $S$ of primes, let $G(S)=\bigoplus_{p\in S}\Z_p$. Corollary
+\ref{cor:11.72} gives a two-generator group $H(S)$ containing $G(S)$ with
+the same finite orders. The sets of finite orders of the groups $H(S)$ are
+different for different $S$. Hence there are uncountably many two-generator
+groups.
+\end{proof}
+
+\section{HNN Extensions}
+\label{sec:11.13}
+
+\begin{definition}[HNN presentation]
+\label{def:11.50}
+Let $G$ be a group with isomorphic subgroups $A$ and $B$, and let
+$\varphi\colon A\to B$ be an isomorphism. The \emph{HNN extension} of $G$
+with stable letter $p$ and associating isomorphism $\varphi$ is the group
+with the presentation
+\[
+  \langle G;p\mid p^{-1}ap=\varphi(a)\text{ for all }a\in A\rangle .
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.74}
+The subgroup $\langle G,t\rangle\le K_1\ast K_2$ in
+Theorem~\ref{thm:11.70} is an HNN extension with base $G$ and stable letter
+$t$.
+\end{theorem}
+
+\begin{proof}
+Let $K_1=\langle G,u\mid\ \rangle$ and $K_2=\langle G,v\mid\ \rangle$ be two
+copies of $G$. The amalgam $K_1\ast K_2$ identifies $uau^{-1}$ and
+$v\varphi(a)v^{-1}$ for all $a\in A$. Put $t=uv^{-1}$. Then
+$t^{-1}at=\varphi(a)$. Substituting $v=t^{-1}u$ gives the presentation
+$\langle G,t\mid t^{-1}at=\varphi(a)\ (a\in A)\rangle$ of
+$\langle G,t\rangle$.
+\end{proof}
+
+\begin{definition}[Adding a handle]
+\label{def:11.51}
+Let $A$ and $B$ be disjoint subcomplexes of a connected complex $K$, and let
+$\varphi\colon A\to B$ be an isomorphism. The complex obtained by adding a
+\emph{handle} to $K$ is
+\[
+  K^\theta=(K\cup(A\times I))/{\sim},
+\]
+where $(x,0)\sim x$, $(x,1)\sim\varphi(x)$, and $(x,1)\sim(\varphi(x),1)$
+for all $x\in A$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:11.75}
+Let $K$ be a connected complex with disjoint isomorphic subcomplexes $A$ and
+$B$. Let $w\in\operatorname{Vert}(A)$ be a basepoint and let
+$\varphi\colon A\to B$ be an isomorphism. If $K^\theta$ is obtained from $K$
+by adding a handle according to these data, then $\pi(K^\theta,w)$ is an HNN
+extension with base $\pi(K,w)$.
+\end{theorem}
+
+\begin{proof}
+Apply the van Kampen theorem to $K^\theta=K\cup(A\times I)$ and read off the
+presentation. The copies of $A$ at the two ends of the handle give the
+identification by $\varphi$. The resulting presentation has one extra
+generator for the handle and the relations
+$p^{-1}ap=\varphi(a)$ for all $a\in A$.
+\end{proof}
+
+The definition of an HNN extension can be generalized to several stable
+letters.
+
+\begin{definition}
+\label{def:11.52}
+Let a group $E$ have a presentation $\langle X\mid\Delta\rangle$, and let
+$\{p_i:i\in I\}$ be a nonempty set disjoint from $X$. Assume that there is
+an index set $J$ and, for each $i\in I$, a family
+$\{(a_{ij},b_{ij}):j\in J\}$ of pairs of words on $X$. The group $E_\Omega$
+has a presentation with \emph{base} $E$ and \emph{stable letters}
+$\{p_i:i\in I\}$ if it has the presentation
+\[
+  \langle X,\{p_i:i\in I\}\mid\Delta,\ p_i^{-1}a_{ij}p_i=b_{ij}
+  \ (i\in I,j\in J)\rangle .
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:11.76}
+If $E_\Omega$ has a presentation with base $E$ and stable letters
+$\{p_i:i\in I\}$, then $\langle p_i:i\in I\rangle\le E_\Omega$ is a free
+group with basis $\{p_i:i\in I\}$.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the free group with basis $\{z_i:i\in I\}$. Map $F\to E_\Omega$
+by $z_i\mapsto p_i$. To see that this map is injective, use a normal form
+argument: every word in the stable letters can be reduced by moving the
+$p_i$ past the elements of $E$. The relations only replace one occurrence of
+$p_i$ by another.
+\end{proof}
+
+\begin{definition}[HNN extension]
+\label{def:11.53}
+A group $E_\Omega$ having a presentation with base $E$ and stable letters
+$\{p_i:i\in I\}$ is an \emph{HNN extension} if, for each $i$, there is an
+isomorphism $\varphi_i\colon A_i\to B_i$ with
+$\varphi_i(a_{ij})=b_{ij}$ for all $j$.
+\end{definition}
+
+\begin{example}
+\label{ex:11.10}
+If $E$ is a group and $F$ is a free group with basis $\{p_i:i\in I\}$, then
+$E\ast F$ is an HNN extension of $E$ with stable letters $\{p_i:i\in I\}$.
+Take the base presentation to have no extra relations for the $p_i$.
+\end{example}
+
+\begin{example}
+\label{ex:11.11}
+If $E=\langle X\mid\Delta\rangle$ and
+$E_\Omega=\langle E;t\mid t^{-1}w_it=w_i' \ (i\in I)\rangle$, where the
+$w_i$ are words on $X$, then $E_\Omega$ is an HNN extension with base $E$
+and stable letter $t$. Here $A=B$ is generated by the words $w_i$, and the
+isomorphism $\varphi$ sends $w_i$ to $w_i'$.
+\end{example}
+
+\begin{example}
+\label{ex:11.12}
+Let $E$ be the free group with basis $\{w,x\}$, and let $E_\Omega$ have the
+presentation
+\[
+  E_\Omega=\langle w,x,y,z\mid y^{-1}xy=w,\ y^{-1}w^{-1}xwy=xw^{-1},\
+  z^{-1}wxz=w\rangle .
+\]
+Then $E_\Omega$ has a presentation with base $E$ and stable letters
+$\{y,z\}$.
+\end{example}
+
+\begin{lemma}
+\label{lem:11.77}
+If $E_\Omega$ is an HNN extension of $E$ with stable letters
+$\{p_1,\dots,p_n\}$, then there is a group $E_\Omega'$ that is an HNN
+extension of $E$ with stable letters $\{p_1,\dots,p_{n-1}\}$, such that
+$E_\Omega$ is an HNN extension of $E_\Omega'$ with stable letter $p_n$.
+\end{lemma}
+
+\begin{proof}
+In the presentation of Definition~\ref{def:11.52}, separate the relations
+involving $p_n$ from the others. The first group of relations defines
+$E_\Omega'$, and the remaining relations define an HNN extension with one
+stable letter $p_n$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.78}
+If $E_\Omega$ is an HNN extension with base $E$ and stable letters
+$\{p_1,\dots,p_n\}$, then $E$ embeds in $E_\Omega$. In particular, if $A$
+and $B$ are isomorphic subgroups of a group $E$ and $\varphi\colon A\to B$
+is an isomorphism, then $E\hookrightarrow E_\Omega$.
+\end{theorem}
+
+\begin{proof}
+We use induction on $n$. For $n=1$, the result follows from
+Theorem~\ref{thm:11.74} and Theorem~\ref{thm:11.67}(i), because the HNN
+extension is a subgroup of an amalgam. For the inductive step, use
+Lemma~\ref{lem:11.77}. Then $E_\Omega'$ contains $E$ by induction, and
+$E_\Omega$ contains $E_\Omega'$ by the case $n=1$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter11.hnn_universal}
+\leancaption{Lean proof of Theorem~\ref{thm:11.78} (universal property of the HNN extension)}
+\begin{leancode}
+-- Lean proof of Theorem 11.78 (universal property of the HNN extension).
+import Mathlib.GroupTheory.HNNExtension
+
+namespace GroupTheoryBook.Chapter11
+
+/-- Theorem 11.78: the universal property of an HNN extension. -/
+theorem hnn_universal {G H : Type*} [Group G] [Group H]
+    (A B : Subgroup G) (φ : A ≃* B) (f : G →* H) (t : H)
+    (h : ∀ a : A, t * f ↑a = f (φ a : G) * t) :
+    ∃! F : HNNExtension G A B φ →* H,
+      F.comp HNNExtension.of = f ∧ F HNNExtension.t = t := by
+  refine ⟨HNNExtension.lift f t h, ⟨?_, ?_⟩, ?_⟩
+  · exact MonoidHom.ext fun g => HNNExtension.lift_of f t h g
+  · exact HNNExtension.lift_t f t h
+  · intro F hF
+    refine HNNExtension.hom_ext ?_ ?_
+    · rw [hF.1]
+      exact MonoidHom.ext fun g => (HNNExtension.lift_of f t h g).symm
+    · rw [hF.2, HNNExtension.lift_t]
+
+end GroupTheoryBook.Chapter11
+\end{leancode}
+
+\begin{corollary}
+\label{cor:11.79}
+If $K$ is a connected complex with basepoint $w$, and if $K^\theta$ is
+obtained from $K$ by adding a handle, then $\pi(K,w)\hookrightarrow
+\pi(K^\theta,w)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:11.75}, $\pi(K^\theta,w)$ is an HNN extension of
+$\pi(K,w)$. Apply Theorem~\ref{thm:11.78}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:11.80}
+Every countable group $G$ can be embedded in a two-generator group
+$H=\langle t,y\rangle$ in which both $t$ and $y$ have infinite order.
+\end{corollary}
+
+\begin{proof}
+Let $F$ be a free group with basis $\{x,y\}$. Enumerate the elements of
+$G$ as $g_1,g_2,\dots$. Apply the HNN construction repeatedly to identify
+$x$ with $g_1$, then $y$ with $g_2$, and so on. The result is a group
+generated by $x$ and $y$ that contains $G$, and both generators have
+infinite order because they are stable letters.
+\end{proof}
+
+\begin{definition}[Pinch]
+\label{def:11.54}
+Let $E_\Omega$ be an HNN extension with base $E=\langle X\mid\Delta\rangle$
+and stable letters $\{p_i:i\in I\}$. A \emph{pinch} is a word of the form
+\[
+  p_i^\varepsilon w p_i^{-\varepsilon},
+\]
+where $w$ is a word on $X$ that represents an element of the domain or range
+of the associating isomorphism, so that $w$ can be replaced by its image
+under $\varphi_i$ or $\varphi_i^{-1}$.
+\end{definition}
+
+\begin{theorem}[Britton's lemma, 1963]
+\label{thm:11.81}
+Let $E_\Omega$ be an HNN extension with base
+$E=\langle X\mid\Delta\rangle$ and stable letters $\{p_i:i\in I\}$. If $w$
+is a word with $w=1$ in $E_\Omega$ and $w$ contains at least one stable
+letter, then $w$ has a pinch as a subword.
+\end{theorem}
+
+\begin{proof}[Sketch of proof]
+By Theorem~\ref{thm:11.74}, an HNN extension is a subgroup of an amalgam
+$K_1\ast K_2$. Write the word $w$ in the normal form of
+Corollary~\ref{cor:11.68}. If $w$ is trivial, then some subword must
+disappear in a cancellation of letters from one of the two factors. This
+subword is exactly a pinch. Induction on the length of $w$ completes the
+proof.
+\end{proof}
+
+\begin{definition}
+\label{def:11.55}
+A word $w$ on $X\cup\{p_1,\dots,p_\ell\}$ is \emph{$p_i$-reduced} if it
+contains no pinch $p_i^\varepsilon w p_i^{-\varepsilon}$ as a subword.
+\end{definition}
+
+\begin{corollary}
+\label{cor:11.82}
+Let $E_\Omega$ be an HNN extension with base $E$ and stable letters
+$\{p_1,\dots,p_\ell\}$. Assume that $p_i^\varepsilon U p_i^{-\varepsilon}$
+and $p_i^{-\varepsilon'} V p_i^{\varepsilon'}$ are $p_i$-reduced words,
+where each $\varepsilon,\varepsilon'=\pm1$ and none of the possible
+cancellations occur. Then these words are equal in $E_\Omega$ only in the
+obvious case.
+\end{corollary}
+
+\begin{proof}
+Apply Britton's lemma to the product of one word and the inverse of the
+other. A pinch forces a cancellation at the ends.
+\end{proof}
+
+\begin{theorem}[Normal form]
+\label{thm:11.83}
+Let $E_\Omega$ be an HNN extension with base $E=\langle X\mid\Delta\rangle$
+and stable letter $p$. Then each word $\omega$ on $\{X,p\}$ is equal in
+$E_\Omega$ to a $p$-reduced word.
+\end{theorem}
+
+\begin{proof}
+If $\omega$ is not $p$-reduced, it contains a pinch. Replace the pinch by
+its image in $E$, which is shorter. Repeat until no pinch remains.
+\end{proof}
+
+\begin{lemma}
+\label{lem:11.84}
+If a group $G$ has a presentation
+$\langle x_1,\dots,x_m,p_1,p_2,\dots,p_n,\dots\rangle$ as well as a finite
+presentation, then one can delete all but finitely many of the relations
+involving the $p_n$.
+\end{lemma}
+
+\begin{proof}
+Use Tietze transformations. Each relation of the finite presentation is a
+word in finitely many generators and relations. So only finitely many
+relations are needed.
+\end{proof}
+
+\begin{theorem}
+\label{thm:11.85}
+Let $F$ be the free group with basis $\{a,b\}$, and let its commutator
+subgroup $F'$ be free with basis $\{w_1,w_2,\dots\}$. Then the group $G$
+having the presentation
+\[
+  G=\langle a,b,p\mid p^{-1}w_np=w_{n+1},\ n\ge1\rangle
+\]
+is finitely generated but not finitely presented.
+\end{theorem}
+
+\begin{proof}
+The group $G$ is generated by $a,b,p$. Suppose that $G$ is finitely
+presented. By Lemma~\ref{lem:11.84}, only finitely many relations
+$p^{-1}w_np=w_{n+1}$ are needed. So for some $N$,
+\[
+  G=\langle a,b,p\mid p^{-1}w_np=w_{n+1},\ 1\le n\le N\rangle .
+\]
+This presentation exhibits $G$ as an HNN extension with base $F$ and stable
+letter $p$. The relation $p^{-1}w_{N+1}p=w_{N+2}$ holds in $G$. Britton's
+lemma then gives a word $\beta$ on $\{w_1,\dots,w_N\}$ with
+$w_{N+1}=\beta$ in $F$. This contradicts the fact that
+$\{w_1,\dots,w_{N+1}\}$ is a basis of the free group $F'$.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}
+\label{exer:11.46}
+Show that a group $G$ is free if and only if it has the projective property
+of Theorem~\ref{thm:11.6}.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.48}
+Prove that a free group of rank at least $2$ has an automorphism $\varphi$
+with $\varphi^2=1$ and with no nontrivial fixed point.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.54}
+Assume that the sets $X_i$ are pairwise disjoint. If $F_i$ is the free
+group with basis $X_i$, then $\ast_iF_i$ is the free group with basis
+$\bigcup_iX_i$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.55}
+If $a\in A$ and $b\in B$ are nontrivial elements, then $aba^{-1}b^{-1}$ has
+infinite order in $A\ast B$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.65}
+Prove that no group can be decomposed as a free product in two essentially
+different ways with nonisomorphic factors.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.71}
+Prove that every finitely generated free group is finitely presented.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:11.83}
+Let $a\in G$ have infinite order. Show that there is a group $H$ containing
+$G$ in which $\langle a\rangle$ and $\langle a^2\rangle$ are conjugate.
+Conclude that a conjugate of a subgroup can be a proper subgroup.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{enumerate}[label=11.\arabic*.]
+  \item[11.48.] Send each basis element $x$ to $x^{-1}$. This defines an
+  automorphism of order two. A reduced nonempty word equals its inverse only
+  if it has the form prescribed by symmetry, and then it has no fixed
+  point unless it is empty.
+  \item[11.55.] By the normal form theorem, the powers of $aba^{-1}b^{-1}$
+  have reduced forms of growing length. Hence the element has infinite
+  order.
+  \item[11.71.] A finite free basis $X$ gives the presentation
+  $\langle X\mid\emptyset\rangle$.
+  \item[11.83.] Apply Theorem~\ref{thm:11.70} to the isomorphism from
+  $\langle a\rangle$ to $\langle a^2\rangle$ sending $a$ to $a^2$. The
+  image of $a$ is conjugate to its square, so a conjugate of
+  $\langle a\rangle$ contains $\langle a^2\rangle$ properly.
+\end{enumerate}

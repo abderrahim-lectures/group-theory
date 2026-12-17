@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>An Introduction to the Theory of Groups — An Undergraduate Rewrite</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 8.5in; height: 11in; overflow: hidden; }
+  body {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-family: 'Inter', 'DejaVu Sans', sans-serif; color: #fbf3e4;
+    background:
+      radial-gradient(60% 45% at 82% 12%, rgba(143,227,192,0.16) 0%, rgba(143,227,192,0) 62%),
+      radial-gradient(55% 45% at 12% 88%, rgba(255,122,89,0.20) 0%, rgba(255,122,89,0) 62%),
+      linear-gradient(155deg, #241743 0%, #180f2e 55%, #100920 100%);
+    position: relative;
+  }
+  .grain { position: absolute; inset: 0; background-image: radial-gradient(rgba(251,243,228,0.05) 1px, transparent 1px); background-size: 6px 6px; pointer-events: none; }
+  .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 0.20in; background: linear-gradient(180deg, #ff7a59 0%, #ffb07a 48%, #8fe3c0 100%); }
+  .content { position: absolute; inset: 0.68in 0.72in 0.60in 0.92in; display: flex; flex-direction: column; }
+  .kicker { font-size: 8.8pt; letter-spacing: 0.22em; text-transform: uppercase; color: #b7a9e0; font-weight: 600; }
+  .kicker .dot { color: #8fe3c0; padding: 0 0.35em; }
+  h1 { margin: 0.26in 0 0 0; font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 800; font-size: 49pt; line-height: 1.02; letter-spacing: -0.028em; color: #fbf3e4; max-width: 6.7in; }
+  h1 .accent { color: #ff8a68; }
+  .subtitle { margin-top: 0.16in; font-family: 'EB Garamond', 'DejaVu Serif', serif; font-style: italic; font-size: 24pt; color: #a8e6cf; }
+  .rule { width: 1.4in; height: 3px; margin-top: 0.20in; background: linear-gradient(90deg, #ff7a59, #8fe3c0); border-radius: 2px; }
+  .hero { position: relative; flex: 1; margin-top: 0.04in; }
+  .graph { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 5.55in; height: 4.05in; }
+  .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .graph .lbl { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 19pt; color: #fbf3e4; }
+  .graph .lbl.mint { color: #a8e6cf; }
+  .graph .lbl.coral { color: #ff9c82; }
+  .graph .lbl .katex { font-size: 19pt !important; }
+  .eq { text-align: center; margin: 0.02in 0 0.14in 0; }
+  .eq .katex { font-size: 12.5pt !important; color: #d9d0ef; }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; border-top: 1px solid rgba(251,243,228,0.22); padding-top: 0.15in; }
+  .author { font-size: 17.5pt; font-weight: 600; color: #fbf3e4; }
+  .affil { font-size: 8.6pt; line-height: 1.35; color: #b7a9e0; margin-top: 4px; }
+  .meta { font-size: 8.2pt; letter-spacing: 0.11em; text-transform: uppercase; color: #9a8bc4; margin-top: 6px; }
+  .support { display: flex; align-items: center; gap: 0.14in; text-align: right; }
+  .support img { width: 0.58in; height: 0.58in; border-radius: 50%; }
+  .support .txt { font-size: 9.2pt; line-height: 1.35; color: #cfc4e8; }
+  .support .txt b { display: block; font-weight: 600; color: #fbf3e4; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="spine"></div>
+<div class="content">
+  <div class="kicker">Graduate Texts in Mathematics 148 <span class="dot">•</span> Undergraduate Edition</div>
+  <h1>An Introduction to the Theory of <span class="accent">Groups</span></h1>
+  <div class="subtitle">An Undergraduate Rewrite</div>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <div class="graph" id="graph">
+      <svg viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg" aria-label="Cayley graph of the symmetric group S3 with generators s and t">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8fe3c0" stop-opacity="0.18"/>
+            <stop offset="70%" stop-color="#8fe3c0" stop-opacity="0.03"/>
+            <stop offset="100%" stop-color="#8fe3c0" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gMint" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b6f2dc"/><stop offset="1" stop-color="#6fd4ae"/>
+          </linearGradient>
+          <linearGradient id="gCoral" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffb08f"/><stop offset="1" stop-color="#ff6a48"/>
+          </linearGradient>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="310" cy="220" r="205" fill="url(#halo)"/>
+        <circle cx="310" cy="220" r="155" fill="none" stroke="rgba(251,243,228,0.12)" stroke-width="1.2" stroke-dasharray="3 7"/>
+        <!-- t edges: two triangles, even and odd permutations -->
+        <g fill="none" stroke="#6fd4ae" stroke-width="3" stroke-linecap="round" opacity="0.62">
+          <path d="M 310 65 L 444.2 297.5 L 175.8 297.5 Z"/>
+          <path d="M 444.2 142.5 L 310 375 L 175.8 142.5 Z"/>
+        </g>
+        <!-- s edges: matching between the triangles -->
+        <g fill="none" stroke="#ff7a59" stroke-width="3.8" stroke-linecap="round" filter="url(#glow)">
+          <path d="M 310 65 L 444.2 142.5"/>
+          <path d="M 444.2 297.5 L 310 375"/>
+          <path d="M 175.8 297.5 L 175.8 142.5"/>
+        </g>
+        <!-- vertices -->
+        <g fill="#180f2e" stroke="url(#gMint)" stroke-width="3">
+          <circle cx="310" cy="65" r="9"/><circle cx="444.2" cy="297.5" r="9"/><circle cx="175.8" cy="297.5" r="9"/>
+        </g>
+        <g fill="#180f2e" stroke="url(#gCoral)" stroke-width="3">
+          <circle cx="444.2" cy="142.5" r="9"/><circle cx="310" cy="375" r="9"/><circle cx="175.8" cy="142.5" r="9"/>
+        </g>
+        <g fill="#fbf3e4">
+          <circle cx="310" cy="65" r="3.2"/><circle cx="444.2" cy="297.5" r="3.2"/><circle cx="175.8" cy="297.5" r="3.2"/>
+          <circle cx="444.2" cy="142.5" r="3.2"/><circle cx="310" cy="375" r="3.2"/><circle cx="175.8" cy="142.5" r="3.2"/>
+        </g>
+      </svg>
+      <span class="lbl mint" style="left:50%; top:6%"><span id="lbl-e"></span></span>
+      <span class="lbl coral" style="left:80%; top:26%"><span id="lbl-s"></span></span>
+      <span class="lbl mint" style="left:80%; top:74%"><span id="lbl-t"></span></span>
+      <span class="lbl coral" style="left:50%; top:94%"><span id="lbl-st2"></span></span>
+      <span class="lbl mint" style="left:20%; top:74%"><span id="lbl-t2"></span></span>
+      <span class="lbl coral" style="left:20%; top:26%"><span id="lbl-st"></span></span>
+    </div>
+  </div>
+
+  <div class="eq" id="eq"></div>
+
+  <div class="foot">
+    <div>
+      <div class="author">Abderrahim Adrabi</div>
+      <div class="affil">Faculty of Sciences and Faculty of Educational Sciences<br>Mohammed V University in Rabat, Morocco</div>
+      <div class="meta">Chapters 1–12&ensp;·&ensp;Lean 4 companion&ensp;·&ensp;Version v0.1</div>
+    </div>
+    <div class="support">
+      <div class="txt"><b>Supported by</b>Open Math OS</div>
+      <img src="openmathos-logo.png" alt="Open Math OS">
+    </div>
+  </div>
+</div>
+<script src="katex/katex.min.js"></script>
+<script>
+  const nodes = [
+    ['lbl-e', 'e'], ['lbl-s', 's'], ['lbl-t', 't'],
+    ['lbl-st2', 'st^2'], ['lbl-t2', 't^2'], ['lbl-st', 'st'],
+  ];
+  for (const [id, tex] of nodes) {
+    katex.render(tex, document.getElementById(id), { throwOnError: false });
+  }
+  katex.render('S_3 = \\langle s, t \\mid s^2 = t^3 = (st)^2 = 1 \\rangle \\qquad |S_3| = 6',
+               document.getElementById('eq'), { throwOnError: false });
+</script>
+</body>
+</html>

@@ -1,0 +1,2709 @@
+\chapter{Finite Direct Products}
+\label{chap:6}
+
+This chapter describes all finite abelian groups as direct products of
+cyclic groups of prime power order. It passes from abelian groups to
+modules over a principal ideal domain. In this way the same result gives
+canonical forms for matrices. The chapter then extends the uniqueness
+question to nonabelian groups that are direct products of groups that
+cannot be split further. We follow Rotman \cite[Chapter 6]{group-theory}.
+
+\section{The Basis Theorem}
+
+In this section we work with abelian groups. It is usual to use additive
+notation. Here is a short dictionary:
+\[
+\begin{array}{c|c}
+\text{multiplicative} & \text{additive}\\ \hline
+ab & a+b\\
+1 & 0\\
+a^{-1} & -a\\
+a^n & na\\
+ab^{-1} & a-b\\
+HK & H+K\\
+aH & a+H\\
+H\times K & H\oplus K\\
+\prod_i H_i & \bigoplus_i H_i
+\end{array}
+\]
+If a group $G=H\times K$ is written additively, then one writes
+$G=H\oplus K$ and calls $H$ a direct factor of $G$.
+
+Two simple remarks help the study of abelian groups. First, if $a,b\in G$
+and $n\in\mathbb{Z}$, then $n(a+b)=na+nb$. Second, if $X$ is a nonempty
+subset of $G$, then $\langle X\rangle$ is the set of all linear
+combinations of elements of $X$ with coefficients in $\mathbb{Z}$.
+
+\begin{definition}
+\label{def:6.1}
+If $G$ is an abelian $p$-group for some prime $p$, then $G$ is also called
+a \emph{$p$-primary group}.
+\end{definition}
+
+When one works only with abelian groups, one uses the term $p$-primary.
+Otherwise one says $p$-group. Theorem~\ref{thm:5.39} already shows that
+every finite nilpotent group is the direct product of its Sylow
+subgroups. Since every abelian group is nilpotent, the next theorem
+follows at once. We give a direct proof to stay in the additive setting.
+G. A. Miller attributed this theorem to Gauss in 1901.
+
+\begin{theorem}[Primary Decomposition]
+\label{thm:6.1}
+Every finite abelian group $G$ is a direct sum of $p$-primary groups.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is finite, it has an exponent $n$: we have $nx=0$ for all
+$x\in G$. For each prime factor $p$ of $n$, define
+\[
+  G_p=\{x\in G:p^ex=0\text{ for some }e\}.
+\]
+Then $G_p$ is a subgroup of $G$. Indeed, if $p^nx=0$ and $p^my=0$ with
+$m\le n$, then $p^n(x-y)=0$, because $G$ is abelian. We claim that
+$G=\sum_p G_p$.
+
+Write $n=p_1^{e_1}\cdots p_t^{e_t}$ with distinct primes $p_i$ and
+$e_i>0$. Put $n_i=n/p_i^{e_i}$. Then $(n_1,\dots,n_t)=1$, because no
+$p_j$ divides every $n_i$. There are integers $s_i$ with
+$\sum s_in_i=1$. Thus $x=\sum(s_in_ix)$ for every $x\in G$. But
+$s_in_ix\in G_{p_i}$, because $p_i^{e_i}s_in_ix=s_inx=0$. Hence the
+groups $G_p$ generate $G$.
+
+Now suppose $x\in G_p\cap\langle\bigcup_{q\ne p}G_q\rangle$. On one hand,
+$p^ex=0$ for some $e\ge0$. On the other hand, $x=\sum x_q$ with
+$q^{e_q}x_q=0$. Put $m=\prod_{q\ne p}q^{e_q}$. Then $m$ and $p^e$ are
+relatively prime. Choose $r,s$ with $1=rm+sp^e$. Then
+$x=rmx+sp^ex=0$. Thus $G_p\cap\langle\bigcup_{q\ne p}G_q\rangle=0$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.2}
+The subgroups $G_p$ are called the \emph{$p$-primary components} of $G$.
+\end{definition}
+
+Of course, $G_p$ is the Sylow $p$-subgroup of $G$. We use the term
+$p$-primary component when we work in abelian groups. We will show that
+every finite abelian group is a direct sum of cyclic groups. It is enough
+to prove this when $G$ is $p$-primary.
+
+\begin{definition}
+\label{def:6.3}
+A set $\{x_1,\dots,x_r\}$ of nonzero elements in an abelian group is
+\emph{independent} if, whenever there are integers $m_1,\dots,m_r$ with
+$\sum_{i=1}^r m_ix_i=0$, then each $m_ix_i=0$.
+\end{definition}
+
+When an abelian group $G$ has exponent $p$, it is a vector space over
+$\mathbb{Z}_p$. In this case independence is the usual linear
+independence: $m_ix_i=0$ gives $p\mid m_i$, so $[m_i]=0$ in
+$\mathbb{Z}_p$. If $G$ has no elements of finite order, the definition
+again agrees with linear independence.
+
+\begin{lemma}
+\label{lem:6.2}
+Let $G$ be an abelian group. A set $\{x_1,\dots,x_r\}$ of nonzero elements
+of $G$ is independent if and only if
+$\langle x_1,\dots,x_r\rangle=\langle x_1\rangle\oplus\cdots\oplus
+\langle x_r\rangle$.
+\end{lemma}
+
+\begin{proof}
+Assume independence. If
+$y\in\langle x_i\rangle\cap\langle\{x_j:j\ne i\}\rangle$, then
+$y=-m_ix_i=\sum_{j\ne i}m_jx_j$ for some integers $m_j$. Thus
+$\sum_k m_kx_k=0$. By independence, $m_kx_k=0$ for all $k$. In
+particular, $m_ix_i=0$ and $y=0$. Hence the sum is direct.
+
+Conversely, assume the sum is direct and $\sum m_ix_i=0$. For each $j$,
+we have
+\[
+  -m_jx_j=\sum_{k\ne j}m_kx_k
+  \in\langle x_j\rangle\cap\langle\{x_k:k\ne j\}\rangle=0.
+\]
+Thus every $m_jx_j=0$, and the set is independent.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.3}
+Every finite abelian group $G$ of prime exponent $p$ is an elementary
+abelian $p$-group.
+\end{corollary}
+
+\begin{proof}
+As a vector space over $\mathbb{Z}_p$, $G$ has a basis
+$\{x_1,\dots,x_r\}$. A basis spans $G$, so $G=\langle x_1,\dots,x_r\rangle$.
+A basis is independent, so Lemma~\ref{lem:6.2} gives
+$G=\langle x_1\rangle\oplus\cdots\oplus\langle x_r\rangle$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.4}
+Let $\{x_1,\dots,x_r\}$ be an independent subset of a $p$-primary
+abelian group $G$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $z_1,\dots,z_r\in G$ and $pz_i=x_i$ for all $i$, then
+        $\{z_1,\dots,z_r\}$ is independent.
+  \item If $k_1,\dots,k_r$ are integers with $k_ix_i\ne0$ for all $i$,
+        then $\{k_1x_1,\dots,k_rx_r\}$ is also independent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We leave this as an exercise for the reader.
+\end{proof}
+
+\begin{definition}
+\label{def:6.4}
+If $G$ is an abelian group and $m>0$ is an integer, then
+\[
+  mG=\{mx:x\in G\}.
+\]
+\end{definition}
+
+It is easy to see that $mG$ is a subgroup of $G$. Indeed, since $G$ is
+abelian, the map $\mu_m\colon G\to G$, $x\mapsto mx$, is a homomorphism,
+and $mG=\operatorname{im}\mu_m$. We write $G[m]=\ker\mu_m$, so
+$G[m]=\{x\in G:mx=0\}$.
+
+\begin{theorem}[Basis Theorem]
+\label{thm:6.5}
+Every finite abelian group $G$ is a direct sum of primary cyclic groups.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:6.1}, we may assume that $G$ is $p$-primary for some
+prime $p$. We use induction on $n$, where $p^nG=0$. If $n=1$, then the
+result is Corollary~\ref{cor:6.3}.
+
+Suppose $p^{n+1}G=0$. Put $H=pG$. Then $p^nH=0$, so induction gives
+$H=\bigoplus_{i=1}^r\langle y_i\rangle$. Since $y_i\in H=pG$, there are
+$z_i\in G$ with $pz_i=y_i$. By Lemma~\ref{lem:6.2},
+$\{y_1,\dots,y_r\}$ is independent. By Lemma~\ref{lem:6.4}(i),
+$\{z_1,\dots,z_r\}$ is independent, and so
+$L=\langle z_1,\dots,z_r\rangle$ is a direct sum
+$L=\bigoplus_{i=1}^r\langle z_i\rangle$.
+
+If the theorem were true, then $G=\bigoplus_k C_k$ with each $C_k$
+cyclic, and $H=pG=\bigoplus_k pC_k$. In forming $pG$, we lose all $C_k$
+of order $p$, because multiplication by $p$ kills them. Thus $L$ has
+recovered the $C_k$ of order greater than $p$. We must now recover the
+$C_k$ of order $p$.
+
+For each $i$, let $k_i$ be the order of $y_i$. Then the element $k_iz_i$
+has order $p$. The subset
+\[
+  \{k_1z_1,\dots,k_rz_r\}\subseteq G[p]
+\]
+is independent, so it extends to a basis. Thus there are elements
+$x_1,\dots,x_s$ such that
+\[
+  \{k_1z_1,\dots,k_rz_r,x_1,\dots,x_s\}
+\]
+is a basis of $G[p]$. Put
+$M=\langle x_1,\dots,x_s\rangle$. Independence gives
+$M=\bigoplus_{j=1}^s\langle x_j\rangle$. We show that $G=L\oplus M$.
+
+(i) $L\cap M=0$. If $g\in L\cap M$, then
+$g=\sum b_iz_i=\sum a_jx_j$. Now $pg=0$, because $g\in M$. Thus
+$\sum pb_iz_i=0$. By independence, $pb_iz_i=b_iy_i=0$ for all $i$.
+Since $k_i$ is the order of $y_i$, we get $b_i=b_ik_i$ for some
+$b_i'\in\mathbb{Z}$. Therefore
+$0=\sum b_i'k_iz_i-\sum a_jx_j$. Independence of
+$\{k_1z_1,\dots,k_rz_r,x_1,\dots,x_s\}$ gives each term $0$. In
+particular, $g=\sum a_jx_j=0$.
+
+(ii) $L+M=G$. Let $g\in G$. Then $pg\in pG=H$, so
+$pg=\sum c_iy_i=\sum pc_iz_i$. Hence $p(g-\sum c_iz_i)=0$, and
+$g-\sum c_iz_i\in G[p]$. Thus
+$g-\sum c_iz_i=\sum b_i'k_iz_i+\sum a_jx_j$. Hence
+\[
+  g=\sum(c_i+b_ik_i)z_i+\sum a_jx_j\in L+M.
+\]
+Therefore $G=L\oplus M$, and the proof is complete.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter6.finite_abelian_primary_directSum_cyclic}
+\leancaption{Lean proof: a finite abelian group is a direct sum of primary cyclic groups}
+\begin{leancode}
+-- Lean proof: a finite abelian group is a direct sum of primary cyclic groups.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem finite_abelian_primary_directSum_cyclic (G : Type*) [AddCommGroup G]
+    [Finite G] :
+    ∃ (ι : Type) (_ : Fintype ι) (p : ι → ℕ) (_ : ∀ i, Nat.Prime (p i))
+      (e : ι → ℕ), Nonempty (G ≃+ DirectSum ι (fun i => ZMod (p i ^ e i))) :=
+  AddCommGroup.equiv_directSum_zmod_of_finite G
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{corollary}
+\label{cor:6.6}
+Every finite abelian group $G$ is a direct sum of cyclic groups
+$G=\bigoplus_{i=1}^t\langle x_i\rangle$, where $x_i$ has order $m_i$ and
+$m_1\mid m_2\mid\cdots\mid m_t$.
+\end{corollary}
+
+\begin{proof}
+Let $G=\bigoplus_{i=1}^r G_{p_i}$ be the primary decomposition. By
+Theorem~\ref{thm:6.5}, each $G_{p_i}$ is a direct sum of cyclic groups.
+Let $C_i$ be a cyclic direct factor of $G_{p_i}$ of largest order, say
+$p_i^{e_i}$. Then
+$G=K\oplus(C_1\oplus\cdots\oplus C_r)$, where $K$ is the direct sum of
+the remaining cyclic factors. The group $C_1\oplus\cdots\oplus C_r$ is
+cyclic of order $m=\prod p_i^{e_i}$. Repeat this construction: write
+$K=H\oplus D$ with $D$ cyclic of order $n$. If a cyclic factor of $D$
+comes from $G_{p_i}$, then its order is $p_i^{f_i}\le p_i^{e_i}$, so
+$n\mid m$. The process ends after finitely many steps.
+\end{proof}
+
+\begin{definition}
+\label{def:6.5}
+If $G=\bigoplus_{i=1}^t C_i$, where $C_i$ is cyclic of order $m_i$ and
+$m_1\mid m_2\mid\cdots\mid m_t$, then we say that $G$ has
+\emph{invariant factors} $(m_1,\dots,m_t)$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter6.finite_abelian_directSum_cyclic}
+\leancaption{Lean proof: every finite abelian group is a direct sum of cyclic groups}
+\begin{leancode}
+-- Lean proof: every finite abelian group is a direct sum of cyclic groups.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem finite_abelian_directSum_cyclic (G : Type*) [AddCommGroup G] [Finite G] :
+    ∃ (ι : Type) (_ : Fintype ι) (n : ι → ℕ), (∀ i, 1 < n i) ∧
+      Nonempty (G ≃+ DirectSum ι (fun i => ZMod (n i))) :=
+  AddCommGroup.equiv_directSum_zmod_of_finite' G
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+For example, the Chinese remainder theorem says that
+$\mathbb{Z}_6\cong\mathbb{Z}_2\oplus\mathbb{Z}_3$.
+
+\lean{GroupTheoryBook.Chapter6.zmod_mul_equiv_prod}
+\leancaption{Lean proof: the Chinese remainder theorem for cyclic groups}
+\begin{leancode}
+-- Lean proof: the Chinese remainder theorem for cyclic groups.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem zmod_mul_equiv_prod {m n : ℕ} (h : Nat.Coprime m n) :
+    Nonempty (ZMod (m * n) ≃+* ZMod m × ZMod n) :=
+  ⟨ZMod.chineseRemainder h⟩
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{theorem}
+\label{thm:6.7}
+If $p$ is an odd prime, then the multiplicative group
+\[
+  U(\mathbb{Z}_{p^n})=\{[a]\in\mathbb{Z}_{p^n}:(a,p)=1\}
+\]
+is cyclic of order $(p-1)p^{n-1}$.
+\end{theorem}
+
+\begin{proof}
+If $n=1$, the result is known. So assume $n\ge2$. Write
+$G=U(\mathbb{Z}_{p^n})$. Then
+$|G|=\varphi(p^n)=(p-1)p^{n-1}$. Let
+$B=\{[b]\in G:b\equiv1\pmod p\}$. Then $B\le G$. Every integer $b$ with
+$1\le b<p^n$ has a unique expression in base $p$:
+\[
+  b=a_0+a_1p+\cdots+a_{n-1}p^{n-1},
+  \qquad 0\le a_i<p.
+\]
+Since $[b]\in B$ exactly when $a_0=1$, we get $|B|=p^{n-1}$, and $B$ is
+$p$-primary. By the primary decomposition there is a subgroup $A$ of $G$
+with $|A|=p-1$ and $G=A\oplus B$. It is enough to show that $A$ and $B$
+are cyclic.
+
+Define $f\colon G\to U(\mathbb{Z}_p)$ by $f([a])=\text{the class of }a
+\bmod p$. Then $f$ is onto and $\ker f=B$. Hence
+$G/B\cong U(\mathbb{Z}_p)\cong\mathbb{Z}_{p-1}$. Since
+$G/B=(A\oplus B)/B\cong A$, we get $A\cong\mathbb{Z}_{p-1}$.
+
+We show that $B$ is cyclic by showing that $[1+p]$ generates $B$. We
+prove by induction on $m\ge0$ that
+\[
+  (1+p)^{p^m}\equiv1\pmod{p^{m+1}}
+  \quad\text{and}\quad
+  (1+p)^{p^m}\not\equiv1\pmod{p^{m+2}}.
+\]
+For $m=0$, we have $1+p\equiv1\pmod p$ and $1+p\not\equiv1\pmod{p^2}$.
+For the step, write $(1+p)^{p^m}=1+kp^{m+1}$ with $p\nmid k$. The
+binomial theorem gives
+\[
+  (1+kp^{m+1})^p=1+kp^{m+2}+\ell p^{m+3}
+\]
+for some integer $\ell$. Thus
+$(1+p)^{p^{m+1}}\equiv1\pmod{p^{m+2}}$ and
+$(1+p)^{p^{m+1}}\not\equiv1\pmod{p^{m+3}}$. It follows that
+$(1+p)^{p^{n-2}}\not\equiv1\pmod{p^n}$. Hence $[1+p]$ has order
+$p^{n-1}$, and $B$ is cyclic.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter6.units_odd_prime_power_cyclic}
+\leancaption{Lean proof: the group of units modulo an odd prime power is cyclic}
+\begin{leancode}
+-- Lean proof: the group of units modulo an odd prime power is cyclic.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem units_odd_prime_power_cyclic (p : ℕ) (hp : Nat.Prime p) (hp2 : p ≠ 2)
+    (n : ℕ) : IsCyclic (ZMod (p ^ n))ˣ :=
+  ZMod.isCyclic_units_of_prime_pow p hp hp2 n
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+Here is another proof of the basis theorem.
+
+\begin{lemma}
+\label{lem:6.8}
+Let $G=\langle x_1,\dots,x_n\rangle$, and let $a_1,\dots,a_n$ be
+relatively prime integers. Then $G$ has a generating set of $n$ elements,
+one of which is $\sum_{i=1}^n a_ix_i$.
+\end{lemma}
+
+\begin{proof}
+There is an $n\times n$ matrix $A$ with integer entries and determinant
+$1$ whose first row is $a_1,\dots,a_n$. Define $Y=AX$, where $X$ is the
+column vector with entries $x_1,\dots,x_n$. The entries $y_1,\dots,y_n$
+of $Y$ are linear combinations of the $x_i$, hence lie in $G$. Also
+$y_1=\sum a_ix_i$. Now $X=A^{-1}AX=A^{-1}Y$. Since $A$ has determinant
+$1$, all entries of $A^{-1}$ are integers. Thus each $x_i$ is a
+$\mathbb{Z}$-linear combination of the $y$'s, and
+$G=\langle y_1,\dots,y_n\rangle$.
+\end{proof}
+
+\begin{theorem}[Basis Theorem]
+\label{thm:6.9}
+Every finite abelian group $G$ is a direct sum of cyclic groups.
+\end{theorem}
+
+\begin{proof}
+Choose $n$ smallest such that $G$ can be generated by $n$ elements. Among
+all generating sets $\{x_1,\dots,x_n\}$ of size $n$, choose one in which
+$x_1$ has smallest order $k$. That is, no generating set of size $n$
+contains an element of order less than $k$.
+
+Let $H=\langle x_2,\dots,x_n\rangle$. Then $H$ is a proper subgroup of
+$G$, by the minimal choice of $n$. By induction on $|G|$, $H$ is a direct
+sum of cyclic groups. We claim that $G=\langle x_1\rangle\oplus H$. It is
+enough to show that $\langle x_1\rangle\cap H=0$.
+
+Suppose $z\in\langle x_1\rangle\cap H$ and $z\ne0$. Write
+$z=a_1x_1=\sum_{i=2}^n a_ix_i$ with $a_i\in\mathbb{Z}$ and
+$|a_1|<k$. Let $d$ be the greatest common factor of $a_1,\dots,a_n$, and
+put
+\[
+  g=-(a_1/d)x_1+\sum_{i=2}^n(a_i/d)x_i.
+\]
+Then $dg=0$, and $d\le|a_1|<k$, so the order of $g$ is smaller than
+$k$. But $a_1/d,\dots,a_n/d$ are relatively prime, so
+Lemma~\ref{lem:6.8} gives a generating set of $G$ of size $n$ with $g$
+as one element. This contradicts the minimal choice of $k$.
+\end{proof}
+
+\begin{exercise}
+\label{exr:6.1}
+Use the basis theorem to show that if $G$ is a finite abelian group of
+order $n$ and $k\mid n$, then $G$ contains a subgroup of order $k$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.2}
+Use the basis theorem to give a new proof that every finite abelian
+$p$-group is cyclic if it has only one subgroup of order $p$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.3}
+A finite abelian group $G$ is generated by its elements of largest order.
+Show, by considering $D_8$, that this may fail for groups that are not
+abelian.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.4}
+If $G$ is a finite $p$-primary abelian group and $x\in G$ has largest
+order, then $\langle x\rangle$ is a direct factor of $G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.5}
+If $G$ is an abelian group with invariant factors $(m_1,\dots,m_t)$, then
+$|G|=\prod m_i$ and the smallest exponent of $G$ is $m_t$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.6}
+If $G$ is a finite $p$-primary group, then $\Phi(G)=pG$. Conclude from
+the Burnside basis theorem that $d(G)$, the smallest number of generators
+of $G$, is $\dim G/pG$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.7}
+If $G$ and $H$ are elementary abelian $p$-groups, then
+$d(G\oplus H)=d(G)+d(H)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.8}
+Let $G$ be a direct sum of $b$ cyclic groups of order $p^m$. If $n<m$,
+then $p^nG/p^{n+1}G$ is elementary, and
+$d(p^nG/p^{n+1}G)=b$.
+\end{exercise}
+
+\section{The Fundamental Theorem of Finite Abelian Groups}
+
+We have not yet answered a basic question about finite abelian groups. When
+are two such groups isomorphic? Both are direct sums of cyclic groups by
+Theorem~\ref{thm:6.5}. A first guess is that $G\cong H$ exactly when they
+have the same number of direct factors of each kind. Since
+$\mathbb{Z}_6\cong\mathbb{Z}_2\oplus\mathbb{Z}_3$, we should count primary
+cyclic factors of each kind. This leads to a serious problem. How can we
+count factors at all? For this, the number of primary cyclic factors of a
+given kind must be the same for every decomposition of $G$. That is, we seek
+a version of the fundamental theorem of arithmetic in which the role of a
+prime number is played by a primary cyclic group.
+
+\begin{lemma}
+\label{lem:6.10}
+Let $G$ be a $p$-primary abelian group, and let
+$G=\bigoplus_{i=1}^t C_i$ be a decomposition into cyclic groups. Then the
+number of $C_i$ with order at least $p^{n+1}$ is
+$d(p^nG/p^{n+1}G)$, the minimal number of generators of $p^nG/p^{n+1}G$.
+\end{lemma}
+
+\begin{proof}
+Let $B_k$ be the direct sum of all $C_i$ of order $p^k$, if any. Say that
+there are $b_k$ such factors in $B_k$. Then
+\[
+  G=B_1\oplus\cdots\oplus B_t.
+\]
+Now $p^nG=p^nB_{n+1}\oplus\cdots\oplus p^nB_t$, because
+$p^nB_1=\cdots=p^nB_n=0$. Also
+$p^{n+1}G=p^{n+1}B_{n+2}\oplus\cdots\oplus p^{n+1}B_t$. Hence
+\[
+  p^nG/p^{n+1}G\cong p^nB_{n+1}\oplus
+  \bigoplus_{k=n+2}^t (p^nB_k/p^{n+1}B_k).
+\]
+Each quotient $p^nB_k/p^{n+1}B_k$ is annihilated by $p$, so it is a vector
+space over $\mathbb{Z}_p$ of dimension $b_k$. Also $p^nB_{n+1}$ is
+elementary of rank $b_{n+1}$. By Exercise~\ref{exr:6.7},
+\[
+  d(p^nG/p^{n+1}G)=b_{n+1}+b_{n+2}+\cdots+b_t.
+\]
+This is exactly the number of factors of order at least $p^{n+1}$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.6}
+Let $G$ be a finite $p$-primary abelian group and let $n\ge0$. Define
+\[
+  u_p(n,G)=d(p^nG/p^{n+1}G)-d(p^{n+1}G/p^{n+2}G).
+\]
+\end{definition}
+
+The important point is that $u_p(n,G)$ depends on $G$ alone. It does not
+depend on a decomposition of $G$ into cyclic groups.
+
+\begin{theorem}
+\label{thm:6.11}
+Let $G$ be a finite $p$-primary abelian group. Then any two ways to write
+$G$ as a direct sum of cyclic groups have the same number of summands of each
+kind. More precisely, for every $n\ge0$, the number of cyclic summands of
+order $p^{n+1}$ is $u_p(n,G)$.
+\end{theorem}
+
+\begin{proof}
+Fix a decomposition of $G$ into cyclic groups, and let $c_m$ be the number
+of cyclic factors of order $p^m$. By Lemma~\ref{lem:6.10}, the number of
+factors of order at least $p^{n+1}$ is $d(p^nG/p^{n+1}G)$. The number of
+factors of order at least $p^{n+2}$ is $d(p^{n+1}G/p^{n+2}G)$. The difference is $c_{n+1}$.
+Thus $c_{n+1}=u_p(n,G)$. The right side does not use the chosen
+decomposition. Hence the counts $c_{n+1}$ are the same for every
+decomposition.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.12}
+Let $G$ and $H$ be finite $p$-primary abelian groups. Then $G\cong H$ if and
+only if $u_p(n,G)=u_p(n,H)$ for every $n\ge0$.
+\end{corollary}
+
+\begin{proof}
+Suppose first that $\varphi\colon G\to H$ is an isomorphism. Then
+$\varphi(p^nG)=p^nH$ for all $n\ge0$. Thus $\varphi$ induces isomorphisms
+$p^nG/p^{n+1}G\cong p^nH/p^{n+1}H$ for all $n$. Therefore
+$u_p(n,G)=u_p(n,H)$ for all $n$.
+
+Conversely, suppose that $u_p(n,G)=u_p(n,H)$ for all $n$. Choose ways to
+write $G$ and $H$ as direct sums of cyclic groups. By
+Theorem~\ref{thm:6.11}, the two sums contain the same number of factors of
+each order $p^{n+1}$. Match the factors of equal order, and send a generator of each
+factor of $G$ to a generator of the matching factor of $H$. This defines an
+isomorphism $G\to H$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.7}
+Let $G$ be a finite abelian group. The orders of the primary cyclic summands
+of $G$ are called the \emph{elementary divisors} of $G$. Thus they are the
+numbers $p^{n+1}$ that occur with multiplicity $u_p(n,G)>0$, for all primes
+$p$ and all $n\ge0$.
+\end{definition}
+
+For example, the elementary divisor list of an elementary abelian group of
+order $p^3$ is $(p,p,p)$. The elementary divisor list of $\mathbb{Z}_6$ is
+$(2,3)$.
+
+\begin{theorem}[Fundamental Theorem of Finite Abelian Groups]
+\label{thm:6.13}
+Let $G$ and $H$ be finite abelian groups. Then $G\cong H$ if and only if, for
+every prime $p$, $G$ and $H$ have the same elementary divisors.
+\end{theorem}
+
+\begin{proof}
+The proof uses two facts. First, if $\varphi\colon G\to H$ is a homomorphism,
+then $\varphi(G_p)\le H_p$ for every prime $p$. Indeed, if $p^ex=0$, then
+$p^e\varphi(x)=\varphi(p^ex)=0$. Second, $G\cong H$ if and only if
+$G_p\cong H_p$ for every prime $p$. If $G\cong H$, then an isomorphism
+restricts to an isomorphism $G_p\to H_p$, with inverse on $H_p$. Conversely,
+isomorphisms $\varphi_p\colon G_p\to H_p$ combine to a map on
+$G=\bigoplus_p G_p$ with image $H=\bigoplus_p H_p$. The map is an isomorphism
+because each component is.
+
+If $G\cong H$, then $G_p\cong H_p$ for every $p$. Corollary~\ref{cor:6.12}
+shows that $G_p$ and $H_p$ have the same cyclic factors. Hence $G$ and $H$
+have the same elementary divisor list. Conversely, if $G$ and $H$ have the
+same elementary divisor list for every $p$, then $G_p\cong H_p$ by
+Corollary~\ref{cor:6.12}. Thus $G\cong H$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.14}
+Let $G$ be a finite abelian group.
+\begin{enumerate}[label=(\roman*)]
+  \item If $G$ has invariant factors $(m_1,\dots,m_s)$ and invariant factors
+        $(k_1,\dots,k_t)$, then $s=t$ and $k_i=m_i$ for all $i$.
+  \item Two finite abelian groups $G$ and $H$ are isomorphic if and only if
+        they have the same invariant factors.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) The hypothesis gives two ways to write $G$ as a direct sum:
+$G=\bigoplus_{i=1}^s C_i$ and $G=\bigoplus_{j=1}^t D_j$. Here $C_i$ is
+cyclic of order $m_i$, $D_j$ is cyclic of order $k_j$, and
+$m_1\mid m_2\mid\cdots\mid m_s$, $k_1\mid k_2\mid\cdots\mid k_t$. By
+Exercise~\ref{exr:6.5}, the last factor $m_s=k_t$ is the smallest exponent of
+$G$. By Exercise~\ref{exr:6.10}(i), the complementary direct factors
+$\bigoplus_{i=1}^{s-1} C_i$ and $\bigoplus_{j=1}^{t-1} D_j$ are isomorphic.
+Induction on $\max\{s,t\}$ finishes the proof.
+
+(ii) If $G\cong H$, then the decomposition of $G$ into cyclic groups gives
+invariant factors of $H$ as well. Part (i) shows that these are the same.
+Conversely, equal invariant factors give isomorphic direct sums of cyclic
+groups.
+\end{proof}
+
+The elementary divisor list and the invariant factor list can differ for a
+group that is not $p$-primary. For example, let
+\[
+  G=\mathbb{Z}_2\oplus\mathbb{Z}_2\oplus\mathbb{Z}_2\oplus\mathbb{Z}_4
+    \oplus\mathbb{Z}_3\oplus\mathbb{Z}_9.
+\]
+The elementary divisor list of $G$ is $(2,2,2,4;3,9)$. The invariant factor
+list of $G$ is $(2,2,6,36)$.
+
+\begin{exercise}
+\label{exr:6.9}
+Let $p$ be a prime. If $G$ and $H$ are finite $p$-primary abelian groups,
+then $u_p(n,G\oplus H)=u_p(n,G)+u_p(n,H)$ for all $n\ge0$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.10}
+\begin{enumerate}[label=(\roman*)]
+  \item If $A$, $B$, and $C$ are finite abelian groups with
+        $A\oplus C\cong B\oplus C$, then $A\cong B$. (Hint. Use
+        Exercise~\ref{exr:6.9}.)
+  \item If $A$ and $B$ are finite abelian groups with
+        $A\oplus A\cong B\oplus B$, then $A\cong B$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.11}
+\begin{enumerate}[label=(\roman*)]
+  \item If $p$ is a prime and $e\ge1$, then the number of nonisomorphic
+        abelian groups of order $p^e$ is $P(e)$, the number of partitions of
+        $e$.
+  \item The number of nonisomorphic abelian groups of order
+        $n=\prod p_i^{e_i}$ is $\prod P(e_i)$, where the $p_i$ are distinct
+        primes and the $e_i$ are positive integers.
+  \item How many abelian groups are there of order $864=2^5\cdot3^3$?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.12}
+\begin{enumerate}[label=(\roman*)]
+  \item Let $G=\langle a\rangle\times\langle b\rangle$, where the groups
+        $\langle a\rangle$ and $\langle b\rangle$ are cyclic of order $p^2$.
+        If $H=\langle pa\rangle\times\langle pb\rangle$, compare
+        $u_p(n,G)$ with $u_p(n,H)$ and $u_p(n,G/H)$.
+  \item Let $G$ and $H$ be finite abelian groups. If, for each $k$, both $G$
+        and $H$ have the same number of elements of order $k$, then
+        $G\cong H$. (Compare Exercise~\ref{exc:4.33}.)
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.13}
+If $G$ is a finite abelian group and $H\le G$, then $G$ contains a subgroup
+isomorphic to $G/H$. (Compare Exercise~\ref{exc:4.29}.)
+\end{exercise}
+
+A short proof of Exercise~\ref{exr:6.13} uses character groups; see
+Chapter~10.
+
+\begin{exercise}
+\label{exr:6.14}
+What is the elementary divisor list of $U(\mathbb{Z}_n)$, the multiplicative
+group of all congruence classes $[a]$ mod $n$ with $(a,n)=1$?
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.15}
+Use the Fundamental Theorem of Finite Abelian Groups to prove the
+Fundamental Theorem of Arithmetic. (Hint. If
+$n=p_1^{e_1}\cdots p_t^{e_t}$, then Exercise~\ref{exc:2.62}(ii) gives
+$\mathbb{Z}/n\mathbb{Z}\cong\bigoplus_{i=1}^t
+\mathbb{Z}/p_i^{e_i}\mathbb{Z}$.)
+\end{exercise}
+
+\section{Canonical Forms: Existence}
+
+We now apply the results of the last two sections to linear algebra. We will
+prove the existence and uniqueness of the rational canonical form and the
+Jordan canonical form of a matrix. The reader should know basic linear
+algebra. The main idea is to translate statements about matrices into
+statements about modules over a principal ideal domain. We first introduce
+the new words.
+
+\begin{definition}
+\label{def:6.8}
+Let $R$ be a ring. An abelian group $V$ is an \emph{$R$-module} if there is
+a function $s\colon R\times V\to V$, called scalar multiplication and written
+$(\alpha,v)\mapsto\alpha v$, such that for all $\alpha,\beta,\gamma\in R$
+and $u,v\in V$:
+\begin{enumerate}[label=(\roman*)]
+  \item $(\alpha\beta)v=\alpha(\beta v)$;
+  \item $(\alpha+\beta)v=\alpha v+\beta v$;
+  \item $\alpha(u+v)=\alpha u+\alpha v$;
+  \item $1v=v$.
+\end{enumerate}
+\end{definition}
+
+When $R$ is a field, an $R$-module is a vector space. Thus one may think of
+an $R$-module as a vector space over a ring. Here we use $R$-modules when
+$R$ is a principal ideal domain, which we call a PID. Our favourite
+PIDs are $\mathbb{Z}$ and $k[x]$, the ring of polynomials in $x$ with
+coefficients in a field $k$.
+
+\begin{example}
+\label{ex:6.1}
+An abelian group and a $\mathbb{Z}$-module are the same object. Every
+abelian group is a $\mathbb{Z}$-module, because axioms (i) through (iv) hold
+for scalar multiplication by integers.
+\end{example}
+
+\begin{example}
+\label{ex:6.2}
+Let $k$ be a field and let $R=k[x]$. Let $V$ be a vector space over $k$ and
+let $T\colon V\to V$ be a linear transformation. Then $V$ becomes a
+$k[x]$-module, written $V_T$, if we define $f(x)v=f(T)v$ for all
+$f(x)\in k[x]$ and $v\in V$. In more detail, if
+$f(x)=a_0+a_1x+\cdots+a_nx^n\in k[x]$, define
+\[
+  f(x)v=(a_0+a_1T+\cdots+a_nT^n)v
+  =a_0v+a_1Tv+\cdots+a_nT^nv,
+\]
+where $T^i$ is the $i$-fold composite of $T$ with itself. One should check
+that axioms (i) through (iv) hold.
+\end{example}
+
+A PID generalizes $\mathbb{Z}$, and an $R$-module generalizes an abelian
+group. Almost every theorem for abelian groups has a true version for
+$R$-modules when $R$ is a PID. The proofs are usually translations of the
+proofs for abelian groups.
+
+\begin{definition}
+\label{def:6.9}
+Let $V$ be an $R$-module. A subgroup $W$ of $V$ is a \emph{submodule} if it
+is closed under scalar multiplication: if $w\in W$ and $r\in R$, then
+$rw\in W$. If $W$ is a submodule of $V$, then the quotient module $V/W$ is
+the abelian group $V/W$ with scalar multiplication $r(v+W)=rv+W$. One
+should check that this is well defined.
+\end{definition}
+
+\begin{exercise}
+\label{exr:6.16}
+A commutative ring $R$ is an $R$-module: if $r,s\in R$, define the scalar
+product $rs$ to be the product of the two elements. Show that the subgroups
+of $R$ closed under scalar multiplication are exactly the ideals.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.17}
+\begin{enumerate}[label=(\roman*)]
+  \item The intersection of any family of subgroups of an $R$-module $V$
+        that are closed under scalar multiplication is closed under scalar
+        multiplication.
+  \item If $X$ is a subset of $V$, let $\langle X\rangle$ be the smallest
+        subgroup of $V$ closed under scalar multiplication that contains $X$.
+        That is, $\langle X\rangle$ is the intersection of all such
+        subgroups of $V$ that contain $X$. If $X\ne\varnothing$, show that
+        $\langle X\rangle$ is the set of all finite $R$-linear combinations
+        of elements of $X$:
+        \[
+          \langle X\rangle
+          =\Bigl\{\sum r_ix_i: r_i\in R,\ x_i\in X\Bigr\}.
+        \]
+        In particular, the cyclic subgroup generated by $v$, written
+        $\langle v\rangle$, is $\{rv:r\in R\}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.18}
+An $R$-module $V$ is \emph{finitely generated} if there is a finite subset
+$X$ with $V=\langle X\rangle$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $R$ is a field, prove that an $R$-module $V$ is finitely generated
+        if and only if it is finite-dimensional.
+  \item Prove that an abelian group $G$ is finite if and only if it is
+        finitely generated and every element of $G$ has finite order.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.19}
+Let $V_T$ be the $k[x]$-module of Example~\ref{ex:6.2}. Show that a subgroup
+$W$ of $V$ is closed under multiplication by elements of $k[x]$ if and only
+if $W$ is a subspace of $V$ with $T(W)\le W$. Such a subspace is called
+\emph{$T$-invariant}.
+\end{exercise}
+
+\begin{definition}
+\label{def:6.10}
+If $V$ and $W$ are $R$-modules, then their direct sum is the direct sum
+$V\oplus W$ of abelian groups with scalar multiplication
+$r(v,w)=(rv,rw)$.
+\end{definition}
+
+\begin{exercise}
+\label{exr:6.20}
+If $W_1,\dots,W_n$ are subgroups of an $R$-module $V$ that are closed under
+scalar multiplication, then $V\cong W_1\oplus\cdots\oplus W_n$ if and only if $V=W_1+\cdots+W_n$ and
+$W_i\cap\bigl(\sum_{j\ne i}W_j\bigr)=0$ for all $i$.
+\end{exercise}
+
+\begin{definition}
+\label{def:6.11}
+Let $V$ be an $R$-module, where $R$ is a PID, and let $v\in V$. The
+\emph{order} of $v$, written $\operatorname{ord}(v)$, is the ideal
+$\{r\in R:rv=0\}$. One says that $v$ has finite order if
+$\operatorname{ord}(v)\ne0$. One says that $V$ is \emph{$p$-primary}, where
+$p\in R$ is irreducible, if for all $v\in V$ we have
+$\operatorname{ord}(v)=(p^m)$ for some $m$. An $R$-module $V$ is
+\emph{finite} if it is finitely generated and every element of $V$ has finite
+order.
+\end{definition}
+
+If $V$ is an abelian group and $v\in V$, then a generator of
+$\operatorname{ord}(v)$ is the smallest positive integer $m$ with $mv=0$.
+Thus $\operatorname{ord}(v)=(m)$, where $m$ is the order of $v$ in the usual
+sense. Exercise~\ref{exr:6.18}(ii) shows that we have translated the phrase
+``finite abelian group'' correctly into the language of $R$-modules: a
+finite $\mathbb{Z}$-module is an abelian group of finite order.
+
+Exercise~\ref{exr:6.18}(ii) is false without the assumption that $G$ is
+abelian. Burnside asked in 1902 whether a finitely generated group of
+exponent $e$ must be finite. Adian and Novikov found infinite examples in
+1968 for large odd $e$. Olshanskii gave a shorter proof in 1982. Ivanov
+found infinite examples of exponent $e=2^km$ in 1994.
+
+\begin{theorem}
+\label{thm:6.15}
+Let $V$ be a finite $R$-module, where $R$ is a PID. Then there are
+$v_1,\dots,v_s\in V$ with
+\[
+  V=\langle v_1\rangle\oplus\cdots\oplus\langle v_s\rangle.
+\]
+Moreover, the cyclic factors may be chosen so that either of the following
+conditions holds. If $\operatorname{ord}(v_i)=(r_i)$, then either:
+\begin{enumerate}[label=(\roman*)]
+  \item each $r_i$ is a power of some irreducible element in $R$; or
+  \item $r_1\mid r_2\mid\cdots\mid r_s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proofs of the corresponding theorems for groups translate directly to
+modules. The decomposition of the first type comes from
+Corollary~\ref{cor:6.12}, using primary decomposition and primary cyclic
+factors. The decomposition of the second type comes from
+Corollary~\ref{cor:6.6}, using invariant factors.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter6.module_equiv_directSum_pid}
+\leancaption{Lean proof: a torsion module over a PID splits into cyclic prime-power modules}
+\begin{leancode}
+-- Lean proof: a torsion module over a PID splits into cyclic prime-power modules.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+open scoped DirectSum
+
+universe u v
+
+theorem module_equiv_directSum_pid {R : Type u} {M : Type v} [CommRing R] [IsDomain R]
+    [IsPrincipalIdealRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
+    (hM : Module.IsTorsion R M) :
+    ∃ (ι : Type u) (_ : Fintype ι) (p : ι → R) (_ : ∀ i, Irreducible (p i))
+      (e : ι → ℕ), Nonempty (M ≃ₗ[R] ⨁ i : ι, R ⧸ R ∙ p i ^ e i) :=
+  Module.equiv_directSum_of_isTorsion hM
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{corollary}
+\label{cor:6.16}
+Let $T\colon V\to V$ be a linear transformation on a finite-dimensional
+vector space over a field $k$. Then $V=W_1\oplus\cdots\oplus W_s$, where each
+$W_i=\langle v_i\rangle$ is a cyclic $T$-invariant subspace. Moreover, the
+vectors $v_1,\dots,v_s$ can be chosen with
+$\operatorname{ord}(v_i)=(f_i(x))$, so that either:
+\begin{enumerate}[label=(\roman*)]
+  \item each $f_i(x)$ is a power of an irreducible polynomial in $k[x]$; or
+  \item $f_1(x)\mid f_2(x)\mid\cdots\mid f_s(x)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Regard $V$ as the $k[x]$-module $V_T$ of Example~\ref{ex:6.2}. Since $V$ is
+finite-dimensional, it has a basis $\{w_1,\dots,w_n\}$. Each vector
+$v\in V$ is a $k$-linear combination of the $w_i$, and so also a
+$k[x]$-linear combination of them. Thus $V_T$ is finitely generated.
+
+Also every $v\in V$ is annihilated by some nonzero polynomial. The $n+1$
+vectors
+\[
+  v,\quad Tv,\quad T^2v,\quad \dots,\quad T^nv
+\]
+are linearly dependent, because $\dim(V)=n$. A nonzero linear relation among them gives a nonzero polynomial
+$f(x)$ with $f(T)v=0$. Thus $V_T$ is a finite $k[x]$-module. Now apply
+Theorem~\ref{thm:6.15} to $V_T$. It writes $V_T$ as a direct sum of cyclic
+factors. By Exercise~\ref{exr:6.19}, these factors are cyclic $T$-invariant
+subspaces of $V$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.17}
+Let $T\colon V\to V$ be a linear transformation on a finite-dimensional
+vector space $V$.
+\begin{enumerate}[label=(\roman*)]
+  \item A subspace $W$ is a cyclic $T$-invariant subspace of $V$ if and only
+        if there is a vector $v\in W$ and an integer $s\ge1$ such that
+        $\{v,Tv,T^2v,\dots,T^{s-1}v\}$ is a basis of $W$.
+  \item Moreover, if $T^sv=\sum_{i=0}^{s-1}a_iT^iv$, then
+        $\operatorname{ord}(v)$ is generated by
+        $g(x)=x^s-\sum_{i=0}^{s-1}a_ix^i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Suppose first that $W=\langle v\rangle$ is cyclic and $T$-invariant.
+Consider the sequence
+\[
+  v,\quad Tv,\quad T^2v,\quad \dots
+\]
+in $W$. Since $V$ is
+finite-dimensional, there is an integer $s\ge1$ such that
+$\{v,Tv,\dots,T^{s-1}v\}$ is linearly independent but
+$\{v,Tv,\dots,T^sv\}$ is linearly dependent. Thus
+$T^sv=\sum_{i=0}^{s-1}a_iT^iv$ for some $a_i\in k$. Every $w\in W$ has the
+form $w=f(T)v$ for some $f(x)\in k[x]$, because $W=\langle v\rangle$.
+Induction on the degree of $f$ shows that $w$ lies in the span of
+$\{v,Tv,\dots,T^{s-1}v\}$. Hence this set is a basis of $W$.
+
+Conversely, suppose that $\{v,Tv,\dots,T^{s-1}v\}$ is a basis of $W$ and
+that $T^sv=\sum_{i=0}^{s-1}a_iT^iv$. Then $T(W)\le W$. Also every element
+of $W$ is a linear combination of the basis, so $W$ is generated by $v$ as
+a $k[x]$-module. Thus $W$ is cyclic and $T$-invariant.
+
+(ii) The polynomial $g(x)$ lies in $\operatorname{ord}(v)$, because
+$g(T)v=0$. Let $h(x)\in\operatorname{ord}(v)$. Divide: there are
+$q(x),r(x)\in k[x]$ with $h(x)=q(x)g(x)+r(x)$ and either $r(x)=0$ or
+$\deg r(x)<\deg g(x)=s$. Then $r(x)\in\operatorname{ord}(v)$. Write
+$r(x)=\sum_{j=0}^{t}\beta_jx^j$ with $t\le s-1$. Then
+$0=r(T)v=\sum_{j=0}^{t}\beta_jT^jv$. Linear independence of
+$\{v,Tv,\dots,T^{s-1}v\}$ forces every $\beta_j=0$, so $r(x)=0$. Hence
+$\operatorname{ord}(v)=(g(x))$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.12}
+Let $f(x)=x^r+a_{r-1}x^{r-1}+\cdots+a_0\in k[x]$, where $r\ge2$. The
+\emph{companion matrix} of $f(x)$ is the $r\times r$ matrix
+\[
+  C(f)=
+  \begin{pmatrix}
+    0&0&\cdots&0&-a_0\\
+    1&0&\cdots&0&-a_1\\
+    0&1&\cdots&0&-a_2\\
+    \vdots&\vdots&\ddots&\vdots&\vdots\\
+    0&0&\cdots&1&-a_{r-1}
+  \end{pmatrix}.
+\]
+If $f(x)=x-a$, then $C(f)$ is the $1\times1$ matrix $[a]$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:6.18}
+Let $T\colon W\to W$ be a linear transformation on a finite-dimensional
+vector space $W$ over $k$, and let $W=W_T=\langle v\rangle$ be a cyclic
+$k[x]$-module. Then the matrix of $T$ relative to the basis
+$\{v,Tv,T^2v,\dots,T^{s-1}v\}$ of $W$ is the $s\times s$ companion matrix
+$C(g)$, where $g(x)$ is the generator of $\operatorname{ord}(v)$ with leading
+coefficient $1$.
+Moreover, the characteristic polynomial of $C(g)$ is $g(x)$.
+\end{lemma}
+
+\begin{proof}
+Write $g(x)=x^s-\sum_{i=0}^{s-1}a_ix^i$. If $0\le i<s-1$, then
+$T(T^iv)=T^{i+1}v$. Also
+$T(T^{s-1}v)=T^sv=\sum_{i=0}^{s-1}a_iT^iv$. Hence the matrix of $T$ in this
+basis is a companion matrix. Let $\chi(x)$ be the characteristic polynomial
+of $C(g)$. By the Cayley--Hamilton theorem, $\chi(T)=0$. Thus
+$\chi(x)\in\operatorname{ord}(v)=(g(x))$, so $g(x)\mid\chi(x)$. Both
+polynomials have leading coefficient $1$, and $\deg\chi(x)=s=\deg g(x)$. Hence
+$\chi(x)=g(x)$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.13}
+Let $A$ be an $r\times r$ matrix and let $B$ be an $s\times s$ matrix. Their
+\emph{direct sum} is the $(r+s)\times(r+s)$ matrix
+\[
+  \begin{pmatrix} A&0\\ 0&B\end{pmatrix}.
+\]
+\end{definition}
+
+The direct sum of $A$ and $B$ is similar to the direct sum of $B$ and $A$.
+
+\begin{theorem}
+\label{thm:6.19}
+Every $n\times n$ matrix $A$ over a field $k$ is similar to a direct sum of
+companion matrices $C(f_1),\dots,C(f_q)$. Moreover, the $f_i(x)$ may be
+chosen so that either:
+\begin{enumerate}[label=(\roman*)]
+  \item the $f_i(x)$ are powers of irreducible polynomials in $k[x]$; or
+  \item $f_1(x)\mid f_2(x)\mid\cdots\mid f_q(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $V=k^n$, the vector space of all $n$-tuples of elements of $k$, viewed
+as column vectors. The standard basis of $V$ is $\{e_1,\dots,e_n\}$, where
+$e_i$ has $i$th coordinate $1$ and all other coordinates $0$. The matrix
+$A$ defines a linear transformation $T\colon V\to V$ by $T(v)=Av$. The
+matrix of $T$ relative to the standard basis is $A$, because $Ae_i$ is the
+$i$th column of $A$.
+
+View $V$ as the $k[x]$-module $V_T$. By Corollary~\ref{cor:6.16}, $V$ is a
+direct sum of cyclic $T$-invariant subspaces:
+$V=\langle v_1\rangle\oplus\cdots\oplus\langle v_q\rangle$. By
+Lemma~\ref{lem:6.17} and Lemma~\ref{lem:6.18}, there is a new basis of $V$:
+\[
+  \{v_1,Tv_1,T^2v_1,\dots;\quad v_2,Tv_2,T^2v_2,\dots;\quad \dots;\quad
+   v_q,Tv_q,T^2v_q,\dots\}.
+\]
+The matrix $B$ of $T$ relative to this new basis is a direct sum of companion
+matrices. Also $A$ is similar to $B$, because both matrices represent the
+same linear transformation in different ordered bases of $V$. Finally,
+Corollary~\ref{cor:6.16} shows that the $v_i$ can be chosen so that the
+polynomials $f_i(x)$ satisfy (i) or (ii).
+\end{proof}
+
+\begin{definition}
+\label{def:6.14}
+A \emph{rational canonical form} is a matrix $B$ that is a direct sum of
+companion matrices $C(f_1),\dots,C(f_q)$ with
+$f_1(x)\mid f_2(x)\mid\cdots\mid f_q(x)$. The polynomials
+$f_1(x),\dots,f_q(x)$ are called the invariant factors of $B$.
+\end{definition}
+
+Theorem~\ref{thm:6.19}(ii) says that every matrix over a field $k$ is similar
+to a rational canonical form. Recall that the minimum polynomial of a matrix
+$A$ is the polynomial $m(x)$ of smallest degree with leading coefficient $1$
+and $m(A)=0$. The
+characteristic polynomial of a rational canonical form $B$ is the product
+$f_1(x)\cdots f_q(x)$. Its minimum polynomial is $f_q(x)$. Thus the
+characteristic polynomial is like the order of a finite abelian group, and
+the minimum polynomial is like the minimal exponent.
+
+In Chapter~8 we study groups of nonsingular matrices. The order of a group
+element equals the order of any conjugate, so the order of such a matrix
+equals the order of its rational canonical form. Powers of companion
+matrices are hard to compute. We now introduce another canonical form when
+the field is large enough.
+
+\begin{definition}
+\label{def:6.15}
+An $s\times s$ \emph{Jordan block} is an $s\times s$ matrix of the form
+\[
+  J=
+  \begin{pmatrix}
+    a&0&0&\cdots&0&0\\
+    1&a&0&\cdots&0&0\\
+    0&1&a&\cdots&0&0\\
+    \vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+    0&0&0&\cdots&a&0\\
+    0&0&0&\cdots&1&a
+  \end{pmatrix}.
+\]
+A $1\times1$ Jordan block has the form $[a]$.
+\end{definition}
+
+Let $K$ be the $n\times n$ matrix with $1$'s on the line just below the main
+diagonal and $0$'s elsewhere. Thus a Jordan block has the form $aE+K$, where
+$E$ is the $n\times n$ identity matrix. Then $K^2$ has $1$'s on the second
+line below the main diagonal and $0$'s elsewhere; $K^3$ has $1$'s on the third
+line below the main diagonal; and $K^n=0$.
+
+\begin{lemma}
+\label{lem:6.20}
+If $J=aE+K$ is an $n\times n$ Jordan block, then
+\[
+  J^m=a^mE+\sum_{i=1}^{n-1}\binom{m}{i}a^{m-i}K^i.
+\]
+We agree that $\binom{m}{i}=0$ if $i>m$.
+\end{lemma}
+
+\begin{proof}
+The matrices $aE$ and $K$ commute. Thus the binomial theorem applies. The
+sum stops at $i=n-1$ because $K^n=0$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.21}
+Let $A$ be an $n\times n$ matrix over a field $k$ that contains all the
+eigenvalues of $A$. Then $A$ is similar to a direct sum of Jordan blocks.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:6.19}(i), it is enough to show that a companion matrix
+$C(f)$ with $f(x)$ a power of an irreducible polynomial is similar to a
+Jordan block. The hypothesis on $k$ gives $f(x)=(x-a)^s$ for some $a\in k$.
+Let $W$ have basis $\{v,Tv,\dots,T^{s-1}v\}$, where $T$ is the linear
+transformation given by $C(f)$. Consider the set
+$\mathcal{B}=\{u_0,u_1,\dots,u_{s-1}\}$ of $W$, where
+$u_j=(T-aE)^jv$. Since $T=aE+(T-aE)$, we have
+$T^iv\in\langle u_0,\dots,u_i\rangle$ for all $i$. Thus $\mathcal{B}$ spans
+$W$. Since $|\mathcal{B}|=s$, it is an ordered basis of $W$.
+
+Compute the matrix $J$ of $T$ relative to $\mathcal{B}$. For $j+1\le s$,
+\[
+  Tu_j=T(T-aE)^jv=(T-aE)^jTv=(T-aE)^j[aE+(T-aE)]v
+  =a(T-aE)^jv+(T-aE)^{j+1}v.
+\]
+Thus $Tu_j=au_j+u_{j+1}$ if $j+1<s$. If $j+1=s$, then
+$(T-aE)^{j+1}=(T-aE)^s=0$ by the Cayley--Hamilton theorem, because
+Lemma~\ref{lem:6.18} identifies $f(x)=(x-a)^s$ as the characteristic
+polynomial of $T$. Therefore $Tu_{s-1}=au_{s-1}$. The matrix $J$ is a
+Jordan block. It is similar to $C(f)$, because both matrices represent the
+same linear transformation in different ordered bases of $W$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.16}
+A \emph{Jordan canonical form} is a matrix $B$ that is a direct sum of Jordan
+blocks $J_1,\dots,J_q$. Each $J_i$ determines a polynomial $g_i(x)$ that is
+a power of an irreducible polynomial: if $J_i$ has size $s$ and diagonal
+entry $a$, then $g_i(x)=(x-a)^s$. The polynomials
+$g_1(x),\dots,g_q(x)$ are called the elementary divisors of $B$.
+\end{definition}
+
+Theorem~\ref{thm:6.21} says that a matrix $A$ is similar to a Jordan
+canonical form if the ground field $k$ contains all the eigenvalues of $A$.
+In particular, this holds when $k$ is algebraically closed.
+
+\section{Canonical Forms: Uniqueness}
+
+Our discussion is still incomplete. We have not yet proved uniqueness. Can a
+matrix $A$ be similar to several rational canonical forms? Can $A$ be similar
+to several Jordan canonical forms? We used the module version of the basis
+theorem. Now we use the module version of the fundamental theorem.
+
+\begin{definition}
+\label{def:6.17}
+Let $V$ and $W$ be $R$-modules. A function $\varphi\colon V\to W$ is an
+\emph{$R$-homomorphism} if
+\[
+  \varphi(v+v')=\varphi(v)+\varphi(v'),\qquad
+  \varphi(\alpha v)=\alpha\varphi(v)
+\]
+for all $v,v'\in V$ and $\alpha\in R$. If $\varphi$ is a bijection, then it
+is an \emph{$R$-isomorphism}. Two modules $V$ and $W$ are
+\emph{$R$-isomorphic}, written $V\cong W$, if there is an $R$-isomorphism
+$\varphi\colon V\to W$.
+\end{definition}
+
+If $R$ is a field, then an $R$-homomorphism is an $R$-linear map. If $V$ and
+$W$ are abelian groups, then every homomorphism is a $\mathbb{Z}$-map. If
+$R=k[x]$ and $V,W$ are $k[x]$-modules, then an $R$-homomorphism
+$\varphi\colon V\to W$ is a $k$-linear map such that
+$\varphi(f(x)v)=f(x)\varphi(v)$ for all $v\in V$ and $f(x)\in k[x]$.
+
+\begin{exercise}
+\label{exr:6.21}
+Prove the first isomorphism theorem for modules. (Hint. Modules are abelian
+groups. One only needs to check that the isomorphism of
+Theorem~\ref{thm:2.24} is an $R$-homomorphism.)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.22}
+Every cyclic $R$-module $V=\langle v\rangle$ is $R$-isomorphic to
+$R/\operatorname{ord}(v)$. Conclude that two cyclic modules are
+$R$-isomorphic if and only if they have generators with the same order
+ideal.
+\end{exercise}
+
+\lean{GroupTheoryBook.Chapter6.cyclic_module_equiv_quotient}
+\leancaption{Lean definition: a cyclic module is a quotient by the order ideal of its generator}
+\begin{leancode}
+-- Lean definition: a cyclic module is a quotient by the order ideal of its generator.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+noncomputable def cyclic_module_equiv_quotient (R M : Type*) [Ring R] [AddCommGroup M]
+    [Module R M] (x : M) :
+    (R ⧸ Ideal.torsionOf R M x) ≃ₗ[R] Submodule.span R {x} :=
+  Ideal.quotTorsionOfEquivSpanSingleton R M x
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{exercise}
+\label{exr:6.23}
+If $R$ is a PID and $a,b\in R$ are relatively prime, then
+$R/(ab)\cong R/(a)\oplus R/(b)$.
+\end{exercise}
+
+\begin{theorem}[Fundamental Theorem]
+\label{thm:6.22}
+Let $R$ be a PID, and let $V$ and $W$ be finite $R$-modules. Thus they are
+finitely generated and every element has finite order. Then $V\cong W$ if and
+only if they have the same invariant factors or the same elementary divisor
+list.
+\end{theorem}
+
+\begin{proof}
+Translate Corollary~\ref{cor:6.14} into the language of modules.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.23}
+Let $V$ and $W$ be vector spaces over a field $k$, let $T\colon V\to V$ and
+$S\colon W\to W$ be linear transformations, and let $V_T$ and $W_S$ be the
+corresponding $k[x]$-modules. A function $\varphi\colon V\to W$ is a
+$k[x]$-homomorphism if and only if $\varphi$ is a linear transformation such
+that $\varphi(Tv)=S\varphi(v)$ for all $v\in V$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi\colon V_T\to W_S$ is a $k[x]$-homomorphism, then
+$\varphi(f(x)v)=f(x)\varphi(v)$ for all $v\in V$ and $f(x)\in k[x]$. For a
+constant polynomial $f(x)=a$, this gives $\varphi(av)=a\varphi(v)$, so
+$\varphi$ is $k$-linear. For $f(x)=x$, it gives $\varphi(Tv)=S\varphi(v)$.
+
+Conversely, suppose that $\varphi$ is $k$-linear and
+$\varphi(Tv)=S\varphi(v)$ for all $v$. Then the identity
+$\varphi(f(x)v)=f(x)\varphi(v)$ holds for constant polynomials and for
+$f(x)=x$. By linearity it holds for every polynomial $f(x)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.24}
+Let $A$ and $B$ be $n\times n$ matrices over a field $k$. Then $A$ and $B$
+are similar if and only if the $k[x]$-modules that they determine are
+$k[x]$-isomorphic.
+\end{theorem}
+
+\begin{proof}
+Let $V$ be the vector space of column vectors with $n$ entries in $k$.
+Define $T,S\colon V\to V$ by $Tv=Av$ and $Sv=Bv$. Write $V_T$ for $V$ made
+into a $k[x]$-module by $xv=T(v)=Av$, and write $V_S$ for $V$ made into a
+module by $xv=S(v)=Bv$.
+
+If $A$ and $B$ are similar, then there is an invertible matrix $P$ with
+$PAP^{-1}=B$. The matrix $P$ defines an invertible linear transformation
+$\varphi\colon V\to V$ by $\varphi(v)=Pv$. We claim that $\varphi$ is a
+$k[x]$-isomorphism. By Lemma~\ref{lem:6.23}, it is enough to show that
+$\varphi T=S\varphi$. This follows from $PA=BP$.
+
+Conversely, suppose that there is a $k[x]$-isomorphism
+$\varphi\colon V_T\to V_S$. By Lemma~\ref{lem:6.23}, $\varphi T=S\varphi$.
+Since $\varphi$ is a bijection, $S=\varphi T\varphi^{-1}$. Let $P$ be the
+matrix of $\varphi$ relative to the standard basis of $V$. Then
+$PAP^{-1}=B$, so $A$ and $B$ are similar.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.25}
+Two $n\times n$ matrices $A$ and $B$ over a field $k$ are similar if and
+only if they have the same invariant factors. Moreover, a matrix is similar
+to exactly one rational canonical form.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:6.19} gives existence of a rational canonical form. For
+uniqueness, similarity is an equivalence relation, so we may assume that
+both $A$ and $B$ are rational canonical forms. By Theorem~\ref{thm:6.24}, $A$
+and $B$ are similar if and only if $V_T$ and $V_S$ are $k[x]$-isomorphic,
+where $T(v)=Av$ and $S(v)=Bv$.
+
+The invariant factors are polynomials $f_i(x)$ with leading coefficient $1$
+and $f_1(x)\mid f_2(x)\mid\cdots\mid f_q(x)$. If
+$V_T=C_1\oplus\cdots\oplus C_q$, where $C_i$ is a cyclic module with order
+ideal $(f_i(x))$, then Theorem~\ref{thm:6.22} says that the invariant factors
+do not change under an isomorphism. Therefore $V_T$ and $V_S$ have the same
+invariant factors. The invariant factors of $A$ and of $B$ are the
+polynomials determined by the last columns of their companion matrices.
+Hence $A$ and $B$ are equal.
+\end{proof}
+
+\begin{theorem}
+\label{thm:6.26}
+Two $n\times n$ matrices $A$ and $B$ over a field $k$ that contains their
+eigenvalues are similar if and only if they have the same elementary divisor
+list. Moreover, if a matrix is similar to Jordan canonical forms $J$ and
+$J'$, then $J$ and $J'$ have the same Jordan blocks.
+\end{theorem}
+
+\begin{proof}
+The proof is the same as that of Theorem~\ref{thm:6.25}, with companion
+matrices replaced by Jordan blocks.
+\end{proof}
+
+The rational canonical form of a matrix $A$ is unique. The Jordan canonical
+form is unique only up to a permutation of its Jordan blocks.
+
+This discussion does not show how to compute the invariant factors of a
+given matrix. A linear algebra course should also present the Smith normal
+form, which gives an algorithm. Let $A$ be an $n\times n$ matrix over a
+field $k$. Using elementary row and column operations over the ring $k[x]$,
+one can put $xE-A$ into diagonal form $(d_1(x),\dots,d_n(x))$, where each
+$d_i(x)$ is a polynomial with leading coefficient $1$ or $0$, and
+$d_1(x)\mid d_2(x)\mid\cdots\mid d_n(x)$. The invariant factors of $A$ are
+those $d_i(x)$ that are neither constant nor $0$.
+
+There are shorter proofs of Theorems~\ref{thm:6.25} and
+\ref{thm:6.26} that use matrix computations; for example, see Albert
+(1941).
+
+\begin{exercise}
+\label{exr:6.24}
+If $A$ is a companion matrix, then its characteristic and minimum
+polynomials are equal.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.25}
+\begin{enumerate}[label=(\roman*)]
+  \item Give an example of two nonisomorphic finite abelian groups having
+        the same order and the same minimal exponent.
+  \item Give an example of two complex $n\times n$ matrices that have the
+        same characteristic polynomials and the same minimum polynomials, yet
+        are not similar.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.26}
+Let $k$ be a field, let $a,c\in k$, and let $b$ and $b'$ be nonzero elements
+of $k$. Then
+\[
+  \begin{pmatrix} a&b\\0&c\end{pmatrix}
+  \quad\text{and}\quad
+  \begin{pmatrix} a&b'\\0&c\end{pmatrix}
+\]
+are similar.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.27}
+Let $A$ and $B$ be $n\times n$ matrices with entries in a field $k$. If $k$
+is a subfield of a field $K$, then $A$ and $B$ are similar over $k$ if and
+only if they are similar over $K$. (Hint. A rational canonical form for $A$
+over $k$ is also a rational canonical form for $A$ over $K$.)
+\end{exercise}
+
+\begin{exercise}[Jordan Decompositions]
+\label{exr:6.28}
+Let $k$ be an algebraically closed field.
+\begin{enumerate}[label=(\roman*)]
+  \item Every matrix $A$ over $k$ can be written $A=D+N$, where $D$ is
+        diagonalizable (that is, similar to a diagonal matrix), $N$ is
+        nilpotent, and $DN=ND$. (One can show that $D$ and $N$ are unique.)
+  \item Every nonsingular matrix $A$ over $k$ can be written $A=DU$, where
+        $D$ is diagonalizable, $U$ is unipotent (that is, $U-E$ is
+        nilpotent), and $DU=UD$. (One can show that $D$ and $U$ are unique.)
+        (Hint. Define $U=E+ND^{-1}$.)
+\end{enumerate}
+\end{exercise}
+
+\section{The Krull--Schmidt Theorem}
+
+If a group (not necessarily abelian) is a direct product of subgroups, and
+each subgroup cannot be decomposed further, are the factors unique up to
+isomorphism? The Krull--Schmidt theorem gives an affirmative answer for a
+large class of groups. This class contains all finite groups. The name of
+the theorem does not name the people who discovered it. J. M. H. Wedderburn
+stated the
+theorem in 1909, but his proof had an error. R. Remak gave the first correct
+proof for finite groups in 1911. O. J. Schmidt simplified the proof in 1912.
+W. Krull extended the result to modules in 1925. Schmidt extended it to
+operator groups in 1928; we discuss operator groups in the next section.
+
+We return to multiplicative notation for groups.
+
+\begin{definition}
+\label{def:6.18}
+An \emph{endomorphism} of a group $G$ is a homomorphism
+$\varphi\colon G\to G$.
+\end{definition}
+
+Some endomorphisms of a group $G$ arise naturally from a direct product.
+
+\begin{definition}
+\label{def:6.19}
+If $G=H_1\times\cdots\times H_m$, then the maps $\pi_i\colon G\to H_i$,
+defined by $\pi_i(h_1,\dots,h_m)=h_i$, are called the \emph{projections}.
+\end{definition}
+
+Let $\lambda_i\colon H_i\to G$ denote the inclusion. Then the maps
+$\lambda_i\pi_i$ are endomorphisms of $G$. They are idempotent:
+$\lambda_i\pi_i\circ\lambda_i\pi_i=\lambda_i\pi_i$.
+
+\begin{definition}
+\label{def:6.20}
+An endomorphism $\varphi$ of a group $G$ is \emph{normal} if
+$\varphi(axa^{-1})=a\varphi(x)a^{-1}$ for all $a,x\in G$.
+\end{definition}
+
+It is easy to see that if $G$ is a direct product, then the maps
+$\lambda_i\pi_i$ are normal endomorphisms of $G$.
+
+\lean{GroupTheoryBook.Chapter6.NormalEndomorphism}
+\leancaption{Lean definition: an endomorphism is normal when it commutes with conjugation}
+\begin{leancode}
+-- Lean definition: an endomorphism is normal when it commutes with conjugation.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+def NormalEndomorphism {G : Type*} [Group G] (φ : G →* G) : Prop :=
+  ∀ a x : G, φ (a * x * a⁻¹) = a * φ x * a⁻¹
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{lemma}
+\label{lem:6.27}
+\begin{enumerate}[label=(\roman*)]
+  \item If $\varphi$ and $\psi$ are normal endomorphisms of a group $G$,
+        then so is their composite $\varphi\circ\psi$.
+  \item If $\varphi$ is a normal endomorphism of $G$ and if $H\unlhd G$,
+        then $\varphi(H)\unlhd G$.
+  \item If $\varphi$ is a normal automorphism of a group $G$, then
+        $\varphi^{-1}$ is also normal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For all $a,x\in G$,
+\[
+  (\varphi\circ\psi)(axa^{-1})
+  =\varphi\bigl(a\psi(x)a^{-1}\bigr)
+  =a\varphi(\psi(x))a^{-1}
+  =a(\varphi\circ\psi)(x)a^{-1}.
+\]
+
+(ii) Let $h\in H$ and $g\in G$. Then
+$g\varphi(h)g^{-1}=\varphi(ghg^{-1})$, because $\varphi$ is normal. Since
+$H\unlhd G$, we have $ghg^{-1}\in H$. Hence
+$g\varphi(h)g^{-1}\in\varphi(H)$, and $\varphi(H)\unlhd G$.
+
+(iii) Let $a,y\in G$, and write $y=\varphi(x)$. Since $\varphi$ is normal,
+\[
+  \varphi(axa^{-1})=a\varphi(x)a^{-1}=aya^{-1}.
+\]
+Apply $\varphi^{-1}$ to both sides. This gives
+\[
+  \varphi^{-1}(aya^{-1})=axa^{-1}=a\varphi^{-1}(y)a^{-1}.
+\]
+Thus $\varphi^{-1}$ is normal.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter6.normalEndomorphism_comp}
+\leancaption{Lean proof: a composite of two normal endomorphisms is normal}
+\begin{leancode}
+-- Lean proof: a composite of two normal endomorphisms is normal.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+def NormalEndomorphism {G : Type*} [Group G] (φ : G →* G) : Prop :=
+  ∀ a x : G, φ (a * x * a⁻¹) = a * φ x * a⁻¹
+
+theorem normalEndomorphism_comp {G : Type*} [Group G] {φ ψ : G →* G}
+    (hφ : NormalEndomorphism φ) (hψ : NormalEndomorphism ψ) :
+    NormalEndomorphism (φ.comp ψ) := by
+  intro a x
+  simp only [MonoidHom.comp_apply]
+  rw [hψ a x, hφ a (ψ x)]
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter6.normalEndomorphism_map_normal}
+\leancaption{Lean proof: the image of a normal subgroup under a normal endomorphism is normal}
+\begin{leancode}
+-- Lean proof: the image of a normal subgroup under a normal endomorphism is normal.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+def NormalEndomorphism {G : Type*} [Group G] (φ : G →* G) : Prop :=
+  ∀ a x : G, φ (a * x * a⁻¹) = a * φ x * a⁻¹
+
+theorem normalEndomorphism_map_normal {G : Type*} [Group G] (φ : G →* G)
+    (hφ : NormalEndomorphism φ) (H : Subgroup G) [H.Normal] :
+    (H.map φ).Normal := by
+  refine ⟨fun n hn g => ?_⟩
+  rcases hn with ⟨h, hh, rfl⟩
+  rw [← hφ g h]
+  exact ⟨g * h * g⁻¹, Subgroup.Normal.conj_mem (H := H) h hh g, rfl⟩
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter6.normalEndomorphism_inv}
+\leancaption{Lean proof: the inverse of a normal automorphism is normal}
+\begin{leancode}
+-- Lean proof: the inverse of a normal automorphism is normal.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+def NormalEndomorphism {G : Type*} [Group G] (φ : G →* G) : Prop :=
+  ∀ a x : G, φ (a * x * a⁻¹) = a * φ x * a⁻¹
+
+theorem normalEndomorphism_inv {G : Type*} [Group G] (e : G ≃* G)
+    (he : NormalEndomorphism e.toMonoidHom) :
+    NormalEndomorphism e.symm.toMonoidHom := by
+  intro a x
+  apply e.injective
+  change e (e.symm (a * x * a⁻¹)) = e (a * e.symm x * a⁻¹)
+  rw [e.apply_symm_apply]
+  simpa using (he a (e.symm x)).symm
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+Here is a new way to combine endomorphisms of a group. The new function is
+not always an endomorphism.
+
+\begin{definition}
+\label{def:6.21}
+If $\varphi$ and $\psi$ are endomorphisms of a group $G$, then
+$\varphi+\psi\colon G\to G$ is the function defined by
+$x\mapsto\varphi(x)\psi(x)$.
+\end{definition}
+
+If $G$ is abelian, then $\varphi+\psi$ is always an endomorphism. If
+$G=S_3$, $\varphi$ is conjugation by $(1\ 2\ 3)$, and $\psi$ is
+conjugation by $(1\ 3\ 2)$, then $\varphi+\psi$ is not an endomorphism of
+$S_3$.
+
+If $\varphi$ and $\psi$ are normal endomorphisms and $\varphi+\psi$ is an
+endomorphism, then $\varphi+\psi$ is normal. Indeed,
+\[
+  (\varphi+\psi)(axa^{-1})
+  =\varphi(axa^{-1})\psi(axa^{-1})
+  =(a\varphi(x)a^{-1})(a\psi(x)a^{-1})
+  =a(\varphi(x)\psi(x))a^{-1}.
+\]
+
+\lean{GroupTheoryBook.Chapter6.normalEndomorphism_pointwise_mul}
+\leancaption{Lean proof: a pointwise product of normal endomorphisms commutes with conjugation}
+\begin{leancode}
+-- Lean proof: a pointwise product of normal endomorphisms commutes with conjugation.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+def NormalEndomorphism {G : Type*} [Group G] (φ : G →* G) : Prop :=
+  ∀ a x : G, φ (a * x * a⁻¹) = a * φ x * a⁻¹
+
+theorem normalEndomorphism_pointwise_mul {G : Type*} [Group G] {φ ψ : G →* G}
+    (hφ : NormalEndomorphism φ) (hψ : NormalEndomorphism ψ) :
+    ∀ a x : G,
+      φ (a * x * a⁻¹) * ψ (a * x * a⁻¹) = a * (φ x * ψ x) * a⁻¹ := by
+  intro a x
+  rw [hφ a x, hψ a x]
+  calc
+    a * φ x * a⁻¹ * (a * ψ x * a⁻¹) =
+        a * φ x * (a⁻¹ * a) * ψ x * a⁻¹ := by
+      simp only [mul_assoc]
+    _ = a * (φ x * ψ x) * a⁻¹ := by
+      rw [inv_mul_cancel, mul_one]
+      simp only [mul_assoc]
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{lemma}
+\label{lem:6.28}
+Let $G=H_1\times\cdots\times H_m$ have projections $\pi_i\colon G\to H_i$
+and inclusions $\lambda_i\colon H_i\to G$. Then the sum of any $k$
+distinct maps $\lambda_i\pi_i$ is a normal endomorphism of $G$. Moreover,
+the sum of all the $\lambda_i\pi_i$ is the identity function on $G$.
+\end{lemma}
+
+\begin{proof}
+For a subset $I$ of $\{1,\dots,m\}$, let $\pi\colon G\to\prod_{i\in I}H_i$
+be the projection onto the coordinates in $I$, and let
+$\lambda\colon\prod_{i\in I}H_i\to G$ be the inclusion. If $I$ has $k$
+elements, then $\lambda\pi$ is the sum of the $k$ maps $\lambda_i\pi_i$:
+\[
+  (\lambda\pi)(h_1,\dots,h_m)
+  =\prod_{i\in I}h_i=\prod_{i\in I}\lambda_i\pi_i(h_1,\dots,h_m).
+\]
+The map $\lambda\pi$ is an endomorphism. For $a,x\in G$, the $i$th
+coordinate of $\lambda\pi(axa^{-1})$ is $a_ix_ia_i^{-1}$, and the same is
+true for $a(\lambda\pi(x))a^{-1}$. Hence $\lambda\pi$ is normal. If $I$
+contains every index, then $\lambda\pi$ is the identity function on $G$.
+\end{proof}
+
+\begin{definition}
+\label{def:6.22}
+A group $G$ is \emph{indecomposable} if $G\ne1$ and, whenever $G=H\times K$,
+either $H=1$ or $K=1$.
+\end{definition}
+
+We now consider a condition on a group that ensures that it is a direct
+product of groups that cannot be split further. Some groups do not have this
+property.
+
+\begin{definition}
+\label{def:6.23}
+A group $G$ has the \emph{ascending chain condition} (ACC) if every
+increasing chain of normal subgroups stops. That is, if
+$K_1\le K_2\le K_3\le\cdots$ is a chain of normal subgroups of $G$, then
+there is an integer $t$ with $K_t=K_{t+1}=K_{t+2}=\cdots$.
+\end{definition}
+
+\begin{definition}
+\label{def:6.24}
+A group $G$ has the \emph{descending chain condition} (DCC) if every
+decreasing chain of normal subgroups stops. That is, if
+$H_1\ge H_2\ge H_3\ge\cdots$ is a chain of normal subgroups of $G$, then
+there is an integer $s$ with $H_s=H_{s+1}=H_{s+2}=\cdots$.
+\end{definition}
+
+\begin{definition}
+\label{def:6.25}
+A group $G$ has \emph{both chain conditions} if it has both the ACC and the
+DCC.
+\end{definition}
+
+Every finite group has both chain conditions. The group $\mathbb{Z}$ has the
+ACC but not the DCC. In Chapter~10 we meet a group $\mathbb{Z}(p^\infty)$
+that has the DCC but not the ACC. The additive group $\mathbb{Q}$ has
+neither chain condition.
+
+\begin{lemma}
+\label{lem:6.29}
+\begin{enumerate}[label=(\roman*)]
+  \item If $H\unlhd G$ and both $H$ and $G/H$ have both chain conditions,
+        then $G$ has both chain conditions. In particular, if $H$ and $K$
+        have both chain conditions, then so does $H\times K$.
+  \item If $G=H\times K$ and $G$ has both chain conditions, then each of
+        $H$ and $K$ has both chain conditions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $G_1\ge G_2\ge\cdots$ be a decreasing chain of normal subgroups of
+$G$. Then $H\cap G_1\ge H\cap G_2\ge\cdots$ is a decreasing chain of normal
+subgroups of $H$. Also $HG_1/H\ge HG_2/H\ge\cdots$ is a decreasing chain of
+normal subgroups of $G/H$. By hypothesis, there is $t$ with
+$H\cap G_t=H\cap G_{t+1}=\cdots$, and there is $s$ with
+$HG_s/H=HG_{s+1}/H=\cdots$. That is, $HG_s=HG_{s+1}=\cdots$. Let
+$l=\max\{s,t\}$. By Dedekind's law, for all $i\ge l$,
+\[
+  G_i=G_iH\cap G_i=G_{i+1}H\cap G_i
+      =G_{i+1}(H\cap G_i)
+      =G_{i+1}(H\cap G_{i+1})\le G_{i+1}.
+\]
+Since $G_{i+1}\le G_i$, we get $G_i=G_{i+1}$ for all $i\ge l$. Thus the
+chain stops. The same argument applies to increasing chains, with
+$H\cap G_i$ and $HG_i/H$ increasing. In particular, if $H$ and $K$ have
+both chain conditions, then so does $H\times K$, because
+$(H\times K)/H\cong K$.
+
+(ii) If $G=H\times K$, then every normal subgroup of $H$ is also a normal
+subgroup of $G$. Indeed, $H$ is a direct factor of $G$, so elements of $H$
+commute with elements of $K$. Thus for $N\unlhd H$, $g=(h,k)\in G$, and
+$n\in N$, we have $gng^{-1}=hnh^{-1}\in N$. Therefore every chain of normal
+subgroups of $H$ is a chain of normal subgroups of $G$, and it must stop.
+The same holds for $K$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.30}
+If $G$ has either chain condition, then $G$ is a direct product of a finite
+number of indecomposable groups.
+\end{lemma}
+
+\begin{proof}
+Call a group \emph{good} if it satisfies the conclusion, and \emph{bad}
+otherwise. A group that cannot be split further is good. If $A$ and $B$ are
+good, then
+$A\times B$ is good. Thus a bad group $G$ is a direct product $G=U\times V$
+with $U$ and $V$ proper subgroups and with $U$ or $V$ bad.
+
+Suppose that a bad group $G$ exists. Set $H_0=G$. By induction, for every
+$n$ there are bad groups $H_0,H_1,\dots,H_n$ such that each $H_i$ is a
+proper direct factor of $H_{i-1}$. Write $H_{i-1}=H_i\times L_i$. Then
+\[
+  G=H_0>H_1>H_2>\cdots
+\]
+is a strictly decreasing chain of normal subgroups of $G$. If $G$ has the
+DCC, this is a contradiction.
+
+Suppose that $G$ has the ACC. Then
+\[
+  L_1<L_1\times L_2<L_1\times L_2\times L_3<\cdots
+\]
+is a strictly increasing chain of normal subgroups of $G$. This is also a
+contradiction.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.31}
+Let $G$ have both chain conditions. If $\varphi$ is a normal endomorphism
+of $G$, then $\varphi$ is an injection if and only if it is a surjection.
+Thus either property ensures that $\varphi$ is an automorphism.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\varphi$ is an injection. Assume that $\varphi$ is not
+a surjection, and choose $g\notin\varphi(G)$. We prove by induction that
+$\varphi^n(g)\notin\varphi^{n+1}(G)$ for all $n\ge0$. The case $n=0$ is
+the choice of $g$. Suppose that $n\ge1$ and that
+$\varphi^n(g)=\varphi^{n+1}(h)$ for some $h\in G$. Since
+$\varphi^n(g)=\varphi(\varphi^{n-1}(g))$ and $\varphi$ is injective, we
+have $\varphi^{n-1}(g)=\varphi^n(h)\in\varphi^n(G)$. This contradicts the
+inductive hypothesis.
+
+Thus $G>\varphi(G)>\varphi^2(G)>\cdots$ is a strictly decreasing chain.
+The map $\varphi^n$ is normal by Lemma~\ref{lem:6.27}, and so
+$\varphi^n(G)$ is a normal subgroup of $G$ by part (ii) of that lemma.
+This chain violates the DCC. Therefore $\varphi$ is a surjection.
+
+Now suppose that $\varphi$ is a surjection. Let $K_n=\ker\varphi^n$. Each
+$K_n$ is normal in $G$, because $\varphi^n$ is a homomorphism. There is an
+increasing chain
+\[
+  1=K_0\le K_1\le K_2\le\cdots
+\]
+of normal subgroups. This chain stops because $G$ has the ACC. Let $t$ be
+the smallest integer with $K_t=K_{t+1}=K_{t+2}=\cdots$. We claim that
+$t=0$. If $t\ge1$, choose $x\in K_t$ with $x\notin K_{t-1}$. Then
+$\varphi^t(x)=1$ and $\varphi^{t-1}(x)\ne1$. Since $\varphi$ is a
+surjection, there is $g\in G$ with $x=\varphi(g)$. Then
+$1=\varphi^t(x)=\varphi^{t+1}(g)$, so $g\in K_{t+1}=K_t$. Therefore
+$1=\varphi^t(g)=\varphi^{t-1}(\varphi(g))=\varphi^{t-1}(x)$, a
+contradiction. Thus $t=0$, so $\ker\varphi=1$, and $\varphi$ is an
+injection.
+\end{proof}
+
+For a finite group this is the statement that an injective endomorphism is
+surjective.
+
+\lean{GroupTheoryBook.Chapter6.normalEndomorphism_injective_iff_surjective_finite}
+\leancaption{Lean proof: for a finite group, an endomorphism is injective if and only if it is surjective}
+\begin{leancode}
+-- Lean proof: for a finite group, an endomorphism is injective iff it is surjective.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem normalEndomorphism_injective_iff_surjective_finite {G : Type*} [Group G]
+    [Finite G] (φ : G →* G) : Function.Injective φ ↔ Function.Surjective φ :=
+  Finite.injective_iff_surjective
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{definition}
+\label{def:6.26}
+An endomorphism $\varphi$ of a group $G$ is \emph{nilpotent} if there is a
+positive integer $k$ with $\varphi^k=0$. Here $0$ denotes the endomorphism
+that sends every element of $G$ to $1$.
+\end{definition}
+
+\begin{theorem}[Fitting's Lemma, 1934]
+\label{thm:6.32}
+Let $G$ have both chain conditions, and let $\varphi$ be a normal
+endomorphism of $G$. Then $G=K\times H$, where $K$ and $H$ are each
+invariant under $\varphi$ (that is, $\varphi(K)\le K$ and
+$\varphi(H)\le H$), $\varphi|_K$ is nilpotent, and $\varphi|_H$ is a
+surjection.
+\end{theorem}
+
+\begin{proof}
+Let $K_n=\ker\varphi^n$ and $H_n=\operatorname{im}\varphi^n$. As in the
+proof of Lemma~\ref{lem:6.31}, there are two chains of normal subgroups of
+$G$:
+\[
+  1=K_0\le K_1\le K_2\le\cdots,\qquad
+  G=H_0\ge H_1\ge H_2\ge\cdots.
+\]
+Since $G$ has both chain conditions, each chain stops. Say that $H_n$
+stabilizes after $t$ steps and $K_n$ after $s$ steps. Let
+$l=\max\{s,t\}$, so that $H_l=H_{l+1}=\cdots$ and $K_l=K_{l+1}=\cdots$.
+Set $H=H_l$ and $K=K_l$. Both are invariant under $\varphi$.
+
+Let $x\in H\cap K$. Since $x\in H$, there is $g\in G$ with
+$x=\varphi^l(g)$. Since $x\in K$, we have $\varphi^l(x)=1$. Therefore
+$\varphi^{2l}(g)=\varphi^l(x)=1$, so $g\in K_{2l}=K_l$. Hence
+$x=\varphi^l(g)=1$, and $H\cap K=1$.
+
+If $g\in G$, then $\varphi^l(g)\in H_l=H_{2l}$, so there is $y\in G$ with
+$\varphi^l(g)=\varphi^{2l}(y)$. Apply $\varphi^l$ to $g\varphi^l(y)^{-1}$:
+\[
+  \varphi^l\bigl(g\varphi^l(y)^{-1}\bigr)
+  =\varphi^l(g)\varphi^{2l}(y)^{-1}=1.
+\]
+Thus $g\varphi^l(y)^{-1}\in K_l=K$, and so
+$g\in K\varphi^l(y)\le KH$. Since $K$ and $H$ are normal, $K\cap H=1$,
+and $G=KH$, the map $K\times H\to G$, $(k,h)\mapsto kh$, is an
+isomorphism. Hence $G=K\times H$.
+
+Now $\varphi(H)=\varphi(H_l)=H_{l+1}=H_l=H$, so $\varphi|_H$ is a
+surjection. Finally, if $x\in K$, then $\varphi^l(x)\in K\cap H=1$, so
+$\varphi^l|_K=0$. Thus $\varphi|_K$ is nilpotent.
+\end{proof}
+
+The linear algebra case of Fitting's lemma says that a linear map on a
+finite-dimensional space is a direct sum of a nilpotent map and an
+invertible map. The Lean block proves the decomposition part of this case.
+
+\lean{GroupTheoryBook.Chapter6.fitting_decomposition}
+\leancaption{Lean proof: Fitting decomposition for a linear map on a finite-dimensional vector space}
+\begin{leancode}
+-- Lean proof: Fitting decomposition for a linear map on a finite-dimensional space.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+theorem fitting_decomposition {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] (f : V →ₗ[K] V) :
+    ∃ n : ℕ, IsCompl (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
+  obtain ⟨n, hn⟩ := Filter.eventually_atTop.mp
+    (LinearMap.eventually_isCompl_ker_pow_range_pow f)
+  exact ⟨n, hn n le_rfl⟩
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{corollary}
+\label{cor:6.33}
+If $G$ is an indecomposable group having both chain conditions, then every
+normal endomorphism $\varphi$ of $G$ is either nilpotent or an automorphism.
+\end{corollary}
+
+\begin{proof}
+By Fitting's lemma, $G=K\times H$ with $\varphi|_K$ nilpotent and
+$\varphi|_H$ a surjection. Since $G$ cannot be split as a direct product of
+two nontrivial groups, either $G=K$ or $G=H$. In the first case, $\varphi$ is nilpotent. In the second case,
+$\varphi$ is surjective and normal, so Lemma~\ref{lem:6.31} shows that
+$\varphi$ is an automorphism.
+\end{proof}
+
+\begin{lemma}
+\label{lem:6.34}
+Let $G$ be an indecomposable group with both chain conditions, and let
+$\varphi$ and $\psi$ be normal nilpotent endomorphisms of $G$. If
+$\varphi+\psi$ is an endomorphism of $G$, then it is nilpotent.
+\end{lemma}
+
+\begin{proof}
+We observed above that if $\varphi+\psi$ is an endomorphism, then it is
+normal. By Corollary~\ref{cor:6.33}, $\varphi+\psi$ is either nilpotent or
+an automorphism. Suppose that $\varphi+\psi$ is an automorphism, and let
+$\gamma=(\varphi+\psi)^{-1}$. By Lemma~\ref{lem:6.27}(iii), $\gamma$ is
+normal. For every $x\in G$,
+\[
+  x=(\varphi+\psi)(\gamma(x))=\varphi(\gamma(x))\psi(\gamma(x)).
+\]
+Define $A=\varphi\gamma$ and $B=\psi\gamma$. Then $1_G=A+B$, because
+$(A+B)(x)=A(x)B(x)$. Substitute $x^{-1}$ in $1_G=A+B$. Since $A$ and $B$
+are homomorphisms,
+\[
+  x^{-1}=A(x^{-1})B(x^{-1})=(A(x)B(x))^{-1}.
+\]
+Taking inverses gives $x=B(x)A(x)$. Thus $A+B=B+A$. It follows that
+$A\circ B=B\circ A$. Indeed, from $A\circ(A+B)=(A+B)\circ A$ we get
+$A^2+A\circ B=A^2+B\circ A$, and cancellation gives $A\circ B=B\circ A$.
+
+The endomorphisms $A$ and $B$ are normal by Lemma~\ref{lem:6.27}(i). Each
+has a nontrivial kernel. For example, $\varphi$ has a nontrivial kernel
+because $G\ne1$ and $\varphi$ is nilpotent. Since $\gamma$ is an
+automorphism, $\ker A=\gamma^{-1}(\ker\varphi)\ne1$. Thus neither $A$ nor
+$B$ is an automorphism. By Corollary~\ref{cor:6.33}, both $A$ and $B$ are
+nilpotent. Choose positive integers $r,s$ with $A^r=0$ and $B^s=0$.
+
+Let $m=r+s-1$. Since $A\circ B=B\circ A$, the binomial theorem holds:
+\[
+  (A+B)^m=\sum_{i=0}^{m}\binom{m}{i}A^i\circ B^{m-i}.
+\]
+For each $i$, either $i\ge r$ or $m-i\ge s$. Indeed, if both failed, then
+$m\le(r-1)+(s-1)$, a contradiction. Hence every term is $0$. Thus
+$(A+B)^m=0$. But $A+B=1_G$, so $(1_G)^m=1_G=0$. This forces $G=1$, a
+contradiction, because every group in this definition is nontrivial.
+\end{proof}
+
+\begin{corollary}
+\label{cor:6.35}
+Let $G$ be an indecomposable group with both chain conditions. If
+$\varphi_1,\dots,\varphi_n$ are normal nilpotent endomorphisms of $G$ such
+that every sum of distinct $\varphi_i$ is an endomorphism, then
+$\varphi_1+\cdots+\varphi_n$ is nilpotent.
+\end{corollary}
+
+\begin{proof}
+Induct on $n$. For $n=1$ there is nothing to prove. Let $n>1$ and set
+$\psi=\varphi_1+\cdots+\varphi_{n-1}$. By induction, $\psi$ is nilpotent.
+Every sum of distinct terms among $\varphi_1,\dots,\varphi_{n-1}$ is an
+endomorphism, so the induction hypothesis applies. Also $\psi$ is an
+endomorphism, and it is normal because a sum of normal endomorphisms that
+is an endomorphism is normal. Now Lemma~\ref{lem:6.34} applied to $\psi$
+and $\varphi_n$ shows that $\psi+\varphi_n$ is nilpotent.
+\end{proof}
+
+\begin{theorem}[Krull--Schmidt]
+\label{thm:6.36}
+Let $G$ be a group with both chain conditions. If
+\[
+  G=H_1\times\cdots\times H_s=K_1\times\cdots\times K_t
+\]
+are two decompositions of $G$ into indecomposable factors, then $s=t$ and
+there is a reindexing so that $H_i\cong K_i$ for all $i$. Moreover, given
+any $r$ between $1$ and $s$, the reindexing may be chosen so that
+\[
+  G=H_1\times\cdots\times H_r\times K_{r+1}\times\cdots\times K_s.
+\]
+\end{theorem}
+
+\begin{proof}
+The last claim is stronger than saying that the factors are determined up
+to isomorphism: one can replace factors of one decomposition by suitable
+factors from the other. We prove the case $r=1$. Induction on $r$ gives
+the general case.
+
+Let $\pi_i\colon G\to H_i$ and $\lambda_i\colon H_i\to G$ be the
+projections and inclusions from the first decomposition. Let
+$\sigma_j\colon G\to K_j$ and $\mu_j\colon K_j\to G$ be the projections
+and inclusions from the second decomposition. The maps $\lambda_i\pi_i$ and
+$\mu_j\sigma_j$ are normal endomorphisms of $G$.
+
+By Lemma~\ref{lem:6.28}, every partial sum of the maps $\mu_j\sigma_j$ is a
+normal endomorphism of $G$. Also
+\[
+  1_{H_1}=\pi_1\lambda_1
+  =\pi_1\circ 1_G\circ\lambda_1
+  =\pi_1\circ\Bigl(\sum_j\mu_j\sigma_j\Bigr)\circ\lambda_1
+  =\sum_j\pi_1\mu_j\sigma_j\lambda_1.
+\]
+Each partial sum on the right is a normal endomorphism of $H_1$. If every
+summand $\pi_1\mu_j\sigma_j\lambda_1$ were nilpotent, then
+Corollary~\ref{cor:6.35} would make their sum $1_{H_1}$ nilpotent, a
+contradiction. Thus some $\pi_1\mu_j\sigma_j\lambda_1$ is not nilpotent.
+The group $H_1$ cannot be split as a direct product and has both chain
+conditions by Lemma~\ref{lem:6.29}(ii). Hence Corollary~\ref{cor:6.33} shows that this
+map is an automorphism of $H_1$. Reindex so that
+$\pi_1\mu_1\sigma_1\lambda_1$ is an automorphism of $H_1$, and let $\gamma$
+be its inverse.
+
+We claim that $\sigma_1\lambda_1\colon H_1\to K_1$ is an isomorphism. By
+definition,
+\[
+  (\gamma\pi_1\mu_1)(\sigma_1\lambda_1)=1_{H_1}.
+\]
+Let $\theta=\sigma_1\lambda_1\gamma\pi_1\mu_1\colon K_1\to K_1$. Then
+$\theta^2=\theta$, because the middle factor
+$\gamma\pi_1\mu_1\sigma_1\lambda_1$ is $1_{H_1}$. Also
+\[
+  1_{H_1}=1_{H_1}^2
+  =\gamma\pi_1\mu_1\sigma_1\lambda_1
+   \gamma\pi_1\mu_1\sigma_1\lambda_1
+  =\gamma\pi_1\mu_1\theta\sigma_1\lambda_1,
+\]
+so $\theta\ne0$. If $\theta$ were nilpotent, then $\theta^2=\theta$ would
+force $\theta=0$, a contradiction. By Corollary~\ref{cor:6.33} applied to
+the group $K_1$, which cannot be split further, $\theta$ is an automorphism.
+Thus $\theta$ is an automorphism of $K_1$. Since
+$\theta^2=\theta$, multiplying by $\theta^{-1}$ gives $\theta=1$.
+Therefore $\sigma_1\lambda_1$ has the two-sided inverse
+$\gamma\pi_1\mu_1$, and it is an isomorphism.
+
+Now $\sigma_1$ sends $K_2\times\cdots\times K_t$ to $1$, while
+$\sigma_1\lambda_1$ restricts to an isomorphism on $H_1$. Therefore
+\[
+  H_1\cap(K_2\times\cdots\times K_t)=1.
+\]
+Let $G^*=\langle H_1,K_2\times\cdots\times K_t\rangle\le G$. Then
+\[
+  G^*=H_1\times K_2\times\cdots\times K_t.
+\]
+If $x\in G$, then $x=k_1k_2\cdots k_t$ with $k_j\in K_j$. Since
+$H_1$ commutes with $K_2\times\cdots\times K_t$, the map
+$\beta\colon G\to G$ defined by
+\[
+  \beta(x)=\pi_1\mu_1(k_1)k_2\cdots k_t
+\]
+is an endomorphism. It is a sum of normal endomorphisms, so it is normal.
+Also $\beta$ is an injection with image $G^*$: on $H_1$ it acts as the
+surjection $\gamma^{-1}$, and on each $K_j$ with $j\ge2$ it acts as the
+identity. By Lemma~\ref{lem:6.31}, $\beta$ is a surjection. Thus
+$G=G^*=H_1\times K_2\times\cdots\times K_t$. Finally,
+\[
+  K_2\times\cdots\times K_t\cong G/H_1\cong H_2\times\cdots\times H_s,
+\]
+so the remaining uniqueness assertions follow by induction on
+$\max\{s,t\}$.
+\end{proof}
+
+\begin{exercise}
+\label{exr:6.29}
+Show that the following groups cannot be written as a direct product of
+two nontrivial groups: $\mathbb{Z}$;
+$\mathbb{Z}_{p^n}$; $\mathbb{Q}$; $S_n$; $D_{2n}$; $Q_n$; simple groups;
+nonabelian groups of order $p^3$; $A_4$; the group $T$ of order $12$ (see
+Theorem~\ref{thm:4.24}).
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.30}
+Assuming the Basis Theorem, use the Krull--Schmidt theorem to prove the
+Fundamental Theorem of Finite Abelian Groups.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.31}
+If $G$ has both chain conditions, then there is no proper subgroup $H$ of
+$G$ with $G\cong H$, and there is no proper normal subgroup $K$ of $G$ with
+$G/K\cong G$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.32}
+Assume that $G$ has both chain conditions. If there is a group $H$ with
+$G\times G\cong H\times H$, then $G\cong H$. (Hint. Use
+Lemma~\ref{lem:6.29}(ii).)
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.33}
+Let $G$ have both chain conditions. If $G\cong A\times B$ and
+$G\cong A\times C$, then $B\cong C$.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:6.34}
+Let $G$ be the additive group of $\mathbb{Z}[x]$. Prove that
+$G\times\mathbb{Z}\cong G\times\mathbb{Z}\times\mathbb{Z}$, but that
+$\mathbb{Z}\not\cong\mathbb{Z}\times\mathbb{Z}$.
+\end{exercise}
+
+\begin{definition}
+\label{def:6.27}
+A subgroup $H\le G$ is \emph{subnormal} if there is a normal series
+\[
+  G\ge G_1\ge G_2\ge\cdots\ge H\ge1.
+\]
+\end{definition}
+
+\begin{exercise}
+\label{exr:6.35}
+Recall from Definition~\ref{def:6.27} that a subgroup $H\le G$ is a term
+of a normal series of $G$.
+\begin{enumerate}[label=(\roman*)]
+  \item Give an example of a subgroup that is not a term of any normal
+        series of the group.
+  \item Give an example of a subgroup that is a term of a normal series but
+        is not a normal subgroup.
+  \item If $G$ has a composition series and if $H$ is a term of a normal
+        series of $G$, then $G$ has a composition series one of whose terms
+        is $H$.
+  \item A group $G$ has a composition series if and only if it has both
+        chain conditions on subgroups that are terms of normal series of $G$.
+\end{enumerate}
+\end{exercise}
+
+\section{Operator Groups}
+
+A generalization of modules lets us extend some earlier theorems in a
+straightforward way. We present new results with old proofs.
+
+\begin{definition}
+\label{def:6.28}
+Let $\Omega$ be a set and let $G$ be a group. Then $\Omega$ is a set of
+\emph{operators} on $G$, and $G$ is an \emph{$\Omega$-group}, if there is a
+function $\Omega\times G\to G$, written $(\omega,g)\mapsto\omega g$, such
+that
+\[
+  \omega(gh)=(\omega g)(\omega h)
+\]
+for all $\omega\in\Omega$ and $g,h\in G$.
+\end{definition}
+
+Every operator fixes the identity. Indeed, taking $g=h=1$ gives
+$\omega1=(\omega1)(\omega1)$, so $\omega1=1$ after cancellation.
+
+\lean{GroupTheoryBook.Chapter6.OmegaGroup}
+\leancaption{Lean definition: an omega-group is a group with a set of operators}
+\begin{leancode}
+-- Lean definition: an omega-group is a group with a set of operators.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter6.omegaGroup_act_one}
+\leancaption{Lean proof: every operator of an omega-group fixes the identity}
+\begin{leancode}
+-- Lean proof: every operator of an omega-group fixes the identity.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+theorem omegaGroup_act_one (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    (ω : Ω) : X.act ω 1 = 1 := by
+  have h := X.act_mul ω 1 1
+  rw [one_mul] at h
+  calc X.act ω 1 = (X.act ω 1)⁻¹ * (X.act ω 1 * X.act ω 1) := by
+        rw [← mul_assoc, inv_mul_cancel, one_mul]
+    _ = (X.act ω 1)⁻¹ * X.act ω 1 := by rw [← h]
+    _ = 1 := inv_mul_cancel _
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{definition}
+\label{def:6.29}
+If $G$ and $H$ are $\Omega$-groups, then a function $\varphi\colon G\to H$
+is an \emph{$\Omega$-map} if $\varphi$ is a homomorphism such that
+$\varphi(\omega g)=\omega\varphi(g)$ for all $\omega\in\Omega$ and
+$g\in G$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter6.OmegaMap}
+\leancaption{Lean definition: an omega-map is a homomorphism that commutes with the operators}
+\begin{leancode}
+-- Lean definition: an omega-map is a homomorphism that commutes with operators.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+structure OmegaMap (Ω : Type*) {G H : Type*} [Group G] [Group H]
+    (X : OmegaGroup Ω G) (Y : OmegaGroup Ω H) where
+  toMonoidHom : G →* H
+  map_act : ∀ (ω : Ω) (g : G), toMonoidHom (X.act ω g) = Y.act ω (toMonoidHom g)
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{definition}
+\label{def:6.30}
+If $G$ is an $\Omega$-group, then a subgroup $H\le G$ is an
+\emph{admissible subgroup} if $\omega h\in H$ for all $\omega\in\Omega$
+and $h\in H$.
+\end{definition}
+
+\lean{GroupTheoryBook.Chapter6.IsAdmissible}
+\leancaption{Lean definition: an admissible subgroup is closed under all operators}
+\begin{leancode}
+-- Lean definition: an admissible subgroup is closed under all operators.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+def IsAdmissible (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    (H : Subgroup G) : Prop :=
+  ∀ ω : Ω, ∀ h ∈ H, X.act ω h ∈ H
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+\begin{example}
+\label{ex:6.3}
+If $\Omega=\varnothing$, then an $\Omega$-group is just a group, every
+homomorphism is an $\Omega$-map, and every subgroup is admissible.
+\end{example}
+
+\begin{example}
+\label{ex:6.4}
+If $G$ is an abelian group and $\Omega$ is a ring, then every
+$\Omega$-module is an $\Omega$-group, every $\Omega$-homomorphism is an
+$\Omega$-map, and every subgroup closed under scalar multiplication is
+admissible.
+\end{example}
+
+\begin{example}
+\label{ex:6.5}
+If $\Omega$ is the set of all conjugations of a group $G$, then $G$ is an
+$\Omega$-group whose admissible subgroups are the normal subgroups. An
+$\Omega$-map of $G$ to itself is a normal endomorphism. An
+$\Omega$-isomorphism between $\Omega$-groups is called a \emph{central
+isomorphism}.
+\end{example}
+
+\begin{example}
+\label{ex:6.6}
+If $\Omega$ is the set of all automorphisms of a group $G$, then $G$ is an
+$\Omega$-group whose admissible subgroups are the characteristic subgroups.
+\end{example}
+
+\begin{example}
+\label{ex:6.7}
+If $\Omega$ is the set of all endomorphisms of a group $G$, then $G$ is an
+$\Omega$-group whose admissible subgroups are the fully invariant
+subgroups.
+\end{example}
+
+All the elementary results of Chapter~2 (and their proofs) carry over for
+$\Omega$-groups. For example, the intersection of admissible subgroups is
+admissible.
+
+\lean{GroupTheoryBook.Chapter6.isAdmissible_inf}
+\leancaption{Lean proof: the intersection of two admissible subgroups is admissible}
+\begin{leancode}
+-- Lean proof: the intersection of two admissible subgroups is admissible.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+def IsAdmissible (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    (H : Subgroup G) : Prop :=
+  ∀ ω : Ω, ∀ h ∈ H, X.act ω h ∈ H
+
+theorem isAdmissible_inf (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    {H K : Subgroup G} (hH : IsAdmissible Ω X H) (hK : IsAdmissible Ω X K) :
+    IsAdmissible Ω X (H ⊓ K) := by
+  intro ω x hx
+  exact ⟨hH ω x hx.1, hK ω x hx.2⟩
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+Also, if $H$ and $K$ are admissible subgroups and at least one of them is
+normal, then $HK$ is admissible. If $H$ is a normal admissible subgroup of
+an $\Omega$-group $G$, then the quotient group $G/H$ is an $\Omega$-group
+with $\omega(gH)=(\omega g)H$. The kernel of an $\Omega$-map is an
+admissible normal subgroup.
+
+\lean{GroupTheoryBook.Chapter6.omegaMap_ker_admissible}
+\leancaption{Lean proof: the kernel of an omega-map is an admissible subgroup}
+\begin{leancode}
+-- Lean proof: the kernel of an omega-map is an admissible subgroup.
+import Mathlib
+
+namespace GroupTheoryBook.Chapter6
+
+structure OmegaGroup (Ω : Type*) (G : Type*) [Group G] where
+  act : Ω → G → G
+  act_mul : ∀ (ω : Ω) (g h : G), act ω (g * h) = act ω g * act ω h
+
+def IsAdmissible (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    (H : Subgroup G) : Prop :=
+  ∀ ω : Ω, ∀ h ∈ H, X.act ω h ∈ H
+
+theorem omegaGroup_act_one (Ω : Type*) {G : Type*} [Group G] (X : OmegaGroup Ω G)
+    (ω : Ω) : X.act ω 1 = 1 := by
+  have h := X.act_mul ω 1 1
+  rw [one_mul] at h
+  calc X.act ω 1 = (X.act ω 1)⁻¹ * (X.act ω 1 * X.act ω 1) := by
+        rw [← mul_assoc, inv_mul_cancel, one_mul]
+    _ = (X.act ω 1)⁻¹ * X.act ω 1 := by rw [← h]
+    _ = 1 := inv_mul_cancel _
+
+structure OmegaMap (Ω : Type*) {G H : Type*} [Group G] [Group H]
+    (X : OmegaGroup Ω G) (Y : OmegaGroup Ω H) where
+  toMonoidHom : G →* H
+  map_act : ∀ (ω : Ω) (g : G), toMonoidHom (X.act ω g) = Y.act ω (toMonoidHom g)
+
+theorem omegaMap_ker_admissible (Ω : Type*) {G H : Type*} [Group G] [Group H]
+    (X : OmegaGroup Ω G) (Y : OmegaGroup Ω H) (φ : OmegaMap Ω X Y) :
+    IsAdmissible Ω X φ.toMonoidHom.ker := by
+  intro ω g hg
+  change φ.toMonoidHom (X.act ω g) = 1
+  rw [φ.map_act ω g]
+  have hg' : φ.toMonoidHom g = 1 := hg
+  rw [hg']
+  exact omegaGroup_act_one Ω Y ω
+
+end GroupTheoryBook.Chapter6
+\end{leancode}
+
+The first isomorphism theorem holds, and so do the second and third
+isomorphism theorems and the correspondence theorem. The direct product of
+$\Omega$-groups $H$ and $K$ becomes an $\Omega$-group if we define
+$\omega(h,k)=(\omega h,\omega k)$.
+
+\begin{definition}
+\label{def:6.31}
+An $\Omega$-group $G$ is \emph{$\Omega$-simple} if it has no admissible
+subgroups other than $1$ and $G$.
+\end{definition}
+
+An admissible normal subgroup $H$ of an $\Omega$-group $G$ is maximal such
+if and only if $G/H$ is $\Omega$-simple.
+
+If $\Omega$ is a ring, then an $\Omega$-module $V$ with no subgroups closed
+under scalar multiplication other than $0$ and $V$ is $\Omega$-simple. In
+particular, when $\Omega$ is a field, a one-dimensional $\Omega$-module is
+$\Omega$-simple. If $\Omega$ is the set of all conjugations of $G$, then
+$\Omega$-simple groups are just simple groups in the usual sense. If
+$\Omega$ is the set of all automorphisms of a finite group $G$, then $G$ is
+$\Omega$-simple if and only if it is a direct product of isomorphic simple
+groups (Theorem~\ref{thm:5.26}). Such a group is also called simple for
+characteristic subgroups.
+
+We call attention to three generalizations of results from groups to
+$\Omega$-groups. The proofs are routine adaptations of the proofs we have
+given for groups.
+
+\begin{definition}
+\label{def:6.32}
+Let $G$ be an $\Omega$-group. An \emph{$\Omega$-series} for $G$ is a normal
+series $G=G_0\ge G_1\ge\cdots\ge G_n=1$ with each $G_i$ admissible. An
+\emph{$\Omega$-composition series} is an $\Omega$-series whose factor groups
+are $\Omega$-simple.
+\end{definition}
+
+If $V$ is abelian and $\Omega$ is a ring, then every normal series
+$V=V_0\ge V_1\ge\cdots\ge V_t=1$ whose terms are subgroups closed under
+scalar multiplication is an $\Omega$-series. It is an $\Omega$-composition
+series if each $V_i/V_{i+1}$ is $\Omega$-simple. In particular, if $\Omega$
+is a field, then $V$ is a vector space and the factors are one-dimensional
+spaces.
+
+If $\Omega$ is the set of all conjugations of $G$, then an $\Omega$-series
+is a normal series $G=G_0\ge G_1\ge\cdots\ge G_n=1$ in which each $G_i$ is
+a normal subgroup of $G$. Such a normal series is called a \emph{chief
+series} or a \emph{principal series}. If $\Omega$ is the set of all
+automorphisms of $G$, then an $\Omega$-series is a normal series in which
+each term is a characteristic subgroup of $G$. Both the Zassenhaus lemma
+and the Schreier refinement theorem carry over for $\Omega$-groups. It
+follows that a generalized Jordan--H\"older theorem is true.
+
+\begin{theorem}[Jordan--H\"older]
+\label{thm:6.37}
+Every two $\Omega$-composition series of an $\Omega$-group are equivalent.
+That is, they have the same length and $\Omega$-isomorphic factor groups, up
+to order.
+\end{theorem}
+
+One can now prove that if $V$ is a finite-dimensional vector space over a
+field $k$, then the size $n$ of a basis $\{v_1,\dots,v_n\}$ depends only
+on $V$. For $i\ge0$, define subspaces $V_i$ of $V$ by
+$V_i=\langle v_{i+1},\dots,v_n\rangle$. Then
+$V=V_0\ge V_1\ge\cdots\ge V_n=0$ is a $k$-composition series for $V$,
+where $\Omega=k$. Indeed, the factor spaces are all isomorphic to $k$, and
+so they are $k$-simple. Therefore the dimension of $V$ is well defined: it
+is the length of a composition series of $V$.
+
+Here are two more applications. Any two chief series of a group have
+centrally isomorphic factor groups, with $\Omega$ the set of conjugations.
+Any two characteristic series whose factor groups are products of
+isomorphic simple groups have isomorphic factor groups, with $\Omega$ the
+set of automorphisms.
+
+\begin{theorem}[Fitting's Lemma]
+\label{thm:6.38}
+Let $G$ be an $\Omega$-group with both chain conditions on admissible
+subgroups, and let $\varphi$ be an $\Omega$-endomorphism of $G$. Then
+$G=H\times K$, where $H$ and $K$ are admissible subgroups, $\varphi|_H$ is
+nilpotent, and $\varphi|_K$ is a surjection.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:6.32} applies with normal subgroups replaced
+by admissible subgroups.
+
+Let $V$ be a finite-dimensional vector space over a field $k$, and let
+$T\colon V\to V$ be a linear transformation. Then $V=U\oplus W$, where $U$
+and $W$ are $T$-invariant, $T|_U$ is nilpotent, and $T|_W$ is nonsingular.
+We take $\Omega=k$ and use that a surjective map on a finite-dimensional
+space is invertible. The matrix version of Fitting's lemma says that every
+$n\times n$ matrix over a field $k$ is similar to a direct sum of a
+nilpotent matrix and a nonsingular matrix.
+
+\begin{definition}
+\label{def:6.33}
+An $\Omega$-group $G$ is \emph{$\Omega$-indecomposable} if it is not the
+direct product of two nontrivial admissible subgroups.
+\end{definition}
+
+\begin{theorem}[Krull--Schmidt]
+\label{thm:6.39}
+Let $G$ be an $\Omega$-group with both chain conditions on admissible
+subgroups. If
+\[
+  G=H_1\times\cdots\times H_s=K_1\times\cdots\times K_t
+\]
+are two decompositions of $G$ into $\Omega$-indecomposable factors, then
+$s=t$ and there is a reindexing so that $H_i\cong K_i$ as $\Omega$-groups
+for all $i$. Moreover, given any $r$ between $1$ and $s$, the reindexing
+may be chosen so that
+$G=H_1\times\cdots\times H_r\times K_{r+1}\times\cdots\times K_s$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:6.36} applies with normal subgroups replaced
+by admissible subgroups and endomorphisms replaced by $\Omega$-endomorphisms.
+
+\section{Selected Answers}
+
+\paragraph{6.1.}
+Write $G=\bigoplus_p G_p$ and $k=\prod p^{b_p}$. It is enough to find a
+subgroup of each $G_p$ of order $p^{b_p}$. Write
+$G_p=\bigoplus_{i=1}^t\langle x_i\rangle$ with $|x_i|=p^{a_i}$. Then
+$\sum a_i=v_p(|G|)\ge b_p$. Choose integers $c_i$ with $0\le c_i\le a_i$
+and $\sum c_i=b_p$. Then
+$\bigoplus_i\langle p^{a_i-c_i}x_i\rangle$ has order $p^{b_p}$. The
+product over $p$ is a subgroup of $G$ of order $k$.
+
+\paragraph{6.2.}
+By Theorem~\ref{thm:6.5}, $G\cong\bigoplus_{i=1}^t\mathbb{Z}_{p^{a_i}}$
+with $a_i\ge1$. If $t\ge2$, then the elements
+$p^{a_1-1}x_1$ and $p^{a_2-1}x_2$ generate two different subgroups of order
+$p$. Hence $t=1$, and $G$ is cyclic.
+
+\paragraph{6.3.}
+Reduce first to a $p$-primary group $G$. Write
+$G=\bigoplus_{i=1}^t\langle x_i\rangle$ with $|x_i|=p^{a_i}$ and
+$a_1\le\cdots\le a_t$. For each $i$, choose $y_i\in G$ of order $p^{a_t}$
+whose $i$th coordinate is a generator of $\langle x_i\rangle$ and whose $t$th
+coordinate is a generator of $\langle x_t\rangle$. The images of
+$y_1,\dots,y_t$ in $G/pG$ form a basis, so the $y_i$ generate $G$ by the
+Burnside basis theorem. Combining these elements over all primes gives
+generators of $G$ of largest order. In $D_8$, the elements of largest order
+are $r$ and $r^3$, and they generate only $\langle r\rangle$.
+
+\paragraph{6.4.}
+Write $G=\bigoplus_{i=1}^t\langle x_i\rangle$ with $|x_i|=p^{a_i}$ and
+$a_1\ge\cdots\ge a_t$. The element $x$ has order $p^{a_1}$, so some
+coordinate of $x$ has order $p^{a_1}$. Reorder the factors so that this is
+the first coordinate. Then the first coordinate of $x$ generates
+$\langle x_1\rangle$. Define an endomorphism $\psi$ of $G$ by
+$\psi(x_1)=x$ and $\psi(x_i)=x_i$ for $i\ge2$. It is an automorphism,
+because in coordinates its matrix is triangular with an invertible diagonal
+entry. Hence $\langle x\rangle=\psi(\langle x_1\rangle)$ is a direct
+factor of $G$.
+
+\paragraph{6.5.}
+If $G=\bigoplus_{i=1}^t\langle x_i\rangle$ with $|x_i|=m_i$, then
+$|G|=\prod m_i$. Also the exponent of $G$ is $\operatorname{lcm}(m_i)=m_t$,
+because $m_1\mid\cdots\mid m_t$.
+
+\paragraph{6.6.}
+The quotient $G/pG$ is elementary abelian. A subgroup $H\le G$ is maximal
+if and only if it contains $pG$ and $H/pG$ is a maximal subspace of
+$G/pG$. The intersection of the maximal subspaces of a vector space is
+$0$. Hence $\Phi(G)=pG$. By the Burnside basis theorem,
+$d(G)=\dim_{\mathbb{Z}_p}G/\Phi(G)=\dim_{\mathbb{Z}_p}G/pG$.
+
+\paragraph{6.7.}
+Both groups are vector spaces over $\mathbb{Z}_p$. Thus
+$d(G\oplus H)=\dim(G\oplus H)=\dim G+\dim H=d(G)+d(H)$.
+
+\paragraph{6.8.}
+Each summand $\mathbb{Z}_{p^m}$ contributes a copy of $\mathbb{Z}_p$ to
+$p^nG/p^{n+1}G$. Thus $p^nG/p^{n+1}G\cong\mathbb{Z}_p^b$, which is
+elementary of rank $b$. Hence $d(p^nG/p^{n+1}G)=b$.
+
+\paragraph{6.9.}
+Multiplication by $p^n$ gives
+\[
+  p^n(G\oplus H)/p^{n+1}(G\oplus H)
+  \cong p^nG/p^{n+1}G\oplus p^nH/p^{n+1}H.
+\]
+Apply $d$ and use Exercise~\ref{exr:6.7}. Subtract the equation for $n+1$
+from the equation for $n$.
+
+\paragraph{6.10.}
+(i) For every prime $p$ and every $n\ge0$, Exercise~\ref{exr:6.9} gives
+$u_p(n,A)+u_p(n,C)=u_p(n,B)+u_p(n,C)$. Hence $u_p(n,A)=u_p(n,B)$ for all
+$p,n$, and Corollary~\ref{cor:6.12} and Theorem~\ref{thm:6.13} give
+$A\cong B$.
+
+(ii) Exercise~\ref{exr:6.9} gives
+$2u_p(n,A)=u_p(n,A\oplus A)=u_p(n,B\oplus B)=2u_p(n,B)$. Hence
+$u_p(n,A)=u_p(n,B)$ for all $p,n$, and $A\cong B$.
+
+\paragraph{6.11.}
+(i) A partition of $e$ gives the orders $p^{e_1},\dots,p^{e_r}$ of the
+primary cyclic factors. Theorem~\ref{thm:6.11} says that these orders
+determine the group.
+
+(ii) Use the primary decomposition and apply (i) to each prime factor.
+
+(iii) $864=2^5\cdot3^3$. The partition numbers are $P(5)=7$ and $P(3)=3$.
+Thus there are $7\cdot3=21$ abelian groups of order $864$.
+
+\paragraph{6.12.}
+(i) We have $u_p(1,G)=2$ and $u_p(n,G)=0$ for $n\ne1$. Also
+$H\cong\mathbb{Z}_p^2$ and $G/H\cong\mathbb{Z}_p^2$, so $u_p(0,H)=2$,
+$u_p(0,G/H)=2$, and all other values are $0$. Thus $u_p$ is not additive
+for a quotient.
+
+(ii) For a finite abelian group $G$, let $N_G(p^n)$ be the number of
+elements $x$ with $p^nx=0$. This is the number of elements of order
+dividing $p^n$. Write $G_p\cong\bigoplus_i\mathbb{Z}_{p^{a_i}}$. Then
+$N_G(p^n)=p^{\sum_i\min(n,a_i)}$. The differences
+$\log_p N_G(p^n)-\log_p N_G(p^{n-1})$ count the factors of order at least
+$p^n$. Thus the numbers $N_G(p^n)$ determine the elementary divisor list.
+The hypothesis gives the same values for $G$ and $H$, so
+Theorem~\ref{thm:6.13} gives $G\cong H$.
+
+\paragraph{6.13.}
+Let $G^*=\operatorname{Hom}(G,\mathbb{C}^*)$ be the character group of a
+finite abelian group $G$. A finite abelian group is isomorphic to its
+character group. The quotient map $G\to G/H$ gives a map $(G/H)^*\to G^*$ by
+composition. This map is injective. Hence $G$ contains a subgroup isomorphic to
+$(G/H)^*\cong G/H$.
+
+\paragraph{6.14.}
+If $n=\prod p^e$, then $U(\mathbb{Z}_n)\cong\prod U(\mathbb{Z}_{p^e})$.
+For odd $p$, the group $U(\mathbb{Z}_{p^e})$ is cyclic of order
+$(p-1)p^{e-1}$ by Theorem~\ref{thm:6.7}. Its elementary divisor list is
+$p^{e-1}$ (when $e\ge2$) together with the primary cyclic factors of
+$p-1$. For $p=2$, the group is trivial when $e=1$, is
+$\mathbb{Z}_2$ when $e=2$, and is $\mathbb{Z}_2\oplus\mathbb{Z}_{2^{e-2}}$
+when $e\ge3$.
+
+\paragraph{6.15.}
+Write $n=\prod p_i^{e_i}$. Exercise~\ref{exc:2.62}(ii) gives
+$\mathbb{Z}/n\mathbb{Z}\cong\bigoplus_i\mathbb{Z}/p_i^{e_i}\mathbb{Z}$.
+If $n=\prod q_j^{f_j}$ is a second factorization, then the same argument
+gives a second primary decomposition. By Theorem~\ref{thm:6.13}, the
+elementary divisor lists agree. Hence the two lists of prime powers
+$p_i^{e_i}$ and $q_j^{f_j}$ agree, so the factorization is unique.
+
+\paragraph{6.16.}
+A subgroup $W\le R$ is closed under scalar multiplication exactly when
+$rw\in W$ for all $r\in R$ and $w\in W$. This is the definition of an
+ideal.
+
+\paragraph{6.17.}
+(i) Let $W_\alpha$ be subgroups closed under scalar multiplication. If
+$w\in\bigcap_\alpha W_\alpha$ and $r\in R$, then $rw\in W_\alpha$ for all
+$\alpha$, so $rw\in\bigcap_\alpha W_\alpha$.
+
+(ii) Let $S$ be the set of finite sums $\sum r_ix_i$ with $r_i\in R$ and
+$x_i\in X$. Then $S$ contains $X$ and is closed under addition and scalar
+multiplication. Thus $S$ is one of the subgroups in the intersection, so
+$\langle X\rangle\le S$. Conversely, every such subgroup contains $X$,
+hence contains every finite sum $\sum r_ix_i$. Thus $S\le\langle X\rangle$.
+For $X=\{v\}$, the finite sums are just $\{rv:r\in R\}$.
+
+\paragraph{6.19.}
+If $W$ is closed under multiplication by $k[x]$, then it is closed under
+constant polynomials, so it is a $k$-subspace. It is also closed under
+multiplication by $x$, so $T(W)\le W$. Conversely, if $W$ is a subspace
+with $T(W)\le W$, then $T^i(W)\le W$ for every $i$. Thus
+$f(T)W\le W$ for every polynomial $f(x)$.
+
+\paragraph{6.22.}
+Define $\varphi\colon R/\operatorname{ord}(v)\to\langle v\rangle$ by
+$\varphi(r+\operatorname{ord}(v))=rv$. This map is well defined, and it is
+an $R$-homomorphism. It is surjective because $v$ generates the module. Its
+kernel is $0$, because $rv=0$ exactly when $r\in\operatorname{ord}(v)$.
+Hence $\varphi$ is an isomorphism. An isomorphism sends a generator $v$ to
+a generator $\varphi(v)$, and $\operatorname{ord}(\varphi(v))$ equals
+$\operatorname{ord}(v)$, because $\varphi(rv)=r\varphi(v)$. Thus two
+cyclic modules are isomorphic exactly when their generators have the same
+order ideal.
+
+\paragraph{6.23.}
+Define $\varphi\colon R\to R/(a)\oplus R/(b)$ by
+$\varphi(r)=(r+(a),r+(b))$. Its kernel is $(a)\cap(b)=(ab)$, because $a$
+and $b$ are relatively prime. It is surjective: given $(u+(a),v+(b))$,
+choose $r\in R$ with $r\equiv u\pmod a$ and $r\equiv v\pmod b$. Then
+$R/(ab)\cong R/(a)\oplus R/(b)$.
+
+\paragraph{6.24.}
+Let $A=C(g)$ be a companion matrix. By Lemma~\ref{lem:6.18}, the
+characteristic polynomial of $A$ is $g(x)$. The module $V_A$ is generated
+by $v$ with $\operatorname{ord}(v)=(g(x))$. The minimum polynomial is the
+generator with leading coefficient $1$ of the ideal of polynomials $f$ with
+$f(A)=0$. This is the
+same ideal, so the minimum polynomial is $g(x)$.
+
+\paragraph{6.25.}
+(i) The groups $\mathbb{Z}_4\oplus\mathbb{Z}_2\oplus\mathbb{Z}_2$ and
+$\mathbb{Z}_4\oplus\mathbb{Z}_4$ both have order $16$ and minimal exponent
+$4$, and they are not isomorphic.
+
+(ii) Let $N$ be the $2\times2$ nilpotent Jordan block
+$\begin{pmatrix}0&1\\0&0\end{pmatrix}$. The matrices
+$N\oplus N$ and $N\oplus0\oplus0$ are $4\times4$ matrices over
+$\mathbb{C}$. Both have characteristic polynomial $x^4$ and minimum
+polynomial $x^2$. They are not similar, because they have different Jordan
+block sizes.
+
+\paragraph{6.26.}
+Let $P$ be the diagonal matrix $\operatorname{diag}(1,b/b')$. Then
+\[
+  P\begin{pmatrix}a&b\\0&c\end{pmatrix}P^{-1}
+  =\begin{pmatrix}a&b'\\0&c\end{pmatrix}.
+\]
+Thus the two matrices are similar.
+
+\paragraph{6.27.}
+If $A$ and $B$ are similar over $k$, then they are similar over the larger
+field $K$. Conversely, suppose that they are similar over $K$. By
+Theorem~\ref{thm:6.25}, both matrices are similar over $k$ to their
+rational canonical forms. A rational canonical form over $k$ is also a
+rational canonical form over $K$, because its companion matrices and their
+invariant factors lie in $k[x]$. Two rational canonical forms that are
+similar over $K$ are equal by Theorem~\ref{thm:6.25}. Hence $A$ and $B$
+have the same rational canonical form over $k$, and they are similar over
+$k$.
+
+\paragraph{6.28.}
+(i) Over an algebraically closed field, Theorem~\ref{thm:6.21} gives a
+Jordan canonical form $J$. Write $J=D+N$, where $D$ is the diagonal part
+and $N=J-D$. Then $N$ is nilpotent, and $D$ and $N$ commute. Conjugating
+back gives $A=D'+N'$ with the same properties.
+
+(ii) If $A$ is nonsingular, then the diagonal entries of its Jordan form
+$D$ are nonzero, so $D$ is invertible. Let $U=D^{-1}A$. Since $D$ commutes
+with $A$, we have $U=E+D^{-1}N$, and $D^{-1}N$ is nilpotent. Thus $U$ is
+unipotent, and $A=DU$ with $DU=UD$.
+
+\paragraph{6.30.}
+By the Basis Theorem, a finite abelian group $G$ is a direct sum of
+primary cyclic groups, and each such group cannot be split further. A finite
+group has both chain conditions. The Krull--Schmidt theorem
+(Theorem~\ref{thm:6.36}) shows that the list of isomorphic factors is the
+same for every such decomposition. The orders of these factors are exactly the
+primary cyclic factors in the elementary divisor list, so the group is
+determined by that list.
+
+\paragraph{6.32.}
+First, $H$ has both chain conditions: since $G\times G\cong H\times H$ has
+both chain conditions, Lemma~\ref{lem:6.29}(ii) gives both chain conditions
+for $H\times H$, and then for $H$. Decompose $G$ and $H$ into
+factors that cannot be split further by Lemma~\ref{lem:6.30}. By
+Krull--Schmidt, each such factor $I$ occurs in $G\times G$ an even number
+$2m_I(G)$ of times, and this equals $2m_I(H)$. Hence $m_I(G)=m_I(H)$ for
+every $I$, and $G\cong H$.
+
+\paragraph{6.33.}
+The groups $A$, $B$, and $C$ have both chain conditions, because each is a
+direct factor of $G$ and Lemma~\ref{lem:6.29}(ii) applies. Decompose $A$,
+$B$, and $C$ into factors that cannot be split further by
+Lemma~\ref{lem:6.30}. The isomorphisms $G\cong A\times B$ and
+$G\cong A\times C$ give two ways to write $G$ as a direct product of such
+factors. By Krull--Schmidt, the two lists of factors are equal. Removing the
+factors of $A$ from both lists leaves the same list of factors for $B$ and
+for $C$. Hence $B\cong C$.
+
+\paragraph{6.34.}
+Let $\{e_0,e_1,e_2,\dots\}$ be the basis $\{1,x,x^2,\dots\}$ of
+$G=\mathbb{Z}[x]$. A basis of $G\times\mathbb{Z}\times\mathbb{Z}$ is
+$\{e_0,e_1,\dots;u,v\}$. Define a homomorphism by $e_0\mapsto u$,
+$e_{i+1}\mapsto e_i$ for $i\ge0$, and the extra generator of
+$G\times\mathbb{Z}$ maps to $v$. This map sends a basis to a basis, so it is
+an isomorphism. The group $\mathbb{Z}$ is cyclic, while
+$\mathbb{Z}\times\mathbb{Z}$ is not cyclic, so they are not isomorphic.
+
+\paragraph{6.35.}
+(i) In $S_3$, a subgroup $H$ of order $2$ is not a term of any normal series
+of $S_3$. The only nontrivial proper normal subgroup of $S_3$ is $A_3$, so
+no such series contains $H$.
+
+(ii) In $D_8=\langle r,s\rangle$, the subgroup $H=\langle s\rangle$ is not
+normal. It is normal in $V=\langle s,r^2\rangle$, and $V$ is normal in
+$D_8$ because it has index $2$. Thus $H$ is a term of a normal series of
+$D_8$, but it is not normal in $D_8$.
+
+(iii) Let $G=G_0\ge G_1\ge\cdots\ge G_n=H$ be a normal series. Refine
+each factor $G_i/G_{i+1}$ to a composition series. This gives a
+composition series of $G$ with $H$ as a term.
+
+(iv) If $G$ has a composition series, every subgroup that is a term of a
+normal series of $G$ is a term of some composition series by (iii). All
+composition series have the same length by the Jordan--H\"older theorem.
+Hence every chain of such subgroups has length at most this common length,
+so both chain conditions hold. Conversely, if both chain conditions hold on
+such subgroups,
+start with $G$ and choose maximal proper normal subgroups. This process
+stops by the DCC, and each factor is simple, so the resulting series is a
+composition series.
+

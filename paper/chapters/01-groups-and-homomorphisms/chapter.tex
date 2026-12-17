@@ -1,0 +1,1257 @@
+\chapter{Groups and Homomorphisms}
+\label{chap:1}
+
+This chapter follows Rotman \cite[Chapter 1]{group-theory}. Formulas for the
+roots of equations of degree three and four appeared in the sixteenth
+century. For higher degrees all attempts failed. By the middle of the
+eighteenth century, researchers knew that permutations of the roots of a
+polynomial $f(x)$ matter. The coefficients of $f(x)$ are symmetric
+functions of its roots. In 1770, J.-L. Lagrange used permutations to study
+formulas for the roots of equations of degree three and four. He viewed a
+permutation as a rearrangement, so he could not compose them. Composition
+of permutations appears in work of P. Ruffini and P. Abbati around 1800. In
+1815, A.-L. Cauchy built the calculus of permutations. N. H. Abel used this
+view in 1824 to prove that some equations of degree five have no root
+formula. In 1830, E. Galois, then 19 years old, invented groups. He
+attached a group of permutations to each polynomial and solved the problem
+completely.
+
+\section{Permutations}
+\label{sec:1.1}
+
+We start with a concrete case. Let $X=\{1,2,3\}$. Two ways to put $X$ in a new order
+are the lists $2,3,1$ and $3,2,1$. Each list defines a function from $X$
+to $X$: the first list sends $1\mapsto 2$, $2\mapsto 3$, and $3\mapsto 1$.
+The second list sends $1\mapsto 3$, $2\mapsto 2$, and $3\mapsto 1$. Both
+functions are bijective. We can compose them, and the composite is again a
+bijection.
+
+\begin{definition}
+\label{def:1.1}
+If $X$ is a nonempty set, a \emph{permutation} of $X$ is a bijection
+$\alpha\colon X\to X$. We denote the set of all permutations of $X$ by
+$S_X$.
+\end{definition}
+
+When $X=\{1,2,\dots,n\}$, we write $S_n$ instead of $S_X$. Then
+$|S_n|=n!$. A bijection $\alpha\in S_n$ can be written in two rows:
+\[
+  \alpha=
+  \begin{pmatrix}
+    1 & 2 & \cdots & n\\
+    \alpha(1) & \alpha(2) & \cdots & \alpha(n)
+  \end{pmatrix}.
+\]
+The bottom row is a rearrangement of $1,2,\dots,n$. Every rearrangement
+gives a bijection, and every bijection gives a rearrangement. The advantage
+of the bijection view is that two permutations can be multiplied. The
+product $\alpha\beta$ is the composite $\alpha\circ\beta$: first apply
+$\beta$, then apply $\alpha$. Some authors use the opposite order. We
+follow Rotman and write $\alpha\beta(1)=\alpha(\beta(1))$.
+
+\begin{example}[Multiplying two permutations]
+\label{ex:1.1}
+Let
+\[
+  \alpha=
+  \begin{pmatrix}
+    1 & 2 & 3\\
+    3 & 2 & 1
+  \end{pmatrix},
+  \qquad
+  \beta=
+  \begin{pmatrix}
+    1 & 2 & 3\\
+    2 & 3 & 1
+  \end{pmatrix}.
+\]
+Then $\alpha\beta(1)=\alpha(\beta(1))=\alpha(2)=2$, and
+$\alpha\beta(2)=\alpha(\beta(2))=\alpha(3)=1$, and
+$\alpha\beta(3)=\alpha(\beta(3))=\alpha(1)=3$. Therefore
+\[
+  \alpha\beta=
+  \begin{pmatrix}
+    1 & 2 & 3\\
+    2 & 1 & 3
+  \end{pmatrix}.
+\]
+On the other hand, $\beta\alpha(1)=\beta(3)=1$,
+$\beta\alpha(2)=\beta(2)=3$, and $\beta\alpha(3)=\beta(1)=2$. Thus
+$\beta\alpha\ne\alpha\beta$.
+\end{example}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.1}
+The identity function $1_X$ on a set $X$ is a permutation. Prove that
+$1\alpha=\alpha=\alpha 1$ for every $\alpha\in S_X$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.2}
+For each $\alpha\in S_X$, prove that there is $\beta\in S_X$ with
+$\alpha\beta=1=\beta\alpha$. Let $\beta$ be the inverse function of
+$\alpha$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.3}
+For all $\alpha,\beta,\gamma\in S_X$, prove that
+$\alpha(\beta\gamma)=(\alpha\beta)\gamma$. For functions
+$f\colon X\to Y$, $g\colon Y\to Z$, and $h\colon Z\to W$, prove that
+$h(gf)=(hg)f$.
+\end{exercise}
+\end{enumerate}
+
+\lean{GroupTheoryBook.Chapter1.permutation}
+\leancaption{Lean definition: permutations}
+\begin{leancode}
+-- Lean definition: permutations.
+import Mathlib.GroupTheory.Perm.Basic
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+def permutation (X : Type u) := Equiv.Perm X
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter1.perm_mul_assoc}
+\leancaption{Lean proof: composition of permutations is associative}
+\begin{leancode}
+-- Lean proof: composition of permutations is associative.
+import Mathlib.GroupTheory.Perm.Basic
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem perm_mul_assoc {X : Type u} (σ τ υ : Equiv.Perm X) :
+    (σ * τ) * υ = σ * (τ * υ) :=
+  mul_assoc σ τ υ
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\section{Cycles}
+\label{sec:1.2}
+
+The two-row notation is long, and it hides important features of special
+permutations. A better notation uses cycles. For example, the permutation
+$\alpha=\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix}$ sends $1$ to $2$,
+$2$ to $3$, $3$ to $4$, and $4$ to $1$. We write
+$\alpha=(1\,2\,3\,4)$.
+
+\begin{definition}
+\label{def:1.2}
+If $x\in X$ and $\alpha\in S_X$, then $\alpha$ \emph{fixes} $x$ if
+$\alpha(x)=x$. Also, $\alpha$ \emph{moves} $x$ if $\alpha(x)\ne x$.
+\end{definition}
+
+\begin{definition}
+\label{def:1.3}
+Let $i_1,i_2,\dots,i_r$ be distinct integers between $1$ and $n$. Suppose
+$\alpha\in S_n$ fixes the remaining $n-r$ integers and
+\[
+  \alpha(i_1)=i_2,\quad \alpha(i_2)=i_3,\quad \dots,\quad
+  \alpha(i_{r-1})=i_r,\quad \alpha(i_r)=i_1.
+\]
+Then $\alpha$ is an \emph{$r$-cycle}, or a cycle of length $r$. We write
+$\alpha=(i_1\,i_2\,\dots\,i_r)$.
+\end{definition}
+
+Every $1$-cycle fixes every element of $X$, so all $1$-cycles equal the
+identity. A $2$-cycle swaps a pair of elements. It is called a
+\emph{transposition}. A cycle $(i_1\,i_2\,\dots\,i_r)$ can be pictured as
+a rotation of a regular $r$-gon with vertices $i_1,\dots,i_r$. The name
+comes from the Greek word for circle. Here are three examples:
+\[
+  \begin{pmatrix}
+    1&2&3&4\\
+    2&3&4&1
+  \end{pmatrix}=(1\,2\,3\,4),
+\]
+\[
+  \begin{pmatrix}
+    1&2&3&4&5\\
+    2&4&5&1&3
+  \end{pmatrix}=(1\,2\,4)(3\,5),
+\]
+\[
+  \begin{pmatrix}
+    1&2&3&4&5\\
+    3&1&4&2&5
+  \end{pmatrix}=(1\,3\,4\,2)(5).
+\]
+
+Multiplication is easy in cycle notation. For example, let
+$\gamma=\alpha\beta$, where $\alpha=(1\,2)$ and $\beta=(1\,3\,4\,2\,5)$.
+Since multiplication is composition, $\gamma(1)=\alpha(\beta(1))=
+\alpha(3)=3$. Next, $\gamma(3)=\alpha(\beta(3))=\alpha(4)=4$, and
+$\gamma(4)=\alpha(\beta(4))=\alpha(2)=1$. We have returned to $1$. The
+smallest integer not yet evaluated is $2$. We compute
+$\gamma(2)=\alpha(\beta(2))=\alpha(5)=5$ and
+$\gamma(5)=\alpha(\beta(5))=\alpha(1)=2$. Hence
+\[
+  (1\,2)(1\,3\,4\,2\,5)=(1\,3\,4)(2\,5).
+\]
+The cycles on the right move separate sets of points.
+
+\begin{definition}
+\label{def:1.4}
+Two permutations $\alpha,\beta\in S_X$ are \emph{disjoint} if every $x$
+moved by one is fixed by the other. In symbols, if $\alpha(x)\ne x$, then
+$\beta(x)=x$, and if $\beta(y)\ne y$, then $\alpha(y)=y$. A family
+$\alpha_1,\alpha_2,\dots,\alpha_m$ is disjoint if each pair is disjoint.
+\end{definition}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.4}
+Prove that $(1\,2\,\dots\,r-1\,r)=(2\,3\,\dots\,r\,1)=\cdots=
+(r\,1\,\dots\,r-1)$. Conclude that there are exactly $r$ such notations
+for this $r$-cycle.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.5}
+If $1\le r\le n$, then $S_n$ has
+$\frac{1}{r}[n(n-1)\cdots(n-r+1)]$ $r$-cycles.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.6}
+Prove the cancellation law for permutations: if $\alpha\beta=\alpha\gamma$
+or $\beta\alpha=\gamma\alpha$, then $\beta=\gamma$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.7}
+Let $\alpha=(i_1\,i_2\,\dots\,i_r)$ and $\beta=(j_1\,j_2\,\dots\,j_s)$.
+Prove that $\alpha$ and $\beta$ are disjoint if and only if
+$\{i_1,\dots,i_r\}\cap\{j_1,\dots,j_s\}=\emptyset$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.8}
+If $\alpha$ and $\beta$ are disjoint permutations, then
+$\alpha\beta=\beta\alpha$. Thus $\alpha$ and $\beta$ commute.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.10}
+If $\alpha,\beta\in S_n$ are disjoint, prove that
+$(\alpha\beta)^k=\alpha^k\beta^k$ for all $k\ge 0$, where $\alpha^0=1$
+and $\alpha^k$ is the product of $k$ copies of $\alpha$. Is the statement
+true when $\alpha$ and $\beta$ are not disjoint?
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.12}
+Let $\alpha=(i_0\,i_1\,\dots\,i_{r-1})$ be an $r$-cycle.
+(i) Prove that $\alpha^k(i_j)=i_{j+k}$ for all $j,k\ge 0$, with
+subscripts read modulo $r$.
+(ii) Prove that $\alpha^r=1$ and $\alpha^k\ne 1$ for $1\le k<r$.
+(iii) If $\alpha=\beta_1\beta_2\cdots\beta_m$ is a product of disjoint
+cycles of lengths $r_1,\dots,r_m$, then the least positive $k$ with
+$\alpha^k=1$ is $\operatorname{lcm}\{r_1,\dots,r_m\}$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.14}
+Let $\alpha=\beta\gamma$ in $S_n$, with $\beta$ and $\gamma$ disjoint. If
+$\beta$ moves $i$, then $\alpha^k(i)=\beta^k(i)$ for all $k\ge 0$.
+Conversely, let $\alpha$ and $\beta$ be cycles with a common moved point
+$i_1$. If $\alpha^k(i_1)=\beta^k(i_1)$ for all $k\ge 1$, then
+$\alpha=\beta$.
+\end{exercise}
+\end{enumerate}
+
+\section{Factorization into Disjoint Cycles}
+\label{sec:1.3}
+
+We write one permutation as a product of cycles on separate points. Let
+\[
+  \alpha=
+  \begin{pmatrix}
+    1&2&3&4&5&6&7&8&9\\
+    6&4&1&2&5&3&8&9&7
+  \end{pmatrix}.
+\]
+Since $\alpha(1)=6$, we start with $(1\,6$. Since $\alpha(6)=3$, we
+continue with $(1\,6\,3$. Since $\alpha(3)=1$, the cycle closes. The
+smallest integer not yet used is $2$. We write $(2\,4)$, because
+$\alpha(2)=4$ and $\alpha(4)=2$. Then $5$ is fixed, and we get
+$(7\,8\,9)$. Therefore
+\[
+  \alpha=(1\,6\,3)(2\,4)(5)(7\,8\,9).
+\]
+
+\begin{theorem}
+\label{thm:1.1}
+Every permutation $\alpha\in S_n$ is either a cycle or a product of
+disjoint cycles.
+\end{theorem}
+
+\begin{proof}
+We use induction on the number $k$ of points moved by $\alpha$. If $k=0$,
+then $\alpha$ is the identity, which is a $1$-cycle. Suppose $k>0$. Choose
+a point $i_1$ moved by $\alpha$. Define $i_2=\alpha(i_1)$,
+$i_3=\alpha(i_2)$, and so on. Let $r$ be the smallest integer with
+$i_{r+1}\in\{i_1,\dots,i_r\}$. Such an $r$ exists because $X$ is finite.
+We claim that $\alpha(i_r)=i_1$. If not, then $\alpha(i_r)=i_j$ for some
+$j\ge 2$. But $\alpha(i_{j-1})=i_j$ as well, and this contradicts that
+$\alpha$ is one-to-one. Let $\sigma=(i_1\,i_2\,\dots\,i_r)$. If $r=n$,
+then $\alpha=\sigma$. If $r<n$, let $Y$ be the set of the remaining
+$n-r$ points. Then $\alpha(Y)=Y$, and $\sigma$ fixes every point of $Y$.
+On the set $\{i_1,\dots,i_r\}$, the maps $\alpha$ and $\sigma$ agree. Let
+$\alpha'$ agree with $\alpha$ on $Y$ and fix $\{i_1,\dots,i_r\}$. Then
+$\sigma$ and $\alpha'$ move separate points and $\alpha=\sigma\alpha'$. The
+permutation $\alpha'$ moves fewer than $k$ points. By induction, $\alpha'$
+is a product of cycles on separate points. Therefore $\alpha$ is such a product too.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter1.factor_into_disjoint_cycles}
+\leancaption{Lean proof: every permutation is a product of disjoint cycles}
+\begin{leancode}
+-- Lean proof: every permutation is a product of disjoint cycles.
+import Mathlib.GroupTheory.Perm.Cycle.Factors
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem factor_into_disjoint_cycles {α : Type u} [DecidableEq α] [Fintype α]
+    (σ : Equiv.Perm α) :
+    (∀ c ∈ σ.cycleFactorsFinset, c.IsCycle) ∧
+    (σ.cycleFactorsFinset : Set (Equiv.Perm α)).Pairwise Equiv.Perm.Disjoint ∧
+    σ.cycleFactorsFinset.noncommProd id σ.cycleFactorsFinset_mem_commute = σ :=
+  ⟨fun _ hc => (Equiv.Perm.mem_cycleFactorsFinset_iff.mp hc).1,
+    Equiv.Perm.cycleFactorsFinset_pairwise_disjoint σ,
+    Equiv.Perm.cycleFactorsFinset_noncommProd σ⟩
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+We often omit all $1$-cycles, because a $1$-cycle equals the identity.
+Sometimes it is useful to display them all.
+
+\begin{definition}
+\label{def:1.5}
+A \emph{complete factorization} of a permutation $\alpha$ is a
+factorization of $\alpha$ as a product of disjoint cycles that contains
+one $1$-cycle $(i)$ for every $i$ fixed by $\alpha$.
+\end{definition}
+
+In a complete list of cycles for $\alpha\in S_n$, every $i$ between $1$ and
+$n$ appears in exactly one cycle.
+
+\begin{theorem}
+\label{thm:1.2}
+Let $\alpha\in S_n$, and let $\alpha=\beta_1\cdots\beta_t$ be a complete
+factorization into disjoint cycles. This factorization is unique up to
+the order of the factors.
+\end{theorem}
+
+\begin{proof}
+Disjoint cycles commute by Exercise~\ref{exc:1.8}, so the order of the
+factors is not unique. Since there is exactly one $1$-cycle $(i)$ for
+every $i$ fixed by $\alpha$, we only need to prove uniqueness for cycles of
+length at least $2$. Suppose $\alpha=\gamma_1\cdots\gamma_s$ is a second
+complete product into cycles on separate points. If $\beta_1$ moves $i_1$,
+then $\beta_1^k(i_1)=\alpha^k(i_1)$ for all $k$, by
+Exercise~\ref{exc:1.14}. Some $\gamma_j$ must move $i_1$. Since cycles on separate points
+commute, we may assume that $\gamma_j=\gamma_s$. But
+$\gamma_s^k(i_1)=\alpha^k(i_1)$ for every $k$, so Exercise~\ref{exc:1.14}
+gives $\beta_1=\gamma_s$. The cancellation law, Exercise~\ref{exc:1.6},
+gives $\beta_1\cdots\beta_{t-1}=\gamma_1\cdots\gamma_{s-1}$. Induction on
+$\max\{s,t\}$ now completes the proof.
+\end{proof}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.15}
+Let $\alpha$ be the permutation of $\{1,2,\dots,9\}$ defined by
+$\alpha(i)=10-i$. Write $\alpha$ as a product of disjoint cycles.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.16}
+Let $p$ be a prime and let $\alpha\in S_n$. If $\alpha^p=1$, then
+$\alpha=1$, or $\alpha$ is a $p$-cycle, or $\alpha$ is a product of
+disjoint $p$-cycles. In particular, if $\alpha^2=1$, then $\alpha=1$, or
+$\alpha$ is a transposition, or $\alpha$ is a product of disjoint
+transpositions.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.17}
+How many $\alpha\in S_n$ satisfy $\alpha^2=1$?
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.18}
+Give an example of permutations $\alpha,\beta,\gamma\in S_5$ such that
+$\alpha$ commutes with $\beta$, and $\beta$ commutes with $\gamma$, but
+$\alpha$ does not commute with $\gamma$.
+\end{exercise}
+\end{enumerate}
+
+\section{Even and Odd Permutations}
+\label{sec:1.4}
+
+There is another useful way to write permutations as products.
+
+\begin{theorem}
+\label{thm:1.3}
+Every permutation $\alpha\in S_n$ is a product of transpositions.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:1.1}, it is enough to write a cycle as a product. For $r\ge 2$,
+\[
+  (1\,2\,\dots\,r)=(1\,r)(1\,r-1)\cdots(1\,2).
+\]
+\end{proof}
+
+Every permutation can be written as a product of swaps. This product
+is not as nice as the product of cycles on separate points. First, the
+swaps need not commute: $(1\,3)(1\,2)=(1\,2\,3)$ and
+$(1\,2)(1\,3)=(1\,3\,2)$. Second, the number of factors is not unique.
+For example,
+\[
+  (1\,2\,3)=(1\,3)(1\,2)=(2\,3)(1\,3)
+  =(1\,3)(4\,2)(1\,2)(1\,4)
+  =(1\,3)(4\,2)(1\,2)(1\,4)(2\,3)(2\,3).
+\]
+Some uniqueness remains: an even number of swaps cannot equal an
+odd number of swaps.
+
+\begin{definition}
+\label{def:1.6}
+A permutation $\alpha\in S_n$ is \emph{even} if it is a product of an
+even number of transpositions. Otherwise, $\alpha$ is \emph{odd}.
+\end{definition}
+
+The element $(1\,2\,3)=(1\,3)(1\,2)$ is even. So far we do not know
+whether any odd permutation exists. The definition says that an odd
+permutation has no product of an even number of swaps. We
+must show that parity is well defined.
+
+\begin{lemma}
+\label{lem:1.4}
+If $k,l\ge 0$, then
+\[
+  (a\,b)(a\,c_1\cdots c_k\,b\,d_1\cdots d_l)
+  =(a\,c_1\cdots c_k)(b\,d_1\cdots d_l)
+\]
+and
+\[
+  (a\,c_1\cdots c_k\,b\,d_1\cdots d_l)
+  =(a\,b)(a\,c_1\cdots c_k)(b\,d_1\cdots d_l).
+\]
+\end{lemma}
+
+\begin{proof}
+The left side of the first equation sends $a\mapsto c_1\mapsto c_1$, and
+$c_i\mapsto c_{i+1}\mapsto c_{i+1}$ for $i<k$, and
+$c_k\mapsto b\mapsto a$. It also sends $b\mapsto d_1\mapsto d_1$, and
+$d_j\mapsto d_{j+1}\mapsto d_{j+1}$ for $j<l$, and
+$d_l\mapsto a\mapsto b$. The right side behaves the same way on every
+symbol. The second equation follows from the first by multiplying both
+sides on the left by $(a\,b)$ and using $(a\,b)^2=1$.
+\end{proof}
+
+\begin{definition}
+\label{def:1.7}
+If $\alpha\in S_n$ and $\alpha=\beta_1\cdots\beta_t$ is a complete
+factorization into disjoint cycles, define
+\[
+  \operatorname{sgn}(\alpha)=(-1)^{n-t}.
+\]
+By Theorem~\ref{thm:1.2}, the signum is well defined.
+\end{definition}
+
+If $\tau$ is a transposition, then $\tau$ moves two numbers and fixes the
+other $n-2$ numbers. Thus its complete list of cycles has
+$t=(n-2)+1=n-1$ members. Hence
+$\operatorname{sgn}(\tau)=(-1)^{n-(n-1)}=-1$.
+
+\begin{lemma}
+\label{lem:1.5}
+If $\beta\in S_n$ and $\tau$ is a transposition, then
+$\operatorname{sgn}(\tau\beta)=-\operatorname{sgn}(\beta)$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta=\gamma_1\cdots\gamma_t$ be a complete product of
+$\beta$ into cycles on separate points. Every number between $1$ and $n$ occurs in
+exactly one $\gamma_i$. Let $\tau=(a\,b)$. Suppose first that $a$ and $b$
+lie in the same cycle, say
+$\gamma_1=(a\,c_1\cdots c_k\,b\,d_1\cdots d_l)$. By Lemma~\ref{lem:1.4},
+\[
+  \tau\gamma_1=(a\,c_1\cdots c_k)(b\,d_1\cdots d_l).
+\]
+Thus $\tau\beta=(\tau\gamma_1)\gamma_2\cdots\gamma_t$ is a complete
+product with one more cycle than $\beta$. Therefore
+$\operatorname{sgn}(\tau\beta)=(-1)^{n-(t+1)}
+=-\operatorname{sgn}(\beta)$. Now suppose $a$ and $b$ lie in different
+cycles, say $\gamma_1=(a\,c_1\cdots c_k)$ and
+$\gamma_2=(b\,d_1\cdots d_l)$. Lemma~\ref{lem:1.4} gives
+\[
+  \tau\gamma_1\gamma_2=(a\,c_1\cdots c_k\,b\,d_1\cdots d_l).
+\]
+Thus the complete product of $\tau\beta$ has one fewer cycle than
+that of $\beta$. Hence
+$\operatorname{sgn}(\tau\beta)=(-1)^{n-(t-1)}
+=-\operatorname{sgn}(\beta)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:1.6}
+For all $\alpha,\beta\in S_n$,
+\[
+  \operatorname{sgn}(\alpha\beta)=
+  \operatorname{sgn}(\alpha)\operatorname{sgn}(\beta).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\alpha\in S_n$ and write $\alpha=\tau_1\cdots\tau_m$ as a product
+of $m$ swaps, with $m$ as small as possible. We use induction on $m$. The base step
+$m=0$ holds, and $m=1$ is Lemma~\ref{lem:1.5}. Suppose $m>1$. The
+product $\tau_2\cdots\tau_m$ is also shortest. If
+$\tau_2\cdots\tau_m=\sigma_1\cdots\sigma_q$ with $q<m-1$, then
+$\alpha=\tau_1\sigma_1\cdots\sigma_q$ contradicts the choice of $m$ as smallest.
+Therefore
+\begin{align*}
+  \operatorname{sgn}(\alpha\beta)
+  &=\operatorname{sgn}(\tau_1\cdots\tau_m\beta)\\
+  &=-\operatorname{sgn}(\tau_2\cdots\tau_m\beta) &&\text{(Lemma~\ref{lem:1.5})}\\
+  &=-\operatorname{sgn}(\tau_2\cdots\tau_m)\operatorname{sgn}(\beta)
+    &&\text{(induction)}\\
+  &=\operatorname{sgn}(\tau_1\cdots\tau_m)\operatorname{sgn}(\beta)
+    &&\text{(Lemma~\ref{lem:1.5})}\\
+  &=\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta).
+\end{align*}
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter1.sign_mul}
+\leancaption{Lean proof: the sign map is a homomorphism}
+\begin{leancode}
+-- Lean proof: the sign map is a homomorphism.
+import Mathlib.GroupTheory.Perm.Sign
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem sign_mul {α : Type u} [DecidableEq α] [Fintype α] (σ τ : Equiv.Perm α) :
+    Equiv.Perm.sign (σ * τ) = Equiv.Perm.sign σ * Equiv.Perm.sign τ :=
+  map_mul Equiv.Perm.sign σ τ
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter1.sign_swap}
+\leancaption{Lean proof: a transposition has sign minus one}
+\begin{leancode}
+-- Lean proof: a transposition has sign minus one.
+import Mathlib.GroupTheory.Perm.Sign
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem sign_swap {α : Type u} [DecidableEq α] [Fintype α] {x y : α} (h : x ≠ y) :
+    Equiv.Perm.sign (Equiv.swap x y) = -1 :=
+  Equiv.Perm.sign_swap h
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\begin{theorem}
+\label{thm:1.7}
+(i) A permutation $\alpha\in S_n$ is even if and only if
+$\operatorname{sgn}(\alpha)=1$.
+(ii) A permutation $\alpha$ is odd if and only if it is a product of an
+odd number of transpositions.
+\end{theorem}
+
+\begin{proof}
+(i) For every swap $\tau$, its sign is $-1$. If
+$\alpha=\tau_1\cdots\tau_q$ is a product of swaps, then
+Theorem~\ref{thm:1.6} gives
+$\operatorname{sgn}(\alpha)=(-1)^q$. Thus
+$\operatorname{sgn}(\alpha)=1$ exactly when $q$ is even. If $\alpha$ is
+even, then it has a product with $q$ even, so
+$\operatorname{sgn}(\alpha)=1$. Conversely, if
+$1=\operatorname{sgn}(\alpha)=(-1)^q$, then $q$ is even, so $\alpha$ is
+even.
+(ii) If $\alpha$ is odd, then it has no product of an even number
+of swaps. Thus it is a product of an odd number of them.
+Conversely, if $\alpha=\tau_1\cdots\tau_q$ with $q$ odd, then
+$\operatorname{sgn}(\alpha)=(-1)^q=-1$. By (i), $\alpha$ is not even, so
+$\alpha$ is odd.
+\end{proof}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.19}
+Show that an $r$-cycle is an even permutation if and only if $r$ is odd.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.20}
+Compute $\operatorname{sgn}(\alpha)$ for
+$\alpha=\begin{pmatrix}1&2&3&4&5&6&7&8&9\\9&8&7&6&5&4&3&2&1\end{pmatrix}$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.21}
+Show that $S_n$ has the same number of even permutations as odd
+permutations. If $\tau=(1\,2)$, consider the function $f\colon S_n\to S_n$
+with $f(\alpha)=\tau\alpha$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.22}
+Let $\alpha,\beta\in S_n$. If $\alpha$ and $\beta$ have the same parity,
+then $\alpha\beta$ is even. If $\alpha$ and $\beta$ have distinct parity,
+then $\alpha\beta$ is odd.
+\end{exercise}
+\end{enumerate}
+
+\section{Semigroups}
+\label{sec:1.5}
+
+We now abstract the main features of $S_X$.
+
+\begin{definition}
+\label{def:1.8}
+A \emph{binary operation} on a nonempty set $G$ is a function
+$\mu\colon G\times G\to G$.
+\end{definition}
+
+For each ordered pair $(a,b)$ of elements of $G$, the operation gives an
+element $\mu(a,b)$ of $G$. In practice we view $\mu$ as a multiplication
+and write $ab$ or $a*b$ instead of $\mu(a,b)$. The two products $ab$ and
+$ba$ may be different. For example, in $S_3$ we have
+$(1\,2)(1\,3)\ne(1\,3)(1\,2)$.
+
+The expression $a_1*a_2*a_3$ is not defined until we choose an order of
+multiplication. We can form $(a_1*a_2)*a_3$, or we can form
+$a_1*(a_2*a_3)$. These two elements may be different. For example, on the
+set $\Z$ of integers, subtraction $a*b=a-b$ satisfies
+$(a-b)-c\ne a-(b-c)$ when $c\ne 0$.
+
+\begin{definition}
+\label{def:1.9}
+An operation $*$ on a set $G$ is \emph{associative} if
+\[
+  (a*b)*c=a*(b*c)
+\]
+for all $a,b,c\in G$.
+\end{definition}
+
+Exercise~\ref{exc:1.3} shows that multiplication in $S_X$ is associative.
+Associativity makes the product of three elements unambiguous. What about
+four elements, or any finite number of elements? We can multiply adjacent
+factors step by step until only one element remains. For the expression
+$a*b*c*d$, we may first form $a*b$ and then choose either $c,d$ or $a*b,c$
+as the next pair. Different choices might give different elements.
+
+\begin{definition}
+\label{def:1.10}
+An expression $a_1*a_2*\cdots*a_n$ \emph{needs no parentheses} if every
+choice of multiplications of adjacent factors gives the same element of
+$G$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:1.8}
+If $*$ is an associative operation on a set $G$, then every expression
+$a_1*a_2*\cdots*a_n$ needs no parentheses.
+\end{theorem}
+
+\begin{proof}
+We use induction on $n\ge 3$. The base step $n=3$ is associativity. Let
+$n\ge 3$. Consider two ways to evaluate $a_1*\cdots*a_n$:
+\[
+  (a_1*\cdots*a_i)*(a_{i+1}*\cdots*a_n)
+  \quad\text{and}\quad
+  (a_1*\cdots*a_j)*(a_{j+1}*\cdots*a_n).
+\]
+We may assume that $i\le j$. Each of the four expressions in parentheses
+has fewer than $n$ factors, so induction says that each needs no
+parentheses. If $i=j$, the two products are equal. If $i<j$, rewrite the
+first product as
+\[
+  (a_1*\cdots*a_i)*\big((a_{i+1}*\cdots*a_j)*(a_{j+1}*\cdots*a_n)\big)
+\]
+and the second as
+\[
+  \big((a_1*\cdots*a_i)*(a_{i+1}*\cdots*a_j)\big)*(a_{j+1}*\cdots*a_n).
+\]
+By induction, the three blocks give elements $A$, $B$, and $C$ of $G$.
+The first expression is $A*(B*C)$ and the second is $(A*B)*C$.
+Associativity says that these are equal.
+\end{proof}
+
+\begin{definition}
+\label{def:1.11}
+A \emph{semigroup} $(G,*)$ is a nonempty set $G$ with an associative
+operation $*$.
+\end{definition}
+
+We usually name only the set $G$ and leave the operation understood.
+Semigroups include the positive integers under addition and under
+multiplication.
+
+\begin{definition}
+\label{def:1.12}
+Let $G$ be a semigroup and let $a\in G$. Define $a^1=a$, and for $n\ge 1$
+define $a^{n+1}=a*a^n$.
+\end{definition}
+
+\begin{corollary}
+\label{cor:1.9}
+Let $G$ be a semigroup, let $a\in G$, and let $m,n$ be positive integers.
+Then
+\[
+  a^m*a^n=a^{m+n}=a^n*a^m
+  \qquad\text{and}\qquad
+  (a^m)^n=a^{mn}=(a^n)^m.
+\]
+\end{corollary}
+
+\begin{proof}
+Each side of either equation comes from an expression with $m+n$ factors,
+or $mn$ factors, all equal to $a$. By Theorem~\ref{thm:1.8}, the
+expression needs no parentheses.
+\end{proof}
+
+In additive notation, we write $a+a+\cdots+a=na$. Then
+Corollary~\ref{cor:1.9} becomes $ma+na=(m+n)a$ and $(mn)a=m(na)$.
+
+\section{Groups}
+\label{sec:1.6}
+
+Semigroups of greatest importance are groups.
+
+\begin{definition}
+\label{def:1.13}
+A \emph{group} is a semigroup $G$ that contains an element $e$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $e*a=a=a*e$ for all $a\in G$;
+  \item for every $a\in G$ there is $b\in G$ with $a*b=e=b*a$.
+\end{enumerate}
+\end{definition}
+
+Exercises~\ref{exc:1.1}, \ref{exc:1.2}, and \ref{exc:1.3} show that
+$S_X$ is a group with composition as operation. It is called the
+\emph{symmetric group} on $X$. When $X=\{1,2,\dots,n\}$, we write $S_n$
+and call it the symmetric group on $n$ letters.
+
+\begin{definition}
+\label{def:1.14}
+A pair $a,b$ in a semigroup \emph{commutes} if $a*b=b*a$. A group or
+semigroup is \emph{abelian} if every pair of its elements commutes.
+\end{definition}
+
+For all $n\ge 3$, the group $S_n$ is not abelian. Here are more examples.
+
+\begin{example}[Additive and multiplicative groups]
+\label{ex:1.2}
+The set $\Z$ of all integers is an abelian group under addition:
+$a*b=a+b$, $e=0$, and $(-a)+a=0$. The rational numbers $\Q$, the real
+numbers $\R$, and the complex numbers $\C$ are additive abelian groups.
+Every ring is an additive abelian group.
+\end{example}
+
+\begin{example}[Integers modulo $n$]
+\label{ex:1.3}
+Let $n\ge 2$. For integers $a,b$ we write $a\equiv b\pmod n$ when $n$
+divides $a-b$. Let $[a]=\{b\in\Z:b\equiv a\pmod n\}$ be the class
+of $a$. The set $\Z_n$ of all classes modulo $n$ is an
+abelian group with operation $[a]+[b]=[a+b]$. Its identity is $[0]$, and
+$[-a]+[a]=[0]$. The operations are well defined: if $[a']=[a]$ and
+$[b']=[b]$, then $[a'+b']=[a+b]$.
+\end{example}
+
+\begin{example}[General linear group]
+\label{ex:1.4}
+Let $k$ be a field. The set $\GL(n,k)$ of all invertible $n\times n$
+matrices over $k$ is a group under matrix multiplication. Its identity
+is the identity matrix $E$. If $A^{-1}$ is the inverse matrix of $A$,
+then $AA^{-1}=E=A^{-1}A$. For $n\ge 2$, the group $\GL(n,k)$ is not
+abelian. When $n=1$, $\GL(1,k)$ is the abelian group $k^\times$ of
+nonzero elements of $k$.
+\end{example}
+
+\begin{example}[Group of units]
+\label{ex:1.5}
+Let $R$ be a ring with $1$. An element $u\in R$ is a \emph{unit} if
+there is $v\in R$ with $uv=1=vu$. The set $U(R)$ of all units is a
+multiplicative group. If $u$ is a unit with inverse $v$ and $a$ is a
+unit with inverse $b$, then $ua$ has inverse $bv$. If $R$ is a field
+$k$, then $U(k)=k^\times$. If $R$ is the ring of all $n\times n$ matrices
+over $k$, then $U(R)=\GL(n,k)$.
+\end{example}
+
+\begin{theorem}
+\label{thm:1.10}
+If $G$ is a group, there is a unique element $e$ with $e*a=a=a*e$ for all
+$a\in G$. Moreover, for each $a\in G$ there is a unique $b\in G$ with
+$a*b=e=b*a$.
+\end{theorem}
+
+\begin{proof}
+Suppose $e'*a=a=a*e'$ for all $a\in G$. Put $a=e$. Then $e'*e=e$. The
+defining property of $e$ gives $e'*e=e'$. Hence $e'=e$. Now suppose
+$a*c=e=c*a$. Since $e$ is the identity, $c=c*e$. Then
+$c*e=c*(a*b)=(c*a)*b=e*b=b$. Thus $c=b$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter1.identity_unique}
+\leancaption{Lean proof: the identity of a group is unique}
+\begin{leancode}
+-- Lean proof: the identity of a group is unique.
+import Mathlib.Algebra.Group.Defs
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem identity_unique {G : Type u} [Group G] (e : G) (he : ∀ x : G, e * x = x) :
+    e = 1 :=
+  (mul_one e).symm.trans (he 1)
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter1.inverse_unique}
+\leancaption{Lean proof: the inverse of an element is unique}
+\begin{leancode}
+-- Lean proof: the inverse of an element is unique.
+import Mathlib.Algebra.Group.Defs
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem inverse_unique {G : Type u} [Group G] {a b c : G}
+    (hab : a * b = 1) (hca : c * a = 1) : b = c := by
+  calc b = 1 * b := (one_mul b).symm
+    _ = (c * a) * b := by rw [hca]
+    _ = c * (a * b) := by rw [mul_assoc]
+    _ = c * 1 := by rw [hab]
+    _ = c := mul_one c
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+By the uniqueness statements of Theorem~\ref{thm:1.10}, we can name $e$
+and $b$. We call $e$ the \emph{identity} of $G$. If $a*b=e=b*a$, we call
+$b$ the \emph{inverse} of $a$ and write $b=a^{-1}$.
+
+\begin{corollary}
+\label{cor:1.11}
+If $G$ is a group and $a\in G$, then $(a^{-1})^{-1}=a$.
+\end{corollary}
+
+\begin{proof}
+By definition, $(a^{-1})^{-1}$ is the element $g\in G$ with
+$a^{-1}*g=e=g*a^{-1}$. The element $a$ has this property. Uniqueness in
+Theorem~\ref{thm:1.10} gives $g=a$.
+\end{proof}
+
+\begin{definition}
+\label{def:1.15}
+Let $G$ be a group and let $a\in G$. For a positive integer $n$, define
+$a^n$ as in a semigroup. Define $a^0=e$ and $a^{-n}=(a^{-1})^n$.
+\end{definition}
+
+The list of group axioms is short, but we can shorten it further.
+
+\begin{theorem}
+\label{thm:1.12}
+Let $G$ be a semigroup. Suppose there is an element $e$ such that
+(i$'$) $e*a=a$ for all $a\in G$, and
+(ii$'$) for each $a\in G$ there is $b\in G$ with $b*a=e$.
+Then $G$ is a group.
+\end{theorem}
+
+\begin{proof}
+First we claim that if $x*x=x$ in $G$, then $x=e$. Choose $y\in G$ with
+$y*x=e$. Then $y*(x*x)=y*x=e$. On the other hand,
+$y*(x*x)=(y*x)*x=e*x=x$. Thus $x=e$.
+
+Next, if $b*a=e$, we show that $a*b=e$. Compute
+$(a*b)*(a*b)=a*[(b*a)*b]=a*[e*b]=a*b$. By the claim, $a*b=e$.
+
+Finally, let $a\in G$. Choose $b\in G$ with $b*a=e=a*b$. Then
+$a*e=a*(b*a)=(a*b)*a=e*a=a$. This is the last axiom.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter1.groupOfLeftIdentityAndLeftInverse}
+\leancaption{Lean proof: the short axioms for a group}
+\begin{leancode}
+-- Lean proof: the short axioms for a group.
+import Mathlib.Algebra.Group.MinimalAxioms
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+@[instance_reducible]
+noncomputable def groupOfLeftIdentityAndLeftInverse {G : Type u} [Mul G]
+    (assoc : ∀ a b c : G, (a * b) * c = a * (b * c))
+    (e : G) (one_mul : ∀ a : G, e * a = a)
+    (inv : ∀ a : G, ∃ b : G, b * a = e) : Group G :=
+  letI : One G := ⟨e⟩
+  letI : Inv G := ⟨fun a => Classical.choose (inv a)⟩
+  haveI : Group G :=
+    Group.ofLeftAxioms assoc one_mul fun a => Classical.choose_spec (inv a)
+  inferInstance
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\lean{GroupTheoryBook.Chapter1.powers_add_and_mul}
+\leancaption{Lean proof: laws of integer powers in a group}
+\begin{leancode}
+-- Lean proof: laws of integer powers in a group.
+import Mathlib.Algebra.Group.Basic
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem powers_add_and_mul {G : Type u} [Group G] (a : G) (m n : ℤ) :
+    a ^ (m + n) = a ^ m * a ^ n ∧ (a ^ m) ^ n = a ^ (m * n) :=
+  ⟨zpow_add a m n, (zpow_mul a m n).symm⟩
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.23}
+If $G$ is a group and $a_1,a_2,\dots,a_n\in G$, then
+\[
+  (a_1*a_2*\cdots*a_n)^{-1}
+  =a_n^{-1}*a_{n-1}^{-1}*\cdots*a_1^{-1}.
+\]
+Conclude that $(a^{-1})^n=(a^n)^{-1}$ for $n\ge 0$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.25}
+Let $a$ and $b$ lie in a semigroup $G$. If $a$ and $b$ commute, then
+$(a*b)^n=a^n*b^n$ for every $n\ge 1$. If $G$ is a group, this holds for
+every $n\in\Z$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.26}
+Prove that a group in which $x^2=e$ for every $x$ is abelian.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.27}
+(i) Let $G$ be a finite abelian group with no element $a\ne e$ satisfying
+$a^2=e$. Evaluate the product of all elements of $G$.
+(ii) Prove Wilson's theorem: if $p$ is prime, then
+$(p-1)!\equiv -1\pmod p$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.30}
+Let $G$ be a group, let $a\in G$, and let $m,n\in\Z$. Prove that
+$a^m*a^n=a^{m+n}=a^n*a^m$ and $(a^m)^n=a^{mn}=(a^n)^m$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.32}
+(Cancellation laws.) In a group $G$, either of the equations
+$a*b=a*c$ and $b*a=c*a$ implies $b=c$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.33}
+Let $G$ be a group and let $a\in G$.
+(i) The functions $L_a\colon G\to G$ with $x\mapsto a*x$ (left
+translation) and $R_a\colon G\to G$ with $x\mapsto x*a^{-1}$ (right
+translation) are bijections.
+(ii) $L_{a*b}=L_a\circ L_b$ and $R_{a*b}=R_a\circ R_b$.
+(iii) $L_a\circ R_b=R_b\circ L_a$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.36}
+Prove that the four permutations $1$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, and
+$(1\,4)(2\,3)$ form a group $V$, called the $4$-group.
+\end{exercise}
+\end{enumerate}
+
+\section{Homomorphisms}
+\label{sec:1.7}
+
+Let $G$ be a finite group with $n$ elements $a_1,\dots,a_n$. A
+multiplication table for $G$ is the $n\times n$ matrix with entry
+$a_i*a_j$ in row $i$ and column $j$. A table depends on the order of the
+elements, so we say ``a'' multiplication table. It is usual to list the
+identity $e$ first, so the first row and column show the elements.
+
+Consider two small groups. Let $G=\{1,-1\}$ with multiplication. Let $H$
+be the additive group $\Z_2$. Their multiplication tables are
+\[
+  \begin{array}{c|cc}
+    G & 1 & -1\\\hline
+    1 & 1 & -1\\
+    -1 & -1 & 1
+  \end{array}
+  \qquad\qquad
+  \begin{array}{c|cc}
+    H & {[0]} & {[1]}\\\hline
+    {[0]} & {[0]} & {[1]}\\
+    {[1]} & {[1]} & {[0]}
+  \end{array}
+\]
+The groups $G$ and $H$ are different as sets, but they have the same
+structure.
+
+\begin{definition}
+\label{def:1.16}
+Let $(G,*)$ and $(H,\circ)$ be groups. A function $f\colon G\to H$ is a
+\emph{homomorphism} if
+\[
+  f(a*b)=f(a)\circ f(b)
+\]
+for all $a,b\in G$. An \emph{isomorphism} is a homomorphism that is also
+a bijection. We say that $G$ is \emph{isomorphic} to $H$, written
+$G\cong H$, if there is an isomorphism $f\colon G\to H$.
+\end{definition}
+
+The two groups $G=\{1,-1\}$ and $H=\Z_2$ above are isomorphic. Define
+$f\colon G\to H$ by $f(1)=[0]$ and $f(-1)=[1]$.
+
+Let $f\colon G\to H$ be an isomorphism, and let $a_1,\dots,a_n$ list the
+elements of $G$ without repetition. Since $f$ is a bijection, the list
+$f(a_1),\dots,f(a_n)$ lists every element of $H$ exactly once. We can use
+it to form a multiplication table for $H$. The equation
+$f(a_i*a_j)=f(a_i)\circ f(a_j)$ says that the two tables match. In this
+sense, isomorphic groups have the same multiplication table. An
+isomorphism is a dictionary that translates one group into the other.
+
+Two basic problems in mathematics are classifying systems of a given type
+and classifying the maps between them. For groups, these problems ask when
+two groups are isomorphic and how to describe all homomorphisms between
+two groups. Both questions are hard, but many useful partial answers are
+known.
+
+\begin{theorem}
+\label{thm:1.13}
+Let $f\colon (G,*)\to(G',\circ)$ be a homomorphism.
+\begin{enumerate}[label=(\roman*)]
+  \item $f(e)=e'$, where $e'$ is the identity in $G'$.
+  \item If $a\in G$, then $f(a^{-1})=f(a)^{-1}$.
+  \item If $a\in G$ and $n\in\Z$, then $f(a^n)=f(a)^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Apply $f$ to $e=e*e$. This gives
+$f(e)=f(e*e)=f(e)\circ f(e)$. Multiply both sides on the right by
+$f(e)^{-1}$. The result is $e'=f(e)$.
+
+(ii) Apply $f$ to $a*a^{-1}=e=a^{-1}*a$. This gives
+$f(a)\circ f(a^{-1})=e'=f(a^{-1})\circ f(a)$. By Theorem~\ref{thm:1.10}, the inverse of $f(a)$ is unique.
+Hence $f(a^{-1})=f(a)^{-1}$.
+
+(iii) An easy induction gives $f(a^n)=f(a)^n$ for $n\ge 0$. Then
+$f(a^{-n})=f((a^{-1})^n)=f(a^{-1})^n=f(a)^{-n}$.
+\end{proof}
+
+\lean{GroupTheoryBook.Chapter1.homomorphism_preserves}
+\leancaption{Lean proof: a homomorphism preserves identity, inverses, and powers}
+\begin{leancode}
+-- Lean proof: a homomorphism preserves identity, inverses, and powers.
+import Mathlib.Algebra.Group.Hom.Basic
+
+namespace GroupTheoryBook.Chapter1
+
+universe u
+
+theorem homomorphism_preserves {G H : Type u} [Group G] [Group H]
+    (f : G →* H) (a : G) (n : ℤ) :
+    f 1 = 1 ∧ f a⁻¹ = (f a)⁻¹ ∧ f (a ^ n) = f a ^ n :=
+  ⟨map_one f, map_inv f a, map_zpow f a n⟩
+
+end GroupTheoryBook.Chapter1
+\end{leancode}
+
+Theorem~\ref{thm:1.6} shows that $\operatorname{sgn}\colon S_n\to\{\pm1\}$
+is a homomorphism. The map $v\colon\Z\to\Z_n$ with $v(a)=[a]$ is a
+homomorphism. If $k^\times$ is the multiplicative group of a field $k$,
+then the determinant is a homomorphism
+$\det\colon\GL(n,k)\to k^\times$.
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.38}
+(i) Write a multiplication table for $S_3$.
+(ii) Show that $S_3$ is isomorphic to the group of the six functions
+$x$, $1/x$, $1-x$, $1/(1-x)$, $x/(x-1)$, and $(x-1)/x$ on
+$\R\cup\{\infty\}$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.39}
+Let $f\colon X\to Y$ be a bijection. Show that
+$\alpha\mapsto f\circ\alpha\circ f^{-1}$ is an isomorphism
+$S_X\to S_Y$.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.40}
+Isomorphic groups have the same number of elements. Show that the
+converse is false by proving that $\Z_4$ is not isomorphic to the
+$4$-group $V$ of Exercise~\ref{exc:1.36}.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.43}
+(i) If $f\colon G\to H$ and $g\colon H\to K$ are homomorphisms, then
+$g\circ f\colon G\to K$ is a homomorphism.
+(ii) If $f\colon G\to H$ is an isomorphism, then $f^{-1}\colon H\to G$
+is an isomorphism.
+(iii) Isomorphism is an equivalence relation on any class of groups.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.50}
+(i) A group $G$ is abelian if and only if the function $f\colon G\to G$
+with $f(a)=a^{-1}$ is a homomorphism.
+(ii) Let $f\colon G\to G$ be an isomorphism of a finite group with no
+nontrivial fixed points, and suppose $f\circ f$ is the identity. Then
+$f(x)=x^{-1}$ for all $x\in G$, and $G$ is abelian.
+\end{exercise}
+\end{enumerate}
+
+\begin{enumerate}[label={},leftmargin=0pt]
+\item
+\begin{exercise}\label{exc:1.52}
+(i) Let $G$ be the multiplicative group of positive real numbers. Show
+that $\log\colon G\to(\R,+)$ is an isomorphism.
+(ii) Let $G$ be the additive group $\Z[x]$ of polynomials with integer
+coefficients, and let $H$ be the multiplicative group of positive
+rational numbers. Prove that $G\cong H$.
+\end{exercise}
+\end{enumerate}
+
+\section*{Selected Answers}
+\addcontentsline{toc}{section}{Selected Answers}
+
+\begin{enumerate}[label=\textbf{1.\arabic*}]
+\item[\textbf{1.1}] Compute $1\alpha(x)=1(\alpha(x))=\alpha(x)$ and
+$\alpha 1(x)=\alpha(1(x))=\alpha(x)$ for every $x\in X$.
+\item[\textbf{1.2}] Let $\beta=\alpha^{-1}$, the inverse function. Then
+$(\alpha\circ\beta)(x)=x=(\beta\circ\alpha)(x)$ for every $x\in X$.
+\item[\textbf{1.3}] For every $x\in X$,
+$\alpha(\beta\gamma)(x)=\alpha(\beta(\gamma(x)))$ and
+$(\alpha\beta)\gamma(x)=\alpha(\beta(\gamma(x)))$. The two expressions
+are equal.
+\item[\textbf{1.4}] The cycle $(1\,2\,\dots\,r)$ equals
+$(2\,3\,\dots\,r\,1)$ because both send $i$ to $i+1$ modulo $r$. There
+are $r$ starting points, hence $r$ notations.
+\item[\textbf{1.6}] Multiply on the left by $\alpha^{-1}$ or on the right
+by $\alpha^{-1}$.
+\item[\textbf{1.8}] On the moved points of one cycle, the other cycle acts
+as the identity. Evaluate both products on each point of $X$.
+\item[\textbf{1.10}] Repeatedly move the disjoint factors together. If
+$\alpha=(1\,2)$ and $\beta=(2\,3)$ in $S_3$, then
+$(\alpha\beta)^2\ne\alpha^2\beta^2$.
+\item[\textbf{1.15}] $\alpha=(1\,9)(2\,8)(3\,7)(4\,6)(5)$.
+\item[\textbf{1.19}] An $r$-cycle is a product of $r-1$ transpositions.
+Thus $r-1$ is even exactly when $r$ is odd.
+\item[\textbf{1.20}] Reversing nine entries gives the disjoint cycles
+$(1\,9)(2\,8)(3\,7)(4\,6)(5)$. There are four transpositions, so the
+signum is $+1$.
+\item[\textbf{1.21}] Multiplication by $\tau$ is a bijection that swaps
+even and odd permutations, because
+$\operatorname{sgn}(\tau\alpha)=-\operatorname{sgn}(\alpha)$.
+\item[\textbf{1.23}] Induction on $n$ using
+$(ab)^{-1}=b^{-1}a^{-1}$.
+\item[\textbf{1.30}] Use $a^{-n}=(a^{-1})^n$ and the laws for positive
+powers.
+\item[\textbf{1.32}] Multiply $a*b=a*c$ on the left by $a^{-1}$.
+Multiply $b*a=c*a$ on the right by $a^{-1}$.
+\item[\textbf{1.36}] Each of the three nonidentity elements has square
+$1$. The product of any two distinct ones is the third. So the set is
+closed under products, contains $1$, and every element is its own
+inverse.
+\item[\textbf{1.40}] Every nonidentity element of $V$ has order $2$. In
+$\Z_4$, the element $[2]$ has order $2$, but $[1]$ and $[3]$ have order
+$4$. An isomorphism preserves orders.
+\item[\textbf{1.43}] Use composition of functions and the inverse of a
+bijection. For (iii), check reflexivity, symmetry, and transitivity.
+\item[\textbf{1.52}] The logarithm changes products into sums. For (ii),
+send a polynomial $\sum a_i x^i$ to the product of the primes $p_i^{a_i}$;
+unique factorization makes this a bijection.
+\end{enumerate}
