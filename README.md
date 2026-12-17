@@ -1,5 +1,7 @@
 # An Introduction to the Theory of Groups — An Undergraduate Rewrite
 
+![Front cover](https://github.com/abderrahim-lectures/group-theory/raw/main/paper/cover/cover.png)
+
 **An undergraduate rewrite of Joseph J. Rotman's *An Introduction to the Theory of Groups* (Graduate Texts in Mathematics 148, Springer, 1995), in the style and rigor of Rotman's *An Introduction to Homological Algebra*, with a Lean 4 companion.**
 
 Author: Abderrahim Adrabi, Faculty of Sciences and Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco.  
