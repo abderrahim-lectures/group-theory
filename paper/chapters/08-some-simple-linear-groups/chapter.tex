@@ -13,11 +13,29 @@ by examining finite fields. We follow \cite[Chapter 8]{group-theory}.
 \section{Finite Fields}
 \label{sec:8.1}
 
-\begin{definition}[Subfield and prime field]
+\begin{definition}[Prime field]
 \label{def:8.subfield}
-If $K$ is a field, a \emph{subfield} of $K$ is a subring $k$ of $K$ which
-contains the inverse of every nonzero element of $k$. A \emph{prime field}
-is a field $k$ having no proper subfields.
+A \emph{prime field} is a field $k$ having no proper subfield. The notion
+of a subfield is Definition~\ref{def:5.subfield}.
+\end{definition}
+
+Before the next theorem we record three more ring words from
+\cite[\S 7.3, \S 7.4, \S 7.5]{DummitFoote2004}.
+
+\begin{definition}
+\label{def:8.ring-hom}
+Let $R$ and $R'$ be rings. A function $\varphi\colon R\to R'$ is a
+\emph{ring homomorphism} if $\varphi(a+b)=\varphi(a)+\varphi(b)$,
+$\varphi(ab)=\varphi(a)\varphi(b)$, and $\varphi(1)=1$. A \emph{prime
+ideal} of a commutative ring $R$ is a proper ideal $P$ such that $ab\in P$
+implies $a\in P$ or $b\in P$.
+\end{definition}
+
+\begin{definition}
+\label{def:8.fraction-field}
+Let $R$ be an integral domain. Its \emph{fraction field} is the field of
+all fractions $a/b$ with $a,b\in R$ and $b\ne0$, with addition and
+multiplication defined by the usual rules for fractions.
 \end{definition}
 
 \begin{theorem}
@@ -86,10 +104,10 @@ There exist infinite fields of prime characteristic. For example, the
 field of all rational functions over $\Z_p$, that is, the fraction field
 of $\Z_p[x]$, is such a field.
 
-The existence and uniqueness of finite fields are proved in Appendix~VI.
-For every prime $p$ and every integer $n\ge1$, there exists a field with
-$p^n$ elements (Theorem~VI.19). Two finite fields are isomorphic if and
-only if they have the same number of elements (Theorem~VI.20). Finite
+The existence and uniqueness of finite fields are proved in
+\cite[\S 14.3]{DummitFoote2004}. For every prime $p$ and every integer
+$n\ge1$, there exists a field with $p^n$ elements. Two finite fields are
+isomorphic if and only if they have the same number of elements. Finite
 fields are called Galois fields after their discoverer. We denote the field
 with $q=p^n$ elements by $\operatorname{GF}(q)$; another common notation
 is $\mathbb{F}_q$. We usually denote $\operatorname{GF}(p)$ by $\Z_p$.
@@ -122,7 +140,7 @@ $f(x)=x^{q-1}-1$. Factoring $f(x)$ into a product of irreducible
 polynomials in $k[x]$, where $k\cong\Z_p$ is the prime field, provides an
 irreducible $g(x)\in k[x]$ having $\eta$ as a root. If $g(x)$ has degree
 $d$, then $k(\eta)$ is a subfield of $K$ with $[k(\eta):k]=d$, by
-Theorem~VI.21 in Appendix~VI. Therefore $|k(\eta)|=p^d$. But $k(\eta)=K$,
+\cite[\S 13.2]{DummitFoote2004}. Therefore $|k(\eta)|=p^d$. But $k(\eta)=K$,
 because $\eta$ is a primitive element. Hence $d=n$.
 \end{proof}
 

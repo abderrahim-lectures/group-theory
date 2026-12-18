@@ -1511,16 +1511,101 @@ Corollary~\ref{cor:3.25} and Exercise~\ref{exc:2.20}.)
 \section{Some Geometry}
 \label{sec:3.7}
 
-Euclidean $n$-space is the vector space $\mathbb{R}^n$ of all $n$-lists of
-real numbers with an inner product $(x,y)=\sum_i x_iy_i$. Let
-$e_1,\dots,e_n$ be the standard basis. A subset $\{u_1,\dots,u_n\}\subseteq
-\mathbb{R}^n$ is an orthonormal basis if $(u_i,u_j)=\delta_{ij}$; that is,
-$(u_i,u_i)=1$ for all $i$ and $(u_i,u_j)=0$ for $i\ne j$. An orthonormal
-basis is a basis because it is linearly independent and has $n$ elements.
-For $x=\sum_i x_iu_i$ in an orthonormal basis, we have
-$(x,x)=\sum_i x_i^2$. For $x=(x_1,\dots,x_n)\in\mathbb{R}^n$, define
-$\|x\|=\sqrt{\sum_i x_i^2}$ and the distance from $x$ to $y$ as
-$\|x-y\|$.
+We first record the definitions from linear algebra that this section uses.
+They follow \cite[\S 3.6, \S 4.4, \S 5.1]{ShifrinAdams2011} and
+\cite[\S 11.1, \S 11.2, \S 11.4]{DummitFoote2004}.
+
+\begin{definition}
+\label{def:3.25-vector-space}
+Let $F$ be a field. A \emph{vector space over $F$} is an abelian group
+$V$, written additively, with a function $F\times V\to V$, written
+$(\alpha,v)\mapsto\alpha v$, such that for all $\alpha,\beta\in F$ and
+$u,v\in V$:
+\begin{enumerate}[label=(\roman*)]
+  \item $(\alpha\beta)v=\alpha(\beta v)$;
+  \item $(\alpha+\beta)v=\alpha v+\beta v$;
+  \item $\alpha(u+v)=\alpha u+\alpha v$;
+  \item $1v=v$.
+\end{enumerate}
+A subset $W\subseteq V$ is a \emph{subspace} of $V$ if $W$ is a vector
+space over $F$ with the same operations. An element of $V$ is a
+\emph{vector}. For each $n\ge1$, the set $F^n$ of all $n$-lists of
+elements of $F$, with coordinatewise operations, is a vector space over
+$F$. Its \emph{standard basis} is $e_1,\dots,e_n$, where $e_i$ has $i$th
+entry $1$ and all other entries $0$.
+\end{definition}
+
+\begin{definition}
+\label{def:3.26-linear-map}
+Let $V$ and $W$ be vector spaces over $F$. A function
+$T\colon V\to W$ is a \emph{linear transformation} if
+\[
+  T(u+v)=T(u)+T(v),\qquad T(\alpha v)=\alpha T(v)
+\]
+for all $u,v\in V$ and $\alpha\in F$. Its \emph{kernel} is
+$\ker T=\{v\in V:T(v)=0\}$. It is \emph{nonsingular}, or
+\emph{invertible}, if it is bijective. A nonzero vector $v\in V$ is an
+\emph{eigenvector} of $T\colon V\to V$ with \emph{eigenvalue}
+$\lambda\in F$ if $T(v)=\lambda v$.
+\end{definition}
+
+\begin{definition}
+\label{def:3.27-basis}
+Let $V$ be a vector space over $F$. An \emph{$F$-linear combination} of
+vectors $v_1,\dots,v_n\in V$ is a sum
+$\alpha_1v_1+\cdots+\alpha_nv_n$ with each $\alpha_i\in F$. The
+\emph{span} of a subset $S\subseteq V$ is the set of all $F$-linear
+combinations of elements of $S$. The set $\{v_1,\dots,v_n\}$ is
+\emph{linearly independent} if
+$\alpha_1v_1+\cdots+\alpha_nv_n=0$ forces every $\alpha_i=0$. A set
+$\{v_1,\dots,v_n\}$ is a \emph{basis} of $V$ if it is linearly independent
+and its span is $V$. Then $n$ is the \emph{dimension} of $V$, written
+$\dim_F V$.
+\end{definition}
+
+\begin{definition}
+\label{def:3.28-matrix-linear-map}
+Let $V$ be an $n$-dimensional vector space over $F$ with basis
+$B=\{v_1,\dots,v_n\}$, and let $T\colon V\to V$ be a linear
+transformation. Write $T(v_j)=\sum_{i=1}^n a_{ij}v_i$ with $a_{ij}\in F$.
+The $n\times n$ matrix $A=(a_{ij})$ is the \emph{matrix of $T$ relative to
+$B$}. If $B$ is the standard basis of $F^n$, we call $A$ the matrix of
+$T$. The transpose of $A$ is the matrix $A^t$ with $(i,j)$ entry $a_{ji}$.
+\end{definition}
+
+\begin{definition}
+\label{def:3.29-determinant}
+Let $A=(a_{ij})$ be an $n\times n$ matrix over a field $F$. Its
+\emph{determinant} is
+\[
+  \det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\,
+  a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}.
+\]
+If $T\colon V\to V$ is a linear transformation of a finite-dimensional
+vector space $V$ over $F$, then $\det T=\det A$, where $A$ is the matrix
+of $T$ relative to any basis of $V$. This number does not depend on the
+choice of basis.
+\end{definition}
+
+\begin{definition}
+\label{def:3.30-inner-product}
+Let $V$ be a real vector space. An \emph{inner product} on $V$ is a
+function $(\ ,\ )\colon V\times V\to\R$ such that for all $u,v,w\in V$
+and $c\in\R$:
+\begin{enumerate}[label=(\roman*)]
+  \item $(u,v)=(v,u)$;
+  \item $(cu+v,w)=c(u,w)+(v,w)$;
+  \item $(u,u)\ge0$, and $(u,u)=0$ exactly when $u=0$.
+\end{enumerate}
+The \emph{length} of $v$ is $\|v\|=\sqrt{(v,v)}$. A subset
+$\{u_1,\dots,u_n\}$ of $V$ is an \emph{orthonormal basis} if it is a
+basis of $V$ and $(u_i,u_j)=\delta_{ij}$ for all $i,j$.
+\end{definition}
+
+Euclidean $n$-space is the vector space $\mathbb{R}^n$ with the inner
+product $(x,y)=\sum_{i=1}^n x_iy_i$. Let $e_1,\dots,e_n$ be the standard
+basis. For $x=\sum_i x_iu_i$ in an orthonormal basis, we have
+$(x,x)=\sum_i x_i^2$. The distance from $x$ to $y$ is $\|x-y\|$.
 
 \begin{definition}\label{def:3.18-motion}
 A \emph{motion} is a distance-preserving function $T\colon\mathbb{R}^n\to
@@ -1659,7 +1744,7 @@ which is again a line.
 
 \begin{definition}\label{def:3.20-orthogonal-matrix}
 A matrix $A\in\mathrm{GL}(n,\mathbb{R})$ is \emph{orthogonal} if
-$AA^t=E$, where $A^t$ is the transpose of $A$.
+$AA^t=E$.
 \end{definition}
 
 Let $a_i$ be the $i$-th row of $A$. Since the $(i,j)$ entry of $AA^t$ is
@@ -1676,6 +1761,40 @@ A motion $T$ fixing the origin is called a \emph{rotation} (or
 subgroup $SO(n,\mathbb{R})\le O(n,\mathbb{R})$, called the rotation group.
 A motion fixing the origin is \emph{orientation-reversing} if $\det T=-1$.
 \end{definition}
+
+Figure~\ref{fig:rotation-plane} shows the rotation by an angle $\theta$ in
+$\mathbb{R}^2$, as in \cite[Chapter 2, p.~98]{ShifrinAdams2011}. It sends
+$e_1$ to $(\cos\theta,\sin\theta)$ and $e_2$ to
+$(-\sin\theta,\cos\theta)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    axis equal image,
+    axis lines=middle,
+    xmin=-1.5, xmax=1.5, ymin=-1.5, ymax=1.5,
+    xtick={-1,1}, ytick={-1,1},
+    ticklabel style={font=\scriptsize},
+    xlabel={$x$}, ylabel={$y$},
+    clip=false,
+  ]
+    \addplot[domain=0:360, samples=120, gray] ({cos(x)},{sin(x)});
+    \draw[->,thick] (axis cs:0,0) -- (axis cs:1,0)
+      node[below right] {$e_1$};
+    \draw[->,thick] (axis cs:0,0) -- (axis cs:0,1)
+      node[above left] {$e_2$};
+    \draw[->,thick,blue!70!black] (axis cs:0,0) -- (axis cs:0.7071,0.7071)
+      node[above right] {$Te_1$};
+    \draw[->,thick,blue!70!black] (axis cs:0,0) -- (axis cs:-0.7071,0.7071)
+      node[above left] {$Te_2$};
+    \draw (axis cs:0.35,0) arc (0:45:0.35);
+    \node at (axis cs:0.52,0.24) {$\theta$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Rotation of the plane by an angle $\theta$. The vectors $e_1$ and $e_2$ are the standard basis, and $Te_1$ and $Te_2$ are their images.}
+\label{fig:rotation-plane}
+\end{figure}
 
 Of course, $[O(n,\mathbb{R}):SO(n,\mathbb{R})]=2$.
 

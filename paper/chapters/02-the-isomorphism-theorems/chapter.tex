@@ -428,6 +428,25 @@ Two different sets on the right have no common element, and the same holds
 on the left. The right and left sets can be different: $(1\,2\,3)H\ne H(1\,2\,3)$.
 \end{example}
 
+Figure~\ref{fig:subgroup-lattice-s3} shows the subgroups of $S_3$ ordered
+by inclusion. The group has one subgroup of order $6$, one of order $3$,
+three of order $2$, and the trivial subgroup.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  \node (top) at (0,2.6) {$S_3$};
+  \node (a) at (-2.8,1.2) {$\langle(1\,2)\rangle$};
+  \node (b) at (-0.95,1.2) {$\langle(1\,3)\rangle$};
+  \node (c) at (0.95,1.2) {$\langle(2\,3)\rangle$};
+  \node (d) at (2.8,1.2) {$\langle(1\,2\,3)\rangle$};
+  \node (bot) at (0,-0.2) {$\{1\}$};
+  \foreach \n in {a,b,c,d} {\draw (top) -- (\n); \draw (\n) -- (bot);}
+\end{tikzpicture}
+\caption{The subgroups of $S_3$ ordered by inclusion. Each edge joins a subgroup to a larger subgroup that contains it.}
+\label{fig:subgroup-lattice-s3}
+\end{figure}
+
 The set $St$ has many representatives. Every element $st$ with
 $s\in S$ is a representative. The next lemma gives a test for equality of
 two such sets.

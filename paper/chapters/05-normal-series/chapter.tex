@@ -29,11 +29,49 @@ equation. Taking cube roots gives the roots of $g$. For degree four, one factors
 polynomial of degree three for one coefficient.
 \end{example}
 
-We need a precise meaning for the phrase ``solvable by radicals''. Let $F$
-be a field. We assume that every nonconstant polynomial over $F$ splits into linear factors in
-a larger field $C$.
-If $f(x)\in F[x]$ has degree $n\ge 1$, then $f(x)=a(x-\alpha_1)\cdots
-(x-\alpha_n)$ in $C[x]$ for some nonzero $a\in F$.
+We need a precise meaning for the phrase ``solvable by radicals''. The
+definitions below follow \cite[\S 9.1, \S 13.1, \S 13.2,
+\S 13.4]{DummitFoote2004}.
+
+\begin{definition}
+\label{def:5.polynomial}
+Let $F$ be a field. A \emph{polynomial over $F$} is an expression
+$f(x)=a_0+a_1x+\cdots+a_nx^n$ with $a_i\in F$ and $n\ge0$. If $a_n\ne0$,
+then $n$ is the \emph{degree} of $f(x)$, written $\deg f$. We write $F[x]$
+for the set of all polynomials over $F$, with the usual addition and
+multiplication of polynomials. An element $\alpha$ with $f(\alpha)=0$ is a
+\emph{root} of $f(x)$. A nonconstant polynomial $f(x)$ is
+\emph{irreducible} over $F$ if it cannot be written as $g(x)h(x)$ with
+$g,h\in F[x]$ both of positive degree.
+\end{definition}
+
+\begin{definition}
+\label{def:5.subfield}
+Let $E$ be a field. A \emph{subfield} of $E$ is a subring $k$ of $E$ that
+contains the inverse of every nonzero element of $k$. When $E$ is a
+subfield of a field $K$, we call $K$ an \emph{extension field} of $E$.
+Let $F$ be a subfield of $K$ and let $\alpha_1,\dots,\alpha_n\in K$. The
+field $F(\alpha_1,\dots,\alpha_n)$ is the smallest subfield of $K$ that
+contains $F$ and all $\alpha_i$. It is the intersection of all such
+subfields.
+\end{definition}
+
+\begin{definition}
+\label{def:5.splitting}
+Let $F$ be a field and let $f(x)\in F[x]$ have degree $n\ge1$. An
+extension field $E$ of $F$ is a \emph{splitting field} of $f(x)$ over $F$
+if
+\[
+  f(x)=a(x-\alpha_1)(x-\alpha_2)\cdots(x-\alpha_n)
+\]
+for some nonzero $a\in F$ and $\alpha_1,\dots,\alpha_n\in E$, and
+$E=F(\alpha_1,\dots,\alpha_n)$.
+\end{definition}
+
+Let $F$ be a field. We assume that every nonconstant polynomial over $F$
+splits into linear factors in a larger field $C$. If $f(x)\in F[x]$ has
+degree $n\ge 1$, then $f(x)=a(x-\alpha_1)\cdots(x-\alpha_n)$ in $C[x]$
+for some nonzero $a\in F$.
 
 \begin{definition}
 \label{def:5.1}
@@ -384,6 +422,25 @@ solvable. Ruffini and Abel proved that no such formula exists for a
 general equation of degree five. The Galois group of a general equation of degree five is $S_5$. Since
 Theorem~\ref{thm:5.14} below shows that $S_5$ is not solvable, the general
 equation of degree five is not solvable by radicals.
+
+Figure~\ref{fig:normal-series-s4} draws the normal series of $S_4$ from the
+answer to Exercise~\ref{exr:5.12}. The quotient groups are $\Z_2$, $\Z_3$,
+and $\Z_2^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[draw, minimum width=1.1cm] (g0) at (0,3) {$S_4$};
+  \node[draw, minimum width=1.1cm] (g1) at (0,2) {$A_4$};
+  \node[draw, minimum width=1.1cm] (g2) at (0,1) {$V$};
+  \node[draw, minimum width=1.1cm] (g3) at (0,0) {$1$};
+  \draw[->] (g0) -- (g1) node[midway,right=3pt] {$S_4/A_4\cong\Z_2$};
+  \draw[->] (g1) -- (g2) node[midway,right=3pt] {$A_4/V\cong\Z_3$};
+  \draw[->] (g2) -- (g3) node[midway,right=3pt] {$V/1\cong\Z_2^2$};
+\end{tikzpicture}
+\caption{A normal series of $S_4$. The quotient groups are shown on the right.}
+\label{fig:normal-series-s4}
+\end{figure}
 
 \section{The Jordan--H\"older Theorem}
 

@@ -76,6 +76,28 @@ relatively prime. Choose $r,s$ with $1=rm+sp^e$. Then
 $x=rmx+sp^ex=0$. Thus $G_p\cap\langle\bigcup_{q\ne p}G_q\rangle=0$.
 \end{proof}
 
+For example, Exercise~\ref{exc:2.62}(ii) gives
+$\Z_6\cong\Z_2\oplus\Z_3$. Figure~\ref{fig:z6-grid} draws the six pairs
+of $\Z_2\times\Z_3$ in a cycle. Adding $(1,1)$ moves from one pair to the
+next.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25, every node/.style={font=\small}]
+  \node[circle,draw] (n0) at (90:1.8) {$(0,0)$};
+  \node[circle,draw] (n1) at (30:1.8) {$(1,1)$};
+  \node[circle,draw] (n2) at (-30:1.8) {$(0,2)$};
+  \node[circle,draw] (n3) at (-90:1.8) {$(1,0)$};
+  \node[circle,draw] (n4) at (-150:1.8) {$(0,1)$};
+  \node[circle,draw] (n5) at (150:1.8) {$(1,2)$};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0} {
+    \draw[->,thick] (n\i) -- (n\j);
+  }
+\end{tikzpicture}
+\caption{The group $\Z_2\times\Z_3$. Adding $(1,1)$ visits all six elements.}
+\label{fig:z6-grid}
+\end{figure}
+
 \begin{definition}
 \label{def:6.2}
 The subgroups $G_p$ are called the \emph{$p$-primary components} of $G$.
@@ -701,7 +723,27 @@ prove the existence and uniqueness of the rational canonical form and the
 Jordan canonical form of a matrix. The reader should know basic linear
 algebra. The main idea is to translate statements about matrices into
 statements about modules over a principal ideal domain. We first introduce
-the new words.
+the new words. The ring definitions follow \cite[\S 7.1, \S 7.4, \S 8.2,
+\S 8.3]{DummitFoote2004}.
+
+\begin{definition}
+\label{def:6.6b-domain}
+Let $R$ be a commutative ring. A nonzero element $a\in R$ is a
+\emph{zero divisor} if $ab=0$ for some nonzero $b\in R$. An
+\emph{integral domain} is a commutative ring $R$ with identity $1\ne0$
+that has no zero divisors.
+\end{definition}
+
+\begin{definition}
+\label{def:6.6c-pid}
+An \emph{ideal} of a commutative ring $R$ is a subgroup $I$ of the
+additive group of $R$ such that $ra\in I$ for all $r\in R$ and $a\in I$.
+An ideal $I$ is \emph{principal} if $I=\{ra:r\in R\}$ for some $a\in R$;
+we write $I=(a)$. A \emph{principal ideal domain}, or PID, is an integral
+domain in which every ideal is principal. An element $p$ of an integral
+domain is \emph{irreducible} if $p\ne0$, $p$ is not a unit, and $p=ab$
+always forces $a$ or $b$ to be a unit. See \cite[\S 8.3]{DummitFoote2004}.
+\end{definition}
 
 \begin{definition}
 \label{def:6.8}
@@ -757,6 +799,13 @@ is closed under scalar multiplication: if $w\in W$ and $r\in R$, then
 $rw\in W$. If $W$ is a submodule of $V$, then the quotient module $V/W$ is
 the abelian group $V/W$ with scalar multiplication $r(v+W)=rv+W$. One
 should check that this is well defined.
+\end{definition}
+
+\begin{definition}
+\label{def:6.9b-cyclic}
+Let $V$ be an $R$-module and let $v\in V$. We say that $v$ \emph{generates}
+$V$ if $V=\{rv:r\in R\}$. The module $V$ is \emph{cyclic} if some $v\in V$
+generates $V$. See \cite[\S 10.3]{DummitFoote2004}.
 \end{definition}
 
 \begin{exercise}
@@ -965,6 +1014,14 @@ $0=r(T)v=\sum_{j=0}^{t}\beta_jT^jv$. Linear independence of
 $\{v,Tv,\dots,T^{s-1}v\}$ forces every $\beta_j=0$, so $r(x)=0$. Hence
 $\operatorname{ord}(v)=(g(x))$.
 \end{proof}
+
+\begin{definition}
+\label{def:6.11b-similar}
+Let $k$ be a field. Two $n\times n$ matrices $A$ and $B$ over $k$ are
+\emph{similar} if there is an invertible $n\times n$ matrix $P$ over $k$
+with $B=P^{-1}AP$. The \emph{characteristic polynomial} of $A$ is
+$\det(xE-A)\in k[x]$. See \cite[\S 11.2, \S 12.1]{DummitFoote2004}.
+\end{definition}
 
 \begin{definition}
 \label{def:6.12}

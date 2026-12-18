@@ -3303,6 +3303,36 @@ line. Hence $(X,\mathcal{B})$ is a Steiner system of type
 $S(2,q+1,q^2+q+1)$.
 \end{example}
 
+Figure~\ref{fig:fano} draws $\mathbb{P}^2(2)$ with its seven points and
+seven lines. Each line has three points.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \coordinate (A) at (0,3);
+  \coordinate (B) at (-2.6,0);
+  \coordinate (C) at (2.6,0);
+  \coordinate (D) at (-1.3,1.5);
+  \coordinate (E) at (0,0);
+  \coordinate (F) at (1.3,1.5);
+  \coordinate (G) at (0,1);
+  \draw (A) -- (B) -- (C) -- (A);
+  \draw (A) -- (E);
+  \draw (B) -- (F);
+  \draw (C) -- (D);
+  \draw[dashed,thick] (D) .. controls (-1.0,-0.5) and (1.0,-0.5) .. (F);
+  \node[circle,fill,inner sep=1.4pt,label=above:{$1$}] at (A) {};
+  \node[circle,fill,inner sep=1.4pt,label=below left:{$2$}] at (B) {};
+  \node[circle,fill,inner sep=1.4pt,label=below right:{$3$}] at (C) {};
+  \node[circle,fill,inner sep=1.4pt,label=above left:{$4$}] at (D) {};
+  \node[circle,fill,inner sep=1.4pt,label=below:{$5$}] at (E) {};
+  \node[circle,fill,inner sep=1.4pt,label=above right:{$6$}] at (F) {};
+  \node[circle,fill,inner sep=1.4pt,label=right:{$7$}] at (G) {};
+\end{tikzpicture}
+\caption{The projective plane of order $2$. It has seven points and seven lines, and each line has three points.}
+\label{fig:fano}
+\end{figure}
+
 \begin{example}
 \label{ex:9.14}
 Let $X$ be an $m$-dimensional vector space over $\mathbb{Z}_2$, where $m\ge3$,

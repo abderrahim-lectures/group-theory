@@ -4,6 +4,24 @@
 This chapter collects the notation used in the book. Each symbol is defined
 where it first appears, and this list serves as an index for the reader.
 
+\section*{Prerequisites and conventions}
+
+We assume that the reader knows basic set theory: sets, subsets, and
+functions. A function $f\colon X\to Y$ is \emph{injective} if $f(x)=f(x')$
+implies $x=x'$, \emph{surjective} if every $y\in Y$ equals $f(x)$ for some
+$x\in X$, and \emph{bijective} if it is both. A bijection has an inverse
+function. We write $f(x)$ and $fx$ for the value of $f$ at $x$. We also
+assume the integers $\Z$, the rational numbers $\Q$, the real numbers $\R$,
+and the complex numbers $\C$, with their usual operations and order.
+Divisibility and prime factorization in $\Z$ are used freely
+\cite[\S 0.1, \S 8.1]{DummitFoote2004}. Rings and fields are defined in
+Section~\ref{sec:1.6}, vector spaces, linear maps, and determinants in
+Section~\ref{sec:3.7}, polynomials and splitting fields in Chapter~5, and
+modules in Chapter~6. These definitions follow standard texts
+\cite[\S 7.1, \S 9.1, \S 10.1]{DummitFoote2004},
+\cite[\S 3.6, \S 4.4, \S 5.1]{ShifrinAdams2011}, and
+\cite[\S 2.1]{Robinson1996}.
+
 \section*{Conventions}
 
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
@@ -126,23 +144,23 @@ where it first appears, and this list serves as an index for the reader.
 
 \section*{Standard categories}
 
+We ignore set-theoretic size questions in the names below. A category and a
+functor are defined in Definition~\ref{def:10.category}.
+
 \begin{description}[leftmargin=9.5em, labelsep=0.5em, itemsep=1pt]
-  \item[$\Set$] small sets and all functions between them.
-  \item[$\Grp$] small groups and group homomorphisms.
-  \item[$\Ab$] small abelian groups and their homomorphisms; the full
-        subcategory of $\Grp$ of abelian groups.
+  \item[$\Set$] sets and all functions between them.
+  \item[$\Grp$] groups and group homomorphisms.
+  \item[$\Ab$] abelian groups and their homomorphisms; the full subcategory
+        of $\Grp$ of abelian groups.
   \item[$\mathbf{G\text{-}Set}$] left $G$-sets and $G$-maps that commute
         with the action of $G$.
-  \item[$\Rng$] small rings and ring homomorphisms that preserve units.
-  \item[$\mathbf{CRng}$] small commutative rings and their homomorphisms.
-  \item[$R\text{-}\mathbf{Mod}$] small left $R$-modules and $R$-linear
-        maps.
-  \item[$\mathbf{Mod}\text{-}R$] small right $R$-modules and $R$-linear
-        maps.
+  \item[$\Rng$] rings and ring homomorphisms that preserve units.
+  \item[$\mathbf{CRng}$] commutative rings and their homomorphisms.
+  \item[$R\text{-}\mathbf{Mod}$] left $R$-modules and $R$-linear maps.
+  \item[$\mathbf{Mod}\text{-}R$] right $R$-modules and $R$-linear maps.
   \item[$\mathbf{Vct}_K$] all vector spaces over the field $K$ and their
         linear maps; the same category as $K\text{-}\mathbf{Mod}$.
-  \item[$\Top$] small topological spaces and continuous maps.
-  \item[$\Cat$] small categories and functors.
+  \item[$\Cat$] categories and functors.
 \end{description}
 
 \section*{Lean symbols}

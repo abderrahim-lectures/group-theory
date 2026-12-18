@@ -706,6 +706,40 @@ graph is defined for every group and generating set. It depends on $X$. A
 loop is an edge of the form $(v,v)$. If $X=G$, then $\Gamma(G,G)$ has the
 loop $(1,1)$. If $1\notin X$, then $\Gamma(G,X)$ has no loops.
 
+Figure~\ref{fig:cayley-f2} draws the start of the Cayley graph of the free
+group $F(a,b)$. The graph is a tree. Each reduced word has one edge to the
+reduced word obtained by deleting its last letter.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize}]
+  \node[circle,draw,inner sep=1pt] (e) at (0,0) {$1$};
+  \node[circle,draw,inner sep=1pt] (a) at (90:1.7) {$a$};
+  \node[circle,draw,inner sep=1pt] (b) at (0:1.7) {$b$};
+  \node[circle,draw,inner sep=1pt] (ai) at (270:1.7) {$a^{-1}$};
+  \node[circle,draw,inner sep=1pt] (bi) at (180:1.7) {$b^{-1}$};
+  \node (aa) at (65:3.3) {$aa$};
+  \node (ab) at (90:3.3) {$ab$};
+  \node (abi) at (115:3.3) {$ab^{-1}$};
+  \node (ba) at (25:3.3) {$ba$};
+  \node (bb) at (0:3.3) {$bb$};
+  \node (bbi) at (-25:3.3) {$bb^{-1}$};
+  \node (aia) at (245:3.3) {$a^{-1}a$};
+  \node (aib) at (270:3.3) {$a^{-1}b$};
+  \node (aibi) at (295:3.3) {$a^{-1}b^{-1}$};
+  \node (bia) at (155:3.3) {$b^{-1}a$};
+  \node (bib) at (180:3.3) {$b^{-1}b$};
+  \node (bibi) at (205:3.3) {$b^{-1}b^{-1}$};
+  \draw (e) -- (a); \draw (e) -- (b); \draw (e) -- (ai); \draw (e) -- (bi);
+  \foreach \n in {aa,ab,abi} \draw (a) -- (\n);
+  \foreach \n in {ba,bb,bbi} \draw (b) -- (\n);
+  \foreach \n in {aia,aib,aibi} \draw (ai) -- (\n);
+  \foreach \n in {bia,bib,bibi} \draw (bi) -- (\n);
+\end{tikzpicture}
+\caption{The beginning of the Cayley graph of the free group $F(a,b)$. Vertices are reduced words, and each edge adds one generator or its inverse.}
+\label{fig:cayley-f2}
+\end{figure}
+
 \begin{definition}[Degree and regular graph]
 \label{def:11.15}
 The \emph{degree} of a vertex $v$ in a graph $\Gamma$ is the number of

@@ -606,6 +606,28 @@ of a square. The Sylow theorem says that all subgroups of $S_4$ of order $8$
 are conjugate, hence isomorphic, and that their number $r$ is an odd
 divisor of $24$. Since $r\ne1$, there are $3$ such subgroups.
 
+The group $A_4$ of order $12$ has a normal Sylow $2$-subgroup $V$ and four
+Sylow $3$-subgroups \cite[Chapters 3 and 4]{group-theory}.
+Figure~\ref{fig:sylow-a4} shows these subgroups and their inclusions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  \node (top) at (0,4.1) {$A_4$};
+  \node (c1) at (-3.3,2.9) {$\langle(1\,2\,3)\rangle$};
+  \node (c2) at (-1.1,2.9) {$\langle(1\,2\,4)\rangle$};
+  \node (c3) at (1.1,2.9) {$\langle(1\,3\,4)\rangle$};
+  \node (c4) at (3.3,2.9) {$\langle(2\,3\,4)\rangle$};
+  \node (v) at (0,1.6) {$V$};
+  \node (bot) at (0,0.2) {$\{1\}$};
+  \foreach \n in {c1,c2,c3,c4} {\draw (bot) -- (\n); \draw (\n) -- (top);}
+  \draw (bot) -- (v);
+  \draw (v) -- (top);
+\end{tikzpicture}
+\caption{The Sylow subgroups of $A_4$. The four-group $V$ is the unique Sylow $2$-subgroup. The four subgroups of order $3$ are the Sylow $3$-subgroups.}
+\label{fig:sylow-a4}
+\end{figure}
+
 We saw in Exercise~\ref{exc:4.6} that if a finite group $G$ has only one Sylow
 $p$-subgroup $P$ for some prime $p$, then $P\triangleleft G$. The converse
 is also true.

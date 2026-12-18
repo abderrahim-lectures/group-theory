@@ -792,6 +792,46 @@ semigroup is \emph{abelian} if every pair of its elements commutes.
 \end{definition}
 
 For all $n\ge 3$, the group $S_n$ is not abelian. Here are more examples.
+The next definitions record the words from algebra that the examples use.
+They follow \cite[\S 7.1]{DummitFoote2004}.
+
+\begin{definition}
+\label{def:1.17-ring}
+A \emph{ring} is a nonempty set $R$ with two binary operations $+$ and
+$\cdot$ such that $(R,+)$ is an abelian group and, for all $a,b,c\in R$,
+\[
+  (ab)c=a(bc),\qquad a(b+c)=ab+ac,\qquad (a+b)c=ac+bc.
+\]
+A ring is \emph{commutative} if $ab=ba$ for all $a,b\in R$. An element
+$1\in R$ is an \emph{identity} of $R$ if $1a=a=a1$ for all $a\in R$. A
+ring need not have an identity. When it has one, we require $1\ne0$.
+\end{definition}
+
+\begin{definition}
+\label{def:1.18-field}
+A \emph{field} is a commutative ring $F$ with identity $1\ne0$ such that
+every nonzero $a\in F$ has an inverse $a^{-1}\in F$ with $aa^{-1}=1$.
+\end{definition}
+
+\begin{definition}
+\label{def:1.19-subring}
+A \emph{subring} of a ring $R$ is a subset $S$ of $R$ that is a ring
+under the operations of $R$ and contains the identity of $R$.
+\end{definition}
+
+\begin{definition}
+\label{def:1.20-matrix}
+Let $R$ be a commutative ring with identity and let $m,n\ge1$. An
+$m\times n$ \emph{matrix} over $R$ is a function from
+$\{1,\dots,m\}\times\{1,\dots,n\}$ to $R$. We write $A=(a_{ij})$ when
+$a_{ij}$ is the value at $(i,j)$. For an $n\times n$ matrix $A=(a_{ij})$
+and an $n\times n$ matrix $B=(b_{ij})$, the \emph{product} $AB$ is the
+$n\times n$ matrix with $(i,j)$ entry $\sum_{l=1}^n a_{il}b_{lj}$. The
+\emph{identity matrix} $E$ has $(i,i)$ entry $1$ and all other entries
+$0$. The \emph{transpose} $A^t$ has $(i,j)$ entry $a_{ji}$. An
+$n\times n$ matrix $A$ is \emph{invertible} if there is an $n\times n$
+matrix $B$ with $AB=E=BA$. See \cite[\S 7.2]{DummitFoote2004}.
+\end{definition}
 
 \begin{example}[Additive and multiplicative groups]
 \label{ex:1.2}
@@ -830,6 +870,33 @@ unit with inverse $b$, then $ua$ has inverse $bv$. If $R$ is a field
 $k$, then $U(k)=k^\times$. If $R$ is the ring of all $n\times n$ matrices
 over $k$, then $U(R)=\GL(n,k)$.
 \end{example}
+
+Figure~\ref{fig:cayley-s3} shows the group $S_3$ as a diagram. Let
+$r=(1\,2\,3)$ and $s=(1\,2)$. Solid arrows join $g$ to $rg$, and dashed
+edges join $g$ to $sg$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[circle,draw] (e) at (0,2.2) {$1$};
+  \node[circle,draw] (r) at (2.6,2.2) {$(1\,2\,3)$};
+  \node[circle,draw] (r2) at (1.3,1.05) {$(1\,3\,2)$};
+  \node[circle,draw] (s) at (0,0) {$(1\,2)$};
+  \node[circle,draw] (sr) at (2.6,0) {$(2\,3)$};
+  \node[circle,draw] (sr2) at (1.3,-1.15) {$(1\,3)$};
+  \draw[->,thick] (e) -- (r);
+  \draw[->,thick] (r) -- (r2);
+  \draw[->,thick] (r2) -- (e);
+  \draw[->,thick] (s) -- (sr);
+  \draw[->,thick] (sr) -- (sr2);
+  \draw[->,thick] (sr2) -- (s);
+  \draw[thick,dashed] (e) -- (s);
+  \draw[thick,dashed] (r) -- (sr);
+  \draw[thick,dashed] (r2) -- (sr2);
+\end{tikzpicture}
+\caption{The group $S_3$ as a graph. Solid arrows are left multiplication by $(1\,2\,3)$, and dashed edges are left multiplication by $(1\,2)$.}
+\label{fig:cayley-s3}
+\end{figure}
 
 \begin{theorem}
 \label{thm:1.10}

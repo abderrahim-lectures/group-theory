@@ -2500,6 +2500,27 @@ question. For example, the group $\Z$ is determined by the images of $1$
 under its homomorphisms. This idea leads to the character group
 $\operatorname{Hom}(G,\Q/\Z)$, which is a dual object to $G$.
 
+We first recall the general words from \cite[\S I.2, \S I.3]{MacLane1998}.
+
+\begin{definition}[Category and functor]
+\label{def:10.category}
+A \emph{category} $\mathcal{C}$ consists of a collection of objects and,
+for each pair of objects $A,B$, a set $\operatorname{Hom}(A,B)$ of
+morphisms, with a composition law and identity morphisms
+$1_A\in\operatorname{Hom}(A,A)$. The laws are
+$1_B\varphi=\varphi=\varphi 1_A$ for $\varphi\colon A\to B$, and
+$(\psi\varphi)\theta=\psi(\varphi\theta)$ when the composites are
+defined. A \emph{covariant functor} $T\colon\mathcal{C}\to\mathcal{D}$
+between categories assigns to each object $A$ of $\mathcal{C}$ an object
+$T(A)$ of $\mathcal{D}$ and to each morphism $\varphi\colon A\to B$ a
+morphism $T(\varphi)\colon T(A)\to T(B)$ such that
+$T(1_A)=1_{T(A)}$ and $T(\theta\varphi)=T(\theta)T(\varphi)$. A
+\emph{contravariant functor} reverses each arrow and satisfies
+$T(\theta\varphi)=T(\varphi)T(\theta)$.
+\end{definition}
+
+For the class $\mathcal{A}$ of all abelian groups, this reads as follows.
+
 \begin{definition}[Covariant functor]
 \label{def:10.21}
 Let $\mathcal{A}$ be the class of all abelian groups. A function
