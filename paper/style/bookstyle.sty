@@ -16,9 +16,18 @@
 \usepackage{tikz-cd}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathmorphing,backgrounds,fit,shapes.geometric}
 \usepackage{longtable}
 \usepackage{enumitem}
 \usepackage{xcolor}
+% Colorblind-friendly figure palette (Okabe-Ito).
+\definecolor{figblue}{HTML}{0072B2}
+\definecolor{figorange}{HTML}{E69F00}
+\definecolor{figgreen}{HTML}{009E73}
+\definecolor{figred}{HTML}{D55E00}
+\definecolor{figpurple}{HTML}{CC79A7}
+\definecolor{figsky}{HTML}{56B4E9}
+\definecolor{figgrey}{HTML}{595959}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 % Lean 4 code listings (the listings package, with a Lean language and the

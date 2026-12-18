@@ -679,6 +679,45 @@ then $u_p(n,G\oplus H)=u_p(n,G)+u_p(n,H)$ for all $n\ge0$.
 \end{enumerate}
 \end{exercise}
 
+Figure~\ref{fig:partitions-order-16} shows the five partitions of $4$
+and the five abelian groups of order $16$.
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\ysq}[2]{%
+  \fill[figblue!18] (#1,#2) rectangle ++(0.36,0.36);
+  \draw[figgrey] (#1,#2) rectangle ++(0.36,0.36);
+}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \begin{scope}[xshift=-6.2cm]
+    \foreach \i in {0,...,3} \ysq{-0.72+0.36*\i}{0.9}
+    \node at (0,-0.55) {$\Z_{16}$};
+  \end{scope}
+  \begin{scope}[xshift=-3.1cm]
+    \foreach \i in {0,1,2} \ysq{-0.72+0.36*\i}{0.9}
+    \ysq{-0.72}{0.54}
+    \node at (0,-0.55) {$\Z_8\oplus\Z_2$};
+  \end{scope}
+  \begin{scope}
+    \foreach \i in {0,1} \ysq{-0.72+0.36*\i}{0.9}
+    \foreach \i in {0,1} \ysq{-0.72+0.36*\i}{0.54}
+    \node at (0,-0.55) {$\Z_4\oplus\Z_4$};
+  \end{scope}
+  \begin{scope}[xshift=3.1cm]
+    \foreach \i in {0,1} \ysq{-0.72+0.36*\i}{0.9}
+    \ysq{-0.72}{0.54}
+    \ysq{-0.72}{0.18}
+    \node at (0,-0.55) {$\Z_4\oplus\Z_2\oplus\Z_2$};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \foreach \y in {0.9,0.54,0.18,-0.18} \ysq{-0.72}{\y}
+    \node at (0,-0.55) {$\Z_2^4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The five partitions of $4$ and the five abelian groups of order $16$. The row lengths are the exponents of the cyclic factors.}
+\label{fig:partitions-order-16}
+\end{figure}
+
 \begin{exercise}
 \label{exr:6.12}
 \begin{enumerate}[label=(\roman*)]

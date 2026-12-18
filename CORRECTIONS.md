@@ -4,6 +4,13 @@ Errors found in *An Introduction to the Theory of Groups* (4th ed., Graduate
 Texts in Mathematics 148, Springer, 1995) and corrected in this rewrite are
 listed here, with a remark at the place in the book.
 
+## v0.3 (2026-12-18)
+
+- No error in the original text was found in the figure pass.
+  The rewrite adds 23 new figures (31 total) across Chapters 1--12,
+  using a shared colorblind-friendly palette, and refers to each one
+  in the surrounding text.
+
 ## v0.2 (2026-12-18)
 
 - No error in the original text was found in the definition audit.

@@ -234,6 +234,26 @@ vector not in $\langle v_1,\dots,v_i\rangle$. So there are $q^m-q^i$
 candidates for $v_{i+1}$. The result follows.
 \end{proof}
 
+Figure~\ref{fig:gl2-f2-bases} shows the three nonzero vectors of $\Z_2^2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[->,figgrey] (-0.3,0) -- (1.9,0) node[right] {$x$};
+  \draw[->,figgrey] (0,-0.3) -- (0,1.9) node[above] {$y$};
+  \draw[->,very thick,figblue] (0,0) -- (1,0);
+  \draw[->,very thick,figgreen] (0,0) -- (0,1);
+  \draw[->,very thick,figorange] (0,0) -- (1,1);
+  \fill (0,0) circle (1.8pt) node[below left] {$0$};
+  \fill (1,0) circle (1.8pt) node[below right] {$(1,0)$};
+  \fill (0,1) circle (1.8pt) node[left] {$(0,1)$};
+  \fill (1,1) circle (1.8pt) node[above right] {$(1,1)$};
+  \draw[dashed,figgrey] (1,0) -- (1,1) -- (0,1);
+\end{tikzpicture}
+\caption{The vector space $\Z_2^2$ has three nonzero vectors. Any two distinct nonzero vectors form an ordered basis, so $|\GL(2,2)|=3\cdot2=6$.}
+\label{fig:gl2-f2-bases}
+\end{figure}
+
 \lean{GroupTheoryBook.Chapter8.card_SL}
 \leancaption{Lean proof of Theorem~\ref{thm:8.11}: the order of $\SL(m,q)$}
 \begin{leancode}
@@ -895,6 +915,23 @@ Let $T\in\GL(V)$ fix a hyperplane $H$ pointwise, and let $\mu=\mu(T)$. If
 $\mu\ne1$, then $T$ is called a \emph{dilatation}. If $\mu=1$ and
 $T\ne1_V$, then $T$ is called a \emph{transvection}.
 \end{definition}
+
+Figure~\ref{fig:transvection} draws a transvection of the plane.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \fill[figsky!25] (-0.45,-0.11) rectangle (2.55,0.11);
+  \draw[->,figgrey] (-0.5,0) -- (2.7,0) node[right] {$x$};
+  \draw[->,figgrey] (0,-0.5) -- (0,1.8) node[above] {$y$};
+  \node at (2.25,-0.32) {$H$};
+  \draw[->,very thick,figblue] (0,0) -- (0.5,1) node[above left] {$v$};
+  \draw[->,very thick,figred] (0,0) -- (1.5,1) node[above right] {$Tv$};
+  \draw[->,thick,dashed,figgreen] (0.5,1) -- (1.5,1) node[midway,above] {$\varphi(v)h$};
+\end{tikzpicture}
+\caption{The transvection $T(x,y)=(x+y,y)$. It fixes the $x$-axis pointwise and moves each vector $v$ by the vector $\varphi(v)h$.}
+\label{fig:transvection}
+\end{figure}
 
 The next theorem and its corollary show that the transvections just defined
 are precisely those linear transformations arising from matrix

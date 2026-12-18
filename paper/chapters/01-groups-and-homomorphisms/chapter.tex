@@ -190,6 +190,27 @@ comes from the Greek word for circle. Here are three examples:
   \end{pmatrix}=(1\,3\,4\,2)(5).
 \]
 
+Figure~\ref{fig:cycle-decomposition} draws the permutation
+$(1\,2\,4)(3\,5)$ as two disjoint directed cycles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[circle,draw,thick,figblue,minimum size=0.6cm] (a1) at (0,1.1) {$1$};
+  \node[circle,draw,thick,figblue,minimum size=0.6cm] (a2) at (1.2,-0.8) {$2$};
+  \node[circle,draw,thick,figblue,minimum size=0.6cm] (a4) at (-1.2,-0.8) {$4$};
+  \draw[->,thick,figblue,shorten >=3pt] (a1) -- (a2);
+  \draw[->,thick,figblue,shorten >=3pt] (a2) -- (a4);
+  \draw[->,thick,figblue,shorten >=3pt] (a4) -- (a1);
+  \node[circle,draw,thick,figorange,minimum size=0.6cm] (a3) at (3.3,0.75) {$3$};
+  \node[circle,draw,thick,figorange,minimum size=0.6cm] (a5) at (5.0,0.75) {$5$};
+  \draw[->,thick,figorange,shorten >=3pt] (a3) to[bend left=28] (a5);
+  \draw[->,thick,figorange,shorten >=3pt] (a5) to[bend left=28] (a3);
+\end{tikzpicture}
+\caption{The permutation $(1\,2\,4)(3\,5)$ as two disjoint cycles. Each arrow sends a point to its image.}
+\label{fig:cycle-decomposition}
+\end{figure}
+
 Multiplication is easy in cycle notation. For example, let
 $\gamma=\alpha\beta$, where $\alpha=(1\,2)$ and $\beta=(1\,3\,4\,2\,5)$.
 Since multiplication is composition, $\gamma(1)=\alpha(\beta(1))=
@@ -620,6 +641,25 @@ Conversely, if $\alpha=\tau_1\cdots\tau_q$ with $q$ odd, then
 $\operatorname{sgn}(\alpha)=(-1)^q=-1$. By (i), $\alpha$ is not even, so
 $\alpha$ is odd.
 \end{proof}
+
+Figure~\ref{fig:parity-s3} shows the split of $S_3$ into even and odd
+permutations. Multiplication by $(1\,2)$ swaps the two rows.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node at (-1.5,1) {even};
+  \node at (-1.5,0) {odd};
+  \foreach \x/\lab in {0/{$1$},2.9/{$(1\,2\,3)$},5.8/{$(1\,3\,2)$}}
+    \node[draw,rounded corners=2pt,fill=figblue!10,minimum width=1.9cm,minimum height=0.65cm] at (\x,1) {\lab};
+  \foreach \x/\lab in {0/{$(1\,2)$},2.9/{$(2\,3)$},5.8/{$(1\,3)$}}
+    \node[draw,rounded corners=2pt,fill=figorange!25,minimum width=1.9cm,minimum height=0.65cm] at (\x,0) {\lab};
+  \foreach \x in {0,2.9,5.8} \draw[->,thick] (\x,0.78) -- (\x,0.22);
+  \node at (7.55,0.5) {$\tau=(1\,2)$};
+\end{tikzpicture}
+\caption{The six permutations of $S_3$ split into three even permutations and three odd permutations. Multiplication by $(1\,2)$ swaps the two rows.}
+\label{fig:parity-s3}
+\end{figure}
 
 \begin{enumerate}[label={},leftmargin=0pt]
 \item

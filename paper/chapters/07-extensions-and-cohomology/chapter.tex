@@ -1026,6 +1026,27 @@ We do not assume that a complement $Q_1$ is normal. If $Q_1$ is normal, then
 $G$ is the direct product $K\times Q_1$. In what follows, we write elements
 of $K$ as $a,b,c$ and elements of $Q$ as $x,y,z$.
 
+Figure~\ref{fig:semidirect-product} compares a direct product and a
+semidirect product.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \fill[figblue!10] (0,0) rectangle (2.4,1.9);
+  \draw[->,thick,figblue] (0,0) -- (2.8,0) node[below] {$K$};
+  \draw[->,thick,figorange!80!black] (0,0) -- (0,2.25) node[left] {$Q$};
+  \node at (1.2,-0.75) {\footnotesize (a) direct product: $K,Q\triangleleft G$};
+  \begin{scope}[xshift=5.6cm]
+    \fill[figorange!15] (0,0) -- (2.5,0) -- (3.9,1.9) -- (1.4,1.9) -- cycle;
+    \draw[->,thick,figblue] (0,0) -- (2.8,0) node[below] {$K$};
+    \draw[->,thick,figorange!80!black] (0,0) -- (1.4,2.25) node[above right] {$Q$};
+    \node at (1.6,-0.75) {\footnotesize (b) semidirect product: $K\triangleleft G$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A direct product and a semidirect product. In a direct product both subgroups are normal; in a semidirect product only $K$ must be normal.}
+\label{fig:semidirect-product}
+\end{figure}
+
 Before we give examples, we give several descriptions of semidirect
 products.
 
@@ -1373,6 +1394,25 @@ $q(d_\omega)=(d_{q\omega})$ for $q\in Q$ and $(d_\omega)\in\prod_{\omega\in\Omeg
 The normal subgroup $K$ of $D\wr Q$ is called the \emph{base} of the wreath
 product.
 \end{definition}
+
+Figure~\ref{fig:wreath-product} shows the base and the permuting group
+for $|\Omega|=3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[draw,rounded corners=2pt,fill=figblue!12,minimum width=1.7cm,minimum height=1.0cm] (d1) at (-2.6,0) {$D_1$};
+  \node[draw,rounded corners=2pt,fill=figblue!12,minimum width=1.7cm,minimum height=1.0cm] (d2) at (0,0) {$D_2$};
+  \node[draw,rounded corners=2pt,fill=figblue!12,minimum width=1.7cm,minimum height=1.0cm] (d3) at (2.6,0) {$D_3$};
+  \draw[->,thick,figorange!85!black] (-1.7,0.65) to[bend left=24] (-0.9,0.65);
+  \draw[->,thick,figorange!85!black] (0.9,0.65) to[bend left=24] (1.7,0.65);
+  \draw[->,thick,figorange!85!black] (3.45,0.55) .. controls (3.6,2.0) and (-3.6,2.0) .. (-3.45,0.55);
+  \node[figorange!75!black] at (0,1.65) {$q$};
+  \node at (0,-1.15) {base $K=D_1\times D_2\times D_3$};
+\end{tikzpicture}
+\caption{The wreath product $D\wr Q$ with $|\Omega|=3$. The base $K=D_1\times D_2\times D_3$ acts in the three copies, and $Q$ permutes the copies.}
+\label{fig:wreath-product}
+\end{figure}
 
 The notation $D\wr Q$ is deficient because it does not display the $Q$-set
 $\Omega$. Perhaps one should write $D\wr_\Omega Q$. If $D$ is finite, then

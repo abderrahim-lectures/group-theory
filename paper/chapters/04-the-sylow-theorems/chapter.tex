@@ -103,6 +103,33 @@ Equation $(*)$ in the proof of Theorem~\ref{thm:4.2} is called the
 \emph{class equation} of the finite group $G$.
 \end{definition}
 
+Figure~\ref{fig:conj-classes-s4} shows the class equation of $S_4$ as
+a partition of its $24$ elements.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[anchor=east] at (-0.3,4) {identity};
+  \fill[figblue] (0,4) circle (2.4pt);
+  \node[anchor=west] at (3.9,4) {$1$};
+  \node[anchor=east] at (-0.3,3) {transpositions};
+  \foreach \i in {0,...,5} \fill[figorange] (0.45*\i,3) circle (2.4pt);
+  \node[anchor=west] at (3.9,3) {$6$};
+  \node[anchor=east] at (-0.3,2) {double transpositions};
+  \foreach \i in {0,...,2} \fill[figgreen] (0.45*\i,2) circle (2.4pt);
+  \node[anchor=west] at (3.9,2) {$3$};
+  \node[anchor=east] at (-0.3,1) {$3$-cycles};
+  \foreach \i in {0,...,7} \fill[figred] (0.45*\i,1) circle (2.4pt);
+  \node[anchor=west] at (3.9,1) {$8$};
+  \node[anchor=east] at (-0.3,0) {$4$-cycles};
+  \foreach \i in {0,...,5} \fill[figpurple] (0.45*\i,0) circle (2.4pt);
+  \node[anchor=west] at (3.9,0) {$6$};
+  \node at (2.0,-0.9) {$1+6+3+8+6=24$};
+\end{tikzpicture}
+\caption{The five conjugacy classes of $S_4$. Their sizes are $1,6,3,8,6$, and they sum to $24$.}
+\label{fig:conj-classes-s4}
+\end{figure}
+
 Here is a second proof of Cauchy's theorem, due to J. H. McKay, that avoids
 the class equation. Assume that $p$ is prime and $G$ is a finite group.
 Define
@@ -605,6 +632,41 @@ order $8$. It is easy to see that $D_8\le S_4$ by recalling the symmetries
 of a square. The Sylow theorem says that all subgroups of $S_4$ of order $8$
 are conjugate, hence isomorphic, and that their number $r$ is an odd
 divisor of $24$. Since $r\ne1$, there are $3$ such subgroups.
+
+Each subgroup of order $8$ is the symmetry group of a square on the
+four points. Figure~\ref{fig:sylow-s4-squares} draws the three squares.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \begin{scope}
+    \draw[thick,figblue] (-0.8,-0.8) -- (0.8,-0.8) -- (0.8,0.8) -- (-0.8,0.8) -- cycle;
+    \node[circle,fill,inner sep=1.3pt,label=below left:{$1$}] at (-0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=below right:{$2$}] at (0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above right:{$3$}] at (0.8,0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above left:{$4$}] at (-0.8,0.8) {};
+    \node at (0,-1.45) {\footnotesize (a) $\langle(1\,2\,3\,4)\rangle$};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm]
+    \draw[thick,figorange!80!black] (-0.8,-0.8) -- (0.8,-0.8) -- (0.8,0.8) -- (-0.8,0.8) -- cycle;
+    \node[circle,fill,inner sep=1.3pt,label=below left:{$1$}] at (-0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=below right:{$2$}] at (0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above right:{$4$}] at (0.8,0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above left:{$3$}] at (-0.8,0.8) {};
+    \node at (0,-1.45) {\footnotesize (b) $\langle(1\,2\,4\,3)\rangle$};
+  \end{scope}
+  \begin{scope}[xshift=8.6cm]
+    \draw[thick,figgreen] (-0.8,-0.8) -- (0.8,-0.8) -- (0.8,0.8) -- (-0.8,0.8) -- cycle;
+    \node[circle,fill,inner sep=1.3pt,label=below left:{$1$}] at (-0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=below right:{$3$}] at (0.8,-0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above right:{$2$}] at (0.8,0.8) {};
+    \node[circle,fill,inner sep=1.3pt,label=above left:{$4$}] at (-0.8,0.8) {};
+    \node at (0,-1.45) {\footnotesize (c) $\langle(1\,3\,2\,4)\rangle$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three Sylow $2$-subgroups of $S_4$. Each panel draws a square on the four points, and its symmetry group has order $8$.}
+\label{fig:sylow-s4-squares}
+\end{figure}
 
 The group $A_4$ of order $12$ has a normal Sylow $2$-subgroup $V$ and four
 Sylow $3$-subgroups \cite[Chapters 3 and 4]{group-theory}.

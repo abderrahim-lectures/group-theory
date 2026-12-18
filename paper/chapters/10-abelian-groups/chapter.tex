@@ -50,6 +50,29 @@ is an extension of $A$ by $C$ exactly when there is a short exact sequence
   0\longrightarrow A\longrightarrow B\longrightarrow C\longrightarrow 0.
 \]
 
+Figure~\ref{fig:short-exact-sequence} draws a short exact sequence.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node at (0,2.1) {$0\longrightarrow A\xrightarrow{\;f\;}B\xrightarrow{\;g\;}C\longrightarrow 0$};
+  \draw[thick,figblue] (-3.4,0) ellipse (1.0 and 0.78);
+  \draw[thick,figgreen] (0,0) ellipse (1.55 and 1.18);
+  \draw[thick,figorange!80!black] (3.4,0) ellipse (1.0 and 0.78);
+  \fill[figsky!35] (-0.65,0) ellipse (0.66 and 0.55);
+  \draw[figblue,thick] (-0.65,0) ellipse (0.66 and 0.55);
+  \node at (-3.4,0) {$A$};
+  \node at (0.55,0.65) {$B$};
+  \node at (3.4,0) {$C$};
+  \node[font=\footnotesize] at (-0.65,0) {$\operatorname{im}f$};
+  \draw[->,thick] (-2.4,0) -- (-1.35,0) node[midway,above] {$f$};
+  \draw[->,thick] (1.55,0) -- (2.4,0) node[midway,above] {$g$};
+  \node at (0,-1.55) {$\ker g=\operatorname{im}f$};
+\end{tikzpicture}
+\caption{A short exact sequence $0\to A\xrightarrow{f}B\xrightarrow{g}C\to0$. The map $f$ is injective, the map $g$ is surjective, and $\operatorname{im}f=\ker g$.}
+\label{fig:short-exact-sequence}
+\end{figure}
+
 \begin{definition}[Torsion subgroup]
 \label{def:10.2}
 If $G$ is an abelian group, its \emph{torsion subgroup} is
@@ -2581,6 +2604,49 @@ there is a homomorphism $S(\varphi)\colon S(B)\to S(A)$ such that:
 
 Note that a functor as in Definition~\ref{def:10.22} reverses the direction
 of arrows.
+
+Figure~\ref{fig:functor-square} compares the two types of functor on two
+maps in a row.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node at (0,2.45) {(a) covariant functor $T$};
+  \node (a) at (-2.2,1.5) {$A$};
+  \node (b) at (0,1.5) {$B$};
+  \node (c) at (2.2,1.5) {$C$};
+  \node (ta) at (-2.2,0) {$T(A)$};
+  \node (tb) at (0,0) {$T(B)$};
+  \node (tc) at (2.2,0) {$T(C)$};
+  \draw[->,thick] (a) -- (b) node[midway,above] {$\varphi$};
+  \draw[->,thick] (b) -- (c) node[midway,above] {$\theta$};
+  \draw[->,thick] (ta) -- (tb) node[midway,below] {$T(\varphi)$};
+  \draw[->,thick] (tb) -- (tc) node[midway,below] {$T(\theta)$};
+  \draw[->,dashed,figgrey] (a) -- (ta) node[midway,left] {$T$};
+  \draw[->,dashed,figgrey] (b) -- (tb) node[midway,left] {$T$};
+  \draw[->,dashed,figgrey] (c) -- (tc) node[midway,left] {$T$};
+  \node at (0,-0.95) {$T(\theta\varphi)=T(\theta)T(\varphi)$};
+  \begin{scope}[xshift=8.6cm]
+    \node at (0,2.45) {(b) contravariant functor $S$};
+    \node (a) at (-2.2,1.5) {$A$};
+    \node (b) at (0,1.5) {$B$};
+    \node (c) at (2.2,1.5) {$C$};
+    \node (sa) at (-2.2,0) {$S(A)$};
+    \node (sb) at (0,0) {$S(B)$};
+    \node (sc) at (2.2,0) {$S(C)$};
+    \draw[->,thick] (a) -- (b) node[midway,above] {$\varphi$};
+    \draw[->,thick] (b) -- (c) node[midway,above] {$\theta$};
+    \draw[->,thick] (sb) -- (sa) node[midway,below] {$S(\varphi)$};
+    \draw[->,thick] (sc) -- (sb) node[midway,below] {$S(\theta)$};
+    \draw[->,dashed,figgrey] (a) -- (sa) node[midway,left] {$S$};
+    \draw[->,dashed,figgrey] (b) -- (sb) node[midway,left] {$S$};
+    \draw[->,dashed,figgrey] (c) -- (sc) node[midway,left] {$S$};
+    \node at (0,-0.95) {$S(\theta\varphi)=S(\varphi)S(\theta)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A covariant functor keeps the direction of each arrow, and a contravariant functor reverses it.}
+\label{fig:functor-square}
+\end{figure}
 
 \begin{example}
 \label{ex:10.15}

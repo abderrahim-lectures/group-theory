@@ -3295,6 +3295,58 @@ $X$. Every line has $q$ points and every two points lie on a unique line. Hence
 $(X,\mathcal{B})$ is a Steiner system of type $S(2,q,q^2)$.
 \end{example}
 
+Figure~\ref{fig:affine-plane-3} shows the affine plane of order $3$.
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\apoints}{%
+  \foreach \x in {0,1,2} {\foreach \y in {0,1,2} {\fill[black] (\x,\y) circle (1.6pt);}}%
+}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \begin{scope}
+    \draw[dashed,figgrey!60] (-0.5,-0.5) rectangle (2.5,2.5);
+    \foreach \y in {0,1,2} \draw[thick,figblue] (-0.5,\y) -- (2.5,\y);
+    \apoints
+    \node at (1,-1.0) {\footnotesize (a) rows};
+  \end{scope}
+  \begin{scope}[xshift=3.8cm]
+    \draw[dashed,figgrey!60] (-0.5,-0.5) rectangle (2.5,2.5);
+    \foreach \x in {0,1,2} \draw[thick,figgreen] (\x,-0.5) -- (\x,2.5);
+    \apoints
+    \node at (1,-1.0) {\footnotesize (b) columns};
+  \end{scope}
+  \begin{scope}[xshift=7.6cm]
+    \draw[dashed,figgrey!60] (-0.5,-0.5) rectangle (2.5,2.5);
+    \draw[thick,figorange] (0,0) -- (1,1) -- (2,2);
+    \draw[thick,figorange] (0,1) -- (1,2);
+    \draw[thick,figorange] (1,2) -- (1.5,2.5);
+    \draw[thick,figorange] (1.5,-0.5) -- (2,0);
+    \draw[thick,figorange] (2,0) -- (2.5,0.5);
+    \draw[thick,figorange] (-0.5,0.5) -- (0,1);
+    \draw[thick,figorange] (0,2) -- (1,0) -- (2,1);
+    \draw[thick,figorange] (2,1) -- (2.5,1.5);
+    \draw[thick,figorange] (-0.5,1.5) -- (0,2);
+    \apoints
+    \node at (1,-1.0) {\footnotesize (c) slope $1$};
+  \end{scope}
+  \begin{scope}[xshift=11.4cm]
+    \draw[dashed,figgrey!60] (-0.5,-0.5) rectangle (2.5,2.5);
+    \draw[thick,figpurple] (0,1) -- (1,0);
+    \draw[thick,figpurple] (1,0) -- (2,2);
+    \draw[thick,figpurple] (2,2) -- (2.5,1.5);
+    \draw[thick,figpurple] (-0.5,1.5) -- (0,1);
+    \draw[thick,figpurple] (0,0) -- (1,2) -- (2,1);
+    \draw[thick,figpurple] (2,1) -- (2.5,0.5);
+    \draw[thick,figpurple] (-0.5,0.5) -- (0,0);
+    \draw[thick,figpurple] (0,2) -- (1,1) -- (2,0);
+    \apoints
+    \node at (1,-1.0) {\footnotesize (d) slope $2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The affine plane of order $3$ on nine points, shown by its four parallel classes. Each line has three points, and each pair of points lies on one line. Segments that leave a side continue at the opposite side.}
+\label{fig:affine-plane-3}
+\end{figure}
+
 \begin{example}
 \label{ex:9.13}
 Let $X=\mathbb{P}^2(q)$ and let $\mathcal{B}$ be the family of all projective
