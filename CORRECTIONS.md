@@ -22,3 +22,4 @@ listed here, with a remark at the place in the book.
   supplied by Dummit--Foote (Section 14.3) in the remark after the proof of
   Theorem 8.1. Chapter 10 cites Appendix IV for the axiom of choice; the
   citation is kept as a reference to the original book.
+- v0.4 (2026-12-19): fixed LaTeX listings Unicode ordering (non-ASCII symbols adjacent to ASCII characters were moved by listings under LuaLaTeX); added a newunicodechar/literate table for all Lean code symbols in style/bookstyle.sty.
